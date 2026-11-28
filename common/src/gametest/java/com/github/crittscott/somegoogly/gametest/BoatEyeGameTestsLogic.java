@@ -13,10 +13,8 @@ import com.github.crittscott.somegoogly.eye.BoatEyeLayout;
 import com.github.crittscott.somegoogly.eye.EyeAppearance;
 import com.github.crittscott.somegoogly.eye.EyeDefinition;
 import com.github.crittscott.somegoogly.eye.EyePlacement;
-import com.github.crittscott.somegoogly.eye.behavior.BehaviorInstance;
 import com.github.crittscott.somegoogly.eye.behavior.BehaviorSettings;
 import com.github.crittscott.somegoogly.eye.behavior.EyeBehavior;
-import com.github.crittscott.somegoogly.eye.behavior.EyeInfluence;
 import com.github.crittscott.somegoogly.eye.state.AppearanceOverride;
 import com.github.crittscott.somegoogly.eye.state.EyeColor;
 import com.github.crittscott.somegoogly.eye.state.EyeState;
@@ -151,9 +149,9 @@ public final class BoatEyeGameTestsLogic {
             helper.assertTrue(sides.active == null, "opposite-side eyes have no cross-eye partner");
         }
         helper.assertTrue(crossed, "a configured pair can cross");
-        var influence = new EyeInfluence();
+        var influence = new EyeBehavior.Influence();
         var crossing =
-                BehaviorInstance.start(
+                EyeBehavior.Instance.start(
                         EyeBehavior.CROSS_EYE,
                         paired.helper,
                         EyeBehavior.CROSS_EYE.defaultDuration(),
@@ -751,8 +749,7 @@ public final class BoatEyeGameTestsLogic {
 
     private static BehaviorSettings settings(List<EyeBehavior> pool) {
         var defaults = TestBehaviorSettings.DEFAULTS;
-        return new BehaviorSettings(
-                true, 1, 1, pool, 0, false, defaults.swirlHealCooldownTicks(), defaults.ongoing());
+        return new BehaviorSettings(true, 1, 1, pool, defaults.ongoing());
     }
 
     private static Boat spawn(GameTestHelper helper, EntityType<? extends Boat> type) {

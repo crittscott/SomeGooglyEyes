@@ -241,9 +241,10 @@ public class EyeConfigReloadListener extends SimpleJsonResourceReloadListener {
 
     /**
      * Run the age bucketing (adult/baby/any, first entry per bucket wins) over the accepted
-     * entries.
+     * entries. The picker export also runs it over the file it is about to write, so it checks the
+     * definitions a reload would install.
      */
-    private static RuntimeConfigSet select(
+    public static RuntimeConfigSet select(
             ResourceLocation entityId,
             List<VersionedEntry> entries,
             Predicate<VersionedEntry> versionFilter) {

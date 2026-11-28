@@ -58,6 +58,9 @@ public interface Payload {
                             EyeSettingsPacket::read,
                             packet -> ClientNetworkHandler.handleEyeSettings(packet)));
 
+    /** The mod's network version, bumped whenever any payload becomes wire-incompatible. */
+    String NETWORK_VERSION = "22";
+
     /**
      * Every payload a client sends, with its server-thread handler, which re-checks the sender's
      * authority.

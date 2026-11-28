@@ -19,16 +19,13 @@ import java.util.UUID;
 /**
  * The server's behavior settings as clients receive them, for what clients run themselves: the
  * {@link OngoingBehavior}s on every eyed mob, and the expressions of placed mob heads and the
- * hand-held Googly Eyes. Reactive hand expressions and mob expressions are scheduled by the server
- * ({@link ServerBehaviorScheduler}) from {@link ServerConfig} directly.
+ * hand-held Googly Eyes. Reactions and mob expressions are scheduled by the server ({@link
+ * ServerBehaviorScheduler}), which reads its reaction settings from {@link ServerConfig}.
  *
  * @param ambient {@code ambientBehaviors}
  * @param minTicks {@code ambientMinTicks}
  * @param maxTicks {@code ambientMaxTicks}; may be below {@code minTicks}, as the server allows
  * @param pool the {@code ambientBehaviorPool} behaviors the server recognizes
- * @param growOnHitPercent {@code growOnHitPercent}
- * @param swirlOnHeal {@code swirlOnHeal}
- * @param swirlHealCooldownTicks {@code swirlHealCooldownTicks}
  * @param ongoing the ongoing behaviors whose switches are on
  */
 public record BehaviorSettings(
@@ -36,9 +33,6 @@ public record BehaviorSettings(
         int minTicks,
         int maxTicks,
         List<EyeBehavior> pool,
-        int growOnHitPercent,
-        boolean swirlOnHeal,
-        int swirlHealCooldownTicks,
         Set<OngoingBehavior> ongoing) {
 
     /** Inactive client state before server settings arrive and after disconnect. */
@@ -48,9 +42,6 @@ public record BehaviorSettings(
                     ServerConfig.AMBIENT_MIN_TICKS.defaultValue(),
                     ServerConfig.AMBIENT_MAX_TICKS.defaultValue(),
                     List.of(),
-                    0,
-                    false,
-                    ServerConfig.SWIRL_HEAL_COOLDOWN_TICKS.defaultValue(),
                     Set.of());
 
     public BehaviorSettings {
@@ -78,11 +69,6 @@ public record BehaviorSettings(
         return new AmbientSlot(behavior, random.nextLong(), start);
     }
 
-    /** Shared heal reaction gate; the caller arms it only after an expression actually starts. */
-    public boolean canSwirlOnHeal(long now, long readyAt) {
-        return swirlOnHeal && now >= readyAt;
-    }
-
     /**
      * A wait between ambient expressions: uniform between {@code min} and {@code max}, or {@code
      * min} alone when {@code max} doesn't exceed it. Server-scheduled mob expressions draw it here;
@@ -104,9 +90,6 @@ public record BehaviorSettings(
                 ServerConfig.AMBIENT_MIN_TICKS.get(),
                 ServerConfig.AMBIENT_MAX_TICKS.get(),
                 ServerConfig.AMBIENT_BEHAVIOR_POOL.parsed(),
-                ServerConfig.GROW_ON_HIT_PERCENT.get(),
-                ServerConfig.SWIRL_ON_HEAL.get(),
-                ServerConfig.SWIRL_HEAL_COOLDOWN_TICKS.get(),
                 switchedOn());
     }
 
@@ -142,10 +125,6 @@ public record BehaviorSettings(
         return maxTicks <= minTicks ? minTicks : (minTicks + maxTicks) / 2;
     }
 
-    public long nextHealReadyAt(long now) {
-        return now + swirlHealCooldownTicks;
-    }
-
     public static long presentationSeed(UUID identity) {
         return identity.getMostSignificantBits()
                 ^ Long.rotateLeft(identity.getLeastSignificantBits(), 1);
@@ -168,13 +147,6 @@ public record BehaviorSettings(
             }
             pool.add(behavior);
         }
-        int growOnHitPercent = buffer.readVarInt();
-        if (growOnHitPercent < ServerConfig.PERCENT_MIN
-                || growOnHitPercent > ServerConfig.PERCENT_MAX) {
-            throw new DecoderException("Grow-on-hit percent out of range: " + growOnHitPercent);
-        }
-        boolean swirlOnHeal = buffer.readBoolean();
-        int swirlHealCooldownTicks = readTicks(buffer);
         int count = buffer.readVarInt();
         if (count < 0 || count > OngoingBehavior.values().length) {
             throw new DecoderException("Ongoing behavior count out of range: " + count);
@@ -187,15 +159,7 @@ public record BehaviorSettings(
             }
             ongoing.add(behavior);
         }
-        return new BehaviorSettings(
-                ambient,
-                minTicks,
-                maxTicks,
-                pool,
-                growOnHitPercent,
-                swirlOnHeal,
-                swirlHealCooldownTicks,
-                ongoing);
+        return new BehaviorSettings(ambient, minTicks, maxTicks, pool, ongoing);
     }
 
     private static int readTicks(FriendlyByteBuf buffer) {
@@ -204,10 +168,6 @@ public record BehaviorSettings(
             throw new DecoderException("Tick interval out of range: " + ticks);
         }
         return ticks;
-    }
-
-    public boolean rollGrowOnHit(RandomSource random) {
-        return ServerConfig.roll(random, growOnHitPercent);
     }
 
     public int slotTicks(List<EyeBehavior> eligible) {
@@ -236,9 +196,6 @@ public record BehaviorSettings(
         for (EyeBehavior behavior : pool) {
             buffer.writeResourceLocation(behavior.id());
         }
-        buffer.writeVarInt(growOnHitPercent);
-        buffer.writeBoolean(swirlOnHeal);
-        buffer.writeVarInt(swirlHealCooldownTicks);
         buffer.writeVarInt(ongoing.size());
         for (OngoingBehavior behavior : ongoing) {
             buffer.writeResourceLocation(behavior.id());

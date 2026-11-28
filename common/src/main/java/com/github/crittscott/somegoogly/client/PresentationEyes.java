@@ -2,10 +2,8 @@ package com.github.crittscott.somegoogly.client;
 
 import com.github.crittscott.somegoogly.config.ClientEyeConfigs;
 import com.github.crittscott.somegoogly.eye.HeadInfo;
-import com.github.crittscott.somegoogly.eye.behavior.BehaviorInstance;
 import com.github.crittscott.somegoogly.eye.behavior.BehaviorSettings;
 import com.github.crittscott.somegoogly.eye.behavior.EyeBehavior;
-import com.github.crittscott.somegoogly.eye.behavior.EyeInfluence;
 import com.github.crittscott.somegoogly.eye.state.AppearanceOverride;
 import com.github.crittscott.somegoogly.eye.state.EyeState.Snapshot;
 import com.github.crittscott.somegoogly.eye.state.SkullEyeState;
@@ -32,10 +30,10 @@ import javax.annotation.Nullable;
  */
 public final class PresentationEyes {
 
-    @Nullable public BehaviorInstance active;
-    @Nullable private BehaviorInstance ambientExpression;
+    @Nullable public EyeBehavior.Instance active;
+    @Nullable private EyeBehavior.Instance ambientExpression;
     private long behaviorSeed;
-    @Nullable private BehaviorInstance reaction;
+    @Nullable private EyeBehavior.Instance reaction;
     private long reactionSeed;
     @Nullable public final ResourceLocation entity;
 
@@ -51,7 +49,7 @@ public final class PresentationEyes {
     @Nullable CompoundTag headData;
 
     @Nullable public final HeadInfo helper;
-    private final EyeInfluence influence = new EyeInfluence();
+    private final EyeBehavior.Influence influence = new EyeBehavior.Influence();
 
     /** A private copy of the presented item; empty for placed heads and boats. */
     private final ItemStack item;
@@ -265,7 +263,7 @@ public final class PresentationEyes {
             if (elapsed >= 0 && elapsed < slotBehavior.defaultDuration()) {
                 if (active == null) {
                     active =
-                            BehaviorInstance.start(
+                            EyeBehavior.Instance.start(
                                     slotBehavior,
                                     helper,
                                     slotBehavior.defaultDuration(),
@@ -299,7 +297,8 @@ public final class PresentationEyes {
     /** Install or catch up a server-owned hand reaction before its physics tick. */
     public void react(EyeBehavior behavior, long seed, int elapsed) {
         if (reaction == null || reactionSeed != seed || reaction.behavior != behavior) {
-            reaction = BehaviorInstance.start(behavior, helper, behavior.defaultDuration(), seed);
+            reaction =
+                    EyeBehavior.Instance.start(behavior, helper, behavior.defaultDuration(), seed);
             reactionSeed = seed;
         }
         reaction.age = elapsed;

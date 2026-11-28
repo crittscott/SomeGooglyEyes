@@ -3,7 +3,6 @@ package com.github.crittscott.somegoogly.client.render;
 import com.github.crittscott.somegoogly.client.ClientEyeRuntime;
 import com.github.crittscott.somegoogly.client.GooglyTracker;
 import com.github.crittscott.somegoogly.client.picker.PickerState;
-import com.github.crittscott.somegoogly.config.ClientConfig;
 import com.github.crittscott.somegoogly.config.ClientEyeConfigs;
 import com.github.crittscott.somegoogly.eye.HeadInfo;
 import com.github.crittscott.somegoogly.eye.state.EyeState;
@@ -66,7 +65,7 @@ public record EyeRenderData(
             return null;
         }
         ResourceLocation entityType = BuiltInRegistries.ENTITY_TYPE.getKey(living.getType());
-        if (ClientConfig.DISABLE_GOOGLY_EYES.get() || ClientConfig.isEntityDisabled(entityType)) {
+        if (!ClientEyeConfigs.clientShows(entityType)) {
             return null;
         }
         HeadInfo helper =

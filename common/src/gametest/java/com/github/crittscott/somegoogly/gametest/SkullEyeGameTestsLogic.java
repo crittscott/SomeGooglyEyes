@@ -111,14 +111,7 @@ public final class SkullEyeGameTestsLogic {
 
         var settings =
                 new BehaviorSettings(
-                        true,
-                        1,
-                        1,
-                        List.of(EyeBehavior.BLINK, EyeBehavior.CROSS_EYE),
-                        0,
-                        false,
-                        1,
-                        Set.of());
+                        true, 1, 1, List.of(EyeBehavior.BLINK, EyeBehavior.CROSS_EYE), Set.of());
         int duration = EyeBehavior.BLINK.defaultDuration();
         for (int tick = 0; tick < duration * 2; tick++) {
             watched.tick(tick, settings);

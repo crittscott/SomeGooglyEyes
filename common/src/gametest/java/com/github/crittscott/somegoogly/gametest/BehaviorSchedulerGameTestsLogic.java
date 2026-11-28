@@ -6,7 +6,6 @@ import com.github.crittscott.somegoogly.config.ClientEyeConfigs;
 import com.github.crittscott.somegoogly.config.ServerConfig;
 import com.github.crittscott.somegoogly.config.ServerEyeConfigs;
 import com.github.crittscott.somegoogly.eye.HeadInfo;
-import com.github.crittscott.somegoogly.eye.behavior.BehaviorInstance;
 import com.github.crittscott.somegoogly.eye.behavior.BehaviorSettings;
 import com.github.crittscott.somegoogly.eye.behavior.EyeBehavior;
 import com.github.crittscott.somegoogly.eye.behavior.OngoingBehavior;
@@ -1032,7 +1031,7 @@ public final class BehaviorSchedulerGameTestsLogic {
      * entity.
      */
     private static void play(GooglyTracker tracker, EyeBehavior behavior, int duration) {
-        tracker.active = BehaviorInstance.start(behavior, tracker.helper, duration, 1L);
+        tracker.active = EyeBehavior.Instance.start(behavior, tracker.helper, duration, 1L);
     }
 
     /**
@@ -1607,14 +1606,6 @@ public final class BehaviorSchedulerGameTestsLogic {
         EnumSet<OngoingBehavior> on = EnumSet.noneOf(OngoingBehavior.class);
         on.addAll(ON.ongoing());
         on.remove(off);
-        return new BehaviorSettings(
-                ON.ambient(),
-                ON.minTicks(),
-                ON.maxTicks(),
-                ON.pool(),
-                ON.growOnHitPercent(),
-                ON.swirlOnHeal(),
-                ON.swirlHealCooldownTicks(),
-                on);
+        return new BehaviorSettings(ON.ambient(), ON.minTicks(), ON.maxTicks(), ON.pool(), on);
     }
 }

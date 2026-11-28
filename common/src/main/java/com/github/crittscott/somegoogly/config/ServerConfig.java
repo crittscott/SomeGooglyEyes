@@ -374,6 +374,12 @@ public class ServerConfig {
                             """));
 
     /**
+     * The summary {@link #onApplied} last logged, or {@code null} before the first apply since
+     * server start.
+     */
+    @Nullable private static String loggedConfig;
+
+    /**
      * One parsed override line. Exact entries match by string equality; wildcard entries by regex.
      */
     private record SpawnOverride(
@@ -465,6 +471,37 @@ public class ServerConfig {
             built.add(parse(entry));
         }
         return List.copyOf(built);
+    }
+
+    /**
+     * Record the settings that decide who gets eyes and which behavior switches are off, once at
+     * startup and whenever they change. Each loader calls this after copying in a loaded file.
+     */
+    public static void onApplied() {
+        List<String> behaviorsOff =
+                SETTINGS.stream()
+                        .filter(setting ->
+                                setting instanceof ConfigValue.Flag flag
+                                        && SECTION_BEHAVIORS.equals(flag.section())
+                                        && !flag.get())
+                        .map(ConfigValue::key)
+                        .toList();
+        String applied =
+                "googlyEyesEnabled=%s, globalPercent=%d, entityOverrides=%d, behaviorSwitchesOff=%s"
+                        .formatted(
+                                GOOGLY_EYES_ENABLED.get(),
+                                GLOBAL_PERCENT.get(),
+                                ENTITY_OVERRIDES.get().size(),
+                                behaviorsOff);
+        if (!applied.equals(loggedConfig)) {
+            SomeGooglyCommon.LOGGER.info("Server configuration applied ({})", applied);
+            loggedConfig = applied;
+        }
+    }
+
+    /** Forget the logged summary, so the next server logs its settings even when they match. */
+    public static void onServerStopping() {
+        loggedConfig = null;
     }
 
     /**

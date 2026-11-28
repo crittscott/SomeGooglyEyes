@@ -1,7 +1,5 @@
 package com.github.crittscott.somegoogly.server;
 
-import com.github.crittscott.somegoogly.SomeGooglyCommon;
-import com.github.crittscott.somegoogly.config.ConfigValue;
 import com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfigSet;
 import com.github.crittscott.somegoogly.config.ServerConfig;
 import com.github.crittscott.somegoogly.config.ServerEyeConfigs;
@@ -24,7 +22,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
-import java.util.List;
 import java.util.Map;
 
 import javax.annotation.Nullable;
@@ -35,8 +32,6 @@ import javax.annotation.Nullable;
  * {@link ServerBehaviorScheduler}).
  */
 public final class ServerServices {
-
-    @Nullable private static String loggedConfig;
 
     /**
      * The definitions connected clients last received, or {@code null} before the first send since
@@ -136,39 +131,13 @@ public final class ServerServices {
         ServerBehaviorScheduler.onPlayerLeft(player);
     }
 
-    /**
-     * Record the settings that decide who gets eyes and which behavior switches are off, once at
-     * startup and whenever they change.
-     */
-    public static void onServerConfigApplied() {
-        List<String> behaviorsOff =
-                ServerConfig.settings().stream()
-                        .filter(setting ->
-                                setting instanceof ConfigValue.Flag flag
-                                        && ServerConfig.SECTION_BEHAVIORS.equals(flag.section())
-                                        && !flag.get())
-                        .map(ConfigValue::key)
-                        .toList();
-        String applied =
-                "googlyEyesEnabled=%s, globalPercent=%d, entityOverrides=%d, behaviorSwitchesOff=%s"
-                        .formatted(
-                                ServerConfig.GOOGLY_EYES_ENABLED.get(),
-                                ServerConfig.GLOBAL_PERCENT.get(),
-                                ServerConfig.ENTITY_OVERRIDES.get().size(),
-                                behaviorsOff);
-        if (!applied.equals(loggedConfig)) {
-            SomeGooglyCommon.LOGGER.info("Server configuration applied ({})", applied);
-            loggedConfig = applied;
-        }
-    }
-
     /** Clear every server-lifetime service before the server instance is discarded. */
     public static void onServerStopping(MinecraftServer server) {
         ServerBehaviorScheduler.clear();
         PickerFreezeService.onServerStopping(server);
         PickerGate.onServerStopping();
         ServerEyeConfigs.onServerStopping();
-        loggedConfig = null;
+        ServerConfig.onServerStopping();
         sentEyeConfigs = null;
         sentSettings = null;
     }

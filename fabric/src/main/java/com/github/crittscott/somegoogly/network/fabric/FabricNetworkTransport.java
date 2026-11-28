@@ -1,7 +1,6 @@
 package com.github.crittscott.somegoogly.network.fabric;
 
 import com.github.crittscott.somegoogly.SomeGooglyCommon;
-import com.github.crittscott.somegoogly.network.NetworkProtocol;
 import com.github.crittscott.somegoogly.network.Payload;
 
 import net.fabricmc.fabric.api.networking.v1.FabricPacket;
@@ -89,7 +88,7 @@ public final class FabricNetworkTransport {
                         return;
                     }
                     String version = buffer.readUtf(MAX_VERSION_LENGTH);
-                    if (!version.equals(NetworkProtocol.NETWORK_VERSION)) {
+                    if (!version.equals(Payload.NETWORK_VERSION)) {
                         handler.disconnect(versionMismatchMessage(version));
                     }
                 });
@@ -129,8 +128,6 @@ public final class FabricNetworkTransport {
     /** The refusal shown to a client running network version {@code clientVersion}. */
     public static Component versionMismatchMessage(String clientVersion) {
         return refusal(
-                "somegoogly.network.version_mismatch",
-                NetworkProtocol.NETWORK_VERSION,
-                clientVersion);
+                "somegoogly.network.version_mismatch", Payload.NETWORK_VERSION, clientVersion);
     }
 }

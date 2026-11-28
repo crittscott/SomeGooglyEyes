@@ -49,15 +49,7 @@ public final class GuiItemEyeGameTestsLogic {
         var presentation = cache.get(key, stack);
         BehaviorSettings defaults = TestBehaviorSettings.DEFAULTS;
         BehaviorSettings blink =
-                new BehaviorSettings(
-                        true,
-                        1,
-                        1,
-                        List.of(EyeBehavior.BLINK),
-                        0,
-                        false,
-                        defaults.swirlHealCooldownTicks(),
-                        defaults.ongoing());
+                new BehaviorSettings(true, 1, 1, List.of(EyeBehavior.BLINK), defaults.ongoing());
         cache.tick(view, blink);
         helper.assertTrue(
                 presentation.active != null && presentation.active.age == 1,
@@ -231,14 +223,7 @@ public final class GuiItemEyeGameTestsLogic {
             BehaviorSettings defaults = TestBehaviorSettings.DEFAULTS;
             BehaviorSettings cross =
                     new BehaviorSettings(
-                            true,
-                            200,
-                            200,
-                            List.of(EyeBehavior.CROSS_EYE),
-                            0,
-                            false,
-                            defaults.swirlHealCooldownTicks(),
-                            defaults.ongoing());
+                            true, 200, 200, List.of(EyeBehavior.CROSS_EYE), defaults.ongoing());
             boolean played = false;
             for (int tick = 0; tick < OBSERVATION_TICKS; tick++) {
                 cache.get(key, head);

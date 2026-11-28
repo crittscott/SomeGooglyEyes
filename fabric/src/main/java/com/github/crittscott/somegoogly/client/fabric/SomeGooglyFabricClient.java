@@ -2,7 +2,7 @@ package com.github.crittscott.somegoogly.client.fabric;
 
 import com.github.crittscott.somegoogly.client.ClientLifecycle;
 import com.github.crittscott.somegoogly.client.network.fabric.FabricClientNetworkTransport;
-import com.github.crittscott.somegoogly.config.fabric.FabricClientConfig;
+import com.github.crittscott.somegoogly.config.fabric.FabricConfig;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -14,7 +14,7 @@ public final class SomeGooglyFabricClient implements ClientModInitializer {
         FabricClientNetworkTransport.register();
         ClientCommandRegistrationCallback.EVENT.register(
                 (dispatcher, context) -> FabricClientCommands.register(dispatcher));
-        FabricClientConfig.load();
+        FabricConfig.loadClient();
         FabricClientEvents.register();
         ClientLifecycle.logStartup();
     }

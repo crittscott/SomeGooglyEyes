@@ -245,15 +245,7 @@ public final class HandItemEyeGameTestsLogic {
         var eye = cache.get(firstHolder, InteractionHand.MAIN_HAND, eye());
         BehaviorSettings defaults = TestBehaviorSettings.DEFAULTS;
         BehaviorSettings blink =
-                new BehaviorSettings(
-                        true,
-                        1,
-                        1,
-                        List.of(EyeBehavior.BLINK),
-                        0,
-                        false,
-                        defaults.swirlHealCooldownTicks(),
-                        defaults.ongoing());
+                new BehaviorSettings(true, 1, 1, List.of(EyeBehavior.BLINK), defaults.ongoing());
         cache.tick(1L, true, blink);
         helper.assertTrue(
                 eye.active != null && eye.active.age == 1, "world time selects expression age");
@@ -304,14 +296,7 @@ public final class HandItemEyeGameTestsLogic {
             BehaviorSettings defaults = TestBehaviorSettings.DEFAULTS;
             BehaviorSettings cross =
                     new BehaviorSettings(
-                            true,
-                            200,
-                            200,
-                            List.of(EyeBehavior.CROSS_EYE),
-                            0,
-                            false,
-                            defaults.swirlHealCooldownTicks(),
-                            defaults.ongoing());
+                            true, 200, 200, List.of(EyeBehavior.CROSS_EYE), defaults.ongoing());
             boolean played = false;
             for (int tick = 0; tick < OBSERVATION_TICKS; tick++) {
                 cache.get(firstHolder, InteractionHand.MAIN_HAND, head);

@@ -3,7 +3,7 @@ package com.github.crittscott.somegoogly.gametest;
 import com.electronwill.nightconfig.core.CommentedConfig;
 import com.github.crittscott.somegoogly.config.ConfigValue;
 import com.github.crittscott.somegoogly.config.ServerConfig;
-import com.github.crittscott.somegoogly.config.fabric.FabricServerConfig;
+import com.github.crittscott.somegoogly.config.fabric.FabricConfig;
 import com.github.crittscott.somegoogly.config.fabric.TomlConfig;
 
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
@@ -200,7 +200,7 @@ public final class ConfigGameTests implements FabricGameTest {
             Path file = fixture.file;
             try {
                 Files.writeString(file, released);
-                FabricServerConfig.load(file);
+                FabricConfig.loadServer(file);
                 helper.assertTrue(
                         ServerConfig.GLOBAL_PERCENT.get() == 17
                                 && ServerConfig.ENTITY_OVERRIDES
@@ -232,7 +232,7 @@ public final class ConfigGameTests implements FabricGameTest {
                                 && completed.contains("[\"Server Settings\"]"),
                         "the rewritten file gains the missing keys under the released sections");
 
-                FabricServerConfig.load(file);
+                FabricConfig.loadServer(file);
                 helper.assertTrue(
                         Files.readString(file).equals(completed), "a complete file is left alone");
                 helper.assertTrue(

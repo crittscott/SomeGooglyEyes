@@ -148,14 +148,7 @@ public final class HeldEyeGameTestsLogic {
             var defaults = TestBehaviorSettings.DEFAULTS;
             var blink =
                     new BehaviorSettings(
-                            true,
-                            1,
-                            1,
-                            List.of(EyeBehavior.BLINK),
-                            0,
-                            false,
-                            200,
-                            defaults.ongoing());
+                            true, 1, 1, List.of(EyeBehavior.BLINK), defaults.ongoing());
             for (int tick = 0; tick < 4; tick++) {
                 helper.assertTrue(
                         ClientEyeRuntime.handEyes(
@@ -273,9 +266,6 @@ public final class HeldEyeGameTestsLogic {
                             1,
                             1,
                             List.of(EyeBehavior.BLINK, EyeBehavior.CROSS_EYE),
-                            0,
-                            false,
-                            200,
                             defaults.ongoing());
             var eye =
                     ClientEyeRuntime.handEyes(

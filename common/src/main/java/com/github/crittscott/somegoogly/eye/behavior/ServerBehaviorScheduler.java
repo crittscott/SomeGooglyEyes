@@ -99,6 +99,14 @@ public final class ServerBehaviorScheduler {
         int trackers; // how many players are watching this mob, a player included
     }
 
+    /**
+     * Whether a heal may play 'swirl' now: {@code swirlOnHeal} is on and {@code readyAt}'s cooldown
+     * has passed. The caller arms the cooldown only after an expression actually starts.
+     */
+    private static boolean canSwirlOnHeal(long now, long readyAt) {
+        return ServerConfig.SWIRL_ON_HEAL.get() && now >= readyAt;
+    }
+
     /** {@code mob}'s playing behavior for a viewer joining it partway through. */
     // Only busy MobState entries are sent; start installs activeBehavior before making them busy.
     @SuppressWarnings("NullAway")
@@ -173,6 +181,11 @@ public final class ServerBehaviorScheduler {
                 ServerConfig.AMBIENT_MIN_TICKS.get(), ServerConfig.AMBIENT_MAX_TICKS.get(), RANDOM);
     }
 
+    /** When a heal that just played 'swirl' lets the next one play. */
+    private static long nextHealReadyAt(long now) {
+        return now + ServerConfig.SWIRL_HEAL_COOLDOWN_TICKS.get();
+    }
+
     /**
      * The server broadcast vanilla entity event {@code eventId} for {@code entity} to its viewers.
      * The affection events (an animal entering love mode, villagers breeding, an iron golem
@@ -238,14 +251,13 @@ public final class ServerBehaviorScheduler {
         if (state == null) {
             return;
         }
-        BehaviorSettings settings = BehaviorSettings.fromConfig();
-        if (!settings.canSwirlOnHeal(clock(mob), state.healSwirlReadyAt)) {
+        if (!canSwirlOnHeal(clock(mob), state.healSwirlReadyAt)) {
             return;
         }
         // Arm the cooldown only on an actual start: if the mob is busy the swirl is dropped
         // (non-interruptable), and the next heal once free can still react.
         if (start(mob, state, EyeBehavior.SWIRL, RANDOM.nextLong())) {
-            state.healSwirlReadyAt = settings.nextHealReadyAt(clock(mob));
+            state.healSwirlReadyAt = nextHealReadyAt(clock(mob));
         }
     }
 
@@ -254,7 +266,7 @@ public final class ServerBehaviorScheduler {
         reactHands(mob, EyeBehavior.GROW);
         if (!mob.level().isClientSide()
                 && source.getEntity() instanceof Player
-                && ServerConfig.roll(RANDOM, ServerConfig.GROW_ON_HIT_PERCENT.get())) {
+                && rollGrowOnHit()) {
             react(mob, EyeBehavior.GROW);
         }
     }
@@ -390,14 +402,13 @@ public final class ServerBehaviorScheduler {
             if (time < state.readyAt
                     || settings.handAmbientBusy(
                             holder.getUUID(), hand, holder.level().getGameTime())
-                    || (behavior == EyeBehavior.SWIRL
-                            && !settings.canSwirlOnHeal(time, state.healReadyAt))
-                    || (behavior == EyeBehavior.GROW && !settings.rollGrowOnHit(RANDOM))) continue;
+                    || (behavior == EyeBehavior.SWIRL && !canSwirlOnHeal(time, state.healReadyAt))
+                    || (behavior == EyeBehavior.GROW && !rollGrowOnHit())) continue;
             state.behavior = behavior;
             state.seed = RANDOM.nextLong();
             state.startedAt = time;
             state.readyAt = time + behavior.defaultDuration();
-            if (behavior == EyeBehavior.SWIRL) state.healReadyAt = settings.nextHealReadyAt(time);
+            if (behavior == EyeBehavior.SWIRL) state.healReadyAt = nextHealReadyAt(time);
             Networking.sendTrackingAndSelf(holder, handPacket(holder, hand, state));
         }
     }
@@ -418,6 +429,11 @@ public final class ServerBehaviorScheduler {
         }
         EyeBehavior behavior = pool.get(RANDOM.nextInt(pool.size()));
         start(mob, state, behavior, RANDOM.nextLong());
+    }
+
+    /** Roll {@code growOnHitPercent} for one hit. */
+    private static boolean rollGrowOnHit() {
+        return ServerConfig.roll(RANDOM, ServerConfig.GROW_ON_HIT_PERCENT.get());
     }
 
     /**

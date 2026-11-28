@@ -4,7 +4,7 @@ import com.electronwill.nightconfig.core.CommentedConfig;
 import com.electronwill.nightconfig.toml.TomlParser;
 import com.github.crittscott.somegoogly.SomeGooglyCommon;
 import com.github.crittscott.somegoogly.config.ServerConfig;
-import com.github.crittscott.somegoogly.config.forge.ForgeServerConfig;
+import com.github.crittscott.somegoogly.config.forge.ForgeConfig;
 
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -94,7 +94,7 @@ public final class ConfigGameTests {
     public static void releasedConfigSurvivesNativeCorrection(GameTestHelper helper) {
         CommentedConfig config =
                 new TomlParser().parse("[\"Server Settings\"]\nglobalPercent = 17\n");
-        ForgeServerConfig.SPEC.correct(config);
+        ForgeConfig.SERVER_SPEC.correct(config);
         helper.assertTrue(
                 config.<Number>get(
                                         List.of(

@@ -85,20 +85,33 @@ public final class ClientEyeConfigs {
         resolved.clear();
     }
 
+    /** Whether the player's own settings let eyes show at all. */
+    public static boolean clientShows() {
+        return !ClientConfig.DISABLE_GOOGLY_EYES.get();
+    }
+
+    /**
+     * Whether the player's own settings let eyes show on {@code entity}'s kind: {@link
+     * #clientShows()}, and not hidden for that kind or its mod.
+     */
+    public static boolean clientShows(ResourceLocation entity) {
+        return clientShows() && !ClientConfig.isEntityDisabled(entity);
+    }
+
     /**
      * Whether eyes may show on this client at all: the server's master switch and the player's own
      * setting.
      */
     public static boolean eyesVisible() {
-        return googlyEyesEnabled && !ClientConfig.DISABLE_GOOGLY_EYES.get();
+        return googlyEyesEnabled && clientShows();
     }
 
     /**
-     * Whether eyes may show on this client on {@code entity}'s kind: {@link #eyesVisible()} and not
-     * disabled for it.
+     * Whether eyes may show on this client on {@code entity}'s kind: the server's master switch and
+     * {@link #clientShows}.
      */
     public static boolean eyesVisible(ResourceLocation entity) {
-        return eyesVisible() && !ClientConfig.isEntityDisabled(entity);
+        return googlyEyesEnabled && clientShows(entity);
     }
 
     /** The server's current {@code googlyEyesEnabled} master switch, as of the last sync. */

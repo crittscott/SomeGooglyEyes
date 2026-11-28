@@ -282,7 +282,7 @@ table** — comma-multi-declarations (`float prevX, x;`), `prev`/current animati
 pairs, or a run of one-per-line fields under explanatory section comments — may keep its
 existing order when alphabetizing would scatter tightly-related declarations and orphan
 their comments. Constants still precede non-constant fields (the group ordering holds); only
-the order *within* the block is preserved. Used by e.g. `BehaviorInstance`, `GooglyTracker`,
+the order *within* the block is preserved. Used by e.g. `EyeBehavior.Instance`, `GooglyTracker`,
 and `PickerState`. When in doubt, alphabetize — reserve this for genuine tables.
 
 ### Notes

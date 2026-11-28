@@ -1,7 +1,5 @@
 package com.github.crittscott.somegoogly.picker;
 
-import static com.github.crittscott.somegoogly.config.EyeConfigModel.AGE_ADULT;
-
 import com.github.crittscott.somegoogly.SomeGooglyCommon;
 import com.github.crittscott.somegoogly.config.EyeConfigLimits;
 import com.github.crittscott.somegoogly.config.EyeConfigModel.ConfigFile;
@@ -105,28 +103,26 @@ public final class PickerExportService {
                     "somegoogly.command.picker.export_rejected_unsafe_payload",
                     limitsError.message());
         }
-        Component syncRefusal = syncRefusal(typeId, age, pruned);
-        if (syncRefusal != null) {
-            return syncRefusal;
-        }
         Optional<String> version = ConfigFile.exportVersion(typeId.getNamespace());
         if (version.isEmpty()) {
             return Component.translatable(
                     "somegoogly.command.picker.export_rejected_unknown_namespace",
                     typeId.getNamespace());
         }
-        String versionDeclaration = version.get();
-
-        Path packDir = server.getWorldPath(LevelResource.DATAPACK_DIR).resolve(PACK_NAME);
-        Path target = EyeConfigReloadListener.eyeFile(packDir, typeId);
-
         // A datapack file shadows the whole entity definition, so retain all untouched age buckets.
         ConfigFile file =
                 ConfigFile.overlay(
                         ServerEyeConfigs.all().get(typeId),
                         Map.of(age, pruned),
-                        versionDeclaration,
+                        version.get(),
                         UnaryOperator.identity());
+        Component syncRefusal = syncRefusal(typeId, file);
+        if (syncRefusal != null) {
+            return syncRefusal;
+        }
+
+        Path packDir = server.getWorldPath(LevelResource.DATAPACK_DIR).resolve(PACK_NAME);
+        Path target = EyeConfigReloadListener.eyeFile(packDir, typeId);
 
         try {
             file.writeJson(target);
@@ -158,39 +154,22 @@ public final class PickerExportService {
     }
 
     /**
-     * Why the installed definitions with this export applied could not be synchronized, or {@code
-     * null} if they can. The reload listener would refuse such a set, leaving the export on disk
-     * with no effect until a restart loads no definitions at all, so it has to be refused before
-     * anything is written.
+     * Why the installed definitions with {@code file} installed for {@code typeId} could not be
+     * synchronized, or {@code null} if they can. The reload listener would refuse such a set,
+     * leaving the export on disk with no effect until a restart loads no definitions at all, so it
+     * has to be refused before anything is written. Every entry of {@code file} declares the loaded
+     * version, so the reload selects all of them.
      */
     @Nullable
-    private static Component syncRefusal(
-            ResourceLocation typeId, String age, RuntimeConfig authored) {
+    private static Component syncRefusal(ResourceLocation typeId, ConfigFile file) {
         Map<ResourceLocation, RuntimeConfigSet> next = new HashMap<>(ServerEyeConfigs.all());
-        next.put(typeId, withAge(next.get(typeId), age, authored));
+        next.put(typeId, EyeConfigReloadListener.select(typeId, file.entries, entry -> true));
         EyeConfigLimits.Issue refusal = ServerEyeConfigs.packetFor(next).refusal();
         return refusal == null
                 ? null
                 : Component.translatable(
                         "somegoogly.command.picker.export_rejected_unsafe_payload",
                         refusal.message());
-    }
-
-    /** {@code base} with its adult or baby config replaced by {@code authored}. */
-    private static RuntimeConfigSet withAge(
-            @Nullable RuntimeConfigSet base, String age, RuntimeConfig authored) {
-        RuntimeConfigSet set = new RuntimeConfigSet();
-        if (base != null) {
-            set.adult = base.adult;
-            set.baby = base.baby;
-            set.any = base.any;
-        }
-        if (AGE_ADULT.equals(age)) {
-            set.adult = authored;
-        } else {
-            set.baby = authored;
-        }
-        return set;
     }
 
     /** Write the export pack's {@code pack.mcmeta} through vanilla's pack metadata serializer. */

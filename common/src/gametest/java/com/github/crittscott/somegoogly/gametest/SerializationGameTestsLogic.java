@@ -696,9 +696,6 @@ public final class SerializationGameTestsLogic {
                         300,
                         100,
                         List.of(EyeBehavior.BLINK, EyeBehavior.CROSS_EYE),
-                        40,
-                        false,
-                        60,
                         EnumSet.of(OngoingBehavior.ANGER, OngoingBehavior.SWELL_RATTLE));
         EyeSettingsPacket decoded =
                 roundTrip(

@@ -7,7 +7,7 @@ import com.github.crittscott.somegoogly.client.command.GooglyClientCommands;
 import com.github.crittscott.somegoogly.client.compat.GeckoCompat;
 import com.github.crittscott.somegoogly.client.picker.PickerHud;
 import com.github.crittscott.somegoogly.client.picker.PickerInput;
-import com.github.crittscott.somegoogly.config.forge.ForgeClientConfig;
+import com.github.crittscott.somegoogly.config.forge.ForgeConfig;
 import com.github.crittscott.somegoogly.item.EyeItemProperties;
 import com.github.crittscott.somegoogly.registry.ModContent;
 
@@ -86,7 +86,7 @@ public final class ForgeClientBootstrap {
         IEventBus modBus = context.getModEventBus();
         IEventBus gameBus = MinecraftForge.EVENT_BUS;
 
-        ForgeClientConfig.register(context);
+        ForgeConfig.registerClient(context);
 
         modBus.addListener(ForgeClientBootstrap::addRendererLayers);
         modBus.addListener(ForgeClientBootstrap::onClientSetup);

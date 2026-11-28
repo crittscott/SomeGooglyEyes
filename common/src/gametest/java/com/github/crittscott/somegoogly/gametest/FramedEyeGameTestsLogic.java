@@ -3,10 +3,8 @@ package com.github.crittscott.somegoogly.gametest;
 import com.github.crittscott.somegoogly.client.PresentationEyes;
 import com.github.crittscott.somegoogly.config.ClientEyeConfigs;
 import com.github.crittscott.somegoogly.config.ServerEyeConfigs;
-import com.github.crittscott.somegoogly.eye.behavior.BehaviorInstance;
 import com.github.crittscott.somegoogly.eye.behavior.BehaviorSettings;
 import com.github.crittscott.somegoogly.eye.behavior.EyeBehavior;
-import com.github.crittscott.somegoogly.eye.behavior.EyeInfluence;
 import com.github.crittscott.somegoogly.eye.state.AppearanceOverride;
 import com.github.crittscott.somegoogly.eye.state.EyeState.Snapshot;
 import com.github.crittscott.somegoogly.eye.state.SkullEyeState;
@@ -108,7 +106,7 @@ public final class FramedEyeGameTestsLogic {
                 TestEyeRuntime.presentation(
                         FIRST_FRAME, new ItemStack(ModContent.GOOGLY_EYE.get()));
         eye.tick(0L, shortSlots);
-        BehaviorInstance first = eye.active;
+        EyeBehavior.Instance first = eye.active;
         helper.assertTrue(first != null && first.age == 0, "first short slot starts a blink");
         int duration = EyeBehavior.BLINK.defaultDuration();
         eye.tick(duration - 1L, shortSlots);
@@ -211,8 +209,8 @@ public final class FramedEyeGameTestsLogic {
                         TestEyeRuntime.presentation(
                                 FIRST_FRAME, new ItemStack(ModContent.GOOGLY_EYE.get()));
                 arriving.tick(tick, settings);
-                BehaviorInstance a = original.active;
-                BehaviorInstance b = arriving.active;
+                EyeBehavior.Instance a = original.active;
+                EyeBehavior.Instance b = arriving.active;
                 helper.assertTrue(
                         b != null
                                 && a.behavior == b.behavior
@@ -313,8 +311,8 @@ public final class FramedEyeGameTestsLogic {
                     crossed = true;
                     if (frame.active.age == frame.active.duration / 2) {
                         int part = frame.parts[0];
-                        EyeInfluence left = new EyeInfluence();
-                        EyeInfluence right = new EyeInfluence();
+                        EyeBehavior.Influence left = new EyeBehavior.Influence();
+                        EyeBehavior.Influence right = new EyeBehavior.Influence();
                         frame.active.behavior.influence(frame.active, part, 0, left);
                         frame.active.behavior.influence(frame.active, part, 1, right);
                         converged |=
@@ -459,7 +457,7 @@ public final class FramedEyeGameTestsLogic {
     private static BehaviorSettings settings(
             boolean ambient, int interval, List<EyeBehavior> pool) {
         return new BehaviorSettings(
-                ambient, interval, interval, pool, 0, false, 0, BehaviorSettings.NONE.ongoing());
+                ambient, interval, interval, pool, BehaviorSettings.NONE.ongoing());
     }
 
     /**

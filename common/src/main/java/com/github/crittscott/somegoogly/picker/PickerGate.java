@@ -46,6 +46,12 @@ public final class PickerGate {
     /** Cheap attempt throttle applied before codec work, including malformed requests. */
     public static final int EXPORT_ATTEMPT_COOLDOWN_TICKS = 20;
 
+    /** The permission level the picker and {@code /sg admin} require, that of {@code /summon}. */
+    private static final int PERMISSION_LEVEL = Commands.LEVEL_GAMEMASTERS;
+
+    private static final String ADMIN_PREFIX = "somegoogly.command.admin.feedback";
+    private static final String PICKER_PREFIX = "somegoogly.command.picker.feedback";
+
     private static final Map<UUID, Integer> LAST_REQUEST_TICK = new HashMap<>();
     private static final Map<UUID, Integer> LAST_EXPORT_ATTEMPT_TICK = new HashMap<>();
     private static final Map<UUID, Integer> LAST_EXPORT_TICK = new HashMap<>();
@@ -55,7 +61,16 @@ public final class PickerGate {
 
     /** Whether {@code player} may use the picker at all: creative mode and permission level 2. */
     public static boolean mayUsePicker(Player player) {
-        return player.isCreative() && player.hasPermissions(Commands.LEVEL_GAMEMASTERS);
+        return player.isCreative() && player.hasPermissions(PERMISSION_LEVEL);
+    }
+
+    /**
+     * The stable half of {@link #mayUsePicker}, for a command tree's {@code requires}: whether
+     * {@code source} has the permission level. Game mode is checked at execution, since the command
+     * tree isn't resent when it changes.
+     */
+    public static boolean hasPickerPermission(CommandSourceStack source) {
+        return source.hasPermission(PERMISSION_LEVEL);
     }
 
     /**
@@ -110,10 +125,6 @@ public final class PickerGate {
         return null;
     }
 
-    private static Component prefixed(Component message) {
-        return Component.translatable("somegoogly.command.picker.feedback", message);
-    }
-
     /** Arm the success cooldown after an export was written. */
     public static void exportSucceeded(MinecraftServer server, UUID playerId) {
         LAST_EXPORT_TICK.put(playerId, server.getTickCount());
@@ -142,12 +153,26 @@ public final class PickerGate {
 
     /** Send {@code message} to {@code player} under the shared picker prefix. */
     public static void tell(ServerPlayer player, Component message) {
-        player.sendSystemMessage(prefixed(message));
+        player.sendSystemMessage(Component.translatable(PICKER_PREFIX, message));
+    }
+
+    /** Report an {@code /sg admin} refusal to the command's sender, under the admin prefix. */
+    public static void tellAdminFailure(CommandSourceStack source, Component message) {
+        source.sendFailure(Component.translatable(ADMIN_PREFIX, message));
+    }
+
+    /**
+     * Report an {@code /sg admin} change to the command's sender under the admin prefix, and to
+     * other operators and the console, as vanilla does for operator commands that change the world.
+     */
+    public static void tellAdminSuccess(CommandSourceStack source, Component message) {
+        source.sendSuccess(() -> Component.translatable(ADMIN_PREFIX, message), true);
     }
 
     /** Report a refusal to the command's sender, under the shared picker prefix. */
     public static void tellFailure(CommandSourceStack source, String key, Object... args) {
-        source.sendFailure(prefixed(Component.translatable(key, args)));
+        source.sendFailure(
+                Component.translatable(PICKER_PREFIX, Component.translatable(key, args)));
     }
 
     /**
@@ -157,6 +182,8 @@ public final class PickerGate {
      */
     public static void tellSuccess(
             CommandSourceStack source, boolean broadcast, String key, Object... args) {
-        source.sendSuccess(() -> prefixed(Component.translatable(key, args)), broadcast);
+        source.sendSuccess(
+                () -> Component.translatable(PICKER_PREFIX, Component.translatable(key, args)),
+                broadcast);
     }
 }

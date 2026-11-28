@@ -1,7 +1,6 @@
 package com.github.crittscott.somegoogly.network.forge;
 
 import com.github.crittscott.somegoogly.SomeGooglyCommon;
-import com.github.crittscott.somegoogly.network.NetworkProtocol;
 import com.github.crittscott.somegoogly.network.Payload;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -25,9 +24,9 @@ public final class ForgeNetworkTransport {
     public static final SimpleChannel CHANNEL =
             NetworkRegistry.newSimpleChannel(
                     SomeGooglyCommon.id("network"),
-                    () -> NetworkProtocol.NETWORK_VERSION,
-                    NetworkProtocol.NETWORK_VERSION::equals,
-                    NetworkProtocol.NETWORK_VERSION::equals);
+                    () -> Payload.NETWORK_VERSION,
+                    Payload.NETWORK_VERSION::equals,
+                    Payload.NETWORK_VERSION::equals);
 
     private ForgeNetworkTransport() {}
 

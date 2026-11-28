@@ -1,10 +1,8 @@
 package com.github.crittscott.somegoogly.client;
 
 import com.github.crittscott.somegoogly.eye.HeadInfo;
-import com.github.crittscott.somegoogly.eye.behavior.BehaviorInstance;
 import com.github.crittscott.somegoogly.eye.behavior.BehaviorSettings;
 import com.github.crittscott.somegoogly.eye.behavior.EyeBehavior;
-import com.github.crittscott.somegoogly.eye.behavior.EyeInfluence;
 import com.github.crittscott.somegoogly.eye.behavior.OngoingBehavior;
 import com.github.crittscott.somegoogly.eye.state.AppearanceOverride;
 import com.github.crittscott.somegoogly.eye.state.EyeColor;
@@ -28,7 +26,8 @@ import javax.annotation.Nullable;
 
 /**
  * Per-entity client-side eye state: the {@link EyeInfo} pupil-physics simulator for every
- * configured eye, plus which {@link BehaviorInstance} (if any) is currently playing on that entity.
+ * configured eye, plus which {@link EyeBehavior.Instance} (if any) is currently playing on that
+ * entity.
  *
  * <p>One tracker is kept per tracked {@link LivingEntity} (see {@link ClientEyeRuntime}), matched
  * against the entity's current placement via {@link #matches}. {@link #update} steps every eye's
@@ -48,7 +47,7 @@ import javax.annotation.Nullable;
 public final class GooglyTracker {
     // Reused each tick on the single client tick thread (one tracker updated at a time), so folding
     // the active behavior into the simulation allocates nothing per tick.
-    private static final EyeInfluence INFLUENCE = new EyeInfluence();
+    private static final EyeBehavior.Influence INFLUENCE = new EyeBehavior.Influence();
 
     /** Eye height multiplier while fully squinting (asleep or ramming). */
     public static final float SLEEP_SQUASH_Y = 0.3F;
@@ -130,7 +129,7 @@ public final class GooglyTracker {
      * The behavior playing on this entity, or {@code null}. Advanced each tick and interpolated at
      * render; client-only, since the server sends only the trigger.
      */
-    @Nullable public BehaviorInstance active;
+    @Nullable public EyeBehavior.Instance active;
 
     /** The server expression this disposable simulation has initialized, if any. */
     @Nullable ClientEyeRuntime.ReceivedBehavior receivedBehavior;
@@ -406,7 +405,11 @@ public final class GooglyTracker {
          *     none)
          */
         public void applyOverlays(
-                EyeInfluence influence, float irisPulse, float squash, float lid, float irisTint) {
+                EyeBehavior.Influence influence,
+                float irisPulse,
+                float squash,
+                float lid,
+                float irisTint) {
             prevScaleMul = scaleMul;
             scaleMul = influence.eyeScaleMul;
             prevIrisScaleMul = irisScaleMul;
@@ -475,8 +478,8 @@ public final class GooglyTracker {
          * reusable scratch instance.
          */
         public void step(
-                EyeInfluence influence,
-                @Nullable BehaviorInstance active,
+                EyeBehavior.Influence influence,
+                @Nullable EyeBehavior.Instance active,
                 int head,
                 int eye,
                 float irisPulse,
@@ -726,7 +729,7 @@ public final class GooglyTracker {
             active = null;
             return;
         }
-        active = BehaviorInstance.start(behavior, helper, duration, seed);
+        active = EyeBehavior.Instance.start(behavior, helper, duration, seed);
         active.age = age;
     }
 

@@ -18,11 +18,10 @@ final class TestBehaviorSettings {
     static final BehaviorSettings DEFAULTS =
             new BehaviorSettings(
                     ServerConfig.AMBIENT_BEHAVIORS.defaultValue(),
-                            ServerConfig.AMBIENT_MIN_TICKS.defaultValue(),
-                    ServerConfig.AMBIENT_MAX_TICKS.defaultValue(), defaultPool(),
-                    ServerConfig.GROW_ON_HIT_PERCENT.defaultValue(),
-                            ServerConfig.SWIRL_ON_HEAL.defaultValue(),
-                    ServerConfig.SWIRL_HEAL_COOLDOWN_TICKS.defaultValue(), defaultOngoing());
+                    ServerConfig.AMBIENT_MIN_TICKS.defaultValue(),
+                    ServerConfig.AMBIENT_MAX_TICKS.defaultValue(),
+                    defaultPool(),
+                    defaultOngoing());
 
     private TestBehaviorSettings() {}
 

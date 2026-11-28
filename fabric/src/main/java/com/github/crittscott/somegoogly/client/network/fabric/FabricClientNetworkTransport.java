@@ -1,6 +1,5 @@
 package com.github.crittscott.somegoogly.client.network.fabric;
 
-import com.github.crittscott.somegoogly.network.NetworkProtocol;
 import com.github.crittscott.somegoogly.network.Payload;
 import com.github.crittscott.somegoogly.network.PickerFreezePacket;
 import com.github.crittscott.somegoogly.network.fabric.FabricNetworkTransport;
@@ -30,7 +29,7 @@ public final class FabricClientNetworkTransport {
                 FabricNetworkTransport.HANDSHAKE,
                 (client, handler, buffer, listenerAdder) ->
                         CompletableFuture.completedFuture(
-                                PacketByteBufs.create().writeUtf(NetworkProtocol.NETWORK_VERSION)));
+                                PacketByteBufs.create().writeUtf(Payload.NETWORK_VERSION)));
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
             if (!ClientPlayNetworking.canSend(PickerFreezePacket.ID)) {
                 handler.getConnection()

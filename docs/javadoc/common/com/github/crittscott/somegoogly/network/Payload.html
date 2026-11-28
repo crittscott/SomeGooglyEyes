@@ -123,9 +123,14 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Every payload the server sends, with its client-thread handler.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Payload.Serverbound.html" title="class in com.github.crittscott.somegoogly.network">Payload.Serverbound</a>&lt;?&gt;&gt;</code></div>
-<div class="col-second odd-row-color"><code><a href="#SERVERBOUND" class="member-name-link">SERVERBOUND</a></code></div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#NETWORK_VERSION" class="member-name-link">NETWORK_VERSION</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">The mod's network version, bumped whenever any payload becomes wire-incompatible.</div>
+</div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Payload.Serverbound.html" title="class in com.github.crittscott.somegoogly.network">Payload.Serverbound</a>&lt;?&gt;&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#SERVERBOUND" class="member-name-link">SERVERBOUND</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Every payload a client sends, with its server-thread handler, which re-checks the sender's
  authority.</div>
 </div>
@@ -172,6 +177,21 @@ loadScripts(document, 'script');</script>
 <h3>CLIENTBOUND</h3>
 <div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Payload.Clientbound.html" title="class in com.github.crittscott.somegoogly.network">Payload.Clientbound</a>&lt;?&gt;&gt;</span>&nbsp;<span class="element-name">CLIENTBOUND</span></div>
 <div class="block">Every payload the server sends, with its client-thread handler.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="NETWORK_VERSION">
+<h3>NETWORK_VERSION</h3>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">NETWORK_VERSION</span></div>
+<div class="block">The mod's network version, bumped whenever any payload becomes wire-incompatible.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#com.github.crittscott.somegoogly.network.Payload.NETWORK_VERSION">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
 </section>
 </li>
 <li>

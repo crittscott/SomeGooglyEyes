@@ -70,7 +70,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <code>adult</code> record component.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html#advance()" class="member-name-link">advance()</a> - Method in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html#advance()" class="member-name-link">advance()</a> - Method in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></dt>
 <dd>
 <div class="block">Count one played tick; returns whether the behavior has now run its full duration.</div>
 </dd>
@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Authored age selector; reload accepts <code>adult</code>, <code>baby</code>, or <code>any</code>.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html#age" class="member-name-link">age</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html#age" class="member-name-link">age</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></dt>
 <dd>
 <div class="block">Completed ticks (1-based after the first tick); <code>age/duration</code> is the progress
  fraction.</div>
@@ -176,11 +176,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates an instance of a <code>AmbientSlot</code> record class.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html#anchorX" class="member-name-link">anchorX</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeInfluence</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html#anchorX" class="member-name-link">anchorX</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Influence</a></dt>
 <dd>
-<div class="block">Pupil spring anchor in the eye's unit disk (only meaningful when <a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html#stiffness"><code>EyeInfluence.stiffness</code></a> &gt; 0).</div>
+<div class="block">Pupil spring anchor in the eye's unit disk (only meaningful when <a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html#stiffness"><code>EyeBehavior.Influence.stiffness</code></a> &gt;
+ 0).</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html#anchorY" class="member-name-link">anchorY</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeInfluence</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html#anchorY" class="member-name-link">anchorY</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Influence</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somegoogly/eye/behavior/OngoingBehavior.html#ANGER" class="member-name-link">ANGER</a> - Enum constant in enum class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/OngoingBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior">OngoingBehavior</a></dt>
 <dd>
@@ -255,7 +256,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/config/EyeConfigReloadListener.html#apply(java.util.Map,net.minecraft.server.packs.resources.ResourceManager,net.minecraft.util.profiling.ProfilerFiller)" class="member-name-link">apply(Map&lt;ResourceLocation, JsonElement&gt;, ResourceManager, ProfilerFiller)</a> - Method in class com.github.crittscott.somegoogly.config.<a href="com/github/crittscott/somegoogly/config/EyeConfigReloadListener.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigReloadListener</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html#applyOverlays(com.github.crittscott.somegoogly.eye.behavior.EyeInfluence,float,float,float,float)" class="member-name-link">applyOverlays(EyeInfluence, float, float, float, float)</a> - Method in class com.github.crittscott.somegoogly.client.<a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker.EyeInfo</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html#applyOverlays(com.github.crittscott.somegoogly.eye.behavior.EyeBehavior.Influence,float,float,float,float)" class="member-name-link">applyOverlays(EyeBehavior.Influence, float, float, float, float)</a> - Method in class com.github.crittscott.somegoogly.client.<a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker.EyeInfo</a></dt>
 <dd>
 <div class="block">Fold this tick's non-physical overlays into the eye's render state, keeping last tick's
  values for lerping: the active behavior's <code>influence</code> (neutral when none), with the
@@ -388,7 +389,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">An item draw starts, animated by <code>draw</code>; ended by <a href="com/github/crittscott/somegoogly/client/ClientEyeRuntime.html#endItemDraw()"><code>ClientEyeRuntime.endItemDraw()</code></a>.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html#behavior" class="member-name-link">behavior</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html#behavior" class="member-name-link">behavior</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></dt>
 <dd>
 <div class="block">Stateless behavior definition being played.</div>
 </dd>
@@ -399,10 +400,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/github/crittscott/somegoogly/network/EyeBehaviorTriggerPacket.html#behavior()" class="member-name-link">behavior()</a> - Method in record class com.github.crittscott.somegoogly.network.<a href="com/github/crittscott/somegoogly/network/EyeBehaviorTriggerPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeBehaviorTriggerPacket</a></dt>
 <dd>
 <div class="block">Returns the value of the <code>behavior</code> record component.</div>
-</dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a> - Class in <a href="com/github/crittscott/somegoogly/eye/behavior/package-summary.html">com.github.crittscott.somegoogly.eye.behavior</a></dt>
-<dd>
-<div class="block">The mutable runtime state of the one behavior a mob is currently playing.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/config/ClientEyeConfigs.html#behaviors()" class="member-name-link">behaviors()</a> - Static method in class com.github.crittscott.somegoogly.config.<a href="com/github/crittscott/somegoogly/config/ClientEyeConfigs.html" title="class in com.github.crittscott.somegoogly.config">ClientEyeConfigs</a></dt>
 <dd>
@@ -418,7 +415,7 @@ loadScripts(document, 'script');</script>
  <a href="com/github/crittscott/somegoogly/eye/behavior/OngoingBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior"><code>OngoingBehavior</code></a>s on every eyed mob, and the expressions of placed mob heads and the
  hand-held Googly Eyes.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html#%3Cinit%3E(boolean,int,int,java.util.List,int,boolean,int,java.util.Set)" class="member-name-link">BehaviorSettings(boolean, int, int, List&lt;EyeBehavior&gt;, int, boolean, int, Set&lt;OngoingBehavior&gt;)</a> - Constructor for record class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html#%3Cinit%3E(boolean,int,int,java.util.List,java.util.Set)" class="member-name-link">BehaviorSettings(boolean, int, int, List&lt;EyeBehavior&gt;, Set&lt;OngoingBehavior&gt;)</a> - Constructor for record class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a></dt>
 <dd>
 <div class="block">Creates an instance of a <code>BehaviorSettings</code> record class.</div>
 </dd>
@@ -509,10 +506,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Whether loot rolling enchantments by level may put Optometrist on <code>stack</code>: shears, or a
  book.</div>
-</dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html#canSwirlOnHeal(long,long)" class="member-name-link">canSwirlOnHeal(long, long)</a> - Method in record class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a></dt>
-<dd>
-<div class="block">Shared heal reaction gate; the caller arms it only after an expression actually starts.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/client/render/GooglyEyeRenderer.html#captureGravity(com.mojang.blaze3d.vertex.PoseStack,com.github.crittscott.somegoogly.client.GooglyTracker.EyeInfo)" class="member-name-link">captureGravity(PoseStack, GooglyTracker.EyeInfo)</a> - Static method in class com.github.crittscott.somegoogly.client.render.<a href="com/github/crittscott/somegoogly/client/render/GooglyEyeRenderer.html" title="class in com.github.crittscott.somegoogly.client.render">GooglyEyeRenderer</a></dt>
 <dd>
@@ -662,6 +655,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Installs the vanilla-model eye layer on living renderers after renderer rebuilds.</div>
 </dd>
+<dt><a href="com/github/crittscott/somegoogly/config/ClientEyeConfigs.html#clientShows()" class="member-name-link">clientShows()</a> - Static method in class com.github.crittscott.somegoogly.config.<a href="com/github/crittscott/somegoogly/config/ClientEyeConfigs.html" title="class in com.github.crittscott.somegoogly.config">ClientEyeConfigs</a></dt>
+<dd>
+<div class="block">Whether the player's own settings let eyes show at all.</div>
+</dd>
+<dt><a href="com/github/crittscott/somegoogly/config/ClientEyeConfigs.html#clientShows(net.minecraft.resources.ResourceLocation)" class="member-name-link">clientShows(ResourceLocation)</a> - Static method in class com.github.crittscott.somegoogly.config.<a href="com/github/crittscott/somegoogly/config/ClientEyeConfigs.html" title="class in com.github.crittscott.somegoogly.config">ClientEyeConfigs</a></dt>
+<dd>
+<div class="block">Whether the player's own settings let eyes show on <code>entity</code>'s kind: <a href="com/github/crittscott/somegoogly/config/ClientEyeConfigs.html#clientShows()"><code>ClientEyeConfigs.clientShows()</code></a>, and not hidden for that kind or its mod.</div>
+</dd>
 <dt><a href="com/github/crittscott/somegoogly/client/ClientEyeRuntime.html#clientTicks()" class="member-name-link">clientTicks()</a> - Static method in class com.github.crittscott.somegoogly.client.<a href="com/github/crittscott/somegoogly/client/ClientEyeRuntime.html" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime</a></dt>
 <dd>
 <div class="block">The world-presentation counter advanced on each unpaused simulation tick.</div>
@@ -798,7 +799,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/client/picker/EyeDraft.html#corneaColors" class="member-name-link">corneaColors</a> - Variable in class com.github.crittscott.somegoogly.client.picker.<a href="com/github/crittscott/somegoogly/client/picker/EyeDraft.html" title="class in com.github.crittscott.somegoogly.client.picker">EyeDraft</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html#corneaTint" class="member-name-link">corneaTint</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeInfluence</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html#corneaTint" class="member-name-link">corneaTint</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Influence</a></dt>
 <dd>
 <div class="block">Target cornea color to blend toward, or <code>null</code> for no color change.</div>
 </dd>
@@ -863,11 +864,11 @@ loadScripts(document, 'script');</script>
  cross-target — the other eye it should look at (<a href="com/github/crittscott/somegoogly/eye/EyePlacement.html#crossTarget()"><code>EyePlacement.crossTarget()</code></a>, an index
  within the same head) — and hold before the spring releases.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html#crossAim" class="member-name-link">crossAim</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html#crossAim" class="member-name-link">crossAim</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></dt>
 <dd>
-<div class="block">Seeded cross-eye aim indexed by <code>[head][eye]</code>: the unit pupil-plane anchor toward the
- eye's partner, <code>{0, 0}</code> when the partner sits on the pupil axis, or <code>null</code> for an
- eye with no partner.</div>
+<div class="block">Seeded cross-eye aim indexed by <code>[head][eye]</code>: the unit pupil-plane anchor toward
+ the eye's partner, <code>{0, 0}</code> when the partner sits on the pupil axis, or <code>
+ null</code> for an eye with no partner.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/client/picker/EyeDraft.html#crossTarget" class="member-name-link">crossTarget</a> - Variable in class com.github.crittscott.somegoogly.client.picker.<a href="com/github/crittscott/somegoogly/client/picker/EyeDraft.html" title="class in com.github.crittscott.somegoogly.client.picker">EyeDraft</a></dt>
 <dd>
@@ -991,7 +992,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <code>diagnostic</code> record component.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html#dirSign" class="member-name-link">dirSign</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html#dirSign" class="member-name-link">dirSign</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></dt>
 <dd>
 <div class="block">Seeded side-eye direction: <code>-1</code> or <code>+1</code> after side-eye initialization.</div>
 </dd>
@@ -1056,7 +1057,7 @@ loadScripts(document, 'script');</script>
  <code>select</code>, but nothing is selected, so the next <code>save</code> appends instead of
  overwriting.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html#duration" class="member-name-link">duration</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html#duration" class="member-name-link">duration</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></dt>
 <dd>
 <div class="block">Positive total play length in ticks, validated before playback.</div>
 </dd>
@@ -1360,6 +1361,15 @@ loadScripts(document, 'script');</script>
 <div class="block">The named one-shot eye expressions a mob can play, keyed by a <code>ResourceLocation</code> id; the
  behaviors that last as long as a mob stays in some state are the <a href="com/github/crittscott/somegoogly/eye/behavior/OngoingBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior"><code>OngoingBehavior</code></a>s.</div>
 </dd>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Influence</a> - Class in <a href="com/github/crittscott/somegoogly/eye/behavior/package-summary.html">com.github.crittscott.somegoogly.eye.behavior</a></dt>
+<dd>
+<div class="block">What a single active <a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior"><code>EyeBehavior</code></a> exerts on one eye for one <b>simulation tick</b>
+ (not one frame).</div>
+</dd>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a> - Class in <a href="com/github/crittscott/somegoogly/eye/behavior/package-summary.html">com.github.crittscott.somegoogly.eye.behavior</a></dt>
+<dd>
+<div class="block">The mutable runtime state of the one behavior a mob is currently playing.</div>
+</dd>
 <dt><a href="com/github/crittscott/somegoogly/network/EyeBehaviorTriggerPacket.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.network">EyeBehaviorTriggerPacket</a> - Record Class in <a href="com/github/crittscott/somegoogly/network/package-summary.html">com.github.crittscott.somegoogly.network</a></dt>
 <dd>
 <div class="block">Server-to-client transient expression on an entity's applied eyes or one specified held hand.</div>
@@ -1453,13 +1463,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Construct the file path for <code>typeId</code>'s eye definition.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeInfluence</a> - Class in <a href="com/github/crittscott/somegoogly/eye/behavior/package-summary.html">com.github.crittscott.somegoogly.eye.behavior</a></dt>
-<dd>
-<div class="block">What a single active <a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior"><code>EyeBehavior</code></a> exerts on one eye for one <b>simulation tick</b> (not
- one frame).</div>
-</dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html#%3Cinit%3E()" class="member-name-link">EyeInfluence()</a> - Constructor for class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeInfluence</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html#%3Cinit%3E()" class="member-name-link">EyeInfo()</a> - Constructor for class com.github.crittscott.somegoogly.client.<a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker.EyeInfo</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somegoogly/client/EyeInspector.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.client">EyeInspector</a> - Class in <a href="com/github/crittscott/somegoogly/client/package-summary.html">com.github.crittscott.somegoogly.client</a></dt>
@@ -1529,7 +1532,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <code>eyeScale</code> record component.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html#eyeScaleMul" class="member-name-link">eyeScaleMul</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeInfluence</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html#eyeScaleMul" class="member-name-link">eyeScaleMul</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Influence</a></dt>
 <dd>
 <div class="block">Multiplies the configured eye scale (1 = unchanged).</div>
 </dd>
@@ -1568,8 +1571,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/config/ClientEyeConfigs.html#eyesVisible(net.minecraft.resources.ResourceLocation)" class="member-name-link">eyesVisible(ResourceLocation)</a> - Static method in class com.github.crittscott.somegoogly.config.<a href="com/github/crittscott/somegoogly/config/ClientEyeConfigs.html" title="class in com.github.crittscott.somegoogly.config">ClientEyeConfigs</a></dt>
 <dd>
-<div class="block">Whether eyes may show on this client on <code>entity</code>'s kind: <a href="com/github/crittscott/somegoogly/config/ClientEyeConfigs.html#eyesVisible()"><code>ClientEyeConfigs.eyesVisible()</code></a> and not
- disabled for it.</div>
+<div class="block">Whether eyes may show on this client on <code>entity</code>'s kind: the server's master switch and
+ <a href="com/github/crittscott/somegoogly/config/ClientEyeConfigs.html#clientShows()"><code>ClientEyeConfigs.clientShows()</code></a>.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:F">F</h2>
@@ -1832,7 +1835,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/github/crittscott/somegoogly/client/GooglyTracker.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.client">GooglyTracker</a> - Class in <a href="com/github/crittscott/somegoogly/client/package-summary.html">com.github.crittscott.somegoogly.client</a></dt>
 <dd>
 <div class="block">Per-entity client-side eye state: the <a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html" title="class in com.github.crittscott.somegoogly.client"><code>GooglyTracker.EyeInfo</code></a> pupil-physics simulator for every
- configured eye, plus which <a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior"><code>BehaviorInstance</code></a> (if any) is currently playing on that entity.</div>
+ configured eye, plus which <a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior"><code>EyeBehavior.Instance</code></a> (if any) is currently playing on that
+ entity.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/client/GooglyTracker.html#%3Cinit%3E(net.minecraft.world.entity.LivingEntity,com.github.crittscott.somegoogly.eye.HeadInfo,boolean,com.github.crittscott.somegoogly.eye.behavior.BehaviorSettings)" class="member-name-link">GooglyTracker(LivingEntity, HeadInfo, boolean, BehaviorSettings)</a> - Constructor for class com.github.crittscott.somegoogly.client.<a href="com/github/crittscott/somegoogly/client/GooglyTracker.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker</a></dt>
 <dd>
@@ -1873,10 +1877,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/github/crittscott/somegoogly/config/ServerConfig.html#GROW_ON_SHEAR" class="member-name-link">GROW_ON_SHEAR</a> - Static variable in class com.github.crittscott.somegoogly.config.<a href="com/github/crittscott/somegoogly/config/ServerConfig.html" title="class in com.github.crittscott.somegoogly.config">ServerConfig</a></dt>
 <dd>
 <div class="block">Whether shearing makes an eyed sheep's eyes bulge.</div>
-</dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html#growOnHitPercent()" class="member-name-link">growOnHitPercent()</a> - Method in record class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a></dt>
-<dd>
-<div class="block">Returns the value of the <a href="./com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html#param-growOnHitPercent"><code>growOnHitPercent</code></a> record component.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/client/ClientEyeRuntime.html#guiEyes(com.github.crittscott.somegoogly.client.ClientEyeRuntime.GuiKey,net.minecraft.world.item.ItemStack)" class="member-name-link">guiEyes(ClientEyeRuntime.GuiKey, ItemStack)</a> - Static method in class com.github.crittscott.somegoogly.client.<a href="com/github/crittscott/somegoogly/client/ClientEyeRuntime.html" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime</a></dt>
 <dd>&nbsp;</dd>
@@ -2092,6 +2092,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns a hash code value for this object.</div>
 </dd>
+<dt><a href="com/github/crittscott/somegoogly/picker/PickerGate.html#hasPickerPermission(net.minecraft.commands.CommandSourceStack)" class="member-name-link">hasPickerPermission(CommandSourceStack)</a> - Static method in class com.github.crittscott.somegoogly.picker.<a href="com/github/crittscott/somegoogly/picker/PickerGate.html" title="class in com.github.crittscott.somegoogly.picker">PickerGate</a></dt>
+<dd>
+<div class="block">The stable half of <a href="com/github/crittscott/somegoogly/picker/PickerGate.html#mayUsePicker(net.minecraft.world.entity.player.Player)"><code>PickerGate.mayUsePicker(net.minecraft.world.entity.player.Player)</code></a>, for a command tree's <code>requires</code>: whether
+ <code>source</code> has the permission level.</div>
+</dd>
 <dt><a href="com/github/crittscott/somegoogly/config/EyeConfigModel.HeadConfig.html#%3Cinit%3E(java.lang.String)" class="member-name-link">HeadConfig(String)</a> - Constructor for class com.github.crittscott.somegoogly.config.<a href="com/github/crittscott/somegoogly/config/EyeConfigModel.HeadConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.HeadConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somegoogly/eye/HeadInfo.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a> - Class in <a href="com/github/crittscott/somegoogly/eye/package-summary.html">com.github.crittscott.somegoogly.eye</a></dt>
@@ -2141,10 +2146,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/client/PresentationEyes.html#helper" class="member-name-link">helper</a> - Variable in class com.github.crittscott.somegoogly.client.<a href="com/github/crittscott/somegoogly/client/PresentationEyes.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html#helper" class="member-name-link">helper</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html#helper" class="member-name-link">helper</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></dt>
 <dd>
-<div class="block">Placement view whose head and eye indexes define per-eye behavior state, or <code>null</code> for
- a lone eye with no placement (the held Googly Eye), which plays as head 0, eye 0.</div>
+<div class="block">Placement view whose head and eye indexes define per-eye behavior state, or <code>null</code>
+ for a lone eye with no placement (the held Googly Eye), which plays as head 0, eye 0.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/client/ClientEyeRuntime.RestingHead.html#helper()" class="member-name-link">helper()</a> - Method in record class com.github.crittscott.somegoogly.client.<a href="com/github/crittscott/somegoogly/client/ClientEyeRuntime.RestingHead.html" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime.RestingHead</a></dt>
 <dd>
@@ -2247,11 +2252,13 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Name a part group with <code>base</code>, then successive numeric suffixes in iteration order.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.html#influence(com.github.crittscott.somegoogly.eye.behavior.BehaviorInstance,int,int,com.github.crittscott.somegoogly.eye.behavior.EyeInfluence)" class="member-name-link">influence(BehaviorInstance, int, int, EyeInfluence)</a> - Method in enum class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.html#influence(com.github.crittscott.somegoogly.eye.behavior.EyeBehavior.Instance,int,int,com.github.crittscott.somegoogly.eye.behavior.EyeBehavior.Influence)" class="member-name-link">influence(EyeBehavior.Instance, int, int, EyeBehavior.Influence)</a> - Method in enum class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior</a></dt>
 <dd>
 <div class="block">Fill <code>out</code> (already reset) with this eye's influence for the current simulation tick,
  derived from <code>instance.age</code>.</div>
 </dd>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html#%3Cinit%3E()" class="member-name-link">Influence()</a> - Constructor for class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Influence</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somegoogly/registry/ModContent.html#init()" class="member-name-link">init()</a> - Static method in class com.github.crittscott.somegoogly.registry.<a href="com/github/crittscott/somegoogly/registry/ModContent.html" title="class in com.github.crittscott.somegoogly.registry">ModContent</a></dt>
 <dd>
 <div class="block">Load this class, which registers everything declared above.</div>
@@ -2299,7 +2306,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Love pupil size times the creepy pulse; see <a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html#scaleMul"><code>GooglyTracker.EyeInfo.scaleMul</code></a>.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html#irisScaleMul" class="member-name-link">irisScaleMul</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeInfluence</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html#irisScaleMul" class="member-name-link">irisScaleMul</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Influence</a></dt>
 <dd>
 <div class="block">Multiplies the configured pupil (iris) size (1 = unchanged); the renderer caps it at the
  cornea.</div>
@@ -2538,7 +2545,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Stamp this presentation as rendered during the current client tick.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html#mask" class="member-name-link">mask</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html#mask" class="member-name-link">mask</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></dt>
 <dd>
 <div class="block">Seeded blink participation indexed by <code>[head][eye]</code>, or <code>null</code> for other
  behaviors.</div>
@@ -2706,24 +2713,18 @@ loadScripts(document, 'script');</script>
  version string nearest to <code>loadedVersion</code> — the newest declaration entirely older than
  it, or, when the installed version predates them all, the oldest declaration.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/network/NetworkProtocol.html#NETWORK_VERSION" class="member-name-link">NETWORK_VERSION</a> - Static variable in class com.github.crittscott.somegoogly.network.<a href="com/github/crittscott/somegoogly/network/NetworkProtocol.html" title="class in com.github.crittscott.somegoogly.network">NetworkProtocol</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/network/Payload.html#NETWORK_VERSION" class="member-name-link">NETWORK_VERSION</a> - Static variable in interface com.github.crittscott.somegoogly.network.<a href="com/github/crittscott/somegoogly/network/Payload.html" title="interface in com.github.crittscott.somegoogly.network">Payload</a></dt>
 <dd>
-<div class="block">Bumped whenever any payload becomes wire-incompatible.</div>
+<div class="block">The mod's network version, bumped whenever any payload becomes wire-incompatible.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/platform/Networking.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.platform">Networking</a> - Class in <a href="com/github/crittscott/somegoogly/platform/package-summary.html">com.github.crittscott.somegoogly.platform</a></dt>
 <dd>
 <div class="block">Loader bridge for native clientbound payload sends.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/network/NetworkProtocol.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.network">NetworkProtocol</a> - Class in <a href="com/github/crittscott/somegoogly/network/package-summary.html">com.github.crittscott.somegoogly.network</a></dt>
-<dd>
-<div class="block">The mod's network version.</div>
-</dd>
 <dt><a href="com/github/crittscott/somegoogly/client/picker/PickerState.html#newVariant()" class="member-name-link">newVariant()</a> - Static method in class com.github.crittscott.somegoogly.client.picker.<a href="com/github/crittscott/somegoogly/client/picker/PickerState.html" title="class in com.github.crittscott.somegoogly.client.picker">PickerState</a></dt>
 <dd>
 <div class="block">The CLI <code>variant new</code> op: append a fresh empty variant and switch to it.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html#nextHealReadyAt(long)" class="member-name-link">nextHealReadyAt(long)</a> - Method in record class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somegoogly/eye/EyePlacement.html#NO_CROSS_TARGET" class="member-name-link">NO_CROSS_TARGET</a> - Static variable in record class com.github.crittscott.somegoogly.eye.<a href="com/github/crittscott/somegoogly/eye/EyePlacement.html" title="class in com.github.crittscott.somegoogly.eye">EyePlacement</a></dt>
 <dd>
 <div class="block">No cross-eye partner: the eye stays neutral during the cross-eye behavior.</div>
@@ -2772,6 +2773,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/github/crittscott/somegoogly/config/ClientConfig.html#onApplied()" class="member-name-link">onApplied()</a> - Static method in class com.github.crittscott.somegoogly.config.<a href="com/github/crittscott/somegoogly/config/ClientConfig.html" title="class in com.github.crittscott.somegoogly.config">ClientConfig</a></dt>
 <dd>
 <div class="block">Record the settings that hide eyes on this client, once at load and whenever they change.</div>
+</dd>
+<dt><a href="com/github/crittscott/somegoogly/config/ServerConfig.html#onApplied()" class="member-name-link">onApplied()</a> - Static method in class com.github.crittscott.somegoogly.config.<a href="com/github/crittscott/somegoogly/config/ServerConfig.html" title="class in com.github.crittscott.somegoogly.config">ServerConfig</a></dt>
+<dd>
+<div class="block">Record the settings that decide who gets eyes and which behavior switches are off, once at
+ startup and whenever they change.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/client/ClientEyeRuntime.html#onBoatState(net.minecraft.world.entity.Entity,com.github.crittscott.somegoogly.eye.state.EyeState.Snapshot)" class="member-name-link">onBoatState(Entity, EyeState.Snapshot)</a> - Static method in class com.github.crittscott.somegoogly.client.<a href="com/github/crittscott/somegoogly/client/ClientEyeRuntime.html" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime</a></dt>
 <dd>
@@ -2883,10 +2889,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Release all per-player state when a server player leaves; a leaving player's frozen mob is
  always released, since their client can no longer do it.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/server/ServerServices.html#onServerConfigApplied()" class="member-name-link">onServerConfigApplied()</a> - Static method in class com.github.crittscott.somegoogly.server.<a href="com/github/crittscott/somegoogly/server/ServerServices.html" title="class in com.github.crittscott.somegoogly.server">ServerServices</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/config/ServerConfig.html#onServerStopping()" class="member-name-link">onServerStopping()</a> - Static method in class com.github.crittscott.somegoogly.config.<a href="com/github/crittscott/somegoogly/config/ServerConfig.html" title="class in com.github.crittscott.somegoogly.config">ServerConfig</a></dt>
 <dd>
-<div class="block">Record the settings that decide who gets eyes and which behavior switches are off, once at
- startup and whenever they change.</div>
+<div class="block">Forget the logged summary, so the next server logs its settings even when they match.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/config/ServerEyeConfigs.html#onServerStopping()" class="member-name-link">onServerStopping()</a> - Static method in class com.github.crittscott.somegoogly.config.<a href="com/github/crittscott/somegoogly/config/ServerEyeConfigs.html" title="class in com.github.crittscott.somegoogly.config">ServerEyeConfigs</a></dt>
 <dd>
@@ -2910,7 +2915,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>sheep</code> was sheared: play 'grow' (if enabled).</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.html#onStart(com.github.crittscott.somegoogly.eye.behavior.BehaviorInstance)" class="member-name-link">onStart(BehaviorInstance)</a> - Method in enum class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.html#onStart(com.github.crittscott.somegoogly.eye.behavior.EyeBehavior.Instance)" class="member-name-link">onStart(EyeBehavior.Instance)</a> - Method in enum class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior</a></dt>
 <dd>
 <div class="block">Resolve seeded params (blink mask, color, direction) once when the effect starts.</div>
 </dd>
@@ -3312,7 +3317,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Per-entity randomness for pupil jitter, seeded from the entity's UUID.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html#rand" class="member-name-link">rand</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html#rand" class="member-name-link">rand</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></dt>
 <dd>
 <div class="block">Deterministic random source initialized from the server-supplied seed.</div>
 </dd>
@@ -3511,7 +3516,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Restore the (already normalized) factory default.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html#reset()" class="member-name-link">reset()</a> - Method in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeInfluence</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html#reset()" class="member-name-link">reset()</a> - Method in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Influence</a></dt>
 <dd>
 <div class="block">Restore the neutral "no behavior" state.</div>
 </dd>
@@ -3585,8 +3590,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Roll one configured percentage, including the never/always endpoints.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html#rollGrowOnHit(net.minecraft.util.RandomSource)" class="member-name-link">rollGrowOnHit(RandomSource)</a> - Method in record class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somegoogly/command/GooglyServerCommands.html#ROOT" class="member-name-link">ROOT</a> - Static variable in class com.github.crittscott.somegoogly.command.<a href="com/github/crittscott/somegoogly/command/GooglyServerCommands.html" title="class in com.github.crittscott.somegoogly.command">GooglyServerCommands</a></dt>
 <dd>
 <div class="block">The <code>/sg</code> root literal, shared by the server tree, the client tree, and Fabric's
@@ -3667,6 +3670,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/github/crittscott/somegoogly/client/picker/PickerState.DraftSession.html#select(net.minecraft.resources.ResourceLocation,boolean,java.util.function.Supplier)" class="member-name-link">select(ResourceLocation, boolean, Supplier&lt;List&lt;PickerState.DraftVariant&gt;&gt;)</a> - Method in class com.github.crittscott.somegoogly.client.picker.<a href="com/github/crittscott/somegoogly/client/picker/PickerState.DraftSession.html" title="class in com.github.crittscott.somegoogly.client.picker">PickerState.DraftSession</a></dt>
 <dd>
 <div class="block">Select this species and age, seeding its arrangement only on its first selection.</div>
+</dd>
+<dt><a href="com/github/crittscott/somegoogly/config/EyeConfigReloadListener.html#select(net.minecraft.resources.ResourceLocation,java.util.List,java.util.function.Predicate)" class="member-name-link">select(ResourceLocation, List&lt;EyeConfigModel.VersionedEntry&gt;, Predicate&lt;EyeConfigModel.VersionedEntry&gt;)</a> - Static method in class com.github.crittscott.somegoogly.config.<a href="com/github/crittscott/somegoogly/config/EyeConfigReloadListener.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigReloadListener</a></dt>
+<dd>
+<div class="block">Run the age bucketing (adult/baby/any, first entry per bucket wins) over the accepted
+ entries.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/client/picker/PickerState.html#selectedIndex()" class="member-name-link">selectedIndex()</a> - Static method in class com.github.crittscott.somegoogly.client.picker.<a href="com/github/crittscott/somegoogly/client/picker/PickerState.html" title="class in com.github.crittscott.somegoogly.client.picker">PickerState</a></dt>
 <dd>
@@ -4033,7 +4041,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Blink squash times the sleeping squint; see <a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html#scaleMul"><code>GooglyTracker.EyeInfo.scaleMul</code></a>.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html#squashY" class="member-name-link">squashY</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeInfluence</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html#squashY" class="member-name-link">squashY</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Influence</a></dt>
 <dd>
 <div class="block">Multiplies the eye's vertical scale (1 = unchanged, &lt;1 = squashed for a blink).</div>
 </dd>
@@ -4055,21 +4063,21 @@ loadScripts(document, 'script');</script>
 <div class="block">Pupils are sprung to center and held, then released so they drop back into the physics
  wobble.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html#start(com.github.crittscott.somegoogly.eye.behavior.EyeBehavior,com.github.crittscott.somegoogly.eye.HeadInfo,int,long)" class="member-name-link">start(EyeBehavior, HeadInfo, int, long)</a> - Static method in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html#start(com.github.crittscott.somegoogly.eye.behavior.EyeBehavior,com.github.crittscott.somegoogly.eye.HeadInfo,int,long)" class="member-name-link">start(EyeBehavior, HeadInfo, int, long)</a> - Static method in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></dt>
 <dd>
-<div class="block">Create the per-play state of <code>behavior</code> and run its <a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.html#onStart(com.github.crittscott.somegoogly.eye.behavior.BehaviorInstance)"><code>EyeBehavior.onStart(com.github.crittscott.somegoogly.eye.behavior.BehaviorInstance)</code></a>.</div>
+<div class="block">Create the per-play state of <code>behavior</code> and run its <a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.html#onStart(com.github.crittscott.somegoogly.eye.behavior.EyeBehavior.Instance)"><code>EyeBehavior.onStart(com.github.crittscott.somegoogly.eye.behavior.EyeBehavior.Instance)</code></a>.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.AmbientSlot.html#startsAt()" class="member-name-link">startsAt()</a> - Method in record class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.AmbientSlot.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings.AmbientSlot</a></dt>
 <dd>
 <div class="block">Returns the value of the <code>startsAt</code> record component.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html#step(com.github.crittscott.somegoogly.eye.behavior.EyeInfluence,com.github.crittscott.somegoogly.eye.behavior.BehaviorInstance,int,int,float,float,float,float,net.minecraft.util.RandomSource,float,float,double,double,double,float)" class="member-name-link">step(EyeInfluence, BehaviorInstance, int, int, float, float, float, float, RandomSource, float, float, double, double, double, float)</a> - Method in class com.github.crittscott.somegoogly.client.<a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker.EyeInfo</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html#step(com.github.crittscott.somegoogly.eye.behavior.EyeBehavior.Influence,com.github.crittscott.somegoogly.eye.behavior.EyeBehavior.Instance,int,int,float,float,float,float,net.minecraft.util.RandomSource,float,float,double,double,double,float)" class="member-name-link">step(EyeBehavior.Influence, EyeBehavior.Instance, int, int, float, float, float, float, RandomSource, float, float, double, double, double, float)</a> - Method in class com.github.crittscott.somegoogly.client.<a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker.EyeInfo</a></dt>
 <dd>
 <div class="block">One tick of this pupil, eye <code>eye</code> of head <code>head</code>: ask the active behavior, if
  any, for its influence (spring and overlays), layer the owner's overlays on it, and step
  the physics with the spring folded in as a force.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html#stiffness" class="member-name-link">stiffness</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeInfluence</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html#stiffness" class="member-name-link">stiffness</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Influence</a></dt>
 <dd>
 <div class="block">Spring stiffness pulling the pupil toward the anchor; 0 = the behavior doesn't touch the
  pupil.</div>
@@ -4103,14 +4111,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Whether a completed trade makes the trader's eyes swirl.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html#swirlHealCooldownTicks()" class="member-name-link">swirlHealCooldownTicks()</a> - Method in record class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a></dt>
-<dd>
-<div class="block">Returns the value of the <a href="./com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html#param-swirlHealCooldownTicks"><code>swirlHealCooldownTicks</code></a> record component.</div>
-</dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html#swirlOnHeal()" class="member-name-link">swirlOnHeal()</a> - Method in record class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a></dt>
-<dd>
-<div class="block">Returns the value of the <a href="./com/github/crittscott/somegoogly/eye/behavior/BehaviorSettings.html#param-swirlOnHeal"><code>swirlOnHeal</code></a> record component.</div>
-</dd>
 <dt><a href="com/github/crittscott/somegoogly/server/ServerServices.html#syncJoiningPlayer(net.minecraft.server.level.ServerPlayer)" class="member-name-link">syncJoiningPlayer(ServerPlayer)</a> - Static method in class com.github.crittscott.somegoogly.server.<a href="com/github/crittscott/somegoogly/server/ServerServices.html" title="class in com.github.crittscott.somegoogly.server">ServerServices</a></dt>
 <dd>
 <div class="block">Send a joining player the current resolved eye definitions and settings.</div>
@@ -4135,6 +4135,15 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/github/crittscott/somegoogly/picker/PickerGate.html#tell(net.minecraft.server.level.ServerPlayer,net.minecraft.network.chat.Component)" class="member-name-link">tell(ServerPlayer, Component)</a> - Static method in class com.github.crittscott.somegoogly.picker.<a href="com/github/crittscott/somegoogly/picker/PickerGate.html" title="class in com.github.crittscott.somegoogly.picker">PickerGate</a></dt>
 <dd>
 <div class="block">Send <code>message</code> to <code>player</code> under the shared picker prefix.</div>
+</dd>
+<dt><a href="com/github/crittscott/somegoogly/picker/PickerGate.html#tellAdminFailure(net.minecraft.commands.CommandSourceStack,net.minecraft.network.chat.Component)" class="member-name-link">tellAdminFailure(CommandSourceStack, Component)</a> - Static method in class com.github.crittscott.somegoogly.picker.<a href="com/github/crittscott/somegoogly/picker/PickerGate.html" title="class in com.github.crittscott.somegoogly.picker">PickerGate</a></dt>
+<dd>
+<div class="block">Report an <code>/sg admin</code> refusal to the command's sender, under the admin prefix.</div>
+</dd>
+<dt><a href="com/github/crittscott/somegoogly/picker/PickerGate.html#tellAdminSuccess(net.minecraft.commands.CommandSourceStack,net.minecraft.network.chat.Component)" class="member-name-link">tellAdminSuccess(CommandSourceStack, Component)</a> - Static method in class com.github.crittscott.somegoogly.picker.<a href="com/github/crittscott/somegoogly/picker/PickerGate.html" title="class in com.github.crittscott.somegoogly.picker">PickerGate</a></dt>
+<dd>
+<div class="block">Report an <code>/sg admin</code> change to the command's sender under the admin prefix, and to
+ other operators and the console, as vanilla does for operator commands that change the world.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/picker/PickerGate.html#tellFailure(net.minecraft.commands.CommandSourceStack,java.lang.String,java.lang.Object...)" class="member-name-link">tellFailure(CommandSourceStack, String, Object...)</a> - Static method in class com.github.crittscott.somegoogly.picker.<a href="com/github/crittscott/somegoogly/picker/PickerGate.html" title="class in com.github.crittscott.somegoogly.picker">PickerGate</a></dt>
 <dd>
@@ -4197,15 +4206,15 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Color-change blend amount; see <a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html#scaleMul"><code>GooglyTracker.EyeInfo.scaleMul</code></a>.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html#tintAmount" class="member-name-link">tintAmount</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeInfluence</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html#tintAmount" class="member-name-link">tintAmount</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Influence</a></dt>
 <dd>
-<div class="block">How far to blend the cornea toward <a href="com/github/crittscott/somegoogly/eye/behavior/EyeInfluence.html#corneaTint"><code>EyeInfluence.corneaTint</code></a> (0..1).</div>
+<div class="block">How far to blend the cornea toward <a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Influence.html#corneaTint"><code>EyeBehavior.Influence.corneaTint</code></a> (0..1).</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html#tintColor" class="member-name-link">tintColor</a> - Variable in class com.github.crittscott.somegoogly.client.<a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker.EyeInfo</a></dt>
 <dd>
 <div class="block">Color-change target color; see <a href="com/github/crittscott/somegoogly/client/GooglyTracker.EyeInfo.html#scaleMul"><code>GooglyTracker.EyeInfo.scaleMul</code></a>.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html#tintColor" class="member-name-link">tintColor</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html#tintColor" class="member-name-link">tintColor</a> - Variable in class com.github.crittscott.somegoogly.eye.behavior.<a href="com/github/crittscott/somegoogly/eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></dt>
 <dd>
 <div class="block">Color-change target, or <code>null</code> until a color-change behavior initializes it.</div>
 </dd>

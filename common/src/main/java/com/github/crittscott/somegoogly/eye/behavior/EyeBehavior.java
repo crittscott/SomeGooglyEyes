@@ -2,10 +2,12 @@ package com.github.crittscott.somegoogly.eye.behavior;
 
 import com.github.crittscott.somegoogly.SomeGooglyCommon;
 import com.github.crittscott.somegoogly.eye.EyePlacement;
+import com.github.crittscott.somegoogly.eye.HeadInfo;
 import com.github.crittscott.somegoogly.eye.state.EyeColor;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
@@ -18,11 +20,11 @@ import javax.annotation.Nullable;
  * behaviors that last as long as a mob stays in some state are the {@link OngoingBehavior}s. These
  * are code-defined client animations, and both sides only need the ids to agree: the server names a
  * behavior by its {@link #wireId} in the trigger packet and the client looks it up to play. All
- * per-play state lives in a {@link BehaviorInstance}.
+ * per-play state lives in an {@link Instance}.
  *
  * <p>A mob plays at most one behavior at a time (the server enforces this), so behaviors never
  * compose. They participate in the eye <b>physics simulation</b>, not the renderer: once per
- * simulation tick the simulator asks the single active behavior to fill an {@link EyeInfluence} per
+ * simulation tick the simulator asks the single active behavior to fill an {@link Influence} per
  * eye — a pupil spring (anchor + stiffness) and/or the non-physical overlays (eye scale, pupil
  * size, squash, tint). The renderer then just interpolates and draws the resulting eye state; it
  * never touches behaviors.
@@ -39,7 +41,7 @@ public enum EyeBehavior {
      */
     STARE("stare", 0, 50) {
         @Override
-        public void influence(BehaviorInstance i, int head, int eye, EyeInfluence out) {
+        public void influence(Instance i, int head, int eye, Influence out) {
             float t = (float) i.age / i.duration;
             out.anchorX = 0f;
             out.anchorY = 0f;
@@ -55,17 +57,17 @@ public enum EyeBehavior {
      * wobbling underneath.
      */
     BLINK("blink", 1, 8) {
-        // BehaviorInstance.start builds the blink mask before this behavior can run.
+        // Instance.start builds the blink mask before this behavior can run.
         @SuppressWarnings("NullAway")
         @Override
-        public void influence(BehaviorInstance i, int head, int eye, EyeInfluence out) {
+        public void influence(Instance i, int head, int eye, Influence out) {
             if (i.mask[head][eye]) {
                 out.squashY = 1f - BLINK_SQUASH * sinPulse((float) i.age / i.duration);
             }
         }
 
         @Override
-        public void onStart(BehaviorInstance i) {
+        public void onStart(Instance i) {
             if (i.helper == null) {
                 // A lone eye always winks.
                 i.mask = new boolean[][] {{true}};
@@ -106,7 +108,7 @@ public enum EyeBehavior {
      */
     GROW("grow", 2, 14) {
         @Override
-        public void influence(BehaviorInstance i, int head, int eye, EyeInfluence out) {
+        public void influence(Instance i, int head, int eye, Influence out) {
             out.eyeScaleMul = 1f + GROW_AMOUNT * sinPulse((float) i.age / i.duration);
         }
     },
@@ -118,7 +120,7 @@ public enum EyeBehavior {
      */
     LOVE("love", 3, 60) {
         @Override
-        public void influence(BehaviorInstance i, int head, int eye, EyeInfluence out) {
+        public void influence(Instance i, int head, int eye, Influence out) {
             float swell = trapezoid((float) i.age / i.duration, LOVE_RAMP_FRAC, LOVE_RAMP_FRAC);
             out.irisScaleMul = 1f + (LOVE_PUPIL_SCALE - 1f) * swell;
         }
@@ -130,7 +132,7 @@ public enum EyeBehavior {
      */
     COLOR_CHANGE("color_change", 4, 50) {
         @Override
-        public void influence(BehaviorInstance i, int head, int eye, EyeInfluence out) {
+        public void influence(Instance i, int head, int eye, Influence out) {
             out.corneaTint = i.tintColor;
             // Ease in, hold the color, ease out.
             out.tintAmount =
@@ -141,7 +143,7 @@ public enum EyeBehavior {
         }
 
         @Override
-        public void onStart(BehaviorInstance i) {
+        public void onStart(Instance i) {
             // A vivid random hue (full saturation/value) so the change reads clearly.
             int rgb = Mth.hsvToRgb(i.rand.nextFloat(), 1f, 1f);
             i.tintColor = EyeColor.fromRgb24(rgb).toArray();
@@ -155,7 +157,7 @@ public enum EyeBehavior {
      */
     SWIRL("swirl", 5, 70) {
         @Override
-        public void influence(BehaviorInstance i, int head, int eye, EyeInfluence out) {
+        public void influence(Instance i, int head, int eye, Influence out) {
             float t = (float) i.age / i.duration;
             double angle = SWIRL_SPEED * i.age;
             float radius = SWIRL_RADIUS * (1f - t); // shrink to 0
@@ -172,7 +174,7 @@ public enum EyeBehavior {
      */
     SIDE_EYE("side_eye", 6, 90) {
         @Override
-        public void influence(BehaviorInstance i, int head, int eye, EyeInfluence out) {
+        public void influence(Instance i, int head, int eye, Influence out) {
             float t = (float) i.age / i.duration;
             out.anchorX =
                     i.dirSign * SIDE_EYE_AMOUNT * slide(t, GLANCE_CENTER_FRAC, GLANCE_HOLD_FRAC);
@@ -181,7 +183,7 @@ public enum EyeBehavior {
         }
 
         @Override
-        public void onStart(BehaviorInstance i) {
+        public void onStart(Instance i) {
             i.dirSign = i.rand.nextBoolean() ? 1 : -1;
         }
     },
@@ -196,7 +198,7 @@ public enum EyeBehavior {
      */
     CROSS_EYE("cross_eye", 7, 70) {
         @Override
-        public void influence(BehaviorInstance i, int head, int eye, EyeInfluence out) {
+        public void influence(Instance i, int head, int eye, Influence out) {
             // A lone eye has no partner to look at, and an eye without a configured partner stays
             // neutral.
             float[] aim = i.crossAim == null ? null : i.crossAim[head][eye];
@@ -211,7 +213,7 @@ public enum EyeBehavior {
         }
 
         @Override
-        public void onStart(BehaviorInstance i) {
+        public void onStart(Instance i) {
             if (i.helper == null) {
                 return;
             }
@@ -304,6 +306,163 @@ public enum EyeBehavior {
         this.defaultDuration = defaultDuration;
     }
 
+    /**
+     * What a single active {@link EyeBehavior} exerts on one eye for one <b>simulation tick</b>
+     * (not one frame). This is how behaviors participate in the physics model instead of
+     * overwriting it in the renderer: the pupil is a point-mass, and a behavior that wants to move
+     * it contributes a <b>spring</b> — an anchor point in the eye's unit disk plus a stiffness —
+     * that the simulator adds to the ordinary forces (gravity, socket pseudo-forces). When the
+     * stiffness fades at the end of the effect, gravity naturally takes the pupil back down; there
+     * is no blend and no separate hidden simulation to snap to.
+     *
+     * <ul>
+     *   <li><b>anchorX/anchorY + stiffness</b> — the pupil spring. {@code stiffness == 0} means the
+     *       behavior doesn't drive the pupil at all (it keeps wobbling freely): grow, blink, and
+     *       color leave it there. Stare anchors at center, side/cross anchor off to one side,
+     *       swirl's anchor orbits.
+     *   <li><b>eyeScaleMul</b> — multiplies the eye's configured scale (grow). Non-physical
+     *       overlay.
+     *   <li><b>irisScaleMul</b> — multiplies the pupil's configured size (love). Non-physical
+     *       overlay.
+     *   <li><b>squashY</b> — multiplies the eye's vertical scale (blink). Non-physical overlay.
+     *   <li><b>corneaTint / tintAmount</b> — lerp the cornea toward {@code corneaTint} by {@code
+     *       tintAmount} (color-change). Non-physical overlay.
+     * </ul>
+     *
+     * <p>Reused per eye: the simulator calls {@link #reset()} before asking the active behavior to
+     * fill it, so an eye with no active behavior keeps the neutral defaults below (pure physics, no
+     * overlays).
+     */
+    public static final class Influence {
+
+        /**
+         * Pupil spring anchor in the eye's unit disk (only meaningful when {@link #stiffness} &gt;
+         * 0).
+         */
+        public float anchorX;
+
+        public float anchorY;
+
+        /**
+         * Spring stiffness pulling the pupil toward the anchor; 0 = the behavior doesn't touch the
+         * pupil.
+         */
+        public float stiffness;
+
+        /** Multiplies the configured eye scale (1 = unchanged). */
+        public float eyeScaleMul;
+
+        /**
+         * Multiplies the configured pupil (iris) size (1 = unchanged); the renderer caps it at the
+         * cornea.
+         */
+        public float irisScaleMul;
+
+        /** Multiplies the eye's vertical scale (1 = unchanged, &lt;1 = squashed for a blink). */
+        public float squashY;
+
+        /** Target cornea color to blend toward, or {@code null} for no color change. */
+        @Nullable public float[] corneaTint;
+
+        /** How far to blend the cornea toward {@link #corneaTint} (0..1). */
+        public float tintAmount;
+
+        public Influence() {
+            reset();
+        }
+
+        /** Restore the neutral "no behavior" state. */
+        public void reset() {
+            anchorX = 0f;
+            anchorY = 0f;
+            stiffness = 0f;
+            eyeScaleMul = 1f;
+            irisScaleMul = 1f;
+            squashY = 1f;
+            corneaTint = null;
+            tintAmount = 0f;
+        }
+    }
+
+    /**
+     * The mutable runtime state of the one behavior a mob is currently playing. Behaviors
+     * themselves are stateless enum constants; all per-play state lives here, on the mob's client
+     * tracker, so it's transient and per-mob.
+     *
+     * <p>The only animated state is {@link #age}: each behavior derives its {@link Influence}
+     * directly from {@code age/duration} in {@link EyeBehavior#influence}, so there are no
+     * prev/current scalar pairs to keep — the smoothing lives one level down, in the pupil's own
+     * physics interpolation and in the per-eye overlay state the simulator tracks. The seeded
+     * params below are resolved once in {@link EyeBehavior#onStart}; randomness is seeded so every
+     * client watching the same mob animates identically.
+     */
+    public static final class Instance {
+
+        /** Stateless behavior definition being played. */
+        public final EyeBehavior behavior;
+
+        /**
+         * Placement view whose head and eye indexes define per-eye behavior state, or {@code null}
+         * for a lone eye with no placement (the held Googly Eye), which plays as head 0, eye 0.
+         */
+        @Nullable public final HeadInfo helper;
+
+        /** Positive total play length in ticks, validated before playback. */
+        public final int duration;
+
+        /** Deterministic random source initialized from the server-supplied seed. */
+        public final RandomSource rand;
+
+        /**
+         * Completed ticks (1-based after the first tick); {@code age/duration} is the progress
+         * fraction.
+         */
+        public int age;
+
+        /** Color-change target, or {@code null} until a color-change behavior initializes it. */
+        @Nullable public float[] tintColor;
+
+        /** Seeded side-eye direction: {@code -1} or {@code +1} after side-eye initialization. */
+        public int dirSign;
+
+        /**
+         * Seeded blink participation indexed by {@code [head][eye]}, or {@code null} for other
+         * behaviors.
+         */
+        @Nullable public boolean[][] mask;
+
+        /**
+         * Seeded cross-eye aim indexed by {@code [head][eye]}: the unit pupil-plane anchor toward
+         * the eye's partner, {@code {0, 0}} when the partner sits on the pupil axis, or {@code
+         * null} for an eye with no partner. The whole array is {@code null} for other behaviors and
+         * for a lone eye.
+         */
+        @Nullable public float[][][] crossAim;
+
+        private Instance(EyeBehavior behavior, @Nullable HeadInfo helper, int duration, long seed) {
+            this.behavior = behavior;
+            this.helper = helper;
+            this.duration = duration;
+            this.rand = RandomSource.create(seed);
+        }
+
+        /** Count one played tick; returns whether the behavior has now run its full duration. */
+        public boolean advance() {
+            age++;
+            return age >= duration;
+        }
+
+        /**
+         * Create the per-play state of {@code behavior} and run its {@link EyeBehavior#onStart}.
+         */
+        public static Instance start(
+                EyeBehavior behavior, @Nullable HeadInfo helper, int duration, long seed) {
+            Instance instance = new Instance(behavior, helper, duration, seed);
+            behavior.onStart(instance);
+            return instance;
+        }
+    }
+
     /** Look up a behavior by id, or {@code null} for an unregistered identifier. */
     @Nullable
     public static EyeBehavior byId(ResourceLocation id) {
@@ -332,10 +491,10 @@ public enum EyeBehavior {
      * cross-eye target direction) can vary their output by {@code head}/{@code eye} via {@code
      * instance.helper}.
      */
-    public abstract void influence(BehaviorInstance instance, int head, int eye, EyeInfluence out);
+    public abstract void influence(Instance instance, int head, int eye, Influence out);
 
     /** Resolve seeded params (blink mask, color, direction) once when the effect starts. */
-    public void onStart(BehaviorInstance instance) {}
+    public void onStart(Instance instance) {}
 
     /**
      * The stable number the trigger packet names this behavior by, independent of declaration

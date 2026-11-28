@@ -156,49 +156,68 @@ loadScripts(document, 'script');</script>
 <div class="block">Arm the success cooldown after an export was written.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mayUsePicker(net.minecraft.world.entity.player.Player)" class="member-name-link">mayUsePicker</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasPickerPermission(net.minecraft.commands.CommandSourceStack)" class="member-name-link">hasPickerPermission</a><wbr>(net.minecraft.commands.CommandSourceStack&nbsp;source)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The stable half of <a href="#mayUsePicker(net.minecraft.world.entity.player.Player)"><code>mayUsePicker(net.minecraft.world.entity.player.Player)</code></a>, for a command tree's <code>requires</code>: whether
+ <code>source</code> has the permission level.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mayUsePicker(net.minecraft.world.entity.player.Player)" class="member-name-link">mayUsePicker</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Whether <code>player</code> may use the picker at all: creative mode and permission level 2.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#onPlayerLeft(java.util.UUID)" class="member-name-link">onPlayerLeft</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerId)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#onPlayerLeft(java.util.UUID)" class="member-name-link">onPlayerLeft</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerId)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Forget a player's request and export throttles; called from <code>
  ServerServices.onPlayerLeft</code>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#onServerStopping()" class="member-name-link">onServerStopping</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#onServerStopping()" class="member-name-link">onServerStopping</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Forget every throttle, including the spawn-all cooldown; called from <code>
  ServerServices.onServerStopping</code>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tell(net.minecraft.server.level.ServerPlayer,net.minecraft.network.chat.Component)" class="member-name-link">tell</a><wbr>(net.minecraft.server.level.ServerPlayer&nbsp;player,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tell(net.minecraft.server.level.ServerPlayer,net.minecraft.network.chat.Component)" class="member-name-link">tell</a><wbr>(net.minecraft.server.level.ServerPlayer&nbsp;player,
  net.minecraft.network.chat.Component&nbsp;message)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Send <code>message</code> to <code>player</code> under the shared picker prefix.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tellAdminFailure(net.minecraft.commands.CommandSourceStack,net.minecraft.network.chat.Component)" class="member-name-link">tellAdminFailure</a><wbr>(net.minecraft.commands.CommandSourceStack&nbsp;source,
+ net.minecraft.network.chat.Component&nbsp;message)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Report an <code>/sg admin</code> refusal to the command's sender, under the admin prefix.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tellFailure(net.minecraft.commands.CommandSourceStack,java.lang.String,java.lang.Object...)" class="member-name-link">tellFailure</a><wbr>(net.minecraft.commands.CommandSourceStack&nbsp;source,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tellAdminSuccess(net.minecraft.commands.CommandSourceStack,net.minecraft.network.chat.Component)" class="member-name-link">tellAdminSuccess</a><wbr>(net.minecraft.commands.CommandSourceStack&nbsp;source,
+ net.minecraft.network.chat.Component&nbsp;message)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Report a refusal to the command's sender, under the shared picker prefix.</div>
+<div class="block">Report an <code>/sg admin</code> change to the command's sender under the admin prefix, and to
+ other operators and the console, as vanilla does for operator commands that change the world.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tellSuccess(net.minecraft.commands.CommandSourceStack,boolean,java.lang.String,java.lang.Object...)" class="member-name-link">tellSuccess</a><wbr>(net.minecraft.commands.CommandSourceStack&nbsp;source,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tellFailure(net.minecraft.commands.CommandSourceStack,java.lang.String,java.lang.Object...)" class="member-name-link">tellFailure</a><wbr>(net.minecraft.commands.CommandSourceStack&nbsp;source,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Report a refusal to the command's sender, under the shared picker prefix.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tellSuccess(net.minecraft.commands.CommandSourceStack,boolean,java.lang.String,java.lang.Object...)" class="member-name-link">tellSuccess</a><wbr>(net.minecraft.commands.CommandSourceStack&nbsp;source,
  boolean&nbsp;broadcast,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Report a result to the command's sender under the shared picker prefix; <code>broadcast</code>
  also tells other operators and the console, as vanilla does for commands that change the
  world.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.network.chat.Component</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tryExport(net.minecraft.server.MinecraftServer,java.util.UUID)" class="member-name-link">tryExport</a><wbr>(net.minecraft.server.MinecraftServer&nbsp;server,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.network.chat.Component</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tryExport(net.minecraft.server.MinecraftServer,java.util.UUID)" class="member-name-link">tryExport</a><wbr>(net.minecraft.server.MinecraftServer&nbsp;server,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerId)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Arm the export attempt throttle and check both export limits.</div>
 </div>
 </div>
@@ -279,6 +298,15 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="hasPickerPermission(net.minecraft.commands.CommandSourceStack)">
+<h3>hasPickerPermission</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasPickerPermission</span><wbr><span class="parameters">(net.minecraft.commands.CommandSourceStack&nbsp;source)</span></div>
+<div class="block">The stable half of <a href="#mayUsePicker(net.minecraft.world.entity.player.Player)"><code>mayUsePicker(net.minecraft.world.entity.player.Player)</code></a>, for a command tree's <code>requires</code>: whether
+ <code>source</code> has the permission level. Game mode is checked at execution, since the command
+ tree isn't resent when it changes.</div>
+</section>
+</li>
+<li>
 <section class="detail" id="authorized(net.minecraft.server.level.ServerPlayer)">
 <h3>authorized</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">authorized</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;sender)</span></div>
@@ -340,6 +368,23 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">tell</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;player,
  net.minecraft.network.chat.Component&nbsp;message)</span></div>
 <div class="block">Send <code>message</code> to <code>player</code> under the shared picker prefix.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="tellAdminFailure(net.minecraft.commands.CommandSourceStack,net.minecraft.network.chat.Component)">
+<h3>tellAdminFailure</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">tellAdminFailure</span><wbr><span class="parameters">(net.minecraft.commands.CommandSourceStack&nbsp;source,
+ net.minecraft.network.chat.Component&nbsp;message)</span></div>
+<div class="block">Report an <code>/sg admin</code> refusal to the command's sender, under the admin prefix.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="tellAdminSuccess(net.minecraft.commands.CommandSourceStack,net.minecraft.network.chat.Component)">
+<h3>tellAdminSuccess</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">tellAdminSuccess</span><wbr><span class="parameters">(net.minecraft.commands.CommandSourceStack&nbsp;source,
+ net.minecraft.network.chat.Component&nbsp;message)</span></div>
+<div class="block">Report an <code>/sg admin</code> change to the command's sender under the admin prefix, and to
+ other operators and the console, as vanilla does for operator commands that change the world.</div>
 </section>
 </li>
 <li>

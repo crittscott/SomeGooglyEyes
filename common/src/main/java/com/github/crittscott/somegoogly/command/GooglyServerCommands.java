@@ -104,7 +104,7 @@ public final class GooglyServerCommands {
     // spotless:off
     private static LiteralArgumentBuilder<CommandSourceStack> adminTree() {
         return Commands.literal(ADMIN)
-                .requires(GooglyServerCommands::gamemaster)
+                .requires(PickerGate::hasPickerPermission)
                 .then(Commands.literal("eyes")
                         .then(Commands.argument("value", BoolArgumentType.bool())
                                 .executes(ctx -> {
@@ -137,7 +137,7 @@ public final class GooglyServerCommands {
 
     private static LiteralArgumentBuilder<CommandSourceStack> spawnTree(CommandBuildContext buildContext) {
         return Commands.literal(SPAWN)
-                .requires(GooglyServerCommands::gamemaster)
+                .requires(PickerGate::hasPickerPermission)
                 .then(Commands.argument("type", ResourceArgument.resource(buildContext, Registries.ENTITY_TYPE))
                         .suggests((ctx, builder) -> SharedSuggestionProvider.suggestResource(
                                 BuiltInRegistries.ENTITY_TYPE.keySet().stream()
@@ -148,7 +148,7 @@ public final class GooglyServerCommands {
 
     private static LiteralArgumentBuilder<CommandSourceStack> spawnAllTree() {
         return Commands.literal(SPAWN_ALL)
-                .requires(GooglyServerCommands::gamemaster)
+                .requires(PickerGate::hasPickerPermission)
                 .executes(ctx -> spawnAll(ctx, null))
                 .then(Commands.argument("mod", StringArgumentType.word())
                         .executes(ctx -> spawnAll(ctx, StringArgumentType.getString(ctx, "mod"))));
@@ -156,7 +156,7 @@ public final class GooglyServerCommands {
 
     private static LiteralArgumentBuilder<CommandSourceStack> mobTree() {
         return Commands.literal(MOB)
-                .requires(GooglyServerCommands::gamemaster)
+                .requires(PickerGate::hasPickerPermission)
                 .then(Commands.literal("move")
                         .then(Commands.argument("dx", FloatArgumentType.floatArg(-MAX_MOB_MOVE, MAX_MOB_MOVE))
                                 .then(Commands.argument("dy", FloatArgumentType.floatArg(-MAX_MOB_MOVE, MAX_MOB_MOVE))
@@ -278,14 +278,6 @@ public final class GooglyServerCommands {
     }
 
     /**
-     * The test for every server-owned branch. Game mode is checked at execution; the command tree
-     * isn't resent when it changes.
-     */
-    private static boolean gamemaster(CommandSourceStack source) {
-        return source.hasPermission(Commands.LEVEL_GAMEMASTERS);
-    }
-
-    /**
      * Drive the server behavior scheduler by hand: trigger {@code id} (a short name like {@code
      * stare}, or {@code random}) on the looked-at mob. Exercises the full server → packet → client
      * play path. Honors the one-at-a-time rule, so it reports if dropped.
@@ -304,7 +296,7 @@ public final class GooglyServerCommands {
             behavior = key == null ? null : EyeBehavior.byId(key);
         }
         if (behavior == null) {
-            adminFailure(
+            PickerGate.tellAdminFailure(
                     ctx.getSource(),
                     Component.translatable("somegoogly.command.admin.unknown_behavior", id));
             return 0;
@@ -350,17 +342,8 @@ public final class GooglyServerCommands {
     // spotless:on
 
     private static int feedback(CommandContext<CommandSourceStack> ctx, Component message) {
-        // Op-gated world mutation: broadcast to other operators and the console, per vanilla
-        // convention.
-        ctx.getSource()
-                .sendSuccess(
-                        () -> Component.translatable("somegoogly.command.admin.feedback", message),
-                        true);
+        PickerGate.tellAdminSuccess(ctx.getSource(), message);
         return 1;
-    }
-
-    private static void adminFailure(CommandSourceStack source, Component message) {
-        source.sendFailure(Component.translatable("somegoogly.command.admin.feedback", message));
     }
 
     private static int glow(CommandContext<CommandSourceStack> ctx, @Nullable Boolean value)
@@ -421,14 +404,15 @@ public final class GooglyServerCommands {
         CommandSourceStack source = ctx.getSource();
         ServerPlayer player = source.getPlayerOrException();
         if (!PickerGate.mayUsePicker(player)) {
-            adminFailure(
+            PickerGate.tellAdminFailure(
                     source, Component.translatable("somegoogly.command.admin.requires_creative"));
             return null;
         }
 
         LivingEntity target = LookTarget.livingInCrosshair(player, LookTarget.DEFAULT_REACH);
         if (target == null) {
-            adminFailure(source, Component.translatable("somegoogly.command.admin.no_target"));
+            PickerGate.tellAdminFailure(
+                    source, Component.translatable("somegoogly.command.admin.no_target"));
         }
         return target;
     }

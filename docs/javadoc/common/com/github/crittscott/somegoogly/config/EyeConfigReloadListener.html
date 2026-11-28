@@ -163,6 +163,14 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Construct the file path for <code>typeId</code>'s eye definition.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#select(net.minecraft.resources.ResourceLocation,java.util.List,java.util.function.Predicate)" class="member-name-link">select</a><wbr>(net.minecraft.resources.ResourceLocation&nbsp;entityId,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EyeConfigModel.VersionedEntry.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.VersionedEntry</a>&gt;&nbsp;entries,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="EyeConfigModel.VersionedEntry.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.VersionedEntry</a>&gt;&nbsp;versionFilter)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Run the age bucketing (adult/baby/any, first entry per bucket wins) over the accepted
+ entries.</div>
+</div>
 </div>
 </div>
 </div>
@@ -249,6 +257,17 @@ loadScripts(document, 'script');</script>
 <dt>Specified by:</dt>
 <dd><code>apply</code>&nbsp;in class&nbsp;<code>net.minecraft.server.packs.resources.SimplePreparableReloadListener&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.ResourceLocation,<wbr>com.google.gson.JsonElement&gt;&gt;</code></dd>
 </dl>
+</section>
+</li>
+<li>
+<section class="detail" id="select(net.minecraft.resources.ResourceLocation,java.util.List,java.util.function.Predicate)">
+<h3>select</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a></span>&nbsp;<span class="element-name">select</span><wbr><span class="parameters">(net.minecraft.resources.ResourceLocation&nbsp;entityId,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EyeConfigModel.VersionedEntry.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.VersionedEntry</a>&gt;&nbsp;entries,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="EyeConfigModel.VersionedEntry.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.VersionedEntry</a>&gt;&nbsp;versionFilter)</span></div>
+<div class="block">Run the age bucketing (adult/baby/any, first entry per bucket wins) over the accepted
+ entries. The picker export also runs it over the file it is about to write, so it checks the
+ definitions a reload would install.</div>
 </section>
 </li>
 </ul>

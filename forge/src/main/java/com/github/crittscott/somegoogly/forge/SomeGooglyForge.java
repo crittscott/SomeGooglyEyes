@@ -4,7 +4,7 @@ import com.github.crittscott.somegoogly.SomeGooglyCommon;
 import com.github.crittscott.somegoogly.client.forge.ForgeClientBootstrap;
 import com.github.crittscott.somegoogly.config.EyeConfigReloadListener;
 import com.github.crittscott.somegoogly.config.ModVersionLookup;
-import com.github.crittscott.somegoogly.config.forge.ForgeServerConfig;
+import com.github.crittscott.somegoogly.config.forge.ForgeConfig;
 import com.github.crittscott.somegoogly.eye.state.SkullEyeState;
 import com.github.crittscott.somegoogly.network.forge.ForgeNetworkTransport;
 import com.github.crittscott.somegoogly.platform.forge.RegistrationImpl;
@@ -36,7 +36,7 @@ public final class SomeGooglyForge {
         RegistrationImpl.attach(modEventBus);
         HeadEyesLootModifier.register(modEventBus);
         ForgeNetworkTransport.register();
-        ForgeServerConfig.register(context);
+        ForgeConfig.registerServer(context);
 
         ForgeServerEvents.register(MinecraftForge.EVENT_BUS);
         MinecraftForge.EVENT_BUS.addListener(SomeGooglyForge::addReloadListeners);

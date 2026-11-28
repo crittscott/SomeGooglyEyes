@@ -78,7 +78,8 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">GooglyTracker</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Per-entity client-side eye state: the <a href="GooglyTracker.EyeInfo.html" title="class in com.github.crittscott.somegoogly.client"><code>GooglyTracker.EyeInfo</code></a> pupil-physics simulator for every
- configured eye, plus which <a href="../eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior"><code>BehaviorInstance</code></a> (if any) is currently playing on that entity.
+ configured eye, plus which <a href="../eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior"><code>EyeBehavior.Instance</code></a> (if any) is currently playing on that
+ entity.
 
  <p>One tracker is kept per tracked <code>LivingEntity</code> (see <a href="ClientEyeRuntime.html" title="class in com.github.crittscott.somegoogly.client"><code>ClientEyeRuntime</code></a>), matched
  against the entity's current placement via <a href="#matches(com.github.crittscott.somegoogly.eye.HeadInfo)"><code>matches(com.github.crittscott.somegoogly.eye.HeadInfo)</code></a>. <a href="#update(com.github.crittscott.somegoogly.eye.behavior.BehaviorSettings)"><code>update(com.github.crittscott.somegoogly.eye.behavior.BehaviorSettings)</code></a> steps every eye's
@@ -124,7 +125,7 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="../eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></code></div>
+<div class="col-first even-row-color"><code><a href="../eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></code></div>
 <div class="col-second even-row-color"><code><a href="#active" class="member-name-link">active</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">The behavior playing on this entity, or <code>null</code>.</div>
@@ -561,7 +562,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="active">
 <h3>active</h3>
 <div class="member-signature"><span class="annotations">@Nullable
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></span>&nbsp;<span class="element-name">active</span></div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../eye/behavior/EyeBehavior.Instance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior.Instance</a></span>&nbsp;<span class="element-name">active</span></div>
 <div class="block">The behavior playing on this entity, or <code>null</code>. Advanced each tick and interpolated at
  render; client-only, since the server sends only the trigger.</div>
 </section>

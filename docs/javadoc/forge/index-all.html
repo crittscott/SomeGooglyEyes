@@ -116,17 +116,15 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Physical-client registration kept out of the dedicated-server entry point.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/config/forge/ForgeClientConfig.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.config.forge">ForgeClientConfig</a> - Class in <a href="com/github/crittscott/somegoogly/config/forge/package-summary.html">com.github.crittscott.somegoogly.config.forge</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/config/forge/ForgeConfig.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.config.forge">ForgeConfig</a> - Class in <a href="com/github/crittscott/somegoogly/config/forge/package-summary.html">com.github.crittscott.somegoogly.config.forge</a></dt>
 <dd>
-<div class="block">Forge TOML storage for the shared <code>ClientConfig</code> runtime values.</div>
+<div class="block">Forge TOML storage for the shared <code>ClientConfig</code> and <code>ServerConfig</code> runtime values:
+ each schema is declared once from the shared settings, registered with Forge, and copied into the
+ shared values whenever Forge loads or reloads its file.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/network/forge/ForgeNetworkTransport.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.network.forge">ForgeNetworkTransport</a> - Class in <a href="com/github/crittscott/somegoogly/network/forge/package-summary.html">com.github.crittscott.somegoogly.network.forge</a></dt>
 <dd>
 <div class="block">Required Forge payload channel and native packet distribution.</div>
-</dd>
-<dt><a href="com/github/crittscott/somegoogly/config/forge/ForgeServerConfig.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.config.forge">ForgeServerConfig</a> - Class in <a href="com/github/crittscott/somegoogly/config/forge/package-summary.html">com.github.crittscott.somegoogly.config.forge</a></dt>
-<dd>
-<div class="block">Forge-native world server configuration backed by the shared runtime values.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/server/forge/ForgeServerEvents.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.server.forge">ForgeServerEvents</a> - Class in <a href="com/github/crittscott/somegoogly/server/forge/package-summary.html">com.github.crittscott.somegoogly.server.forge</a></dt>
 <dd>
@@ -202,12 +200,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Register the client config and every client-side Forge listener.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/config/forge/ForgeClientConfig.html#register(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext)" class="member-name-link">register(FMLJavaModLoadingContext)</a> - Static method in class com.github.crittscott.somegoogly.config.forge.<a href="com/github/crittscott/somegoogly/config/forge/ForgeClientConfig.html" title="class in com.github.crittscott.somegoogly.config.forge">ForgeClientConfig</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/config/forge/ForgeConfig.html#registerClient(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext)" class="member-name-link">registerClient(FMLJavaModLoadingContext)</a> - Static method in class com.github.crittscott.somegoogly.config.forge.<a href="com/github/crittscott/somegoogly/config/forge/ForgeConfig.html" title="class in com.github.crittscott.somegoogly.config.forge">ForgeConfig</a></dt>
 <dd>
 <div class="block">Register the CLIENT config spec and copy its values into <code>ClientConfig</code> on load and
  reload.</div>
 </dd>
-<dt><a href="com/github/crittscott/somegoogly/config/forge/ForgeServerConfig.html#register(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext)" class="member-name-link">register(FMLJavaModLoadingContext)</a> - Static method in class com.github.crittscott.somegoogly.config.forge.<a href="com/github/crittscott/somegoogly/config/forge/ForgeServerConfig.html" title="class in com.github.crittscott.somegoogly.config.forge">ForgeServerConfig</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/config/forge/ForgeConfig.html#registerServer(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext)" class="member-name-link">registerServer(FMLJavaModLoadingContext)</a> - Static method in class com.github.crittscott.somegoogly.config.forge.<a href="com/github/crittscott/somegoogly/config/forge/ForgeConfig.html" title="class in com.github.crittscott.somegoogly.config.forge">ForgeConfig</a></dt>
 <dd>
 <div class="block">Register the SERVER config spec and copy its values into <code>ServerConfig</code> on load and
  reload.</div>
@@ -234,16 +232,16 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somegoogly/platform/forge/NetworkingImpl.html#sendTrackingAndSelf(net.minecraft.world.entity.Entity,com.github.crittscott.somegoogly.network.Payload)" class="member-name-link">sendTrackingAndSelf(Entity, Payload)</a> - Static method in class com.github.crittscott.somegoogly.platform.forge.<a href="com/github/crittscott/somegoogly/platform/forge/NetworkingImpl.html" title="class in com.github.crittscott.somegoogly.platform.forge">NetworkingImpl</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/github/crittscott/somegoogly/config/forge/ForgeConfig.html#SERVER_SPEC" class="member-name-link">SERVER_SPEC</a> - Static variable in class com.github.crittscott.somegoogly.config.forge.<a href="com/github/crittscott/somegoogly/config/forge/ForgeConfig.html" title="class in com.github.crittscott.somegoogly.config.forge">ForgeConfig</a></dt>
+<dd>
+<div class="block">Native schema used to load and correct this loader's world server file.</div>
+</dd>
 <dt><a href="com/github/crittscott/somegoogly/forge/SomeGooglyForge.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.forge">SomeGooglyForge</a> - Class in <a href="com/github/crittscott/somegoogly/forge/package-summary.html">com.github.crittscott.somegoogly.forge</a></dt>
 <dd>
 <div class="block">Forge bootstrap for common registration and server datapack resources.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/forge/SomeGooglyForge.html#%3Cinit%3E()" class="member-name-link">SomeGooglyForge()</a> - Constructor for class com.github.crittscott.somegoogly.forge.<a href="com/github/crittscott/somegoogly/forge/SomeGooglyForge.html" title="class in com.github.crittscott.somegoogly.forge">SomeGooglyForge</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/github/crittscott/somegoogly/config/forge/ForgeServerConfig.html#SPEC" class="member-name-link">SPEC</a> - Static variable in class com.github.crittscott.somegoogly.config.forge.<a href="com/github/crittscott/somegoogly/config/forge/ForgeServerConfig.html" title="class in com.github.crittscott.somegoogly.config.forge">ForgeServerConfig</a></dt>
-<dd>
-<div class="block">Native schema used to load and correct this loader's world server file.</div>
-</dd>
 </dl>
 <a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
 </div>
