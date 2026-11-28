@@ -188,7 +188,7 @@ Positive GameTest fixtures should assert required lookup results before use. A r
 
 ## Formatting
 
-- Java layout belongs to google-java-format: run `spotlessApply` before committing Java changes, then `python ../reflow-comments.py .` to rewrap line comments the formatter split, and `spotlessApply` again if that changed anything. Write new code close to the formatter's output (4-space indent, 100 columns) and never hand-format against it.
+- Java layout belongs to google-java-format: run `spotlessApply` before committing Java changes, then `python ../reflow-comments.py .` to rewrap line comments the formatter split, and `spotlessApply` again if that changed anything. Where the staged runner exists, `./gradlews.ps1 Format` runs these steps. Write new code close to the formatter's output (4-space indent, 100 columns) and never hand-format against it.
 - Use `// spotless:off` / `// spotless:on` only for hand-laid structure the formatter would obscure, such as a Brigadier command tree.
 
 ## Member ordering

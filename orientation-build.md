@@ -15,7 +15,7 @@
 | Gradle wrapper | `gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.properties`, `gradle/wrapper/gradle-wrapper.jar` |
 | Shared agent instructions | `CLAUDE.md`, `AGENTS.md`, `code-review.md`, `code-conventions.md`, `code-review-decisions.md`, `change-workflow.md` |
 | Platform facts | `platform-notes.md` from this checkout |
-| Build runner | `gradlews.ps1`, `tools/validation.ps1`, `tests/validation-runner.tests.ps1` |
+| Build runner | `gradlews.ps1`, `tools/validation.ps1`, `tests/validation-runner.tests.ps1`, `.claude/skills/change/SKILL.md`, `runner-guide.md` |
 | Git settings | `.gitignore`, `.gitattributes` |
 | Orientation outlines | `orientation-player.md`, `orientation-code.md`, `orientation-build.md` |
 
@@ -51,7 +51,7 @@ Root `analysisReview` runs standalone advisory `pmdReview`/`cpdReview` from `gra
 
 CPD scans physical module `src/main/java` files once, separately from `src/test/java`/`src/gametest/java`. Exact and approximate passes use `cpd_minimum_tokens`; approximate ignores identifiers/literals. Java 17 runs CPD without compilation. XML/text reports with counts, timing, options, and sources go to `build/reports/cpd/<production|tests>-<exact|approximate>.*`. Findings do not fail; tool errors do. Explicit reviews rerun. Tool dependencies stay in analysis-only configurations.
 
-`change-workflow.md` defines autonomous batched implementation and focused review in 1.20.1. `gradlews.ps1` defaults to Status; Begin records scope/ownership, Ready binds reviewed inputs, Analyze runs `build compileGametestJava` then `analysisReview`, Assess records diagnostic decisions, and Finish runs GameTests, docs and jars. All stages use NullAway mode, stop at failure, and keep full logs with bounded console summaries. Retries require reasons; clean is explicit. `tools/validation.ps1` owns fingerprints (`Get-ValidationSnapshot`), diagnostic extraction (`Get-ValidationDiagnostics`) and sequencing (`Invoke-ValidationStages`). Receipts/history live in ignored `.validation/`; source edits invalidate review and verification. Successful Finish stages can be reused for identical inputs within one analysis session. `tests/validation-runner.tests.ps1` exercises fake Gradle. The owner play-tests in-game.
+`change-workflow.md` defines autonomous batched implementation and focused review in 1.20.1. `gradlews.ps1` defaults to Status; Begin records scope/ownership and the diagnostic baseline that Assess merges from accepted analyses, Format runs Spotless and comment reflow, Ready binds formatted reviewed inputs, Analyze runs `build compileGametestJava` then `analysisReview`, listing diagnostics new versus the baseline, Assess records diagnostic decisions, and Finish runs GameTests, docs and jars. All stages use NullAway mode, stop at failure, and keep full logs with bounded console summaries. Retries require reasons; clean is explicit. `tools/validation.ps1` owns fingerprints (`Get-ValidationSnapshot`), diagnostic extraction (`Get-ValidationDiagnostics`) and sequencing (`Invoke-ValidationStages`). Receipts/history live in ignored `.validation/`; source edits invalidate review and verification. Successful Finish stages can be reused for identical inputs within one analysis session. `tests/validation-runner.tests.ps1` exercises fake Gradle. The owner play-tests in-game.
 
 ## Exact build versions
 

@@ -21,7 +21,7 @@ function Get-ValidationSnapshot {
             [void]$files.Add($file.FullName)
         }
     }
-    $directories = @('gradle', 'config', 'tools', 'tests')
+    $directories = @('gradle', 'config', 'tools', 'tests', '.claude/skills')
     foreach ($module in Get-ValidationModules $Root) {
         $directories += "$module/src"
         foreach ($name in @('build.gradle', 'gradle.properties')) {
@@ -109,6 +109,7 @@ function Get-ValidationDiagnostics {
         $kind = $null
         if ($plain -match '\.java:\d+:\s*warning:|^\s*warning:') { $kind = 'warning' }
         elseif ($plain -match '\.java:\d+:\s*error:|^\s*error:|Execution failed for task|^\s*Caused by:|^\s*> Task .* FAILED|^\s*FAILURE:|^\s*\* What went wrong:') { $kind = 'error' }
+        elseif ($plain -match 'PMD rule violations were found') { $kind = 'summary' }
         elseif ($plain -match '^\s*> .+' -and $plain -notmatch '^\s*> Task ') { $kind = 'detail' }
         if ($null -ne $kind -and $seen.Add($plain.Trim())) {
             $diagnostics.Add([pscustomobject]@{ kind = $kind; line = $lineNumber; message = $plain.Trim(); source = $Log })
@@ -134,6 +135,140 @@ function Get-ValidationDiagnostics {
         }
     }
     return $diagnostics.ToArray()
+}
+
+function Get-DiagnosticKey {
+    # A diagnostic's identity across runs: checkout-relative paths and no Java line numbers, so
+    # unchanged findings in shifted code still match while moved or new code reads as new.
+    param([string]$Root, [string]$Message)
+    $key = $Message.Replace('\', '/')
+    $key = $key -replace ('(?i)(file:/+)?' + [regex]::Escape($Root.Replace('\', '/')) + '/'), ''
+    return ($key -replace '\.java:\d+:', '.java:')
+}
+
+function Get-DiagnosticFile {
+    # The Java file a diagnostic key belongs to, or '' for a key that names none.
+    param([string]$Key)
+    if ($Key -match '^(.+?\.java):') { return $Matches[1] }
+    return ''
+}
+
+function Read-DiagnosticCounts {
+    # Occurrences of each diagnostic key in one stage's index, in first-seen order.
+    param([string]$Root, [string]$Index)
+    $counts = [System.Collections.Specialized.OrderedDictionary]::new([StringComparer]::Ordinal)
+    if (Test-Path -LiteralPath $Index -PathType Leaf) {
+        foreach ($entry in @((Get-Content -LiteralPath $Index -Raw | ConvertFrom-Json) | ForEach-Object { $_ })) {
+            $key = Get-DiagnosticKey $Root $entry.message
+            if ($counts.Contains($key)) { $counts[$key] = $counts[$key] + 1 } else { $counts[$key] = 1 }
+        }
+    }
+    return , $counts
+}
+
+function Compare-ValidationBaseline {
+    # Writes the stage's diagnostics beyond the counts in the baseline recorded at Begin; null
+    # without a baseline. A key seen more often than the baseline saw it contributes its surplus.
+    param([string]$Root, $Record, [string]$Stage, $Diagnostics, [string]$Directory)
+    if ($null -eq $Record.diagnosticBaseline) { return $null }
+    $allowed = [System.Collections.Generic.Dictionary[string, int]]::new([StringComparer]::Ordinal)
+    foreach ($entry in @($Record.diagnosticBaseline.stages.$Stage | Where-Object { $null -ne $_ })) {
+        $allowed[[string]$entry.key] = [int]$entry.count
+    }
+    $seen = [System.Collections.Generic.Dictionary[string, int]]::new([StringComparer]::Ordinal)
+    $novel = @(foreach ($diagnostic in $Diagnostics) {
+        $key = Get-DiagnosticKey $Root $diagnostic.message
+        $count = 0
+        [void]$seen.TryGetValue($key, [ref]$count)
+        $seen[$key] = ++$count
+        $limit = 0
+        [void]$allowed.TryGetValue($key, [ref]$limit)
+        if ($count -gt $limit) { $diagnostic }
+    })
+    $path = Join-Path $Directory ($Stage + '-new.json')
+    ConvertTo-Json -InputObject $novel -Depth 5 | Set-Content -LiteralPath $path -Encoding UTF8
+    return [pscustomobject]@{ path = $path; count = $novel.Count; baseline = $Record.diagnosticBaseline.attempt; entries = $novel }
+}
+
+function Update-ValidationBaseline {
+    # Merges the accepted analysis into the next change's baseline. Gradle reports warnings only
+    # for files it recompiled, so a Java file absent from this run keeps its earlier entries; files
+    # present, and keys naming no file, take this run's counts.
+    param([string]$Root, $Record)
+    $path = Join-Path $Root '.validation/analysis-baseline.json'
+    $previous = if (Test-Path -LiteralPath $path) { Get-Content -LiteralPath $path -Raw | ConvertFrom-Json } else { $null }
+    $attempt = @($Record.attempts | Where-Object { $_.id -eq $Record.analysis.attempt })[0]
+    $stages = [ordered]@{}
+    foreach ($stage in $attempt.stages) {
+        $current = Read-DiagnosticCounts $Root $stage.diagnostics
+        $files = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+        foreach ($key in $current.Keys) { [void]$files.Add((Get-DiagnosticFile $key)) }
+        $entries = [System.Collections.Generic.List[object]]::new()
+        if ($null -ne $previous) {
+            foreach ($entry in @($previous.stages.$($stage.name) | Where-Object { $null -ne $_ })) {
+                $file = Get-DiagnosticFile $entry.key
+                if ($file -ne '' -and !$files.Contains($file)) { $entries.Add($entry) }
+            }
+        }
+        foreach ($key in $current.Keys) { $entries.Add([pscustomobject]@{ key = $key; count = $current[$key] }) }
+        $stages[$stage.name] = $entries.ToArray()
+    }
+    $baseline = [pscustomobject]@{ change = $Record.id; attempt = $attempt.id; fingerprint = $attempt.fingerprint; stages = [pscustomobject]$stages }
+    ConvertTo-Json -InputObject $baseline -Depth 6 | Set-Content -LiteralPath $path -Encoding UTF8
+}
+
+function Invoke-ValidationTool {
+    # Runs one native tool in the checkout with its complete output in $Log; returns its exit code.
+    param([string]$Root, [string]$Executable, [string[]]$Arguments, [string]$Log)
+    $code = $null
+    $nativePreference = $ErrorActionPreference
+    $nativeErrors = $PSNativeCommandUseErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $PSNativeCommandUseErrorActionPreference = $false
+        Push-Location -LiteralPath $Root
+        try {
+            # A command that never starts must not report the previous tool's exit code.
+            $global:LASTEXITCODE = $null
+            & $Executable @Arguments 2>&1 | Out-File -LiteralPath $Log -Encoding utf8
+            $code = $LASTEXITCODE
+        } finally { Pop-Location }
+    } finally {
+        $ErrorActionPreference = $nativePreference
+        $PSNativeCommandUseErrorActionPreference = $nativeErrors
+    }
+    if ($null -eq $code) { $code = 1 }
+    return $code
+}
+
+function Invoke-ValidationFormat {
+    # spotlessApply, the comment reflow, then spotlessApply again when the reflow changed inputs.
+    param([string]$Root, $Record)
+    $reflow = Join-Path (Split-Path $Root) 'reflow-comments.py'
+    if (!(Test-Path -LiteralPath $reflow -PathType Leaf)) { throw "Missing comment reflow script: $reflow" }
+    $id = [datetime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 6)
+    $directory = Join-Path $Root ('.validation/runs/' + $id)
+    [void](New-Item -ItemType Directory -Path $directory -Force)
+    $gradle = Join-Path $Root 'gradlew.bat'
+    $log = Join-Path $directory 'format-spotless.log'
+    $code = Invoke-ValidationTool $Root $gradle @('spotlessApply', '--console=plain') $log
+    if ($code -ne 0) { throw "Format step spotlessApply failed with exit code $code; see $log" }
+    $beforeReflow = (Get-ValidationSnapshot $Root).Hash
+    $log = Join-Path $directory 'format-reflow.log'
+    $code = Invoke-ValidationTool $Root 'python' @($reflow, '.') $log
+    if ($code -ne 0) { throw "Format step reflow failed with exit code $code; see $log" }
+    $reflowed = (Get-ValidationSnapshot $Root).Hash -ne $beforeReflow
+    if ($reflowed) {
+        $log = Join-Path $directory 'format-spotless-2.log'
+        $code = Invoke-ValidationTool $Root $gradle @('spotlessApply', '--console=plain') $log
+        if ($code -ne 0) { throw "Format step second spotlessApply failed with exit code $code; see $log" }
+    }
+    $fingerprint = (Get-ValidationSnapshot $Root).Hash
+    # Add-Member also covers a record begun before the runner had Format.
+    $Record | Add-Member -NotePropertyName format -NotePropertyValue ([pscustomobject]@{ fingerprint = $fingerprint; run = $id; reflowed = $reflowed }) -Force
+    Save-ValidationRecord $Root $Record
+    $outcome = if ($reflowed) { 'reflow changed files; spotlessApply ran again' } else { 'reflow changed nothing' }
+    Write-Host ("Formatted: {0}; {1}. Logs: {2}" -f $fingerprint, $outcome, $directory)
 }
 
 function Invoke-ValidationStages {
@@ -178,29 +313,18 @@ function Invoke-ValidationStages {
         $log = Join-Path $directory ($stage.name + '.log')
         $started = [datetime]::UtcNow
         Write-Host ('=== gradlew ' + ($arguments -join ' ') + ' ===') -ForegroundColor Cyan
-        $nativePreference = $ErrorActionPreference
-        $nativeErrors = $PSNativeCommandUseErrorActionPreference
-        try {
-            $ErrorActionPreference = 'Continue'
-            $PSNativeCommandUseErrorActionPreference = $false
-            Push-Location -LiteralPath $Root
-            try {
-                & (Join-Path $Root 'gradlew.bat') @arguments 2>&1 | Out-File -LiteralPath $log -Encoding utf8
-                $code = $LASTEXITCODE
-            } finally { Pop-Location }
-        } finally {
-            $ErrorActionPreference = $nativePreference
-            $PSNativeCommandUseErrorActionPreference = $nativeErrors
-        }
-        if ($null -eq $code) { $code = 1 }
+        $code = Invoke-ValidationTool $Root (Join-Path $Root 'gradlew.bat') $arguments $log
         $diagnostics = @(Get-ValidationDiagnostics $Root $log $started)
         if (@($diagnostics | Where-Object { $_.kind -in @('test-failure', 'report-error') }).Count -gt 0) { $code = 1 }
         $indexPath = Join-Path $directory ($stage.name + '-diagnostics.json')
         ConvertTo-Json -InputObject $diagnostics -Depth 5 | Set-Content -LiteralPath $indexPath -Encoding UTF8
+        $comparison = if ($Phase -eq 'Analyze') { Compare-ValidationBaseline $Root $Record $stage.name $diagnostics $directory } else { $null }
         $result = [pscustomobject]@{
             name = $stage.name; arguments = $arguments; exitCode = $code
             seconds = [math]::Round(([datetime]::UtcNow - $started).TotalSeconds, 3)
             log = $log; diagnostics = $indexPath; diagnosticCount = $diagnostics.Count
+            newDiagnostics = $(if ($null -ne $comparison) { $comparison.path } else { $null })
+            newCount = $(if ($null -ne $comparison) { $comparison.count } else { $null })
         }
         $attempt.stages += $result
         $unchanged = (Get-ValidationSnapshot $Root).Hash -eq $Fingerprint
@@ -210,6 +334,13 @@ function Invoke-ValidationStages {
         Write-Host ("$label  {0}; {1}s; {2} diagnostic entries" -f $stage.name, $result.seconds, $diagnostics.Count)
         $diagnostics | Where-Object { $_.kind -ne 'warning' } | Select-Object -First 6 |
                 ForEach-Object { Write-Host ('  ' + $_.message) }
+        if ($Phase -eq 'Analyze') {
+            if ($null -eq $comparison) { Write-Host '  No diagnostic baseline; assess every entry.' }
+            else {
+                Write-Host ("  {0} new versus baseline {1}: {2}" -f $comparison.count, $comparison.baseline, $comparison.path)
+                $comparison.entries | Select-Object -First 6 | ForEach-Object { Write-Host ('  NEW ' + $_.message) }
+            }
+        }
         Write-Host ("Details: {0} ; {1}" -f $log, $indexPath)
         if ($code -ne 0) {
             $attempt.status = 'failed'
@@ -245,9 +376,12 @@ function Invoke-ChangeValidation {
                 throw 'Finish the active change first, or supply -Reason for a deliberate owner-directed scope replacement. Begin is not a retry mechanism.'
             }
             $snapshot = Get-ValidationSnapshot $Root
+            $baselinePath = Join-Path $directory 'analysis-baseline.json'
+            $diagnosticBaseline = if (Test-Path -LiteralPath $baselinePath) { Get-Content -LiteralPath $baselinePath -Raw | ConvertFrom-Json } else { $null }
             $record = [pscustomobject]@{
                 schema = 1; id = [guid]::NewGuid().ToString('N'); scope = $Scope; ownership = $Ownership
                 started = [datetime]::UtcNow.ToString('o'); baseline = $snapshot.Files; replacementReason = $Reason
+                diagnosticBaseline = $diagnosticBaseline; format = $null
                 review = $null; analysis = $null; assessment = $null; attempts = @(); status = 'draft'
             }
             Save-ValidationRecord $Root $record
@@ -276,6 +410,9 @@ function Invoke-ChangeValidation {
             Write-Host ('State: ' + $status + '; attempts: ' + @($record.attempts).Count)
             if ($null -ne $staleReason) { Write-Host ('Recorded state: ' + $record.status + '; stale: ' + $staleReason) }
             Write-Host ('Current fingerprint: ' + $snapshot.Hash)
+            $formatted = $null -ne $record.format -and $record.format.fingerprint -eq $snapshot.Hash
+            Write-Host ('Format: ' + $(if ($formatted) { 'current' } else { 'required before Ready' }))
+            Write-Host ('Diagnostic baseline: ' + $(if ($null -ne $record.diagnosticBaseline) { $record.diagnosticBaseline.attempt } else { 'none' }))
             $before = @{}; foreach ($file in $record.baseline) { $before[$file.Path] = $file.Hash }
             $after = @{}; foreach ($file in $snapshot.Files) { $after[$file.Path] = $file.Hash }
             foreach ($path in @(@($before.Keys) + @($after.Keys) | Sort-Object -Unique)) {
@@ -283,8 +420,13 @@ function Invoke-ChangeValidation {
             }
             return
         }
+        if ($Action -eq 'Format') {
+            Invoke-ValidationFormat $Root $record
+            return
+        }
         if ($Action -eq 'Ready') {
             if ([string]::IsNullOrWhiteSpace($Reviewer)) { throw 'Ready requires the independent -Reviewer identity.' }
+            if ($null -eq $record.format -or $record.format.fingerprint -ne $snapshot.Hash) { throw 'Run Format on the current inputs before Ready.' }
             $reviewReport = Get-ValidationReport $Root $Report 'Ready'
             $record.review = [pscustomobject]@{ fingerprint = $snapshot.Hash; reviewer = $Reviewer; report = $reviewReport }
             $record.status = 'ready-for-analysis'
@@ -307,6 +449,8 @@ function Invoke-ChangeValidation {
             $record.assessment = [pscustomobject]@{ attempt = $record.analysis.attempt; report = $assessmentReport; reason = $Reason }
             $record.status = 'ready-for-gametests'
             Save-ValidationRecord $Root $record
+            # Accepted diagnostics become what the next change compares against.
+            Update-ValidationBaseline $Root $record
             Write-Host 'Analysis assessed; Finish may run GameTests, documentation and jar collection.'
             return
         }

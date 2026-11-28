@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('Begin', 'Ready', 'Analyze', 'Assess', 'Finish', 'Status')]
+    [ValidateSet('Begin', 'Format', 'Ready', 'Analyze', 'Assess', 'Finish', 'Status')]
     [string]$Action = 'Status',
     [string]$Scope,
     [string]$Ownership,
