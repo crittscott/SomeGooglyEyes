@@ -1,6 +1,6 @@
 # Completing a coherent change
 
-Implementation work in this checkout proceeds autonomously through source review, compiler analysis, PMD/CPD, GameTests, documentation generation and jar collection. The owner then play-tests in MultiMC. Provisional edits in the current checkout are authorized. Discussion and read-only reviews do not launch validation. The `/change` skill (`.claude/skills/change/SKILL.md`) starts an implementation request on this workflow. This workflow is confined to 1.20.1 until the owner requests porting.
+Implementation work in this checkout proceeds autonomously through source review, compiler analysis, PMD/CPD, GameTests, documentation generation and jar collection. The owner then play-tests in MultiMC. Provisional edits in the current checkout are authorized. Discussion and read-only reviews do not launch validation. The `/change` skill (`.claude/skills/change/SKILL.md`) starts an implementation request on this workflow.
 
 ## Ownership before editing
 

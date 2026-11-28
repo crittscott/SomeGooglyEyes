@@ -304,5 +304,11 @@ Add-Content -LiteralPath (Join-Path $root 'common/src/main/java/Example.java') -
 [void](Invoke-Action $root Analyze @{ Reason = 'Fixture failure.' } $false)
 Assert-True ((Get-FileHash -LiteralPath $baselineFile).Hash -eq $before) 'A failed Analyze leaves the baseline unchanged'
 
+$root = New-Case 'template answers'
+Prepare-Case $root
+Assert-True ((Invoke-Action $root Status) -notmatch 'review-required') 'A freshly reviewed change is current'
+Set-Content -LiteralPath (Join-Path $root '.copier-answers.yml') -Value '_commit: v2'
+Assert-True ((Invoke-Action $root Status) -match 'State: review-required') 'A changed Copier answers file invalidates the review'
+
 Write-Output ("PASS {0} assertions; fake Gradle only. Fixtures: {1}" -f $script:assertions, $fixtureRoot)
 exit 0

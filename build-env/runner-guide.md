@@ -23,7 +23,7 @@ In a Claude Code session opened in `1.20.1/`, type:
 
 For example, `/change fix the findings in review-Organization.md`. The `/change` skill (`.claude/skills/change/SKILL.md`) makes the agent check Status, then run Begin before its first edit, then follow the rest of the flow below.
 
-A session opened in the parent `SomeGooglyEyes/` folder may not list `/change`, or may list it with a folder prefix such as `/1.20.1:change`, depending on how the Claude Code version discovers skills in subfolders. If it is not listed, say instead: "In 1.20.1, implement X following change-workflow.md, starting with the runner's Begin."
+A session opened in the mod's root folder may not list `/change`, or may list it with a folder prefix such as `/1.20.1:change`, depending on how the Claude Code version discovers skills in subfolders. If it is not listed, say instead: "In 1.20.1, implement X following change-workflow.md, starting with the runner's Begin."
 
 Discussion and read-only reviews do not use the runner.
 
@@ -106,7 +106,7 @@ When a derived state appears, Status also prints the recorded state and the reas
 ## What counts as an input
 
 The fingerprint covers what a change could alter:
-- root files ending `.md`, `.gradle`, `.properties`, `.ps1`, `.py`, `.json` or `.bat`, plus `gradlew`, `.gitignore` and `.gitattributes`;
+- root files ending `.md`, `.gradle`, `.properties`, `.ps1`, `.py`, `.json`, `.yml` or `.bat`, plus `gradlew`, `.gitignore` and `.gitattributes` (`.yml` covers `.copier-answers.yml`, so moving to another modkit version counts as a change);
 - everything under `gradle/`, `config/`, `tools/`, `tests/`, `.claude/skills/`, `docs/` (except `docs/javadoc/`), and each module's `src/`;
 - each module's `build.gradle` and `gradle.properties`.
 

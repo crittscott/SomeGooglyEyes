@@ -16,7 +16,7 @@ function Get-ValidationSnapshot {
     $files = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
     foreach ($file in Get-ChildItem -LiteralPath $Root -File -Force) {
         if ($file.Name -match '^(review-|handoff|port-)' -or $file.Extension -eq '.log') { continue }
-        if ($file.Extension -in @('.md', '.gradle', '.properties', '.ps1', '.py', '.json', '.bat') -or
+        if ($file.Extension -in @('.md', '.gradle', '.properties', '.ps1', '.py', '.json', '.yml', '.bat') -or
                 $file.Name -in @('gradlew', '.gitignore', '.gitattributes')) {
             [void]$files.Add($file.FullName)
         }
