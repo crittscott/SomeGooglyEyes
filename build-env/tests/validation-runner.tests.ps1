@@ -290,7 +290,7 @@ $merged = Get-Content -LiteralPath $baselineFile -Raw | ConvertFrom-Json
 $keys = @($merged.stages.compile | ForEach-Object { $_.key + '=' + $_.count })
 Assert-True ($keys -contains 'common/src/main/java/B.java: warning: [Fixture] untouched warning=1') 'A file the run did not recompile keeps its baseline entries'
 Assert-True ($keys -contains 'common/src/main/java/A.java: warning: [Fixture] kept warning=2') 'A recompiled file takes the accepted counts'
-Assert-True (@($merged.stages.analysis | Where-Object { $_.key -match '^67 PMD' }).Count -eq 0) 'Keys naming no file take the accepted run'
+Assert-True (@($merged.stages.analysis | Where-Object { $_.key -match '^67 PMD' }).Count -eq 0) 'A changed PMD total replaces the old one for the same report'
 # A retry in the same change still compares with the baseline recorded at its Begin.
 Add-Content -LiteralPath (Join-Path $root 'common/src/main/java/Example.java') -Value '// correction'
 [void](Invoke-Action $root Format)
