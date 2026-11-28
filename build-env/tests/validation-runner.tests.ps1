@@ -61,6 +61,7 @@ $stage = if ($args -contains 'build') { 'compile' } elseif ($args -contains 'ana
 Add-Content -LiteralPath (Join-Path $PSScriptRoot '.validation/calls.log') -Value ($stage + ' ' + ($args -join ' '))
 if ($null -ne $plan -and $plan.noise) { 1..500 | ForEach-Object { Write-Output "ordinary output $_" } }
 if ($null -ne $plan -and $plan.mutate -eq $stage) { Add-Content -LiteralPath (Join-Path $PSScriptRoot 'common/src/main/java/Example.java') -Value '// changed during execution' }
+if ($null -ne $plan -and $plan.raw -and $stage -eq 'compile') { $plan.raw | ForEach-Object { Write-Output $_ } }
 if ($null -ne $plan -and $plan.warnings -and $stage -eq 'compile') { $plan.warnings | ForEach-Object { Write-Output (Join-Path $PSScriptRoot $_) } }
 if ($null -ne $plan -and $plan.pmd -and $stage -eq 'analysis') { Write-Output ('{0} PMD rule violations were found. See the report at: file:///{1}/build/reports/pmd/common/main.html' -f $plan.pmd, $PSScriptRoot.Replace('\', '/')) }
 if ($stage -eq 'docs') { Set-Content -LiteralPath (Join-Path $PSScriptRoot 'docs/javadoc/index.html') -Value '<html>generated</html>' }
@@ -309,6 +310,31 @@ Prepare-Case $root
 Assert-True ((Invoke-Action $root Status) -notmatch 'review-required') 'A freshly reviewed change is current'
 Set-Content -LiteralPath (Join-Path $root '.copier-answers.yml') -Value '_commit: v2'
 Assert-True ((Invoke-Action $root Status) -match 'State: review-required') 'A changed Copier answers file invalidates the review'
+
+# Up-to-date work prints nothing; the baseline must not forget what it last printed.
+$root = New-Case 'up to date'
+$plan = Join-Path $root '.validation/plan.json'
+$full = '{"pmd":67,"warnings":["common/src/main/java/A.java:5: warning: [Fixture] kept warning"],"raw":["warning: No processor claimed any of these annotations: /fixture.Anno"]}'
+$full | Set-Content -LiteralPath $plan
+Prepare-Case $root
+[void](Invoke-Action $root Analyze)
+Accept-Analysis $root
+[void](Invoke-Action $root Finish)
+'{}' | Set-Content -LiteralPath $plan
+Add-Content -LiteralPath (Join-Path $root 'common/src/main/java/Example.java') -Value '// documentation-only change'
+Prepare-Case $root
+[void](Invoke-Action $root Analyze)
+Accept-Analysis $root
+[void](Invoke-Action $root Finish)
+$kept = @((Get-Content -LiteralPath (Join-Path $root '.validation/analysis-baseline.json') -Raw | ConvertFrom-Json).stages.compile | ForEach-Object { $_.key })
+Assert-True ($kept -contains 'warning: No processor claimed any of these annotations: /fixture.Anno') 'An up-to-date run keeps a no-file compiler warning'
+$full | Set-Content -LiteralPath $plan
+Add-Content -LiteralPath (Join-Path $root 'common/src/main/java/Example.java') -Value '// recompiling change'
+Prepare-Case $root
+[void](Invoke-Action $root Analyze)
+$stages = (Read-State $root).attempts[0].stages
+Assert-True ($stages[0].newCount -eq 0) 'Recompiling after an up-to-date run reports no stale compiler warning as new'
+Assert-True ($stages[1].newCount -eq 0) 'A PMD total missing from an up-to-date run is not new when it returns'
 
 Write-Output ("PASS {0} assertions; fake Gradle only. Fixtures: {1}" -f $script:assertions, $fixtureRoot)
 exit 0

@@ -134,14 +134,13 @@ Consequences:
 The baseline is the list of compiler and checker messages already accepted, so a change's assessment can concentrate on what it introduced.
 
 - **Recording.** Assess merges the accepted run into `.validation/analysis-baseline.json`. Each message becomes a key: checkout-relative paths, no Java line numbers, and a count of how often it occurs.
-- **Recompiled files only.** Gradle prints warnings only for files it recompiles. A Java file missing from the accepted run keeps its earlier entries; a file present takes the run's counts. Messages that name no Java file, such as PMD's per-module totals, take the run's set.
+- **Only what ran.** Gradle prints diagnostics only for work it redid: warnings for the files it recompiled, and PMD totals for the modules it rechecked. So each key has a scope: the Java file it names, or for a message naming no file, its text with numbers masked (one scope per PMD report, for example). A scope missing from the accepted run keeps its earlier entries, so an up-to-date build forgets nothing; a scope present takes the run's keys and counts, so a changed PMD total replaces the old one.
 - **Frozen per change.** Begin copies the baseline into the change. Every Analyze of that change, retries included, compares with that copy.
 - **Reporting.** Each Analyze stage writes `<stage>-new.json` listing every message beyond the baseline's count, and the console reports how many there are. A message that only moved lines stays known. A second copy of a known message, or one in moved or renamed code, counts as new.
 - **No baseline.** A change begun before any Assess has no baseline; the console says so, and every entry is assessed.
 
 Known limits:
-- **Fixed and deleted warnings.** A warning fixed as the last one in its file, or lost when its file was deleted or renamed, stays in the baseline. If it returns, it will not be flagged as new.
-- **Up-to-date PMD modules.** A PMD module that was up to date prints no total. That total drops out of the baseline, and the next change sees it once as new.
+- **Vanished messages stay.** A warning fixed as the last one in its file, lost when its file was deleted or renamed, or a message naming no file that stops appearing, stays in the baseline: the runner cannot tell "gone" from "not rerun". If it returns, it will not be flagged as new.
 
 ## Output files
 

@@ -146,11 +146,13 @@ function Get-DiagnosticKey {
     return ($key -replace '\.java:\d+:', '.java:')
 }
 
-function Get-DiagnosticFile {
-    # The Java file a diagnostic key belongs to, or '' for a key that names none.
+function Get-DiagnosticScope {
+    # What a run must print for its entries to replace a key's baseline entries: the Java file the
+    # key names, or for a key naming none, its text with numbers masked (a PMD total keeps its
+    # report path). Gradle prints nothing for up-to-date work, so an absent scope says nothing.
     param([string]$Key)
-    if ($Key -match '^(.+?\.java):') { return $Matches[1] }
-    return ''
+    if ($Key -match '^(.+?\.java):') { return 'file:' + $Matches[1] }
+    return 'text:' + ($Key -replace '\d+', '#')
 }
 
 function Read-DiagnosticCounts {
@@ -191,9 +193,9 @@ function Compare-ValidationBaseline {
 }
 
 function Update-ValidationBaseline {
-    # Merges the accepted analysis into the next change's baseline. Gradle reports warnings only
-    # for files it recompiled, so a Java file absent from this run keeps its earlier entries; files
-    # present, and keys naming no file, take this run's counts.
+    # Merges the accepted analysis into the next change's baseline. Gradle reports diagnostics only
+    # for work it redid, so a scope (Get-DiagnosticScope) absent from this run keeps its earlier
+    # entries, and a scope present takes this run's keys and counts.
     param([string]$Root, $Record)
     $path = Join-Path $Root '.validation/analysis-baseline.json'
     $previous = if (Test-Path -LiteralPath $path) { Get-Content -LiteralPath $path -Raw | ConvertFrom-Json } else { $null }
@@ -201,13 +203,12 @@ function Update-ValidationBaseline {
     $stages = [ordered]@{}
     foreach ($stage in $attempt.stages) {
         $current = Read-DiagnosticCounts $Root $stage.diagnostics
-        $files = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
-        foreach ($key in $current.Keys) { [void]$files.Add((Get-DiagnosticFile $key)) }
+        $scopes = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+        foreach ($key in $current.Keys) { [void]$scopes.Add((Get-DiagnosticScope $key)) }
         $entries = [System.Collections.Generic.List[object]]::new()
         if ($null -ne $previous) {
             foreach ($entry in @($previous.stages.$($stage.name) | Where-Object { $null -ne $_ })) {
-                $file = Get-DiagnosticFile $entry.key
-                if ($file -ne '' -and !$files.Contains($file)) { $entries.Add($entry) }
+                if (!$scopes.Contains((Get-DiagnosticScope $entry.key))) { $entries.Add($entry) }
             }
         }
         foreach ($key in $current.Keys) { $entries.Add([pscustomobject]@{ key = $key; count = $current[$key] }) }
