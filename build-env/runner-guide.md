@@ -13,6 +13,8 @@ This guide explains how a change moves through the 1.20.1 workflow: how to start
 
 Git and GitHub stay with the owner. The runner never commits.
 
+`gradlews.ps1` is a separate tool: the owner's plain build, the same script every release checkout has. It runs `clean build`, `runGameTestServer`, `generateDocs` and `collectJars` and prints a PASS/FAIL summary, which the project root's batch build reads. It records nothing and enforces nothing, so it never stands in for the workflow; agents use `change.ps1`.
+
 ## Starting a change
 
 In a Claude Code session opened in `1.20.1/`, type:
