@@ -2,7 +2,7 @@ package com.github.crittscott.somegoogly.client.network.fabric;
 
 import com.github.crittscott.somegoogly.network.Payload;
 import com.github.crittscott.somegoogly.network.PickerFreezePacket;
-import com.github.crittscott.somegoogly.network.fabric.FabricNetworkTransport;
+import com.github.crittscott.somegoogly.platform.fabric.NetworkingImpl;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -26,7 +26,7 @@ public final class FabricClientNetworkTransport {
      */
     public static void register() {
         ClientLoginNetworking.registerGlobalReceiver(
-                FabricNetworkTransport.HANDSHAKE,
+                NetworkingImpl.HANDSHAKE,
                 (client, handler, buffer, listenerAdder) ->
                         CompletableFuture.completedFuture(
                                 PacketByteBufs.create().writeUtf(Payload.NETWORK_VERSION)));
@@ -43,7 +43,7 @@ public final class FabricClientNetworkTransport {
 
     private static <T extends Payload> void registerClientbound(Payload.Clientbound<T> payload) {
         ClientPlayNetworking.registerGlobalReceiver(
-                FabricNetworkTransport.type(payload.id()),
+                NetworkingImpl.type(payload.id()),
                 (packet, player, sender) ->
                         payload.handler().accept(payload.type().cast(packet.body())));
     }

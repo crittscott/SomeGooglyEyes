@@ -18,8 +18,6 @@ Identity: mod id `somegoogly`, package `com.github.crittscott.somegoogly`, versi
 | `forge/src/main` | Forge bootstrap, events, native config, adapters, client integration, metadata |
 | `forge/src/gametest` | Forge wrappers, persistence proof, dev-mod entry point, discovery metadata |
 
-Server owns gameplay; client owns rendering and picker UI.
-
 `ModContent` registers items, Optometrist, a creative tab, and recipe serializers through `Registration`. `SlimyEyeRecipe` copies eye NBT.
 
 ## Where decisions live
@@ -38,6 +36,7 @@ Server owns gameplay; client owns rendering and picker UI.
 | Attachment path syntax | `EyeConfigModel.attachmentPath`/`attachmentIndex` |
 | Entity eyes; NBT read/write | `EyeState`; `EntityPersistentData.find`/`get` |
 | Head eyes and loot | `SkullEyeState` (`copyEyesOntoHeadLoot`) |
+| Partial layouts (heads, boats) | `EyeConfigModel.hasVariantShowing`/`chooseVariantShowing` |
 | Conversion/respawn copy | `EyeState.copy` |
 | Start an expression; its clock | `ServerBehaviorScheduler.trigger`, `on*`; `clock` |
 | Anger | `OngoingBehavior.serverAngry` |
@@ -50,7 +49,7 @@ Server owns gameplay; client owns rendering and picker UI.
 
 ## Configuration and eye definitions
 
-`ServerConfig`/`ClientConfig` declare each setting once as a `ConfigValue`; loader schemas derive from `settings()`. `ForgeConfig` builds native CLIENT/SERVER specs, applies reloads on the server thread, and resets defaults on unload. `FabricConfig` loads both files through `TomlConfig.load`, using bundled NightConfig at startup and `/reload`; missing-key completion preserves values/comments and backs up rewrites. `FabricMigration.quoteReleasedHeader` retains released names and a `.0.8.2.bak`. Each config's `onApplied` logs effective values.
+`ServerConfig`/`ClientConfig` declare each setting once as a `ConfigValue`; loader schemas derive from `settings()`. `ForgeConfig` builds native CLIENT/SERVER specs, applies reloads on the server thread, and resets defaults on unload. `FabricConfig` parses and loads both TOML files with bundled NightConfig at startup and `/reload`; missing-key completion preserves values/comments and backs up rewrites. `FabricMigration.quoteReleasedHeader` retains released names and a `.0.8.2.bak`. Each config's `onApplied` logs effective values.
 
 Eye definitions (`data/<namespace>/eyes/*.json`, `EyeConfigModel`) reload through decoding, version selection, validation, and NBT encoding. `ServerEyeConfigs` swaps only on encoding changes, retaining the installed set on failure; that set owns its prebuilt sync packet. GZIP sync caps compressed/decoded size and total eyes before client install; received packets keep only decoded definitions. Reload, picker export, and decoding share geometry limits; color codecs reject invalid channels.
 
@@ -84,7 +83,7 @@ Application emits `ENTITY_INTERACT` (`BLOCK_CHANGE` on a head), harvest `SHEAR`,
 
 `ClientRenderLayers` installs eyes before slime's outer layer; GeckoLib uses `CompileRenderLayers`. Both layers use `EyeRenderData`. `LayerGooglyEyes` insets sheared adult sheep body eyes by wool depth. `ClientEyeConfigs` caches views and owns display gates; `GooglyEyeRenderer` draws eyes; `ClientLifecycle` advances presentation. `SpellbooksCompat` installs nested summon renderers; both render paths and the picker use vanilla part coordinates.
 
-Resolvers cache by model identity, clear on renderer/runtime reset, and replay `ThirdPartyModelWraps`, which owns whole-model and named-root-group transforms; `Resolvers` binds each model once to its family resolver (`ChildMapResolver` as non-null fallback) and whole-model wrap.
+Resolvers cache by model identity, clear on renderer/runtime reset, and replay `ModelWraps`, which owns whole-model and named-root-group transforms; `Resolvers` binds each model once to its family resolver (`ChildMapResolver` as non-null fallback) and whole-model wrap.
 
 `somegoogly.accesswidener` serves all modules; Forge remaps it to an access transformer.
 
@@ -94,15 +93,13 @@ GeckoLib-typed code lives in `client/compat/gecko`, reached through `GeckoCompat
 
 ## Networking
 
-Seven `Payload` classes carry definitions, settings, state, behavior, anger, freeze, and export. Both loaders register from `Payload.CLIENTBOUND`/`SERVERBOUND`; stable indices are explicit. `Payload.NETWORK_VERSION` is `22`. Forge uses a required-version `SimpleChannel`; Fabric uses a versioned login query, typed play adapters and game-thread dispatch. Broadcasts encode once.
+Seven `Payload` classes carry definitions, settings, state, behavior, anger, freeze, export. Both loaders register from `Payload.CLIENTBOUND`/`SERVERBOUND`; stable indices are explicit. `Payload.NETWORK_VERSION` is `22`. Each `NetworkingImpl` owns its channel: Forge a required-version `SimpleChannel`, Fabric a versioned login query, typed play adapters and game-thread dispatch. Broadcasts encode once.
 
 `EyeSettingsPacket` carries `googlyEyesEnabled` and `BehaviorSettings` (client-run settings only). Joins always get it and the definitions, before the player's eye state. After a datapack reload or Forge config apply, `ServerServices.broadcastEyeSyncIfChanged` resends only what changed; only new definitions reset client trackers.
 
 Client sends use `ClientNetworking`; clientbound handlers reach `ClientNetworkHandler` only inside lambdas, so servers never link it. Behavior triggers carry entity/hand scope, id, seed, and elapsed time, and derive duration from the behavior. Held scopes decode only grow/swirl. Export age is checked on decode; server-dependent config validation stays in the service. Freeze/export handlers re-check authorization; releasing one's own mob is exempt; the client refuses a picker export over vanilla's serverbound cap. Entity packets reach trackers and the entity; eye state follows the entity's spawn packet, carrying only its id.
 
 ## Picker and commands
-
-`PickerState.lockOn` names the entity type in unsupported-model feedback.
 
 Client owns picker drafts/previews; server owns freezing/spawning/movement/export. Resolvers normalize and suffix-match `EyeConfigModel` attachment syntax, and `ModelPartVocabulary` canonicalizes editing and bulk export tokens. `PickerState.DraftSession` keeps drafts by type and age, seeded once; both exports `ConfigFile.overlay` authored ages onto untouched ones (disabled buckets included), canonicalizing only copied base tokens. `EyeConfigLimits.Issue` gives translatable feedback and log diagnostics.
 
@@ -118,7 +115,7 @@ Forge registers from `@Mod`; client bootstrap stays apart from the dedicated ser
 
 ## Automated verification
 
-GameTests: Fabric 191, Forge 196. Visuals, multiplayer, Fabric protection ordering, full respawn transitions, and real saves need manual checks; see `docs/picker-hud-testing.md` for picker/network scenarios.
+GameTests: Fabric 192, Forge 197. Visuals, multiplayer, Fabric protection ordering, full respawn transitions, and real saves need manual checks; see `docs/picker-hud-testing.md` for picker/network scenarios.
 
 ## Operational boundaries
 

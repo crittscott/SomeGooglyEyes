@@ -49,6 +49,16 @@ import javax.annotation.Nullable;
 public final class PickerFreezeService {
 
     /**
+     * Sanity bound on the freeze target's distance from the requester. Well past the crosshair
+     * reach the picker chooses mobs at, because the client hits the mob's box and the server
+     * measures to its position, which are far apart on a very large mob. Keeps an authorized client
+     * from freezing an arbitrary mob in any loaded chunk by UUID.
+     */
+    private static final double MAX_FREEZE_DISTANCE = 24.0;
+
+    private static final double MAX_FREEZE_DISTANCE_SQ = MAX_FREEZE_DISTANCE * MAX_FREEZE_DISTANCE;
+
+    /**
      * Persistent marker holding a frozen mob's pre-picker NoAi value (crash/unload recovery). The
      * namespace is written out, not composed from the mod id: a persisted key must stay stable.
      */
@@ -62,14 +72,18 @@ public final class PickerFreezeService {
     private PickerFreezeService() {}
 
     /**
-     * Freeze {@code mobId} in {@code level} for {@code playerId}, releasing any mob that player had
-     * frozen before. Returns localized error feedback, and keeps the player's current freeze, when
-     * the mob is already being edited by someone else; otherwise {@code null} — including the
-     * silent no-op cases (not found in this level, or not a {@link Mob}; non-mob living entities
-     * have no AI to freeze).
+     * Freeze {@code mobId} in {@code level} for {@code playerId}, standing at {@code requester},
+     * releasing any mob that player had frozen before. Returns localized error feedback, and keeps
+     * the player's current freeze, when the mob is out of range or already being edited by someone
+     * else; otherwise {@code null} — including the silent no-op cases (not found in this level, or
+     * not a {@link Mob}; non-mob living entities have no AI to freeze).
      */
     @Nullable
-    public static Component freeze(ServerLevel level, UUID playerId, UUID mobId) {
+    public static Component freeze(ServerLevel level, UUID playerId, Vec3 requester, UUID mobId) {
+        Entity entity = level.getEntity(mobId);
+        if (entity != null && requester.distanceToSqr(entity.position()) > MAX_FREEZE_DISTANCE_SQ) {
+            return Component.translatable("somegoogly.command.picker.freeze_too_far");
+        }
         for (Map.Entry<UUID, FrozenRecord> entry : FROZEN_BY_PLAYER.entrySet()) {
             if (!entry.getKey().equals(playerId) && entry.getValue().mobId().equals(mobId)) {
                 return Component.translatable(
@@ -79,7 +93,6 @@ public final class PickerFreezeService {
         }
         unfreeze(level.getServer(), playerId); // release the player's previous mob, if any
 
-        Entity entity = level.getEntity(mobId);
         if (!(entity instanceof Mob mob)) {
             return null;
         }

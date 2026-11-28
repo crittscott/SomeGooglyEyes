@@ -77,11 +77,11 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">PickerFreezeGameTestsLogic</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The server-owned freeze lifecycle (<code>PickerFreezeService</code>): NoAi capture and restore, the
- one-editor-per-mob contention rule, releasing the previous mob when an editor switches, and the
- persistent-marker crash recovery (a hard crash drops the live records but not the mob's marker
- tag, which the next join restores from). Each test drives the service directly on the server
- thread — the same calls the <code>PickerFreezePacket</code> handler and lifecycle events make — with a
- fresh random "player" UUID, and releases everything it froze before succeeding.</div>
+ one-editor-per-mob contention rule, the range bound, releasing the previous mob when an editor
+ switches, and the persistent-marker crash recovery (a hard crash drops the live records but not
+ the mob's marker tag, which the next join restores from). Each test drives the service directly
+ on the server thread — the same calls the <code>PickerFreezePacket</code> handler and lifecycle events
+ make — with a fresh random "player" UUID, and releases everything it froze before succeeding.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -107,23 +107,29 @@ loadScripts(document, 'script');</script>
 <div class="block">A mob that had no AI before the picker keeps none after release.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#freezeRefusesSecondEditor(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">freezeRefusesSecondEditor</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#freezeRefusesDistantMob(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">freezeRefusesDistantMob</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">A mob too far from the requester is refused, and the refusal keeps the requester's current
+ freeze; one within range is frozen.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#freezeRefusesSecondEditor(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">freezeRefusesSecondEditor</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Only one player may edit a mob at a time.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#joinDuringLiveEditReassertsTheFreeze(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">joinDuringLiveEditReassertsTheFreeze</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#joinDuringLiveEditReassertsTheFreeze(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">joinDuringLiveEditReassertsTheFreeze</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">A chosen mob whose chunk reloads mid-edit stays frozen.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#staleMarkerIsRestoredOnJoin(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">staleMarkerIsRestoredOnJoin</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#staleMarkerIsRestoredOnJoin(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">staleMarkerIsRestoredOnJoin</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">A mob left frozen by a crash recovers when it next loads.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#switchingMobsReleasesThePreviousOne(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">switchingMobsReleasesThePreviousOne</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#switchingMobsReleasesThePreviousOne(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">switchingMobsReleasesThePreviousOne</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Choosing a new mob releases the previous one.</div>
 </div>
 </div>
@@ -158,6 +164,16 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">freezePreservesAlreadyForcedNoAi</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A mob that had no AI before the picker keeps none after release. In game: <code>/summon cow
  ~ ~ ~ {NoAI:1b}</code>, choose it with <code>V</code>, and release it; it still stands still.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="freezeRefusesDistantMob(net.minecraft.gametest.framework.GameTestHelper)">
+<h3>freezeRefusesDistantMob</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">freezeRefusesDistantMob</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">A mob too far from the requester is refused, and the refusal keeps the requester's current
+ freeze; one within range is frozen. No in-game form: the picker only targets mobs under the
+ crosshair, so only a modified client sends a distant freeze request. This guards the server's
+ bound against such a client freezing any loaded mob by UUID.</div>
 </section>
 </li>
 <li>

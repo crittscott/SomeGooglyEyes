@@ -355,7 +355,6 @@ public final class SkullEyeRenderer {
                         usesFit(block, entity, trophy),
                         entity,
                         eyes.helper,
-                        eyes.parts,
                         eyes.eyes,
                         eyes.snapshot.properties(),
                         draw.partialTick());
@@ -384,7 +383,6 @@ public final class SkullEyeRenderer {
                         fitted,
                         entity,
                         framed.helper,
-                        framed.parts,
                         framed.eyes,
                         framed.properties,
                         itemDraw.partialTick());
@@ -398,7 +396,6 @@ public final class SkullEyeRenderer {
                         fitted,
                         entity,
                         resting.helper(),
-                        resting.parts(),
                         null,
                         resting.snapshot().properties(),
                         itemDraw.partialTick());
@@ -407,10 +404,10 @@ public final class SkullEyeRenderer {
     }
 
     /**
-     * Draw the eyes of {@code helper}'s heads {@code parts} on the model's {@code head} part, each
-     * simulated by its entry in {@code eyes}, or at rest when {@code eyes} is {@code null}; a head
-     * that needs fitting ({@code fittedModel}) moves each part's eyes through its {@link Placement}
-     * and skips any part it couldn't fit.
+     * Draw the eyes of {@code helper}'s heads, the ones the head shows, on the model's {@code head}
+     * part, each simulated by its entry in {@code eyes}, or at rest when {@code eyes} is {@code
+     * null}; a head that needs fitting ({@code fittedModel}) moves each part's eyes through its
+     * {@link Placement} and skips any part it couldn't fit.
      */
     private static void renderEyes(
             PoseStack pose,
@@ -421,14 +418,13 @@ public final class SkullEyeRenderer {
             boolean fittedModel,
             ResourceLocation entity,
             HeadInfo helper,
-            int[] parts,
             @Nullable GooglyTracker.EyeInfo[][] eyes,
             AppearanceOverride overrides,
             float partialTick) {
         pose.pushPose();
         head.translateAndRotate(pose);
         SkullEyeState.HeadShape shape = SkullEyeState.shape(entity);
-        for (int part : parts) {
+        for (int part = 0; part < helper.getHeadCount(); part++) {
             Placement placement = null;
             if (fittedModel && shape.fitted()) {
                 placement = placement(model, head, entity, helper.getAttachToken(part));

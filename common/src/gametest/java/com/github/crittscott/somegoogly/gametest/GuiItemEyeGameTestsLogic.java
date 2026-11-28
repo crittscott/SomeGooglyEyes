@@ -213,7 +213,7 @@ public final class GuiItemEyeGameTestsLogic {
             helper.assertTrue(
                     presentation != null && presentation.helper != null,
                     "an eyed GUI head resolves its configured layout");
-            for (int part : presentation.parts) {
+            for (int part = 0; part < presentation.eyes.length; part++) {
                 for (var pupil : presentation.eyes[part]) {
                     helper.assertTrue(
                             pupil.guiGravity && !pupil.itemGravity,

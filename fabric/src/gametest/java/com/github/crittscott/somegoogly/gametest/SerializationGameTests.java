@@ -3,8 +3,8 @@ package com.github.crittscott.somegoogly.gametest;
 import com.github.crittscott.somegoogly.eye.behavior.EyeBehavior;
 import com.github.crittscott.somegoogly.network.EyeBehaviorTriggerPacket;
 import com.github.crittscott.somegoogly.network.Payload;
-import com.github.crittscott.somegoogly.network.fabric.FabricNetworkTransport;
-import com.github.crittscott.somegoogly.network.fabric.FabricNetworkTransport.FabricPayload;
+import com.github.crittscott.somegoogly.platform.fabric.NetworkingImpl;
+import com.github.crittscott.somegoogly.platform.fabric.NetworkingImpl.FabricPayload;
 
 import io.netty.buffer.Unpooled;
 
@@ -25,12 +25,12 @@ public final class SerializationGameTests implements FabricGameTest {
     public static void networkProtocolIdsAreUnique(GameTestHelper helper) {
         for (Payload.Clientbound<?> payload : Payload.CLIENTBOUND) {
             helper.assertTrue(
-                    FabricNetworkTransport.type(payload.id()).getId().equals(payload.id()),
+                    NetworkingImpl.type(payload.id()).getId().equals(payload.id()),
                     "each clientbound Fabric type must use its shared payload id");
         }
         for (Payload.Serverbound<?> payload : Payload.SERVERBOUND) {
             helper.assertTrue(
-                    FabricNetworkTransport.type(payload.id()).getId().equals(payload.id()),
+                    NetworkingImpl.type(payload.id()).getId().equals(payload.id()),
                     "each serverbound Fabric type must use its shared payload id");
         }
         SerializationGameTestsLogic.networkProtocolIdsAreUnique(helper);

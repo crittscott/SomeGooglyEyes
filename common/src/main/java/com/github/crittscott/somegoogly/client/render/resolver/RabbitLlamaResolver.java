@@ -1,6 +1,5 @@
 package com.github.crittscott.somegoogly.client.render.resolver;
 
-import com.github.crittscott.somegoogly.client.compat.ThirdPartyModelWraps;
 import com.github.crittscott.somegoogly.config.EyeConfigModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -35,11 +34,9 @@ public class RabbitLlamaResolver extends ModelPartTreeResolver {
     }
 
     private static List<NamedRoot> llamaRoots(LlamaModel<?> llama) {
-        Consumer<PoseStack> headWrap =
-                ThirdPartyModelWraps.groupTransform(llama, EyeConfigModel.PART_HEAD);
-        Consumer<PoseStack> bodyWrap =
-                ThirdPartyModelWraps.groupTransform(llama, EyeConfigModel.PART_BODY);
-        Consumer<PoseStack> legsChestWrap = ThirdPartyModelWraps.groupTransform(llama, "limbs");
+        Consumer<PoseStack> headWrap = ModelWraps.groupTransform(llama, EyeConfigModel.PART_HEAD);
+        Consumer<PoseStack> bodyWrap = ModelWraps.groupTransform(llama, EyeConfigModel.PART_BODY);
+        Consumer<PoseStack> legsChestWrap = ModelWraps.groupTransform(llama, "limbs");
         return List.of(
                 new NamedRoot(EyeConfigModel.PART_HEAD, llama.head, headWrap),
                 new NamedRoot(EyeConfigModel.PART_BODY, llama.body, bodyWrap),
@@ -52,10 +49,8 @@ public class RabbitLlamaResolver extends ModelPartTreeResolver {
     }
 
     private static List<NamedRoot> rabbitRoots(RabbitModel<?> rabbit) {
-        Consumer<PoseStack> headWrap =
-                ThirdPartyModelWraps.groupTransform(rabbit, EyeConfigModel.PART_HEAD);
-        Consumer<PoseStack> bodyWrap =
-                ThirdPartyModelWraps.groupTransform(rabbit, EyeConfigModel.PART_BODY);
+        Consumer<PoseStack> headWrap = ModelWraps.groupTransform(rabbit, EyeConfigModel.PART_HEAD);
+        Consumer<PoseStack> bodyWrap = ModelWraps.groupTransform(rabbit, EyeConfigModel.PART_BODY);
         return List.of(
                 new NamedRoot(EyeConfigModel.PART_HEAD, rabbit.head, headWrap),
                 new NamedRoot("rightEar", rabbit.rightEar, headWrap),

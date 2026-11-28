@@ -286,7 +286,7 @@ public final class HandItemEyeGameTestsLogic {
             helper.assertTrue(
                     eyes != null && eyes.helper != null,
                     "eyed heads resolve their configured layout");
-            for (int part : eyes.parts) {
+            for (int part = 0; part < eyes.eyes.length; part++) {
                 for (var pupil : eyes.eyes[part]) {
                     helper.assertTrue(
                             pupil.itemGravity && !pupil.guiGravity,

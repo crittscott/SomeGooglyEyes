@@ -1,8 +1,8 @@
 package com.github.crittscott.somegoogly.eye;
 
 import com.github.crittscott.somegoogly.config.EyeConfigModel;
+import com.github.crittscott.somegoogly.config.EyeConfigModel.HeadConfig;
 import com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig;
-import com.github.crittscott.somegoogly.config.EyeConfigModel.Variant;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -11,6 +11,7 @@ import net.minecraft.world.entity.vehicle.Boat;
 import org.jetbrains.annotations.Contract;
 
 import java.util.Set;
+import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
 
@@ -44,26 +45,21 @@ public final class BoatEyeLayout {
      */
     @Contract("_, null -> false")
     public static boolean isEligible(Boat boat, @Nullable RuntimeConfig config) {
-        return supports(boat)
-                && RuntimeConfig.isUsable(config)
-                && config.variants.stream().anyMatch(variant -> matches(variant, attachment(boat)));
+        return supports(boat) && EyeConfigModel.hasVariantShowing(config, onAttachment(boat));
     }
 
-    private static boolean matches(Variant variant, String token) {
-        return variant.weight > 0
-                && variant.heads.stream()
-                        .anyMatch(head -> token.equals(head.attachPoint) && !head.eyes.isEmpty());
+    private static Predicate<HeadConfig> onAttachment(Boat boat) {
+        String token = attachment(boat);
+        return head -> token.equals(head.attachPoint);
     }
 
     /**
      * Weighted selection considers only variants with a usable attachment for this boat's geometry.
      */
     public static HeadInfo resolve(Boat boat, @Nullable RuntimeConfig config, float roll) {
-        String token = attachment(boat);
+        Predicate<HeadConfig> shown = onAttachment(boat);
         return new HeadInfo(
-                config,
-                EyeConfigModel.chooseVariantIndex(config, roll, variant -> matches(variant, token)),
-                token);
+                config, EyeConfigModel.chooseVariantShowing(config, roll, shown), shown);
     }
 
     /** Registry and wood checks exclude modded entities and loader-added boat variants. */

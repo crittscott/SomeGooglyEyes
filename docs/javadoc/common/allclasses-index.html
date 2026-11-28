@@ -121,8 +121,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab3">&nbsp;</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab4"><a href="com/github/crittscott/somegoogly/client/ClientEyeRuntime.RestingHead.html" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime.RestingHead</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab4">
-<div class="block">A resting head item's decoded eyes: its state, its layout, and the layout's heads shown on
- the item.</div>
+<div class="block">A resting head item's decoded eyes: its state and the view of the heads it shows.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/client/compat/ClientIntegrationFailures.html" title="class in com.github.crittscott.somegoogly.client.compat">ClientIntegrationFailures</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
@@ -433,6 +432,17 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The picker's single view of a living model's attachment vocabulary.</div>
 </div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/client/render/resolver/ModelWraps.html" title="class in com.github.crittscott.somegoogly.client.render.resolver">ModelWraps</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Owns whole-model and named-root-group transforms that models apply <i>outside</i> their part tree
+ — a model-wide <code>pushPose → scale → translate</code> wrapped entirely inside the model's own
+ <code>renderToBuffer</code>.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab4"><a href="com/github/crittscott/somegoogly/client/render/resolver/ModelWraps.Entry.html" title="class in com.github.crittscott.somegoogly.client.render.resolver">ModelWraps.Entry</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab4">
+<div class="block">Per-model transforms; <code>adult</code> is <code>null</code> where the adult branch renders at
+ identity.</div>
+</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/config/ModVersionLookup.html" title="class in com.github.crittscott.somegoogly.config">ModVersionLookup</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Resolves the loaded version string for a config namespace.</div>
@@ -618,17 +628,6 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Spellbooks' zombie and skeleton summons use GeckoLib while rising, then a private vanilla
  renderer.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/client/compat/ThirdPartyModelWraps.html" title="class in com.github.crittscott.somegoogly.client.compat">ThirdPartyModelWraps</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Owns whole-model and named-root-group transforms that models apply <i>outside</i> their part tree
- — a model-wide <code>pushPose → scale → translate</code> wrapped entirely inside the model's own
- <code>renderToBuffer</code>.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab4"><a href="com/github/crittscott/somegoogly/client/compat/ThirdPartyModelWraps.Entry.html" title="class in com.github.crittscott.somegoogly.client.compat">ThirdPartyModelWraps.Entry</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab4">
-<div class="block">Per-model transforms; <code>adult</code> is <code>null</code> where the adult branch renders at
- identity.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/config/VersionRangeMatcher.html" title="class in com.github.crittscott.somegoogly.config">VersionRangeMatcher</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">

@@ -136,10 +136,13 @@ public final class ServerEyeConfigs {
 
     /**
      * Resolve the variant a placed head of {@code entity}'s kind shows ({@link
-     * SkullEyeState#variantIndex}).
+     * SkullEyeState#variantIndex}), viewing only the heads it shows.
      */
     public static HeadInfo resolveHead(ResourceLocation entity, float variantRoll) {
         RuntimeConfig config = get(entity, false);
-        return new HeadInfo(config, SkullEyeState.variantIndex(entity, config, variantRoll));
+        return new HeadInfo(
+                config,
+                SkullEyeState.variantIndex(entity, config, variantRoll),
+                SkullEyeState.shownOn(entity));
     }
 }

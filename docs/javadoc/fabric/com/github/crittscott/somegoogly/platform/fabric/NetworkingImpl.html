@@ -43,14 +43,14 @@ loadScripts(document, 'script');</script>
 <div>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
-<li>Nested&nbsp;|&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#nested-class-summary">Nested</a>&nbsp;|&nbsp;</li>
+<li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 <ul class="sub-nav-list">
 <li>Detail:&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-detail">Field</a>&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -77,10 +77,47 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">NetworkingImpl</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Fabric clientbound sends; fanout encodes once and sends through vanilla's tracking broadcasts.</div>
+<div class="block">Fabric packet types, the login version check, serverbound receivers dispatched by Fabric on the
+ game thread, and clientbound sends; fanout encodes once and sends through vanilla's tracking
+ broadcasts.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="caption"><span>Nested Classes</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="NetworkingImpl.FabricPayload.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.platform.fabric">NetworkingImpl.FabricPayload</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Fabric's packet contract stays in this loader; the body and its decoder remain shared with
+ Forge.</div>
+</div>
+</div>
+</section>
+</li>
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final net.minecraft.resources.ResourceLocation</code></div>
+<div class="col-second even-row-color"><code><a href="#HANDSHAKE" class="member-name-link">HANDSHAKE</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Login-query channel the server asks about before the player joins.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -93,6 +130,16 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#register()" class="member-name-link">register</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Register the login check and the serverbound receivers; called once from the mod initializer.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.network.chat.Component</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#requiredClientMessage()" class="member-name-link">requiredClientMessage</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The refusal shown to a client without this mod.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendToAll(net.minecraft.server.MinecraftServer,com.github.crittscott.somegoogly.network.Payload)" class="member-name-link">sendToAll</a><wbr>(net.minecraft.server.MinecraftServer&nbsp;server,
  com.github.crittscott.somegoogly.network.Payload&nbsp;payload)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
@@ -104,6 +151,16 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendTrackingAndSelf(net.minecraft.world.entity.Entity,com.github.crittscott.somegoogly.network.Payload)" class="member-name-link">sendTrackingAndSelf</a><wbr>(net.minecraft.world.entity.Entity&nbsp;entity,
  com.github.crittscott.somegoogly.network.Payload&nbsp;payload)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.fabricmc.fabric.api.networking.v1.PacketType&lt;<a href="NetworkingImpl.FabricPayload.html" title="class in com.github.crittscott.somegoogly.platform.fabric">NetworkingImpl.FabricPayload</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#type(net.minecraft.resources.ResourceLocation)" class="member-name-link">type</a><wbr>(net.minecraft.resources.ResourceLocation&nbsp;id)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The single Fabric type for a shared payload id, used by registration and sends.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.network.chat.Component</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#versionMismatchMessage(java.lang.String)" class="member-name-link">versionMismatchMessage</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;clientVersion)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The refusal shown to a client running network version <code>clientVersion</code>.</div>
+</div>
 </div>
 </div>
 </div>
@@ -116,11 +173,42 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="HANDSHAKE">
+<h3>HANDSHAKE</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.resources.ResourceLocation</span>&nbsp;<span class="element-name">HANDSHAKE</span></div>
+<div class="block">Login-query channel the server asks about before the player joins. A client that answers it
+ has the mod and replies with its network version; one that does not understand it, or runs
+ another version, is refused.</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="register()">
+<h3>register</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">register</span>()</div>
+<div class="block">Register the login check and the serverbound receivers; called once from the mod initializer.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="requiredClientMessage()">
+<h3>requiredClientMessage</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.network.chat.Component</span>&nbsp;<span class="element-name">requiredClientMessage</span>()</div>
+<div class="block">The refusal shown to a client without this mod.</div>
+</section>
+</li>
 <li>
 <section class="detail" id="sendToAll(net.minecraft.server.MinecraftServer,com.github.crittscott.somegoogly.network.Payload)">
 <h3>sendToAll</h3>
@@ -140,6 +228,20 @@ loadScripts(document, 'script');</script>
 <h3>sendTrackingAndSelf</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendTrackingAndSelf</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity,
  com.github.crittscott.somegoogly.network.Payload&nbsp;payload)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="type(net.minecraft.resources.ResourceLocation)">
+<h3>type</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.fabricmc.fabric.api.networking.v1.PacketType&lt;<a href="NetworkingImpl.FabricPayload.html" title="class in com.github.crittscott.somegoogly.platform.fabric">NetworkingImpl.FabricPayload</a>&gt;</span>&nbsp;<span class="element-name">type</span><wbr><span class="parameters">(net.minecraft.resources.ResourceLocation&nbsp;id)</span></div>
+<div class="block">The single Fabric type for a shared payload id, used by registration and sends.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="versionMismatchMessage(java.lang.String)">
+<h3>versionMismatchMessage</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.network.chat.Component</span>&nbsp;<span class="element-name">versionMismatchMessage</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;clientVersion)</span></div>
+<div class="block">The refusal shown to a client running network version <code>clientVersion</code>.</div>
 </section>
 </li>
 </ul>

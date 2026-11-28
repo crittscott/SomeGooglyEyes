@@ -95,9 +95,9 @@ loadScripts(document, 'script');</script>
 
  <p>For a young entity, <code>AgeableListModel.renderToBuffer(com.mojang.blaze3d.vertex.PoseStack, com.mojang.blaze3d.vertex.VertexConsumer, int, int, float, float, float, float)</code> wraps <code>headParts()</code> and
  <code>bodyParts()</code> each in their own baby-only scale/offset, applied and popped entirely inside
- that method — invisible to a render layer's <code>PoseStack</code> otherwise. <a href="../../compat/ThirdPartyModelWraps.html#groupTransform(net.minecraft.client.model.EntityModel,java.lang.String)"><code>ThirdPartyModelWraps.groupTransform(net.minecraft.client.model.EntityModel&lt;?&gt;, java.lang.String)</code></a> replay that wrap (made accessible by the mod's access
- transformer) so a baby's attach points land where the model actually draws them, not where the
- same tokens sit on an adult.</div>
+ that method — invisible to a render layer's <code>PoseStack</code> otherwise. <a href="ModelWraps.html#groupTransform(net.minecraft.client.model.EntityModel,java.lang.String)"><code>ModelWraps.groupTransform(net.minecraft.client.model.EntityModel&lt;?&gt;, java.lang.String)</code></a> replay that wrap (made accessible by the mod's access transformer) so
+ a baby's attach points land where the model actually draws them, not where the same tokens sit on
+ an adult.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">

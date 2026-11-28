@@ -3,8 +3,6 @@ package com.github.crittscott.somegoogly.eye.state;
 import com.github.crittscott.somegoogly.config.EyeConfigModel;
 import com.github.crittscott.somegoogly.config.EyeConfigModel.HeadConfig;
 import com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig;
-import com.github.crittscott.somegoogly.config.EyeConfigModel.Variant;
-import com.github.crittscott.somegoogly.eye.HeadInfo;
 import com.github.crittscott.somegoogly.eye.state.EyeState.Snapshot;
 import com.google.common.base.Suppliers;
 
@@ -29,11 +27,11 @@ import net.minecraft.world.level.storage.loot.providers.nbt.ContextNbtProvider;
 
 import org.jetbrains.annotations.Contract;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
@@ -48,9 +46,9 @@ import javax.annotation.Nullable;
  * back.
  *
  * <p>A head type borrows its mob's adult eye definition and shows only the eyes attached to the
- * part of its mob that the head model reproduces ({@link #headParts}). Vanilla head types are
- * matched by type, the Heads mod's and Twilight Forest heads by block id. A head with no usable
- * definition or no matching eye attachment never has eyes.
+ * part of its mob that the head model reproduces ({@link #shownOn}). Vanilla head types are matched
+ * by type, the Heads mod's and Twilight Forest heads by block id. A head with no usable definition
+ * or no matching eye attachment never has eyes.
  *
  * <p>Server mutations end in a block update, which resends the block entity's data to every client
  * in range; clients only read the compound.
@@ -203,18 +201,10 @@ public final class SkullEyeState {
 
     /**
      * Whether a head of {@code entity}'s kind can have eyes under that mob's adult {@code config}:
-     * it is usable and has a weighted variant with eyes the head shows.
+     * it is usable and has a weighted variant with eyes the head shows ({@link #shownOn}).
      */
     public static boolean canHaveEyes(ResourceLocation entity, @Nullable RuntimeConfig config) {
-        if (!RuntimeConfig.isUsable(config)) {
-            return false;
-        }
-        for (Variant variant : config.variants) {
-            if (variant.weight > 0 && showsOnHead(entity, variant)) {
-                return true;
-            }
-        }
-        return false;
+        return EyeConfigModel.hasVariantShowing(config, shownOn(entity));
     }
 
     /**
@@ -342,22 +332,6 @@ public final class SkullEyeState {
         }
     }
 
-    /**
-     * The indexes of {@code helper}'s heads, from {@code entity}'s definition, that a head of that
-     * mob shows, in order: those attached to the part the head reproduces, by default the model's
-     * head part (an attachment token whose last segment is {@value EyeConfigModel#PART_HEAD}).
-     */
-    public static int[] headParts(ResourceLocation entity, HeadInfo helper) {
-        int[] parts = new int[helper.getHeadCount()];
-        int count = 0;
-        for (int head = 0; head < parts.length; head++) {
-            if (isShownPart(entity, helper.getAttachToken(head))) {
-                parts[count++] = head;
-            }
-        }
-        return Arrays.copyOf(parts, count);
-    }
-
     private static Map<String, EntityType<?>> headsMobs() {
         Map<String, EntityType<?>> mobs = new HashMap<>();
         for (String variant :
@@ -436,10 +410,7 @@ public final class SkullEyeState {
         return Map.copyOf(mobs);
     }
 
-    /**
-     * Whether eyes attached at {@code token} show on a head of {@code entity}'s kind ({@link
-     * #headParts}).
-     */
+    /** Whether eyes attached at {@code token} show on a head of {@code entity}'s kind. */
     private static boolean isShownPart(ResourceLocation entity, String token) {
         String partToken = shape(entity).eyePart();
         return partToken == null
@@ -496,14 +467,13 @@ public final class SkullEyeState {
         return HEAD_SHAPES.getOrDefault(entity, HeadShape.DEFAULT);
     }
 
-    /** Whether {@code variant} of {@code entity}'s definition has eyes a head of that mob shows. */
-    private static boolean showsOnHead(ResourceLocation entity, Variant variant) {
-        for (HeadConfig head : variant.heads) {
-            if (isShownPart(entity, head.attachPoint)) {
-                return true;
-            }
-        }
-        return false;
+    /**
+     * Which of {@code entity}'s definition heads a head of that mob shows: those attached to the
+     * part the head reproduces, by default the model's head part (an attachment token whose last
+     * segment is {@value EyeConfigModel#PART_HEAD}).
+     */
+    public static Predicate<HeadConfig> shownOn(ResourceLocation entity) {
+        return head -> isShownPart(entity, head.attachPoint);
     }
 
     /** The placed head's eye state; {@link Snapshot#NONE} when it has never had any. */
@@ -530,7 +500,6 @@ public final class SkullEyeState {
      */
     public static int variantIndex(
             ResourceLocation entity, @Nullable RuntimeConfig config, float variantRoll) {
-        return EyeConfigModel.chooseVariantIndex(
-                config, variantRoll, variant -> showsOnHead(entity, variant));
+        return EyeConfigModel.chooseVariantShowing(config, variantRoll, shownOn(entity));
     }
 }

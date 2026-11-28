@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li>
 <div id="class-summary">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab1" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab1', 2)" class="table-tab">Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab1" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab1', 2)" class="table-tab">Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button><button id="class-summary-tab4" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab4', 2)" class="table-tab">Record Classes</button></div>
 <div id="class-summary.tabpanel" role="tabpanel" aria-labelledby="class-summary-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
@@ -123,6 +123,17 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color class-summary class-summary-tab1"><a href="ModelMemo.Resolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">ModelMemo.Resolver</a>&lt;K,<wbr>V&gt;</div>
 <div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">Computes the value for a (model, token) pair.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ModelWraps.html" title="class in com.github.crittscott.somegoogly.client.render.resolver">ModelWraps</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Owns whole-model and named-root-group transforms that models apply <i>outside</i> their part tree
+ — a model-wide <code>pushPose → scale → translate</code> wrapped entirely inside the model's own
+ <code>renderToBuffer</code>.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab4"><a href="ModelWraps.Entry.html" title="class in com.github.crittscott.somegoogly.client.render.resolver">ModelWraps.Entry</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab4">
+<div class="block">Per-model transforms; <code>adult</code> is <code>null</code> where the adult branch renders at
+ identity.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="RabbitLlamaResolver.html" title="class in com.github.crittscott.somegoogly.client.render.resolver">RabbitLlamaResolver</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">

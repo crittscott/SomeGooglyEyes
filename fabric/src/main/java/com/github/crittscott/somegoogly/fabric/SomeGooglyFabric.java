@@ -4,8 +4,8 @@ import com.github.crittscott.somegoogly.SomeGooglyCommon;
 import com.github.crittscott.somegoogly.config.ModVersionLookup;
 import com.github.crittscott.somegoogly.config.fabric.FabricConfig;
 import com.github.crittscott.somegoogly.config.fabric.FabricEyeConfigReloadListener;
-import com.github.crittscott.somegoogly.network.fabric.FabricNetworkTransport;
 import com.github.crittscott.somegoogly.platform.fabric.EntityPersistentDataImpl;
+import com.github.crittscott.somegoogly.platform.fabric.NetworkingImpl;
 import com.github.crittscott.somegoogly.registry.ModContent;
 import com.github.crittscott.somegoogly.server.fabric.FabricServerEvents;
 
@@ -21,7 +21,7 @@ public final class SomeGooglyFabric implements ModInitializer {
     public void onInitialize() {
         ModContent.init();
         EntityPersistentDataImpl.register();
-        FabricNetworkTransport.register();
+        NetworkingImpl.register();
         FabricConfig.registerServer();
         FabricServerEvents.register();
         ResourceManagerHelper.get(PackType.SERVER_DATA)

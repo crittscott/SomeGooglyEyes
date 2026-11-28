@@ -30,6 +30,11 @@ public final class PickerFreezeGameTests {
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
+    public static void freezeRefusesDistantMob(GameTestHelper helper) {
+        PickerFreezeGameTestsLogic.freezeRefusesDistantMob(helper);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void freezeRefusesSecondEditor(GameTestHelper helper) {
         PickerFreezeGameTestsLogic.freezeRefusesSecondEditor(helper);
     }

@@ -209,6 +209,22 @@ loadScripts(document, 'script');</script>
 <div class="block">Resolve a stable 0..1 roll through the cumulative weights of the runtime config's <code>
  eligible</code> variants alone; 0 when none has weight.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#chooseVariantShowing(com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig,float,java.util.function.Predicate)" class="member-name-link">chooseVariantShowing</a><wbr>(<a href="EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config,
+ float&nbsp;roll,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="EyeConfigModel.HeadConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.HeadConfig</a>&gt;&nbsp;shown)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The partial layout's variant for a stable 0..1 roll: <a href="#chooseVariantIndex(com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig,float)"><code>chooseVariantIndex(com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig, float)</code></a> among the
+ variants that place eyes on a head <code>shown</code> accepts, so a variant with eyes only on
+ parts the presentation lacks never leaves it blank.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasVariantShowing(com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig,java.util.function.Predicate)" class="member-name-link">hasVariantShowing</a><wbr>(<a href="EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="EyeConfigModel.HeadConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.HeadConfig</a>&gt;&nbsp;shown)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Whether a partial layout (a placed head, a boat hull) of <code>config</code> has eyes to show:
+ <code>config</code> is usable and has a weighted variant with a head <code>shown</code> accepts.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lastAttachmentSegment(java.lang.String)" class="member-name-link">lastAttachmentSegment</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -372,6 +388,29 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="EyeConfigModel.Variant.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.Variant</a>&gt;&nbsp;eligible)</span></div>
 <div class="block">Resolve a stable 0..1 roll through the cumulative weights of the runtime config's <code>
  eligible</code> variants alone; 0 when none has weight.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="chooseVariantShowing(com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig,float,java.util.function.Predicate)">
+<h3>chooseVariantShowing</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">chooseVariantShowing</span><wbr><span class="parameters">(@Nullable
+ <a href="EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config,
+ float&nbsp;roll,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="EyeConfigModel.HeadConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.HeadConfig</a>&gt;&nbsp;shown)</span></div>
+<div class="block">The partial layout's variant for a stable 0..1 roll: <a href="#chooseVariantIndex(com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig,float)"><code>chooseVariantIndex(com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig, float)</code></a> among the
+ variants that place eyes on a head <code>shown</code> accepts, so a variant with eyes only on
+ parts the presentation lacks never leaves it blank.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="hasVariantShowing(com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig,java.util.function.Predicate)">
+<h3>hasVariantShowing</h3>
+<div class="member-signature"><span class="annotations">@Contract("null, _ -&gt; false")
+</span><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasVariantShowing</span><wbr><span class="parameters">(@Nullable
+ <a href="EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="EyeConfigModel.HeadConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.HeadConfig</a>&gt;&nbsp;shown)</span></div>
+<div class="block">Whether a partial layout (a placed head, a boat hull) of <code>config</code> has eyes to show:
+ <code>config</code> is usable and has a weighted variant with a head <code>shown</code> accepts.</div>
 </section>
 </li>
 <li>

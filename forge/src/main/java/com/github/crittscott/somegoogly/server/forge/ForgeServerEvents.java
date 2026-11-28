@@ -88,7 +88,7 @@ public final class ForgeServerEvents {
     }
 
     private static void onLivingDamage(LivingDamageEvent event) {
-        ServerBehaviorScheduler.onHurt(event.getEntity(), event.getSource());
+        ServerBehaviorScheduler.onHurt(event.getEntity(), event.getSource(), event.getAmount());
     }
 
     private static void onLivingDrops(LivingDropsEvent event) {

@@ -182,9 +182,8 @@ public final class EyeItemService {
         Level level = player.level();
         EyeState.Snapshot state = SkullEyeState.snapshot(skull);
         HeadInfo helper = ServerEyeConfigs.resolveHead(entity, state.variantRoll());
-        int[] parts = SkullEyeState.headParts(entity, helper);
-        if (parts.length > 0) {
-            Block.popResource(level, pos, buildEyeDrop(helper, parts[0], state.properties()));
+        if (helper.getHeadCount() > 0) {
+            Block.popResource(level, pos, buildEyeDrop(helper, 0, state.properties()));
         }
         SkullEyeState.set(skull, EyeState.Snapshot.NONE);
         recordBlockUse(player, pos, shears);

@@ -6,6 +6,7 @@ import com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig;
 import org.joml.Quaternionf;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
 
@@ -30,14 +31,13 @@ public final class HeadInfo {
     }
 
     /**
-     * Resolve only the selected variant's groups on one attachment, preserving within-group eye
-     * indexes.
+     * A partial layout's view: only the selected variant's heads that {@code shown} accepts, in
+     * order, preserving within-head eye indexes. Every index into this view counts shown heads
+     * only.
      */
-    public HeadInfo(@Nullable RuntimeConfig config, int variantIndex, String attachToken) {
+    public HeadInfo(@Nullable RuntimeConfig config, int variantIndex, Predicate<HeadConfig> shown) {
         this.entityConfig = config;
-        List<HeadConfig> selected = headsOfVariant(config, variantIndex);
-        this.heads =
-                selected.stream().filter(head -> attachToken.equals(head.attachPoint)).toList();
+        this.heads = headsOfVariant(config, variantIndex).stream().filter(shown).toList();
         this.orientations = new Quaternionf[heads.size()][];
     }
 

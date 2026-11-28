@@ -6,6 +6,7 @@ import com.github.crittscott.somegoogly.platform.EntityPersistentData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 
@@ -14,11 +15,11 @@ import java.util.UUID;
 
 /**
  * The server-owned freeze lifecycle ({@link PickerFreezeService}): NoAi capture and restore, the
- * one-editor-per-mob contention rule, releasing the previous mob when an editor switches, and the
- * persistent-marker crash recovery (a hard crash drops the live records but not the mob's marker
- * tag, which the next join restores from). Each test drives the service directly on the server
- * thread — the same calls the {@code PickerFreezePacket} handler and lifecycle events make — with a
- * fresh random "player" UUID, and releases everything it froze before succeeding.
+ * one-editor-per-mob contention rule, the range bound, releasing the previous mob when an editor
+ * switches, and the persistent-marker crash recovery (a hard crash drops the live records but not
+ * the mob's marker tag, which the next join restores from). Each test drives the service directly
+ * on the server thread — the same calls the {@code PickerFreezePacket} handler and lifecycle events
+ * make — with a fresh random "player" UUID, and releases everything it froze before succeeding.
  */
 public final class PickerFreezeGameTestsLogic {
 
@@ -44,7 +45,9 @@ public final class PickerFreezeGameTestsLogic {
         Cow cow = spawnCow(helper, new BlockPos(2, 2, 2));
         UUID editor = UUID.randomUUID();
 
-        Component error = PickerFreezeService.freeze(helper.getLevel(), editor, cow.getUUID());
+        Component error =
+                PickerFreezeService.freeze(
+                        helper.getLevel(), editor, cow.position(), cow.getUUID());
         helper.assertTrue(error == null, "freezing an unclaimed mob should succeed");
         helper.assertTrue(cow.isNoAi(), "a frozen mob should have NoAi forced on");
         helper.assertTrue(
@@ -73,13 +76,58 @@ public final class PickerFreezeGameTestsLogic {
         cow.setNoAi(true);
         UUID editor = UUID.randomUUID();
 
-        PickerFreezeService.freeze(helper.getLevel(), editor, cow.getUUID());
+        PickerFreezeService.freeze(helper.getLevel(), editor, cow.position(), cow.getUUID());
         PickerFreezeService.unfreeze(helper.getLevel().getServer(), editor);
         helper.assertTrue(
                 cow.isNoAi(), "a mob that was NoAi before freezing should stay NoAi after release");
         helper.assertTrue(
                 !EntityPersistentData.get(cow).contains(PickerFreezeService.PREV_NO_AI_TAG),
                 "the marker should still be stripped on release");
+        helper.succeed();
+    }
+
+    /**
+     * A mob too far from the requester is refused, and the refusal keeps the requester's current
+     * freeze; one within range is frozen. No in-game form: the picker only targets mobs under the
+     * crosshair, so only a modified client sends a distant freeze request. This guards the server's
+     * bound against such a client freezing any loaded mob by UUID.
+     */
+    public static void freezeRefusesDistantMob(GameTestHelper helper) {
+        Cow held = spawnCow(helper, new BlockPos(2, 2, 2));
+        Cow distant = spawnCow(helper, new BlockPos(4, 2, 2));
+        UUID editor = UUID.randomUUID();
+
+        helper.assertTrue(
+                PickerFreezeService.freeze(
+                                helper.getLevel(), editor, held.position(), held.getUUID())
+                        == null,
+                "a mob beside the requester is frozen");
+        Component refusal =
+                PickerFreezeService.freeze(
+                        helper.getLevel(),
+                        editor,
+                        distant.position().add(30.0, 0.0, 0.0),
+                        distant.getUUID());
+        helper.assertTrue(
+                refusal != null
+                        && refusal.getContents() instanceof TranslatableContents contents
+                        && contents.getKey().equals("somegoogly.command.picker.freeze_too_far"),
+                "a mob 30 blocks from the requester is refused as too far");
+        helper.assertTrue(!distant.isNoAi(), "the refused mob is not frozen");
+        helper.assertTrue(held.isNoAi(), "the refusal keeps the requester's current freeze");
+
+        helper.assertTrue(
+                PickerFreezeService.freeze(
+                                helper.getLevel(),
+                                editor,
+                                distant.position().add(20.0, 0.0, 0.0),
+                                distant.getUUID())
+                        == null,
+                "a mob 20 blocks from the requester is within range");
+        helper.assertTrue(distant.isNoAi(), "the in-range mob is frozen");
+
+        PickerFreezeService.unfreeze(helper.getLevel().getServer(), editor);
+        helper.assertTrue(!distant.isNoAi(), "release restores the in-range mob");
         helper.succeed();
     }
 
@@ -94,9 +142,12 @@ public final class PickerFreezeGameTestsLogic {
         UUID second = UUID.randomUUID();
 
         helper.assertTrue(
-                PickerFreezeService.freeze(helper.getLevel(), first, cow.getUUID()) == null,
+                PickerFreezeService.freeze(helper.getLevel(), first, cow.position(), cow.getUUID())
+                        == null,
                 "the first editor should freeze the mob");
-        Component refusal = PickerFreezeService.freeze(helper.getLevel(), second, cow.getUUID());
+        Component refusal =
+                PickerFreezeService.freeze(
+                        helper.getLevel(), second, cow.position(), cow.getUUID());
         Objects.requireNonNull(
                 refusal,
                 "a second editor must be refused (a second capture would read"
@@ -117,8 +168,8 @@ public final class PickerFreezeGameTestsLogic {
         Cow second = spawnCow(helper, new BlockPos(4, 2, 2));
         UUID editor = UUID.randomUUID();
 
-        PickerFreezeService.freeze(helper.getLevel(), editor, first.getUUID());
-        PickerFreezeService.freeze(helper.getLevel(), editor, second.getUUID());
+        PickerFreezeService.freeze(helper.getLevel(), editor, first.position(), first.getUUID());
+        PickerFreezeService.freeze(helper.getLevel(), editor, second.position(), second.getUUID());
         helper.assertTrue(!first.isNoAi(), "choosing a new mob should release the previous one");
         helper.assertTrue(
                 !EntityPersistentData.get(first).contains(PickerFreezeService.PREV_NO_AI_TAG),
@@ -160,7 +211,7 @@ public final class PickerFreezeGameTestsLogic {
         Cow cow = spawnCow(helper, new BlockPos(2, 2, 2));
         UUID editor = UUID.randomUUID();
 
-        PickerFreezeService.freeze(helper.getLevel(), editor, cow.getUUID());
+        PickerFreezeService.freeze(helper.getLevel(), editor, cow.position(), cow.getUUID());
         // The mob's chunk reloading mid-edit re-fires the join event while the record is still
         // live.
         PickerFreezeService.onMobJoin(cow);

@@ -1,4 +1,4 @@
-package com.github.crittscott.somegoogly.client.compat;
+package com.github.crittscott.somegoogly.client.render.resolver;
 
 import com.github.crittscott.somegoogly.config.EyeConfigModel;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -45,7 +45,7 @@ import javax.annotation.Nullable;
  * vanilla rabbit/llama groups, and Twilight overrides of the generic formula. Group overrides
  * replace rather than compose with the generic formula; root membership stays with the resolver.
  */
-public final class ThirdPartyModelWraps {
+public final class ModelWraps {
 
     /** All young-only: uniform scale, then a horizontally centered translate. */
     private static final Map<String, Entry> ALEXS_MOBS =
@@ -149,7 +149,7 @@ public final class ThirdPartyModelWraps {
                                     EyeConfigModel.PART_HEAD, new Entry(null, t(0.85F, 0.25F)),
                                     EyeConfigModel.PART_BODY, new Entry(null, t(0.8F, 0.37F))));
 
-    private ThirdPartyModelWraps() {}
+    private ModelWraps() {}
 
     /**
      * Per-model transforms; {@code adult} is {@code null} where the adult branch renders at

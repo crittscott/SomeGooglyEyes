@@ -1,6 +1,5 @@
 package com.github.crittscott.somegoogly.client.render.resolver;
 
-import com.github.crittscott.somegoogly.client.compat.ThirdPartyModelWraps;
 import com.github.crittscott.somegoogly.config.EyeConfigModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -26,9 +25,9 @@ import java.util.List;
  * <p>For a young entity, {@link AgeableListModel#renderToBuffer} wraps {@code headParts()} and
  * {@code bodyParts()} each in their own baby-only scale/offset, applied and popped entirely inside
  * that method — invisible to a render layer's {@link PoseStack} otherwise. {@link
- * ThirdPartyModelWraps#groupTransform} replay that wrap (made accessible by the mod's access
- * transformer) so a baby's attach points land where the model actually draws them, not where the
- * same tokens sit on an adult.
+ * ModelWraps#groupTransform} replay that wrap (made accessible by the mod's access transformer) so
+ * a baby's attach points land where the model actually draws them, not where the same tokens sit on
+ * an adult.
  */
 public class AgeableListResolver extends ModelPartTreeResolver {
 
@@ -45,12 +44,12 @@ public class AgeableListResolver extends ModelPartTreeResolver {
                 roots,
                 EyeConfigModel.PART_HEAD,
                 ageable.headParts(),
-                ThirdPartyModelWraps.groupTransform(ageable, EyeConfigModel.PART_HEAD));
+                ModelWraps.groupTransform(ageable, EyeConfigModel.PART_HEAD));
         index(
                 roots,
                 EyeConfigModel.PART_BODY,
                 ageable.bodyParts(),
-                ThirdPartyModelWraps.groupTransform(ageable, EyeConfigModel.PART_BODY));
+                ModelWraps.groupTransform(ageable, EyeConfigModel.PART_BODY));
         return roots;
     }
 }

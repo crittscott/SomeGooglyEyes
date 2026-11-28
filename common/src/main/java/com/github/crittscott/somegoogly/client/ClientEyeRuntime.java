@@ -128,13 +128,8 @@ public final class ClientEyeRuntime {
     /** Entity-lifetime expression timing, independent of any disposable render tracker. */
     record ReceivedBehavior(EyeBehavior behavior, long seed, long startedAt) {}
 
-    /**
-     * A resting head item's decoded eyes: its state, its layout, and the layout's heads shown on
-     * the item.
-     */
-    // Cached draw indices are read-only; drawing consumes the array directly, not value equality.
-    @SuppressWarnings("ArrayRecordComponent")
-    public record RestingHead(Snapshot snapshot, @Nullable HeadInfo helper, int[] parts) {}
+    /** A resting head item's decoded eyes: its state and the view of the heads it shows. */
+    public record RestingHead(Snapshot snapshot, @Nullable HeadInfo helper) {}
 
     private static final class BoatEntry {
         final String attachment;
@@ -532,14 +527,13 @@ public final class ClientEyeRuntime {
                         key -> {
                             Snapshot snapshot = Snapshot.read(key);
                             if (!snapshot.hasEyes()) {
-                                return new RestingHead(snapshot, null, new int[0]);
+                                return new RestingHead(snapshot, null);
                             }
-                            HeadInfo helper =
-                                    ClientEyeConfigs.resolveHead(entity, snapshot.variantRoll());
                             return new RestingHead(
-                                    snapshot, helper, SkullEyeState.headParts(entity, helper));
+                                    snapshot,
+                                    ClientEyeConfigs.resolveHead(entity, snapshot.variantRoll()));
                         });
-        return resting.parts().length == 0 ? null : resting;
+        return resting.helper() == null || resting.helper().getHeadCount() == 0 ? null : resting;
     }
 
     /**
@@ -596,8 +590,7 @@ public final class ClientEyeRuntime {
         if (eyes == null || !entity.equals(eyes.entity)) {
             var snapshot = SkullEyeState.snapshot(skull);
             var layout = ClientEyeConfigs.resolveHead(entity, snapshot.variantRoll());
-            int[] parts = SkullEyeState.headParts(entity, layout);
-            if (parts.length == 0) {
+            if (layout.getHeadCount() == 0) {
                 SKULLS.remove(skull.getBlockPos());
                 return null;
             }
@@ -605,7 +598,7 @@ public final class ClientEyeRuntime {
             @SuppressWarnings("deprecation")
             long seed = Mth.getSeed(skull.getBlockPos());
 
-            eyes = PresentationEyes.placedHead(seed, entity, snapshot, layout, parts);
+            eyes = PresentationEyes.placedHead(seed, entity, snapshot, layout);
             eyes.headData = data;
             SKULLS.put(skull.getBlockPos().immutable(), eyes);
         }

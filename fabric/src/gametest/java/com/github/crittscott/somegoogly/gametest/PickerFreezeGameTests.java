@@ -23,6 +23,11 @@ public final class PickerFreezeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
+    public static void freezeRefusesDistantMob(GameTestHelper helper) {
+        PickerFreezeGameTestsLogic.freezeRefusesDistantMob(helper);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void freezeRefusesSecondEditor(GameTestHelper helper) {
         PickerFreezeGameTestsLogic.freezeRefusesSecondEditor(helper);
     }

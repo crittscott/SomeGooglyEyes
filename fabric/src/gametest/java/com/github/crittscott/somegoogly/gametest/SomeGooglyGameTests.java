@@ -2,8 +2,8 @@ package com.github.crittscott.somegoogly.gametest;
 
 import com.github.crittscott.somegoogly.eye.state.EyeState;
 import com.github.crittscott.somegoogly.migration.fabric.FabricMigration;
-import com.github.crittscott.somegoogly.network.fabric.FabricNetworkTransport;
 import com.github.crittscott.somegoogly.platform.EntityPersistentData;
+import com.github.crittscott.somegoogly.platform.fabric.NetworkingImpl;
 
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
@@ -190,7 +190,7 @@ public final class SomeGooglyGameTests implements FabricGameTest {
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void requiredClientRefusalCarriesItsText(GameTestHelper helper) {
         TranslatableContents refusal =
-                (TranslatableContents) FabricNetworkTransport.requiredClientMessage().getContents();
+                (TranslatableContents) NetworkingImpl.requiredClientMessage().getContents();
         helper.assertTrue(
                 refusal.getFallback() != null && !refusal.getFallback().equals(refusal.getKey()),
                 "the refusal should carry the English text for a client without our language file");

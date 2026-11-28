@@ -310,7 +310,7 @@ public final class FramedEyeGameTestsLogic {
                             "paired expressions receive the head's full placement definition");
                     crossed = true;
                     if (frame.active.age == frame.active.duration / 2) {
-                        int part = frame.parts[0];
+                        int part = 0;
                         EyeBehavior.Influence left = new EyeBehavior.Influence();
                         EyeBehavior.Influence right = new EyeBehavior.Influence();
                         frame.active.behavior.influence(frame.active, part, 0, left);
@@ -394,7 +394,7 @@ public final class FramedEyeGameTestsLogic {
             boolean reconstructed = false;
             for (int tick = 0; tick < OBSERVATION_TICKS; tick++) {
                 original.tick(tick, settings);
-                for (int part : original.parts) {
+                for (int part = 0; part < original.eyes.length; part++) {
                     for (var pupil : original.eyes[part]) {
                         blinked |= pupil.squashY < 0.5F;
                     }
@@ -436,7 +436,7 @@ public final class FramedEyeGameTestsLogic {
                     snapshot.equals(frame.snapshot),
                     "the head keeps its stored appearance and roll");
             int pupils = 0;
-            for (int part : frame.parts) {
+            for (int part = 0; part < frame.eyes.length; part++) {
                 helper.assertTrue(
                         frame.eyes[part].length
                                 == Objects.requireNonNull(frame.helper, "expected fixture value")

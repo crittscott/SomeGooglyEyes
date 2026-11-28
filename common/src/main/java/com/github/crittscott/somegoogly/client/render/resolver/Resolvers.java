@@ -1,7 +1,5 @@
 package com.github.crittscott.somegoogly.client.render.resolver;
 
-import com.github.crittscott.somegoogly.client.compat.ThirdPartyModelWraps;
-
 import net.minecraft.client.model.EntityModel;
 
 import java.util.ArrayList;
@@ -48,8 +46,7 @@ public final class Resolvers {
     /**
      * What is fixed about one model instance: its resolver and its whole-model wrap, if it has one.
      */
-    private record Binding(
-            EyeAttachmentResolver resolver, @Nullable ThirdPartyModelWraps.Entry wholeModel) {}
+    private record Binding(EyeAttachmentResolver resolver, @Nullable ModelWraps.Entry wholeModel) {}
 
     /**
      * The log names of the reflected model families whose library this client found and could bind
@@ -73,7 +70,7 @@ public final class Resolvers {
                 break;
             }
         }
-        return new Binding(resolver, ThirdPartyModelWraps.wholeModel(model));
+        return new Binding(resolver, ModelWraps.wholeModel(model));
     }
 
     /**
@@ -97,7 +94,7 @@ public final class Resolvers {
 
     /** The whole-model transform outside this model's part tree, or {@code null}. */
     @Nullable
-    public static ThirdPartyModelWraps.Entry wholeModelWrap(EntityModel<?> model) {
+    public static ModelWraps.Entry wholeModelWrap(EntityModel<?> model) {
         return BY_MODEL.computeIfAbsent(model, Resolvers::bind).wholeModel();
     }
 }

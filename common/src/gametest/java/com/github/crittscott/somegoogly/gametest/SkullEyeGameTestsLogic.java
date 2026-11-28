@@ -94,17 +94,16 @@ public final class SkullEyeGameTestsLogic {
         variant.heads = List.of(head);
         RuntimeConfig config = new RuntimeConfig();
         config.variants = List.of(variant);
-        HeadInfo layout = new HeadInfo(config, 0);
         ResourceLocation entity = EntityType.getKey(EntityType.SKELETON);
+        HeadInfo layout = new HeadInfo(config, 0, SkullEyeState.shownOn(entity));
         Snapshot snapshot = new Snapshot(true, 0F, AppearanceOverride.EMPTY);
-        int[] parts = SkullEyeState.headParts(entity, layout);
-        helper.assertTrue(parts.length == 1, "the skull renders the single-eye layout");
+        helper.assertTrue(layout.getHeadCount() == 1, "the skull renders the single-eye layout");
         // Match the position-based seed calculation retained in 1.20.1 production rendering.
         @SuppressWarnings("deprecation")
         long seed = Mth.getSeed(new BlockPos(1, 2, 3));
-        var watched = PresentationEyes.placedHead(seed, entity, snapshot, layout, parts);
-        var returning = PresentationEyes.placedHead(seed, entity, snapshot, layout, parts);
-        var pupil = returning.eyes[parts[0]][0];
+        var watched = PresentationEyes.placedHead(seed, entity, snapshot, layout);
+        var returning = PresentationEyes.placedHead(seed, entity, snapshot, layout);
+        var pupil = returning.eyes[0][0];
         helper.assertTrue(
                 !pupil.itemGravity && !pupil.guiGravity && pupil.deltaY == -1F,
                 "placed heads start with attached-eye gravity and pupil position");
@@ -637,7 +636,7 @@ public final class SkullEyeGameTestsLogic {
             for (float roll : SAMPLE_ROLLS) {
                 HeadInfo info = ServerEyeConfigs.resolveHead(entity, roll);
                 helper.assertTrue(
-                        SkullEyeState.headParts(entity, info).length > 0,
+                        info.getHeadCount() > 0,
                         path + " shows some of its mob's eyes at roll " + roll);
             }
         });

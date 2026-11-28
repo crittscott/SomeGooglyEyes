@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Fabric hook for the reaction to a player's hit, the point Forge's {@code LivingDamageEvent}
  * marks. Fabric API's {@code ALLOW_DAMAGE} fires before invulnerability and damage are resolved.
  * {@code Player} overrides {@code actuallyHurt} without calling super, so both classes are
- * targeted. A shield-blocked hit still reaches {@code actuallyHurt}, with no damage, and is not a
- * hurt.
+ * targeted. A shield-blocked hit still reaches {@code actuallyHurt}, with no damage, which the
+ * shared service does not count as a hurt.
  */
 @Mixin({LivingEntity.class, Player.class})
 abstract class HurtReactionMixin {
@@ -25,8 +25,6 @@ abstract class HurtReactionMixin {
     @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "actuallyHurt", at = @At("TAIL"))
     private void somegoogly$afterHurt(DamageSource source, float amount, CallbackInfo callback) {
-        if (amount > 0.0F) {
-            ServerBehaviorScheduler.onHurt((LivingEntity) (Object) this, source);
-        }
+        ServerBehaviorScheduler.onHurt((LivingEntity) (Object) this, source, amount);
     }
 }

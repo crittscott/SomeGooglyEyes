@@ -113,10 +113,35 @@ public final class EyeConfigModel {
         return last;
     }
 
+    /**
+     * The partial layout's variant for a stable 0..1 roll: {@link #chooseVariantIndex} among the
+     * variants that place eyes on a head {@code shown} accepts, so a variant with eyes only on
+     * parts the presentation lacks never leaves it blank.
+     */
+    public static int chooseVariantShowing(
+            @Nullable RuntimeConfig config, float roll, Predicate<HeadConfig> shown) {
+        return chooseVariantIndex(config, roll, variant -> shows(variant, shown));
+    }
+
+    /**
+     * Whether a partial layout (a placed head, a boat hull) of {@code config} has eyes to show:
+     * {@code config} is usable and has a weighted variant with a head {@code shown} accepts.
+     */
+    @Contract("null, _ -> false")
+    public static boolean hasVariantShowing(
+            @Nullable RuntimeConfig config, Predicate<HeadConfig> shown) {
+        return RuntimeConfig.isUsable(config)
+                && config.variants.stream().anyMatch(variant -> shows(variant, shown));
+    }
+
     /** The raw final segment of an authored attachment path. */
     public static String lastAttachmentSegment(String token) {
         return token.substring(
                 token.lastIndexOf(ATTACHMENT_SEPARATOR) + ATTACHMENT_SEPARATOR.length());
+    }
+
+    private static boolean shows(Variant variant, Predicate<HeadConfig> shown) {
+        return variant.weight > 0 && variant.heads.stream().anyMatch(shown);
     }
 
     /** Raw datapack file structure (one file per entity). */

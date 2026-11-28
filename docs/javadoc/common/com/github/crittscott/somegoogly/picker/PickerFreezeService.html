@@ -130,12 +130,13 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.network.chat.Component</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#freeze(net.minecraft.server.level.ServerLevel,java.util.UUID,java.util.UUID)" class="member-name-link">freeze</a><wbr>(net.minecraft.server.level.ServerLevel&nbsp;level,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#freeze(net.minecraft.server.level.ServerLevel,java.util.UUID,net.minecraft.world.phys.Vec3,java.util.UUID)" class="member-name-link">freeze</a><wbr>(net.minecraft.server.level.ServerLevel&nbsp;level,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerId,
+ net.minecraft.world.phys.Vec3&nbsp;requester,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;mobId)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Freeze <code>mobId</code> in <code>level</code> for <code>playerId</code>, releasing any mob that player had
- frozen before.</div>
+<div class="block">Freeze <code>mobId</code> in <code>level</code> for <code>playerId</code>, standing at <code>requester</code>,
+ releasing any mob that player had frozen before.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#frozenMobId(java.util.UUID)" class="member-name-link">frozenMobId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerId)</code></div>
@@ -213,17 +214,18 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="freeze(net.minecraft.server.level.ServerLevel,java.util.UUID,java.util.UUID)">
+<section class="detail" id="freeze(net.minecraft.server.level.ServerLevel,java.util.UUID,net.minecraft.world.phys.Vec3,java.util.UUID)">
 <h3>freeze</h3>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.network.chat.Component</span>&nbsp;<span class="element-name">freeze</span><wbr><span class="parameters">(net.minecraft.server.level.ServerLevel&nbsp;level,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerId,
+ net.minecraft.world.phys.Vec3&nbsp;requester,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;mobId)</span></div>
-<div class="block">Freeze <code>mobId</code> in <code>level</code> for <code>playerId</code>, releasing any mob that player had
- frozen before. Returns localized error feedback, and keeps the player's current freeze, when
- the mob is already being edited by someone else; otherwise <code>null</code> — including the
- silent no-op cases (not found in this level, or not a <code>Mob</code>; non-mob living entities
- have no AI to freeze).</div>
+<div class="block">Freeze <code>mobId</code> in <code>level</code> for <code>playerId</code>, standing at <code>requester</code>,
+ releasing any mob that player had frozen before. Returns localized error feedback, and keeps
+ the player's current freeze, when the mob is out of range or already being edited by someone
+ else; otherwise <code>null</code> — including the silent no-op cases (not found in this level, or
+ not a <code>Mob</code>; non-mob living entities have no AI to freeze).</div>
 </section>
 </li>
 <li>

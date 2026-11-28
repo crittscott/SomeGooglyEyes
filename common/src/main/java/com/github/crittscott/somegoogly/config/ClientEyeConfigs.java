@@ -62,17 +62,25 @@ public final class ClientEyeConfigs {
     }
 
     /**
-     * The cached view of {@code config}'s {@code variant} for {@code entity}, created on first use.
+     * The cached view of {@code config}'s {@code variant} for {@code entity}, created on first use:
+     * the whole variant, or for a placed head ({@code placedHead}) only the heads it shows.
      */
     private static HeadInfo cached(
-            ResourceLocation entity, boolean baby, @Nullable RuntimeConfig config, int variant) {
-        int key = (variant << 1) | (baby ? 1 : 0);
+            ResourceLocation entity,
+            boolean baby,
+            boolean placedHead,
+            @Nullable RuntimeConfig config,
+            int variant) {
+        int key = (variant << 2) | (placedHead ? 2 : 0) | (baby ? 1 : 0);
         Map<Integer, HeadInfo> byVariant = resolved.computeIfAbsent(entity, e -> new HashMap<>());
         HeadInfo cached = byVariant.get(key);
         if (cached != null) {
             return cached;
         }
-        HeadInfo created = new HeadInfo(config, variant);
+        HeadInfo created =
+                placedHead
+                        ? new HeadInfo(config, variant, SkullEyeState.shownOn(entity))
+                        : new HeadInfo(config, variant);
         byVariant.put(key, created);
         return created;
     }
@@ -129,17 +137,26 @@ public final class ClientEyeConfigs {
     /** Resolve and cache the selected variant for the requested age, for client rendering. */
     public static HeadInfo resolve(ResourceLocation entity, boolean baby, float variantRoll) {
         RuntimeConfig config = get(entity, baby);
-        return cached(entity, baby, config, EyeConfigModel.chooseVariantIndex(config, variantRoll));
+        return cached(
+                entity,
+                baby,
+                false,
+                config,
+                EyeConfigModel.chooseVariantIndex(config, variantRoll));
     }
 
     /**
      * Resolve and cache the variant a placed head of {@code entity}'s kind shows ({@link
-     * SkullEyeState#variantIndex}), for client rendering.
+     * SkullEyeState#variantIndex}), viewing only the heads it shows, for client rendering.
      */
     public static HeadInfo resolveHead(ResourceLocation entity, float variantRoll) {
         RuntimeConfig config = get(entity, false);
         return cached(
-                entity, false, config, SkullEyeState.variantIndex(entity, config, variantRoll));
+                entity,
+                false,
+                true,
+                config,
+                SkullEyeState.variantIndex(entity, config, variantRoll));
     }
 
     /**

@@ -1,6 +1,5 @@
 package com.github.crittscott.somegoogly.client.render.resolver;
 
-import com.github.crittscott.somegoogly.client.compat.ThirdPartyModelWraps;
 import com.github.crittscott.somegoogly.config.EyeConfigModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -26,8 +25,8 @@ import java.util.List;
  * render in a baby-only scale/translate applied and popped entirely inside their own {@code
  * renderToBuffer} — invisible to a render layer's {@link PoseStack} otherwise, the {@code
  * HierarchicalModel} counterpart of the wrap {@link AgeableListResolver} replays for its own
- * family. {@link ThirdPartyModelWraps#groupTransform} replays it so a young Sniffer or Camel's
- * attach points land where the model actually draws them.
+ * family. {@link ModelWraps#groupTransform} replays it so a young Sniffer or Camel's attach points
+ * land where the model actually draws them.
  */
 public class HierarchicalResolver extends ModelPartTreeResolver {
 
@@ -43,7 +42,6 @@ public class HierarchicalResolver extends ModelPartTreeResolver {
                 new NamedRoot(
                         EyeConfigModel.PART_ROOT,
                         hierarchical.root(),
-                        ThirdPartyModelWraps.groupTransform(
-                                hierarchical, EyeConfigModel.PART_ROOT)));
+                        ModelWraps.groupTransform(hierarchical, EyeConfigModel.PART_ROOT)));
     }
 }

@@ -243,7 +243,7 @@ public final class GooglyEyeRenderer {
         if (eyes == null) {
             return;
         }
-        for (int part : eyes.parts) {
+        for (int part = 0; part < eyes.eyes.length; part++) {
             renderHead(
                     pose,
                     buffers,

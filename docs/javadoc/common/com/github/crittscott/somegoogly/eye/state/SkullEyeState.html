@@ -85,9 +85,9 @@ loadScripts(document, 'script');</script>
  back.
 
  <p>A head type borrows its mob's adult eye definition and shows only the eyes attached to the
- part of its mob that the head model reproduces (<a href="#headParts(net.minecraft.resources.ResourceLocation,com.github.crittscott.somegoogly.eye.HeadInfo)"><code>headParts(net.minecraft.resources.ResourceLocation, com.github.crittscott.somegoogly.eye.HeadInfo)</code></a>). Vanilla head types are
- matched by type, the Heads mod's and Twilight Forest heads by block id. A head with no usable
- definition or no matching eye attachment never has eyes.
+ part of its mob that the head model reproduces (<a href="#shownOn(net.minecraft.resources.ResourceLocation)"><code>shownOn(net.minecraft.resources.ResourceLocation)</code></a>). Vanilla head types are matched
+ by type, the Heads mod's and Twilight Forest heads by block id. A head with no usable definition
+ or no matching eye attachment never has eyes.
 
  <p>Server mutations end in a block update, which resends the block entity's data to every client
  in range; clients only read the compound.</div>
@@ -169,7 +169,7 @@ loadScripts(document, 'script');</script>
  <a href="../../config/EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Whether a head of <code>entity</code>'s kind can have eyes under that mob's adult <code>config</code>:
- it is usable and has a weighted variant with eyes the head shows.</div>
+ it is usable and has a weighted variant with eyes the head shows (<a href="#shownOn(net.minecraft.resources.ResourceLocation)"><code>shownOn(net.minecraft.resources.ResourceLocation)</code></a>).</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#copyEyesOntoHeadLoot(java.util.List,net.minecraft.world.level.storage.loot.LootContext)" class="member-name-link">copyEyesOntoHeadLoot</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;drops,
@@ -212,46 +212,45 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Copy a placed head's eye compound to the item location read by placement and tooltips.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int[]</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#headParts(net.minecraft.resources.ResourceLocation,com.github.crittscott.somegoogly.eye.HeadInfo)" class="member-name-link">headParts</a><wbr>(net.minecraft.resources.ResourceLocation&nbsp;entity,
- <a href="../HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a>&nbsp;helper)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.nbt.CompoundTag</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#itemData(net.minecraft.world.item.ItemStack)" class="member-name-link">itemData</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">The indexes of <code>helper</code>'s heads, from <code>entity</code>'s definition, that a head of that
- mob shows, in order: those attached to the part the head reproduces, by default the model's
- head part (an attachment token whose last segment is <a href="../../config/EyeConfigModel.html#PART_HEAD">"head"</a>).</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.nbt.CompoundTag</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#itemData(net.minecraft.world.item.ItemStack)" class="member-name-link">itemData</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The eye-state compound a head item carries, or <code>null</code> when it carries none; safe on any
  item.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#itemHasEyes(net.minecraft.world.item.ItemStack)" class="member-name-link">itemHasEyes</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#itemHasEyes(net.minecraft.world.item.ItemStack)" class="member-name-link">itemHasEyes</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Whether a head item's eye state has eyes, without decoding the rest of it; safe on any item.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#itemSnapshot(net.minecraft.world.item.ItemStack)" class="member-name-link">itemSnapshot</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#itemSnapshot(net.minecraft.world.item.ItemStack)" class="member-name-link">itemSnapshot</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The eye state a head item carries, or <code>null</code> when it carries none or no eyes.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.nbt.CompoundTag</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadedData(net.minecraft.nbt.CompoundTag)" class="member-name-link">loadedData</a><wbr>(net.minecraft.nbt.CompoundTag&nbsp;tag)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.nbt.CompoundTag</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadedData(net.minecraft.nbt.CompoundTag)" class="member-name-link">loadedData</a><wbr>(net.minecraft.nbt.CompoundTag&nbsp;tag)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The eye-state compound of a head loading from <code>tag</code>, or <code>null</code> if it holds none.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#set(net.minecraft.world.level.block.entity.BlockEntity,com.github.crittscott.somegoogly.eye.state.EyeState.Snapshot)" class="member-name-link">set</a><wbr>(net.minecraft.world.level.block.entity.BlockEntity&nbsp;skull,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#set(net.minecraft.world.level.block.entity.BlockEntity,com.github.crittscott.somegoogly.eye.state.EyeState.Snapshot)" class="member-name-link">set</a><wbr>(net.minecraft.world.level.block.entity.BlockEntity&nbsp;skull,
  <a href="EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a>&nbsp;snapshot)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Replace the placed head's eye state and send it to every client in range through a block
  update; server side only.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SkullEyeState.HeadShape.html" title="class in com.github.crittscott.somegoogly.eye.state">SkullEyeState.HeadShape</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#shape(net.minecraft.resources.ResourceLocation)" class="member-name-link">shape</a><wbr>(net.minecraft.resources.ResourceLocation&nbsp;entity)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SkullEyeState.HeadShape.html" title="class in com.github.crittscott.somegoogly.eye.state">SkullEyeState.HeadShape</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#shape(net.minecraft.resources.ResourceLocation)" class="member-name-link">shape</a><wbr>(net.minecraft.resources.ResourceLocation&nbsp;entity)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">How a head of <code>entity</code>'s kind relates to that mob's eye layout.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="../../config/EyeConfigModel.HeadConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.HeadConfig</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#shownOn(net.minecraft.resources.ResourceLocation)" class="member-name-link">shownOn</a><wbr>(net.minecraft.resources.ResourceLocation&nbsp;entity)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Which of <code>entity</code>'s definition heads a head of that mob shows: those attached to the
+ part the head reproduces, by default the model's head part (an attachment token whose last
+ segment is <a href="../../config/EyeConfigModel.html#PART_HEAD">"head"</a>).</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#snapshot(net.minecraft.world.level.block.entity.BlockEntity)" class="member-name-link">snapshot</a><wbr>(net.minecraft.world.level.block.entity.BlockEntity&nbsp;skull)</code></div>
@@ -368,7 +367,7 @@ loadScripts(document, 'script');</script>
  @Nullable
  <a href="../../config/EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config)</span></div>
 <div class="block">Whether a head of <code>entity</code>'s kind can have eyes under that mob's adult <code>config</code>:
- it is usable and has a weighted variant with eyes the head shows.</div>
+ it is usable and has a weighted variant with eyes the head shows (<a href="#shownOn(net.minecraft.resources.ResourceLocation)"><code>shownOn(net.minecraft.resources.ResourceLocation)</code></a>).</div>
 </section>
 </li>
 <li>
@@ -445,16 +444,6 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="headParts(net.minecraft.resources.ResourceLocation,com.github.crittscott.somegoogly.eye.HeadInfo)">
-<h3>headParts</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name">headParts</span><wbr><span class="parameters">(net.minecraft.resources.ResourceLocation&nbsp;entity,
- <a href="../HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a>&nbsp;helper)</span></div>
-<div class="block">The indexes of <code>helper</code>'s heads, from <code>entity</code>'s definition, that a head of that
- mob shows, in order: those attached to the part the head reproduces, by default the model's
- head part (an attachment token whose last segment is <a href="../../config/EyeConfigModel.html#PART_HEAD">"head"</a>).</div>
-</section>
-</li>
-<li>
 <section class="detail" id="itemData(net.minecraft.world.item.ItemStack)">
 <h3>itemData</h3>
 <div class="member-signature"><span class="annotations">@Nullable
@@ -492,6 +481,15 @@ loadScripts(document, 'script');</script>
 <h3>shape</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SkullEyeState.HeadShape.html" title="class in com.github.crittscott.somegoogly.eye.state">SkullEyeState.HeadShape</a></span>&nbsp;<span class="element-name">shape</span><wbr><span class="parameters">(net.minecraft.resources.ResourceLocation&nbsp;entity)</span></div>
 <div class="block">How a head of <code>entity</code>'s kind relates to that mob's eye layout.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="shownOn(net.minecraft.resources.ResourceLocation)">
+<h3>shownOn</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="../../config/EyeConfigModel.HeadConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.HeadConfig</a>&gt;</span>&nbsp;<span class="element-name">shownOn</span><wbr><span class="parameters">(net.minecraft.resources.ResourceLocation&nbsp;entity)</span></div>
+<div class="block">Which of <code>entity</code>'s definition heads a head of that mob shows: those attached to the
+ part the head reproduces, by default the model's head part (an attachment token whose last
+ segment is <a href="../../config/EyeConfigModel.html#PART_HEAD">"head"</a>).</div>
 </section>
 </li>
 <li>

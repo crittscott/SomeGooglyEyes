@@ -4,7 +4,6 @@ import com.electronwill.nightconfig.core.CommentedConfig;
 import com.github.crittscott.somegoogly.config.ConfigValue;
 import com.github.crittscott.somegoogly.config.ServerConfig;
 import com.github.crittscott.somegoogly.config.fabric.FabricConfig;
-import com.github.crittscott.somegoogly.config.fabric.TomlConfig;
 
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.gametest.framework.GameTest;
@@ -106,10 +105,10 @@ public final class ConfigGameTests implements FabricGameTest {
     }
 
     /**
-     * {@link TomlConfig} writes defaults for an absent file, then re-reads an existing file without
-     * overwriting it. In game: open a new world and {@code serverconfig/somegoogly-server.toml}
-     * appears with every key at its default; set {@code globalPercent = 17}, run {@code /reload},
-     * and the file still says 17.
+     * {@link FabricConfig} writes defaults for an absent file, then re-reads an existing file
+     * without overwriting it. In game: open a new world and {@code
+     * serverconfig/somegoogly-server.toml} appears with every key at its default; set {@code
+     * globalPercent = 17}, run {@code /reload}, and the file still says 17.
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void serverTomlRoundTrips(GameTestHelper helper) {
@@ -126,16 +125,17 @@ public final class ConfigGameTests implements FabricGameTest {
         try (TomlFixture fixture = new TomlFixture()) {
             Path file = fixture.file;
             Map<String, Object> written =
-                    TomlConfig.section(TomlConfig.readOrCreate(file, defaults), "server");
+                    FabricConfig.section(FabricConfig.readOrCreate(file, defaults), "server");
             helper.assertTrue(
                     Files.exists(file), "readOrCreate writes the defaults when the file is absent");
             helper.assertTrue(
-                    !TomlConfig.bool(written, "googlyEyesEnabled", true), "a boolean round-trips");
+                    !FabricConfig.bool(written, "googlyEyesEnabled", true),
+                    "a boolean round-trips");
             helper.assertTrue(
-                    TomlConfig.integer(written, "globalPercent", 5) == 17,
+                    FabricConfig.integer(written, "globalPercent", 5) == 17,
                     "an integer round-trips");
             helper.assertTrue(
-                    TomlConfig.strings(written, "entityOverrides", List.of())
+                    FabricConfig.strings(written, "entityOverrides", List.of())
                             .equals(List.of("minecraft:zombie,100", "*:*_horse,50")),
                     "a quoted string list round-trips with colons and wildcards intact");
 
@@ -148,15 +148,15 @@ public final class ConfigGameTests implements FabricGameTest {
                     entityOverrides = []
                     """);
             Map<String, Object> reread =
-                    TomlConfig.section(TomlConfig.readOrCreate(file, defaults), "server");
+                    FabricConfig.section(FabricConfig.readOrCreate(file, defaults), "server");
             helper.assertTrue(
-                    TomlConfig.bool(reread, "googlyEyesEnabled", false),
+                    FabricConfig.bool(reread, "googlyEyesEnabled", false),
                     "an existing file is re-read, not overwritten by the defaults");
             helper.assertTrue(
-                    TomlConfig.integer(reread, "globalPercent", 5) == 3,
+                    FabricConfig.integer(reread, "globalPercent", 5) == 3,
                     "the re-read picks up the edited value");
             helper.assertTrue(
-                    TomlConfig.strings(reread, "entityOverrides", List.of("x")).isEmpty(),
+                    FabricConfig.strings(reread, "entityOverrides", List.of("x")).isEmpty(),
                     "an empty list parses as empty");
         } catch (IOException e) {
             throw new RuntimeException("TOML round-trip raised an IOException", e);
@@ -200,7 +200,7 @@ public final class ConfigGameTests implements FabricGameTest {
             Path file = fixture.file;
             try {
                 Files.writeString(file, released);
-                FabricConfig.loadServer(file);
+                FabricConfig.load(file, ServerConfig.settings());
                 helper.assertTrue(
                         ServerConfig.GLOBAL_PERCENT.get() == 17
                                 && ServerConfig.ENTITY_OVERRIDES
@@ -232,7 +232,7 @@ public final class ConfigGameTests implements FabricGameTest {
                                 && completed.contains("[\"Server Settings\"]"),
                         "the rewritten file gains the missing keys under the released sections");
 
-                FabricConfig.loadServer(file);
+                FabricConfig.load(file, ServerConfig.settings());
                 helper.assertTrue(
                         Files.readString(file).equals(completed), "a complete file is left alone");
                 helper.assertTrue(
@@ -248,8 +248,8 @@ public final class ConfigGameTests implements FabricGameTest {
     }
 
     /**
-     * {@link TomlConfig} reads single-quoted literal strings, keeps quoted {@code #} and {@code ]},
-     * and uses the integer default for a value of the wrong type. In game: on a Fabric server,
+     * {@link FabricConfig} reads single-quoted literal strings, keeps quoted {@code #} and {@code
+     * ]}, and uses the integer default for a value of the wrong type. In game: on a Fabric server,
      * write {@code spawnExcludedMods = ['minecolonies', 'create']} and {@code globalPercent = 5.0}
      * into {@code serverconfig/somegoogly-server.toml}, run {@code /reload}, and check the log
      * warns about {@code globalPercent} while both mods stay excluded.
@@ -267,18 +267,19 @@ public final class ConfigGameTests implements FabricGameTest {
         try (TomlFixture fixture = new TomlFixture()) {
             Path file = fixture.file;
             Files.writeString(file, source);
-            CommentedConfig document = TomlConfig.readOrCreate(file, "");
-            Map<String, Object> values = TomlConfig.section(document, "picker");
+            CommentedConfig document = FabricConfig.readOrCreate(file, "");
+            Map<String, Object> values = FabricConfig.section(document, "picker");
             helper.assertTrue(
-                    TomlConfig.strings(values, "spawnExcludedMods", List.of())
+                    FabricConfig.strings(values, "spawnExcludedMods", List.of())
                             .equals(List.of("minecolonies", "create")),
                     "literal and basic strings mix in one array");
             helper.assertTrue(
-                    TomlConfig.strings(values, "spawnExcludedEntities", List.of())
+                    FabricConfig.strings(values, "spawnExcludedEntities", List.of())
                             .equals(List.of("mod:a#b", "mod:c]d")),
                     "a literal string keeps # and ] and a trailing comment is stripped");
             helper.assertTrue(
-                    TomlConfig.integer(TomlConfig.section(document, "server"), "globalPercent", 7)
+                    FabricConfig.integer(
+                                    FabricConfig.section(document, "server"), "globalPercent", 7)
                             == 7,
                     "a floating-point value uses the integer default");
         } catch (IOException e) {
@@ -309,28 +310,28 @@ public final class ConfigGameTests implements FabricGameTest {
                     globalPercent = 91
                     """;
             Files.writeString(file, source);
-            CommentedConfig document = TomlConfig.readOrCreate(file, "");
+            CommentedConfig document = FabricConfig.readOrCreate(file, "");
             helper.assertTrue(
-                    TomlConfig.integer(
-                                    TomlConfig.section(document, ServerConfig.SECTION_SERVER),
+                    FabricConfig.integer(
+                                    FabricConfig.section(document, ServerConfig.SECTION_SERVER),
                                     ServerConfig.GLOBAL_PERCENT.key(),
                                     5)
                             == 10,
                     "quoted keys and digit separators are parsed in the declared table");
             helper.assertTrue(
-                    TomlConfig.completeIfMissing(
+                    FabricConfig.completeIfMissing(
                             file,
                             document,
                             "[\"Server Settings\"]\nglobalPercent=5\ngooglyEyesEnabled=true\n"),
                     "an absent schema key is added");
             String completed = Files.readString(file);
-            CommentedConfig reread = TomlConfig.readOrCreate(file, "");
+            CommentedConfig reread = FabricConfig.readOrCreate(file, "");
             helper.assertTrue(
                     completed.contains("An administrator's spawn policy.")
-                            && TomlConfig.section(reread, ServerConfig.SECTION_SERVER)
+                            && FabricConfig.section(reread, ServerConfig.SECTION_SERVER)
                                     .containsKey("unknown")
-                            && TomlConfig.strings(
-                                            TomlConfig.section(
+                            && FabricConfig.strings(
+                                            FabricConfig.section(
                                                     reread, ServerConfig.SECTION_BEHAVIORS),
                                             ServerConfig.AMBIENT_BEHAVIOR_POOL.key(),
                                             List.of())
@@ -343,7 +344,7 @@ public final class ConfigGameTests implements FabricGameTest {
             Files.writeString(file, invalid);
             boolean rejected = false;
             try {
-                TomlConfig.readOrCreate(file, "");
+                FabricConfig.readOrCreate(file, "");
             } catch (IOException expected) {
                 rejected = true;
             }

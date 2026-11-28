@@ -19,7 +19,6 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.IntStream;
 
 import javax.annotation.Nullable;
 
@@ -57,7 +56,6 @@ public final class PresentationEyes {
     int lastRenderTick;
     private long motionTick = Long.MIN_VALUE;
     @Nullable private Entity owner;
-    public final int[] parts;
     private double prevX, prevY, prevZ;
     private List<EyeBehavior> pool = List.of();
 
@@ -81,7 +79,6 @@ public final class PresentationEyes {
                 null,
                 null,
                 null,
-                new int[] {0},
                 false);
     }
 
@@ -91,7 +88,6 @@ public final class PresentationEyes {
             @Nullable ResourceLocation entity,
             @Nullable Snapshot snapshot,
             @Nullable HeadInfo helper,
-            int[] parts,
             boolean stationaryHead) {
         this.seed = seed;
         this.item = item;
@@ -103,7 +99,6 @@ public final class PresentationEyes {
         this.helper = helper;
         eye.prevDeltaY = eye.deltaY = 0F;
         eye.itemGravity = true;
-        this.parts = parts.clone();
         if (helper == null) {
             eyes = new GooglyTracker.EyeInfo[][] {{eye}};
         } else {
@@ -144,8 +139,7 @@ public final class PresentationEyes {
             return null;
         }
         HeadInfo helper = ClientEyeConfigs.resolveHead(entity, snapshot.variantRoll());
-        int[] parts = SkullEyeState.headParts(entity, helper);
-        if (parts.length == 0) {
+        if (helper.getHeadCount() == 0) {
             return null;
         }
         return new PresentationEyes(
@@ -154,7 +148,6 @@ public final class PresentationEyes {
                 entity,
                 snapshot,
                 helper,
-                parts,
                 false);
     }
 
@@ -167,14 +160,13 @@ public final class PresentationEyes {
                 entity,
                 snapshot,
                 helper,
-                IntStream.range(0, helper.getHeadCount()).toArray(),
                 false);
     }
 
     /** Use the block position's seed and the attached-eye gravity convention for a placed head. */
     public static PresentationEyes placedHead(
-            long seed, ResourceLocation entity, Snapshot snapshot, HeadInfo helper, int[] parts) {
-        return new PresentationEyes(seed, ItemStack.EMPTY, entity, snapshot, helper, parts, true);
+            long seed, ResourceLocation entity, Snapshot snapshot, HeadInfo helper) {
+        return new PresentationEyes(seed, ItemStack.EMPTY, entity, snapshot, helper, true);
     }
 
     /** Stamp this presentation as rendered during the current client tick. */
@@ -233,7 +225,7 @@ public final class PresentationEyes {
             settings = behaviors;
             boolean paired = false;
             if (helper != null) {
-                for (int part : parts) {
+                for (int part = 0; part < eyes.length; part++) {
                     for (int index = 0; index < eyes[part].length; index++) {
                         int target = helper.placementAt(part, index).crossTarget();
                         paired |= target >= 0 && target < eyes[part].length && target != index;
@@ -281,7 +273,7 @@ public final class PresentationEyes {
             if (reaction.advance()) reaction = null;
         }
 
-        for (int part : parts) {
+        for (int part = 0; part < eyes.length; part++) {
             for (int index = 0; index < eyes[part].length; index++) {
                 GooglyTracker.EyeInfo pupil = eyes[part][index];
                 if (resetMotion && !stationaryHead) {
@@ -306,8 +298,8 @@ public final class PresentationEyes {
 
     /** Use screen-down rather than world-down when the GUI renderer captures pupil orientation. */
     public void useGuiGravity() {
-        for (int part : parts) {
-            for (GooglyTracker.EyeInfo pupil : eyes[part]) {
+        for (GooglyTracker.EyeInfo[] part : eyes) {
+            for (GooglyTracker.EyeInfo pupil : part) {
                 pupil.guiGravity = true;
                 pupil.itemGravity = false;
             }

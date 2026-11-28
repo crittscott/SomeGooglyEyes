@@ -85,7 +85,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/config/fabric/FabricConfig.html" title="class in com.github.crittscott.somegoogly.config.fabric">FabricConfig</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Fabric TOML storage for the shared <code>ClientConfig</code> and <code>ServerConfig</code> runtime values,
- since Fabric has no config system.</div>
+ since Fabric has no config system, over NightConfig's TOML parser.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/config/fabric/FabricEyeConfigReloadListener.html" title="class in com.github.crittscott.somegoogly.config.fabric">FabricEyeConfigReloadListener</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
@@ -94,16 +94,6 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/migration/fabric/FabricMigration.html" title="class in com.github.crittscott.somegoogly.migration.fabric">FabricMigration</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Conversion of what the released 0.8.2 Fabric build for Minecraft 1.20.1 saved.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/network/fabric/FabricNetworkTransport.html" title="class in com.github.crittscott.somegoogly.network.fabric">FabricNetworkTransport</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Fabric packet types and server networking, with play handlers dispatched by Fabric on the game
- thread.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab4"><a href="com/github/crittscott/somegoogly/network/fabric/FabricNetworkTransport.FabricPayload.html" title="class in com.github.crittscott.somegoogly.network.fabric">FabricNetworkTransport.FabricPayload</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab4">
-<div class="block">Fabric's packet contract stays in this loader; the body and its decoder remain shared with
- Forge.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/server/fabric/FabricServerEvents.html" title="class in com.github.crittscott.somegoogly.server.fabric">FabricServerEvents</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
@@ -127,23 +117,26 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/platform/fabric/NetworkingImpl.html" title="class in com.github.crittscott.somegoogly.platform.fabric">NetworkingImpl</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Fabric clientbound sends; fanout encodes once and sends through vanilla's tracking broadcasts.</div>
+<div class="block">Fabric packet types, the login version check, serverbound receivers dispatched by Fabric on the
+ game thread, and clientbound sends; fanout encodes once and sends through vanilla's tracking
+ broadcasts.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/platform/fabric/RegistrationImpl.html" title="class in com.github.crittscott.somegoogly.platform.fabric">RegistrationImpl</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab4"><a href="com/github/crittscott/somegoogly/platform/fabric/NetworkingImpl.FabricPayload.html" title="class in com.github.crittscott.somegoogly.platform.fabric">NetworkingImpl.FabricPayload</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab4">
+<div class="block">Fabric's packet contract stays in this loader; the body and its decoder remain shared with
+ Forge.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/platform/fabric/RegistrationImpl.html" title="class in com.github.crittscott.somegoogly.platform.fabric">RegistrationImpl</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Fabric implementation of the shared registration boundary, directly into the vanilla registries.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/fabric/SomeGooglyFabric.html" title="class in com.github.crittscott.somegoogly.fabric">SomeGooglyFabric</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/fabric/SomeGooglyFabric.html" title="class in com.github.crittscott.somegoogly.fabric">SomeGooglyFabric</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Fabric entry point for shared content plus Fabric configuration, resources, and server events.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/client/fabric/SomeGooglyFabricClient.html" title="class in com.github.crittscott.somegoogly.client.fabric">SomeGooglyFabricClient</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Fabric client entry point for configuration, networking, rendering, input, HUD, and commands.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/config/fabric/TomlConfig.html" title="class in com.github.crittscott.somegoogly.config.fabric">TomlConfig</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somegoogly/client/fabric/SomeGooglyFabricClient.html" title="class in com.github.crittscott.somegoogly.client.fabric">SomeGooglyFabricClient</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Fabric configuration lifecycle and schema conversions over NightConfig's TOML parser.</div>
+<div class="block">Fabric client entry point for configuration, networking, rendering, input, HUD, and commands.</div>
 </div>
 </div>
 </div>

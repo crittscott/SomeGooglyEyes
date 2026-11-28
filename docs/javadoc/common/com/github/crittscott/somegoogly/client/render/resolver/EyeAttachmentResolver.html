@@ -180,7 +180,7 @@ extends <a href="ModelMemo.Resolver.html" title="interface in com.github.crittsc
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;partToken)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Move <code>poseStack</code> into the named part's current (this-frame, post-animation) space,
- first reproducing any whole-model transform the model applies outside its part tree (<a href="../../compat/ThirdPartyModelWraps.html" title="class in com.github.crittscott.somegoogly.client.compat"><code>ThirdPartyModelWraps</code></a>).</div>
+ first reproducing any whole-model transform the model applies outside its part tree (<a href="ModelWraps.html" title="class in com.github.crittscott.somegoogly.client.render.resolver"><code>ModelWraps</code></a>).</div>
 </div>
 </div>
 </div>
@@ -307,8 +307,8 @@ extends <a href="ModelMemo.Resolver.html" title="interface in com.github.crittsc
  net.minecraft.client.model.EntityModel&lt;?&gt;&nbsp;model,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;partToken)</span></div>
 <div class="block">Move <code>poseStack</code> into the named part's current (this-frame, post-animation) space,
- first reproducing any whole-model transform the model applies outside its part tree (<a href="../../compat/ThirdPartyModelWraps.html" title="class in com.github.crittscott.somegoogly.client.compat"><code>ThirdPartyModelWraps</code></a>). The caller is responsible for <code>pushPose()</code>/<code>popPose()</code>
- around this call.</div>
+ first reproducing any whole-model transform the model applies outside its part tree (<a href="ModelWraps.html" title="class in com.github.crittscott.somegoogly.client.render.resolver"><code>ModelWraps</code></a>). The caller is responsible for <code>pushPose()</code>/<code>popPose()</code> around this
+ call.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>partToken</code> - the configured attachment token (a string part name, possibly camelCase)</dd>

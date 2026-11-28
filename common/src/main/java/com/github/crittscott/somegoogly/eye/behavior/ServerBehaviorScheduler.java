@@ -261,8 +261,15 @@ public final class ServerBehaviorScheduler {
         }
     }
 
-    /** A player damaged {@code mob}: roll the configured chance to play 'grow'. */
-    public static void onHurt(LivingEntity mob, DamageSource source) {
+    /**
+     * {@code mob} took {@code amount} damage from {@code source}: its held eyes grow, and when a
+     * player dealt it, roll the configured chance to play 'grow'. A hit that did no damage, such as
+     * one a shield blocked, is not a hurt.
+     */
+    public static void onHurt(LivingEntity mob, DamageSource source, float amount) {
+        if (amount <= 0.0F) {
+            return;
+        }
         reactHands(mob, EyeBehavior.GROW);
         if (!mob.level().isClientSide()
                 && source.getEntity() instanceof Player

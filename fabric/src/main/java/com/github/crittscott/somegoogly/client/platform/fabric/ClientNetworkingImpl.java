@@ -1,7 +1,7 @@
 package com.github.crittscott.somegoogly.client.platform.fabric;
 
 import com.github.crittscott.somegoogly.network.Payload;
-import com.github.crittscott.somegoogly.network.fabric.FabricNetworkTransport.FabricPayload;
+import com.github.crittscott.somegoogly.platform.fabric.NetworkingImpl.FabricPayload;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 

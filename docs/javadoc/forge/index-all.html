@@ -59,7 +59,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:C">C</h2>
 <dl class="index">
-<dt><a href="com/github/crittscott/somegoogly/network/forge/ForgeNetworkTransport.html#CHANNEL" class="member-name-link">CHANNEL</a> - Static variable in class com.github.crittscott.somegoogly.network.forge.<a href="com/github/crittscott/somegoogly/network/forge/ForgeNetworkTransport.html" title="class in com.github.crittscott.somegoogly.network.forge">ForgeNetworkTransport</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/platform/forge/NetworkingImpl.html#CHANNEL" class="member-name-link">CHANNEL</a> - Static variable in class com.github.crittscott.somegoogly.platform.forge.<a href="com/github/crittscott/somegoogly/platform/forge/NetworkingImpl.html" title="class in com.github.crittscott.somegoogly.platform.forge">NetworkingImpl</a></dt>
 <dd>
 <div class="block">The payload channel; each payload's <code>index</code> in <code>Payload</code> is its wire id here.</div>
 </dd>
@@ -80,8 +80,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/github/crittscott/somegoogly/forge/package-summary.html">com.github.crittscott.somegoogly.forge</a> - package com.github.crittscott.somegoogly.forge</dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somegoogly/item/forge/package-summary.html">com.github.crittscott.somegoogly.item.forge</a> - package com.github.crittscott.somegoogly.item.forge</dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/github/crittscott/somegoogly/network/forge/package-summary.html">com.github.crittscott.somegoogly.network.forge</a> - package com.github.crittscott.somegoogly.network.forge</dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somegoogly/platform/forge/package-summary.html">com.github.crittscott.somegoogly.platform.forge</a> - package com.github.crittscott.somegoogly.platform.forge</dt>
 <dd>&nbsp;</dd>
@@ -121,10 +119,6 @@ loadScripts(document, 'script');</script>
 <div class="block">Forge TOML storage for the shared <code>ClientConfig</code> and <code>ServerConfig</code> runtime values:
  each schema is declared once from the shared settings, registered with Forge, and copied into the
  shared values whenever Forge loads or reloads its file.</div>
-</dd>
-<dt><a href="com/github/crittscott/somegoogly/network/forge/ForgeNetworkTransport.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.network.forge">ForgeNetworkTransport</a> - Class in <a href="com/github/crittscott/somegoogly/network/forge/package-summary.html">com.github.crittscott.somegoogly.network.forge</a></dt>
-<dd>
-<div class="block">Required Forge payload channel and native packet distribution.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/server/forge/ForgeServerEvents.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.server.forge">ForgeServerEvents</a> - Class in <a href="com/github/crittscott/somegoogly/server/forge/package-summary.html">com.github.crittscott.somegoogly.server.forge</a></dt>
 <dd>
@@ -177,14 +171,14 @@ loadScripts(document, 'script');</script>
 <dl class="index">
 <dt><a href="com/github/crittscott/somegoogly/platform/forge/NetworkingImpl.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.platform.forge">NetworkingImpl</a> - Class in <a href="com/github/crittscott/somegoogly/platform/forge/package-summary.html">com.github.crittscott.somegoogly.platform.forge</a></dt>
 <dd>
-<div class="block">Forge clientbound sends through the mod's payload channel.</div>
+<div class="block">Required Forge payload channel and native packet distribution.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:R">R</h2>
 <dl class="index">
 <dt><a href="com/github/crittscott/somegoogly/platform/forge/RegistrationImpl.html#recipeSerializer(java.lang.String,java.util.function.Supplier)" class="member-name-link">recipeSerializer(String, Supplier&lt;T&gt;)</a> - Static method in class com.github.crittscott.somegoogly.platform.forge.<a href="com/github/crittscott/somegoogly/platform/forge/RegistrationImpl.html" title="class in com.github.crittscott.somegoogly.platform.forge">RegistrationImpl</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/github/crittscott/somegoogly/network/forge/ForgeNetworkTransport.html#register()" class="member-name-link">register()</a> - Static method in class com.github.crittscott.somegoogly.network.forge.<a href="com/github/crittscott/somegoogly/network/forge/ForgeNetworkTransport.html" title="class in com.github.crittscott.somegoogly.network.forge">ForgeNetworkTransport</a></dt>
+<dt><a href="com/github/crittscott/somegoogly/platform/forge/NetworkingImpl.html#register()" class="member-name-link">register()</a> - Static method in class com.github.crittscott.somegoogly.platform.forge.<a href="com/github/crittscott/somegoogly/platform/forge/NetworkingImpl.html" title="class in com.github.crittscott.somegoogly.platform.forge">NetworkingImpl</a></dt>
 <dd>
 <div class="block">Register every payload; called once from the mod constructor, before any send.</div>
 </dd>

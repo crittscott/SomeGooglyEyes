@@ -1,6 +1,5 @@
 package com.github.crittscott.somegoogly.client.render.resolver;
 
-import com.github.crittscott.somegoogly.client.compat.ThirdPartyModelWraps;
 import com.github.crittscott.somegoogly.config.EyeConfigModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -135,8 +134,8 @@ public interface EyeAttachmentResolver extends ModelMemo.Resolver<EntityModel<?>
     /**
      * Move {@code poseStack} into the named part's current (this-frame, post-animation) space,
      * first reproducing any whole-model transform the model applies outside its part tree ({@link
-     * ThirdPartyModelWraps}). The caller is responsible for {@code pushPose()}/{@code popPose()}
-     * around this call.
+     * ModelWraps}). The caller is responsible for {@code pushPose()}/{@code popPose()} around this
+     * call.
      *
      * @param partToken the configured attachment token (a string part name, possibly camelCase)
      * @return {@code true} if the part was found and the pose moved; {@code false} otherwise
@@ -147,7 +146,7 @@ public interface EyeAttachmentResolver extends ModelMemo.Resolver<EntityModel<?>
         if (attachment == null) {
             return false;
         }
-        ThirdPartyModelWraps.Entry wrap = Resolvers.wholeModelWrap(model);
+        ModelWraps.Entry wrap = Resolvers.wholeModelWrap(model);
         if (wrap != null) {
             wrap.apply(model.young, poseStack);
         }

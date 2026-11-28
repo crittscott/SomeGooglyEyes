@@ -779,6 +779,13 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">A mob that had no AI before the picker keeps none after release.</div>
 </dd>
+<dt><a href="com/github/crittscott/somegoogly/gametest/PickerFreezeGameTests.html#freezeRefusesDistantMob(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">freezeRefusesDistantMob(GameTestHelper)</a> - Static method in class com.github.crittscott.somegoogly.gametest.<a href="com/github/crittscott/somegoogly/gametest/PickerFreezeGameTests.html" title="class in com.github.crittscott.somegoogly.gametest">PickerFreezeGameTests</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/github/crittscott/somegoogly/gametest/PickerFreezeGameTestsLogic.html#freezeRefusesDistantMob(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">freezeRefusesDistantMob(GameTestHelper)</a> - Static method in class com.github.crittscott.somegoogly.gametest.<a href="com/github/crittscott/somegoogly/gametest/PickerFreezeGameTestsLogic.html" title="class in com.github.crittscott.somegoogly.gametest">PickerFreezeGameTestsLogic</a></dt>
+<dd>
+<div class="block">A mob too far from the requester is refused, and the refusal keeps the requester's current
+ freeze; one within range is frozen.</div>
+</dd>
 <dt><a href="com/github/crittscott/somegoogly/gametest/PickerFreezeGameTests.html#freezeRefusesSecondEditor(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">freezeRefusesSecondEditor(GameTestHelper)</a> - Static method in class com.github.crittscott.somegoogly.gametest.<a href="com/github/crittscott/somegoogly/gametest/PickerFreezeGameTests.html" title="class in com.github.crittscott.somegoogly.gametest">PickerFreezeGameTests</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somegoogly/gametest/PickerFreezeGameTestsLogic.html#freezeRefusesSecondEditor(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">freezeRefusesSecondEditor(GameTestHelper)</a> - Static method in class com.github.crittscott.somegoogly.gametest.<a href="com/github/crittscott/somegoogly/gametest/PickerFreezeGameTestsLogic.html" title="class in com.github.crittscott.somegoogly.gametest">PickerFreezeGameTestsLogic</a></dt>
@@ -1301,9 +1308,9 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/github/crittscott/somegoogly/gametest/PickerFreezeGameTestsLogic.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.gametest">PickerFreezeGameTestsLogic</a> - Class in <a href="com/github/crittscott/somegoogly/gametest/package-summary.html">com.github.crittscott.somegoogly.gametest</a></dt>
 <dd>
 <div class="block">The server-owned freeze lifecycle (<code>PickerFreezeService</code>): NoAi capture and restore, the
- one-editor-per-mob contention rule, releasing the previous mob when an editor switches, and the
- persistent-marker crash recovery (a hard crash drops the live records but not the mob's marker
- tag, which the next join restores from).</div>
+ one-editor-per-mob contention rule, the range bound, releasing the previous mob when an editor
+ switches, and the persistent-marker crash recovery (a hard crash drops the live records but not
+ the mob's marker tag, which the next join restores from).</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/gametest/SerializationGameTests.html#pickerFreezePacketRoundTrips(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">pickerFreezePacketRoundTrips(GameTestHelper)</a> - Static method in class com.github.crittscott.somegoogly.gametest.<a href="com/github/crittscott/somegoogly/gametest/SerializationGameTests.html" title="class in com.github.crittscott.somegoogly.gametest">SerializationGameTests</a></dt>
 <dd>&nbsp;</dd>
@@ -1479,13 +1486,13 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/gametest/ConfigGameTests.html#serverTomlReadsLiteralStringsAndRejectsWrongTypes(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">serverTomlReadsLiteralStringsAndRejectsWrongTypes(GameTestHelper)</a> - Static method in class com.github.crittscott.somegoogly.gametest.<a href="com/github/crittscott/somegoogly/gametest/ConfigGameTests.html" title="class in com.github.crittscott.somegoogly.gametest">ConfigGameTests</a></dt>
 <dd>
-<div class="block"><code>TomlConfig</code> reads single-quoted literal strings, keeps quoted <code>#</code> and <code>]</code>,
- and uses the integer default for a value of the wrong type.</div>
+<div class="block"><code>FabricConfig</code> reads single-quoted literal strings, keeps quoted <code>#</code> and <code>
+ ]</code>, and uses the integer default for a value of the wrong type.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/gametest/ConfigGameTests.html#serverTomlRoundTrips(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">serverTomlRoundTrips(GameTestHelper)</a> - Static method in class com.github.crittscott.somegoogly.gametest.<a href="com/github/crittscott/somegoogly/gametest/ConfigGameTests.html" title="class in com.github.crittscott.somegoogly.gametest">ConfigGameTests</a></dt>
 <dd>
-<div class="block"><code>TomlConfig</code> writes defaults for an absent file, then re-reads an existing file without
- overwriting it.</div>
+<div class="block"><code>FabricConfig</code> writes defaults for an absent file, then re-reads an existing file
+ without overwriting it.</div>
 </dd>
 <dt><a href="com/github/crittscott/somegoogly/gametest/SerializationGameTests.html#settingsPacketRoundTrips(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">settingsPacketRoundTrips(GameTestHelper)</a> - Static method in class com.github.crittscott.somegoogly.gametest.<a href="com/github/crittscott/somegoogly/gametest/SerializationGameTests.html" title="class in com.github.crittscott.somegoogly.gametest">SerializationGameTests</a></dt>
 <dd>&nbsp;</dd>
