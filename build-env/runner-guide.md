@@ -9,7 +9,7 @@ This guide explains how a change moves through the 1.20.1 workflow: how to start
 | Owner | States the task, answers questions the agent cannot settle, play-tests in MultiMC, commits. |
 | Implementing agent | Runs the whole workflow: Begin, edits, Format, review, Ready, Analyze, Assess, Finish, then reports. |
 | Reviewer agent | A separate subagent that reads the change and writes `review-Change.md`. It edits nothing else and runs nothing. |
-| Runner (`gradlews.ps1`) | Records the change, enforces the order of steps, runs Gradle and the formatter, and keeps logs and receipts. |
+| Runner (`change.ps1`) | Records the change, enforces the order of steps, runs Gradle and the formatter, and keeps logs and receipts. |
 
 Git and GitHub stay with the owner. The runner never commits.
 
@@ -66,7 +66,7 @@ At any state, Begin with `-Reason` replaces an unfinished change with a new one;
 
 ## Actions
 
-Run each as `./gradlews.ps1 <Action> [parameters]` from `1.20.1/`. Every action except Begin and Status needs an active change.
+Run each as `./change.ps1 <Action> [parameters]` from `1.20.1/`. Every action except Begin and Status needs an active change.
 
 | Action | Needs | Does | State afterward |
 | --- | --- | --- | --- |
@@ -172,8 +172,8 @@ Test failures are found through the GameTest and JUnit XML reports Gradle writes
 - **Play-testing finds a problem.** It stays in the same change: edit, Format, re-review, Ready, Analyze with `-Reason`, Assess, and Finish with `-Reason`.
 - **The change is good.** Commit it when you choose. The next Begin starts a new change, and the old record remains under `.validation/changes/`.
 
-To see where things stand at any time, run `./gradlews.ps1 Status`.
+To see where things stand at any time, run `./change.ps1 Status`.
 
 ## Changing the runner
 
-The runner's own fixture suite is `./tests/validation-runner.tests.ps1`. It copies the runner into isolated folders with a fake Gradle and a fake reflow script, and checks gating, sequencing, logs, retries, Format and the baseline. A change to `gradlews.ps1`, `tools/` or `tests/` runs that suite before Format, since Format itself uses the changed runner. The same change updates this guide.
+The runner's own fixture suite is `./tests/validation-runner.tests.ps1`. It copies the runner into isolated folders with a fake Gradle and a fake reflow script, and checks gating, sequencing, logs, retries, Format and the baseline. A change to `change.ps1`, `tools/` or `tests/` runs that suite before Format, since Format itself uses the changed runner. The same change updates this guide.
