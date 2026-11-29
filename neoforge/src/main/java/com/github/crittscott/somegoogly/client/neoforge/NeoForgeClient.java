@@ -35,6 +35,9 @@ public final class NeoForgeClient {
 
     private NeoForgeClient() {}
 
+    // Skin models and entity types come from this event's renderer maps, so each lookup names an
+    // installed renderer.
+    @SuppressWarnings("NullAway")
     private static void addRendererLayers(EntityRenderersEvent.AddLayers event) {
         ClientRenderLayers.clearCaches();
         for (PlayerSkin.Model skin : event.getSkins()) {

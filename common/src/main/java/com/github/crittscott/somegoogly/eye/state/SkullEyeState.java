@@ -129,7 +129,7 @@ public final class SkullEyeState {
      * item, and whatever is kept here is saved and sent to everyone near the head.
      */
     @Nullable
-    public static CompoundTag loadedData(CompoundTag tag) {
+    public static CompoundTag loadedData(@Nullable CompoundTag tag) {
         if (tag == null) {
             return null;
         }
@@ -225,6 +225,8 @@ public final class SkullEyeState {
      * Replace the placed head's eye state and send it to every client in range through a block
      * update; server side only.
      */
+    // Mutation callers supply a loaded head; its level owns the block update.
+    @SuppressWarnings("NullAway")
     public static void set(SkullBlockEntity skull, Snapshot snapshot) {
         snapshot.write(((Holder) skull).somegoogly$get());
         skull.setChanged();

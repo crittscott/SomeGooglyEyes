@@ -15,6 +15,8 @@ import net.minecraftforge.network.payload.PayloadConnection;
 public final class ForgeNetworkTransport {
 
     /** The payload channel, built once by {@link #register}, before any send. */
+    // The mod constructor calls register before any payload can be sent through this channel.
+    @SuppressWarnings("NullAway.Init")
     public static Channel<CustomPacketPayload> channel;
 
     private ForgeNetworkTransport() {}

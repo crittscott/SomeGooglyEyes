@@ -14,8 +14,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+
+import javax.annotation.Nullable;
 
 /**
  * One run's review folder: the screenshots copied out of Fabric's screenshot directory, and {@code
@@ -26,7 +29,7 @@ import java.util.Locale;
 final class ReviewRun {
     private static final Gson GSON =
             new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-    private static ReviewRun current;
+    @Nullable private static ReviewRun current;
 
     private final JsonArray entries = new JsonArray();
     private final Path folder;
@@ -35,7 +38,7 @@ final class ReviewRun {
 
     private ReviewRun(String group) {
         String started =
-                LocalDateTime.now()
+                LocalDateTime.now(ZoneId.systemDefault())
                         .format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss", Locale.ROOT));
         this.folder =
                 FabricLoader.getInstance()

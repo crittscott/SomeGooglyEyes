@@ -23,6 +23,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractBoatRenderer.class)
 abstract class BoatRendererMixin {
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(
             method =
                     "render(Lnet/minecraft/client/renderer/entity/state/BoatRenderState;"
@@ -41,6 +43,8 @@ abstract class BoatRendererMixin {
         GooglyEyeRenderer.renderBoat(state, pose, buffers, light);
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(
             method =
                     "extractRenderState(Lnet/minecraft/world/entity/vehicle/AbstractBoat;"

@@ -45,6 +45,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -53,6 +54,8 @@ import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+
+import javax.annotation.Nullable;
 
 /**
  * Stages client-test scenarios and records their screenshots. A test class opens one world through
@@ -122,18 +125,34 @@ final class Scene {
     final ClientGameTestContext context;
     final TestInput input;
     private int areaIndex;
+
+    // Each run entry point binds this before any scenario step: run opens a singleplayer world,
+    // and runDedicated creates and connects to its server.
+    @SuppressWarnings("NullAway.Init")
     private TestClientWorldContext clientWorld;
+
+    // Only dedicated-server scenes read this; runDedicated connects before any scenario step.
+    @SuppressWarnings("NullAway.Init")
     private TestServerConnection connection;
+
+    // Only dedicated-server scenes read this; runDedicated creates it before any scenario step.
+    @SuppressWarnings("NullAway.Init")
     private TestDedicatedServerContext dedicated;
+
     private final Set<String> enabledPacks = new LinkedHashSet<>();
     private final List<String> failures = new ArrayList<>();
-    private String originalConfig;
+    @Nullable private String originalConfig;
     private int ox;
     private int oz;
     private String scenarioId = "";
     private String scenarioTitle = "";
+
+    // Each run entry point binds this before any scenario step: run opens a singleplayer world,
+    // and runDedicated creates and connects to its server.
+    @SuppressWarnings("NullAway.Init")
     private TestServerContext server;
-    private TestSingleplayerContext singleplayer;
+
+    @Nullable private TestSingleplayerContext singleplayer;
     private int tagCounter;
 
     private Scene(ClientGameTestContext context) {
@@ -795,8 +814,9 @@ final class Scene {
 
     /** Saves and quits the singleplayer world, then opens it again. */
     void reopen() {
-        TestWorldSave save = singleplayer.getWorldSave();
-        singleplayer.close();
+        TestSingleplayerContext world = requireSingleplayer();
+        TestWorldSave save = world.getWorldSave();
+        world.close();
         bindSingleplayer(save.open());
     }
 
@@ -805,11 +825,17 @@ final class Scene {
      * it.
      */
     void reopenFrom(Path fixture) {
-        TestWorldSave save = singleplayer.getWorldSave();
+        TestSingleplayerContext world = requireSingleplayer();
+        TestWorldSave save = world.getWorldSave();
         Path saveDirectory = save.getSaveDirectory();
-        singleplayer.close();
+        world.close();
         copyTree(fixture, saveDirectory);
         bindSingleplayer(save.open());
+    }
+
+    /** The open singleplayer world; a dedicated-server scene has none to reopen. */
+    private TestSingleplayerContext requireSingleplayer() {
+        return Objects.requireNonNull(singleplayer, "reopening needs a singleplayer world");
     }
 
     /** Runs a scenario on a fresh platform; a failure is recorded and the next scenario runs. */
@@ -836,6 +862,8 @@ final class Scene {
     }
 
     /** Runs a command as the server, formatted with {@link Locale#ROOT}. */
+    // A call without arguments runs its text as written, so a literal % needs no escaping there.
+    @SuppressWarnings("AnnotateFormatMethod")
     void server(String format, Object... args) {
         server.runCommand(args.length == 0 ? format : String.format(Locale.ROOT, format, args));
     }
@@ -870,8 +898,7 @@ final class Scene {
 
     /** Takes the screenshot now, with no settling, for shots whose timing is the point. */
     private void snap(String expect) {
-        Path screenshot =
-                context.takeScreenshot(scenarioId.replace('.', '-') + "_" + (++tagCounter));
+        Path screenshot = context.takeScreenshot(scenarioId.replace('.', '-') + "_" + ++tagCounter);
         ReviewRun.get().shot(scenarioId, scenarioTitle, screenshot, expect);
     }
 
@@ -979,7 +1006,7 @@ final class Scene {
 
     /** A new entity tag, unique within this test class. */
     String newTag() {
-        return "sgt" + (++tagCounter);
+        return "sgt" + ++tagCounter;
     }
 
     /**

@@ -30,6 +30,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.BiConsumer;
 
+import javax.annotation.Nullable;
+
 /**
  * Captures eye and picker data during GeckoLib render-state extraction, then registers drawing
  * tasks at the animated attachment bones. Loaded only when GeckoLib is present.
@@ -47,20 +49,23 @@ public final class GooglyGeoLayer<
 
     /** Data belongs to one extracted render state, never to the renderer's shared layer. */
     private static final class Frame {
-        EyeDraft currentEye;
-        String currentPart;
-        GeoBone gizmoBone;
-        GeoBone[] headBones;
-        HeadInfo helper;
-        AppearanceOverride overrides;
+        @Nullable EyeDraft currentEye;
+        @Nullable String currentPart;
+        @Nullable GeoBone gizmoBone;
+        @Nullable GeoBone[] headBones;
+        @Nullable HeadInfo helper;
+        @Nullable AppearanceOverride overrides;
         float partialTick;
         boolean preview;
-        GeoBone[] savedEyeBones;
-        List<PickerState.ListedEye> savedEyes;
-        GooglyTracker tracker;
+        @Nullable GeoBone[] savedEyeBones;
+        @Nullable List<PickerState.ListedEye> savedEyes;
+        @Nullable GooglyTracker tracker;
     }
 
     @Override
+    // addRenderData fills either the picker group or the helper, tracker and overrides together
+    // (EyeRenderData.extract supplies helper and tracker as a pair); preview selects the group.
+    @SuppressWarnings("NullAway")
     public void addPerBoneRender(
             R renderState,
             BakedGeoModel bakedModel,
@@ -115,6 +120,9 @@ public final class GooglyGeoLayer<
     }
 
     @Override
+    // GeckoLib fills PARTIAL_TICK before layers add render data, and EyeRenderData.extract
+    // supplies helper and tracker as a pair.
+    @SuppressWarnings("NullAway")
     public void addRenderData(T animatable, Void relatedObject, R renderState) {
         Frame frame = null;
         if (animatable instanceof LivingEntity living) {
@@ -141,6 +149,9 @@ public final class GooglyGeoLayer<
         renderState.addGeckolibData(FRAME, frame);
     }
 
+    // addRenderData fills either the picker group or the helper, tracker and overrides together
+    // (EyeRenderData.extract supplies helper and tracker as a pair); preview selects the group.
+    @SuppressWarnings("NullAway")
     private boolean renderEyesAt(
             PoseStack poseStack,
             GeoBone bone,
@@ -169,6 +180,9 @@ public final class GooglyGeoLayer<
         return drew;
     }
 
+    // addRenderData fills either the picker group or the helper, tracker and overrides together
+    // (EyeRenderData.extract supplies helper and tracker as a pair); preview selects the group.
+    @SuppressWarnings("NullAway")
     private boolean renderPreviewAt(
             PoseStack poseStack,
             GeoBone bone,

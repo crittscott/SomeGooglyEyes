@@ -72,6 +72,8 @@ public class PickerFreezePacket implements CustomPacketPayload {
      * Freeze the requested mob for an authorized sender in range, or release the sender's frozen
      * mob.
      */
+    // Private factories and read guarantee mobId is present exactly when freeze is true.
+    @SuppressWarnings("NullAway")
     public static void handle(PickerFreezePacket packet, ServerPlayer sender) {
         UUID mobId = packet.mobId;
         if (mobId != null) {

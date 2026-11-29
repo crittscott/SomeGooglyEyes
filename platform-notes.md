@@ -43,6 +43,12 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - 1.20.1: `ResourceLocation.isValidNamespace` is private; test a namespace with `ResourceLocation.tryBuild(namespace, "x") != null`. Its visibility on 1.21.8 is unchecked. [tested on 1.20.1: compile error]
 - 1.21.8: `PackMetadataSection` is a record `(Component description, int packFormat, Optional<InclusiveRange<Integer>> supportedFormats)` whose public `CODEC` encodes the contents of `pack.mcmeta`'s `pack` object. [recalled]
 - A non-special recipe needs an unlock advancement, or `doLimitedCrafting` blocks it and the recipe book never offers it. The path is `data/<ns>/advancements/recipes/...` on 1.20.1 and uses the `advancement` directory on later versions. [tested on 1.20.1]
+- 1.21.8: `LivingEntity.getAttribute`, `Minecraft.getConnection`, and GeckoLib's `getGeckolibData` are declared nullable, so a fixture or caller that requires the result asserts it first or states why it is present. [compiled: NullAway diagnostics]
+
+### Deprecations retained
+
+- 1.21.8: `Mth.getSeed(Vec3i)`, `Enchantment.isSupportedItem`, the `RegistryFriendlyByteBuf(ByteBuf, RegistryAccess)` constructor, `AgeableMobRenderer`, and the five-argument `Item.appendHoverText` are deprecated on common's compile classpath, and each still compiles for every loader of this checkout. [compiled: deprecation warnings]
+- 1.21.8: vanilla still calls `Item.appendHoverText` for an item's own tooltip lines, and its age-swapping renderers still extend `AgeableMobRenderer`, which holds their separate adult and baby models. [recalled]
 
 ### Commands
 
@@ -69,6 +75,9 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - 1.20.1: a loot modifier is the normal way to change existing loot, because Forge has no way to add a function to an existing pool. [recalled]
 - 1.20.1: `AddLayers.getRenderer` casts generically and throws `ClassCastException` for non-living renderers. Walk `EntityRenderDispatcher.renderers`, widened by an access widener, instead. [tested]
 - There is no Forge `FakePlayer` after 1.20.1.
+- 1.21.8: `GameTestHelper.makeMockServerPlayerInLevel` is marked for removal on the Forge GameTest classpath; with no Forge `FakePlayer`, it is the server player Forge GameTests can create. [compiled: removal warnings]
+- 1.21.8: `EntityRenderersEvent.AddLayers.getSkins()` lists the player-skin models that have a renderer, so `getPlayerSkin` for a listed model is non-null although declared nullable. [recalled]
+- NeoForge 1.21.8: `EntityRenderersEvent.AddLayers.getSkins()` and `getEntityTypes()` list the keys of the event's renderer maps, so `getSkin` and `getRenderer` for a listed key are non-null although declared nullable. [recalled]
 
 ## Fabric
 
@@ -80,6 +89,8 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - Fabric API loads mod language files on the server, so `Language.getInstance()` can supply fallback text there. [source]
 - `ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS` is the counterpart of Forge's `OnDatapackSyncEvent` and fires per player on reload; `END_DATA_PACK_RELOAD` is the once-per-reload signal. [tested]
 - `getAttachedOrCreate` on a persistent attachment makes a read write to the save. Use `getAttached` for reads. [tested]
+- 1.21.8: Fabric API deprecates `AttachmentRegistry.builder()`; it still registers a persistent attachment under the given identifier. [deprecation: compiled; the registration is recalled]
+- 1.21.8: the night-config on the Fabric classpath deprecates `UnmodifiableConfig.valueMap()`; it still returns the table's key-value view. [deprecation: compiled; the view is recalled]
 - For a tracking broadcast, build one packet with `ServerPlayNetworking.createS2CPacket` and send it with `ServerChunkCache.broadcastAndSend`, the mechanism Forge's `TRACKING_ENTITY_AND_SELF` uses. [tested]
 - 1.21.8: `ServerChunkCache` has no `sendToTrackingPlayersAndSelf` (compile error); the tracking-and-self send is `broadcastAndSend(Entity, Packet)`, as in 1.20.1 through 1.21.4. Fabric API 1.21.8 names the packet factory `createS2CPacket`. [compiled: the missing name; `broadcastAndSend` recalled]
 - 1.21.8: `EntityTrackingEvents.START_TRACKING` fires at the tail of `ServerEntity.addPairing` (fabric-networking-api-v1 `EntityTrackerEntryMixin`), after the entity's spawn packet is sent, so a packet about the entity sent from it reaches a client that already has the entity. (Fabric API's 1.21.1 branch fires it at the head, before the spawn packet.) [source]
@@ -107,3 +118,7 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 
 - Maven `VersionRange` reads a bare version as a soft recommendation that matches everything, so it is not a drop-in reader for data where a bare version means an exact one. [recalled]
 - Twilight Forest's `AbstractTrophyBlock.use` always consumes the click, so an item's `useOn` never runs on a trophy unless the player sneaks. [recalled]
+- 1.21.8: NullAway 0.14.4 runs under Error Prone 2.53.0 on JDK 21 with `AnnotatedPackages=com.github.crittscott.somegoogly`, `AcknowledgeRestrictiveAnnotations=true`, and `CheckContracts=true`, checking production and GameTest sources against the existing `javax.annotation.Nullable`. [tested: Analyze before the NullAway carry]
+- 1.21.8: JetBrains `@Contract("null -> false")` is on common's compile classpath without a new dependency, and with `CheckContracts` NullAway checks the predicate and narrows its argument at callers. [recalled from 1.20.1 and 1.21.1, where it was tested]
+- 1.21.8: `ResourceLocation` keeps its namespace and path in private final `String` fields, so the fixed IDs held by the behavior enums have immutable state despite lacking Error Prone's `@Immutable`. [recalled]
+- GeckoLib for 1.21.8: `GeoRenderEvent.Entity.CompileRenderLayers` reaches each loader's listener as a raw type, so adding a layer to it is an unchecked call. GeckoLib fills `DataTickets.PARTIAL_TICK` on the render state before layers' `addRenderData` runs. [compiled: rawtypes and unchecked warnings; the ticket order is recalled]

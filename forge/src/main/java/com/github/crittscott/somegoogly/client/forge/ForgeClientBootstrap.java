@@ -51,7 +51,9 @@ public final class ForgeClientBootstrap {
      * entity-type registry. The getter's living bound is generic only; non-living renderers come
      * back too.
      */
-    @SuppressWarnings({"rawtypes", "unchecked"})
+    // Skin models come from this event's skin renderer map, so each lookup names an installed
+    // renderer.
+    @SuppressWarnings({"NullAway", "rawtypes", "unchecked"})
     private static void addRendererLayers(EntityRenderersEvent.AddLayers event) {
         ClientRenderLayers.clearCaches();
         for (PlayerSkin.Model skin : event.getSkins()) {

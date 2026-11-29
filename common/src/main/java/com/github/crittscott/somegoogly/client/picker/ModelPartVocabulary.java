@@ -66,6 +66,9 @@ public final class ModelPartVocabulary {
      * adult and baby models and only selects one while rendering, so its current model reflects
      * whichever entity it drew last.
      */
+    // Minecraft 1.21.8 deprecates AgeableMobRenderer, but vanilla's age-swapping renderers still
+    // extend it in this fixed version, and it is where their separate baby model lives.
+    @SuppressWarnings("deprecation")
     private static EntityModel<?> modelFor(
             LivingEntityRenderer<?, ?, ?> renderer, LivingEntity living) {
         if (renderer instanceof AgeableMobRenderer<?, ?, ?> ageable) {

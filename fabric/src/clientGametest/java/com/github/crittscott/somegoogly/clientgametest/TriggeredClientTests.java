@@ -18,6 +18,8 @@ import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.Objects;
+
 /**
  * Client test plan section 4: triggered expressions. Each trigger below stages its mob, fires the
  * trigger the way play does, and takes one shot with the expectation it is given, so section 12 can
@@ -216,7 +218,8 @@ public final class TriggeredClientTests implements FabricClientGameTest {
             MerchantMenu menu = (MerchantMenu) mc.player.containerMenu;
             menu.setSelectionHint(0);
             menu.tryMoveItems(0);
-            mc.getConnection().send(new ServerboundSelectTradePacket(0));
+            Objects.requireNonNull(mc.getConnection(), "an open trade screen has a connection")
+                    .send(new ServerboundSelectTradePacket(0));
         });
         s.waitTicks(3);
         s.click(2, 0, ClickType.QUICK_MOVE);

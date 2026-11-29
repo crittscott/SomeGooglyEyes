@@ -30,6 +30,8 @@ abstract class ItemStackRenderStateMixin
 
     @Unique @Nullable private ItemStack somegoogly$item;
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "render", at = @At("HEAD"))
     private void somegoogly$beginItem(
             PoseStack pose,
@@ -40,12 +42,16 @@ abstract class ItemStackRenderStateMixin
         ClientEyeRuntime.beginItemState(somegoogly$item, somegoogly$draw);
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "clear", at = @At("TAIL"))
     private void somegoogly$clear(CallbackInfo callback) {
         somegoogly$item = null;
         somegoogly$draw = PresentationEyes.Draw.NONE;
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "render", at = @At("RETURN"))
     private void somegoogly$endItem(
             PoseStack pose,

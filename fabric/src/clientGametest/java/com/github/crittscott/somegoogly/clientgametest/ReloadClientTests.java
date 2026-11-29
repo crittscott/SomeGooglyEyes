@@ -61,7 +61,10 @@ public final class ReloadClientTests implements FabricClientGameTest {
         s.view(CameraType.THIRD_PERSON_BACK);
         s.shot(
                 "Before a resource reload: cow, head, boat, framed eye, held eye, and hotbar eye all show eyes.");
-        s.context.runOnClient(mc -> mc.reloadResourcePacks());
+        s.context.runOnClient(mc -> {
+            // The overlay wait below observes this reload's completion.
+            var unused = mc.reloadResourcePacks();
+        });
         s.context.waitFor(mc -> mc.getOverlay() == null, 1200);
         s.waitTicks(10);
         s.shot("After the resource reload: the same eyes everywhere, as in the previous shot.");

@@ -26,12 +26,12 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+
+import javax.annotation.Nullable;
 
 /**
  * The picker command-spawn lifecycle: which types the spawn commands accept, and the finalize
@@ -396,8 +396,8 @@ public final class PickerSpawnServiceGameTestsLogic {
 
         private int finalizeCalls;
         private boolean noAiAtFinalize;
-        private BlockPos positionAtFinalize;
-        private EntitySpawnReason spawnType;
+        @Nullable private BlockPos positionAtFinalize;
+        @Nullable private EntitySpawnReason spawnType;
 
         private TrackingCow(Level level) {
             super(EntityType.COW, level);

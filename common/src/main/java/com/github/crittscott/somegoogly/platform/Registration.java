@@ -22,6 +22,8 @@ public final class Registration {
     private Registration() {}
 
     /** Register a creative tab built from {@code title}, {@code icon}, and {@code displayItems}. */
+    // Architectury replaces this stub body with the loader implementation.
+    @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform
     public static Supplier<CreativeModeTab> creativeTab(
             String name,
@@ -32,6 +34,8 @@ public final class Registration {
     }
 
     /** Register a data component type. */
+    // Architectury replaces this stub body with the loader implementation.
+    @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform
     public static <T> Supplier<DataComponentType<T>> dataComponent(
             String name, Supplier<DataComponentType<T>> factory) {
@@ -42,6 +46,8 @@ public final class Registration {
      * Register an item. The factory receives properties already carrying the item's registry id,
      * which {@link Item} requires at construction.
      */
+    // Architectury replaces this stub body with the loader implementation.
+    @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform
     public static <T extends Item> Supplier<T> item(
             String name, Function<Item.Properties, T> factory) {
@@ -49,6 +55,8 @@ public final class Registration {
     }
 
     /** Register a recipe serializer. */
+    // Architectury replaces this stub body with the loader implementation.
+    @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform
     public static <T extends RecipeSerializer<?>> Supplier<T> recipeSerializer(
             String name, Supplier<T> factory) {

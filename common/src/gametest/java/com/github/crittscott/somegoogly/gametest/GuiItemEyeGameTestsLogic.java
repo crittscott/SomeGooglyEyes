@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -66,7 +67,8 @@ public final class GuiItemEyeGameTestsLogic {
         cache.get(key, stack);
         cache.tick(view, blink);
         helper.assertTrue(
-                presentation.active.age == 2, Component.literal("UI time advances independently"));
+                Objects.requireNonNull(presentation.active, "expected fixture value").age == 2,
+                Component.literal("UI time advances independently"));
         helper.succeed();
     }
 
@@ -85,13 +87,13 @@ public final class GuiItemEyeGameTestsLogic {
         var restored = cache.get(key, eye());
         helper.assertTrue(restored != first, Component.literal("reenabling creates fresh state"));
         helper.assertTrue(
-                cache.get(key, new ItemStack(Items.DIAMOND)) == null,
+                cache.find(key, new ItemStack(Items.DIAMOND)) == null,
                 Component.literal("ordinary items have no eye simulation"));
         helper.assertTrue(
-                cache.get(key, new ItemStack(Items.SKELETON_SKULL)) == null,
+                cache.find(key, new ItemStack(Items.SKELETON_SKULL)) == null,
                 Component.literal("plain heads have no eye simulation"));
         helper.assertTrue(
-                cache.get(key, ItemStack.EMPTY) == null,
+                cache.find(key, ItemStack.EMPTY) == null,
                 Component.literal("empty slots retire their presentation"));
         helper.succeed();
     }
@@ -296,14 +298,22 @@ public final class GuiItemEyeGameTestsLogic {
                 stored = ClientEyeRuntime.itemDraw(eye());
                 helper.assertTrue(
                         stored.eyes() == eyes
-                                && ClientEyeRuntime.currentDraw().guiKey().view() == view,
+                                && Objects.requireNonNull(
+                                                        ClientEyeRuntime.currentDraw().guiKey(),
+                                                        "expected fixture value")
+                                                .view()
+                                        == view,
                         Component.literal(
                                 "the slot's item draw selects its animation while the render state is filled"));
             } finally {
                 ClientEyeRuntime.endItemDraw();
             }
             helper.assertTrue(
-                    ClientEyeRuntime.currentDraw().guiKey().x() == 3
+                    Objects.requireNonNull(
+                                                    ClientEyeRuntime.currentDraw().guiKey(),
+                                                    "expected fixture value")
+                                            .x()
+                                    == 3
                             && ClientEyeRuntime.currentDraw().draw().eyes() == null,
                     Component.literal("closing the item restores its slot's scope"));
         } finally {
