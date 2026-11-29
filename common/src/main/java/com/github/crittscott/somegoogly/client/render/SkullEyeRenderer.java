@@ -20,6 +20,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
 
+import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -100,6 +101,7 @@ public final class SkullEyeRenderer {
     }
 
     /** Whether eyes of {@code entity}'s kind of head may show on this client now. */
+    @Contract("null -> false")
     private static boolean mayShow(@Nullable Identifier entity) {
         return entity != null && ClientEyeConfigs.eyesVisible(entity);
     }
@@ -110,6 +112,10 @@ public final class SkullEyeRenderer {
      * state. The model is posed only when it is drawn, after submission, so it is posed here the
      * same way first.
      */
+    // A draw context's head is a placed-head presentation and an animated head item is a head
+    // presentation; both are built with their entity, helper and snapshot. A draw without a head
+    // has an item, since the early return leaves only those.
+    @SuppressWarnings("NullAway")
     public static void render(
             PoseStack pose,
             SubmitNodeCollector collector,
@@ -159,8 +165,10 @@ public final class SkullEyeRenderer {
                 return;
             }
             Snapshot snapshot = SkullEyeState.itemSnapshot(stack);
-            ClientEyeRuntime.RestingHead resting =
-                    snapshot == null ? null : ClientEyeRuntime.restingHead(snapshot, entity);
+            if (snapshot == null) {
+                return;
+            }
+            ClientEyeRuntime.RestingHead resting = ClientEyeRuntime.restingHead(snapshot, entity);
             if (resting != null) {
                 renderEyes(
                         pose,

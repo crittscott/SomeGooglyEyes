@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -370,7 +370,7 @@ public final class PickerSpawnServiceGameTestsLogic {
                 cow.spawnType == EntitySpawnReason.COMMAND,
                 Component.literal("Command-spawn preparation must use the command spawn reason"));
         helper.assertTrue(
-                destination.equals(cow.positionAtFinalize),
+                cow.positionAtFinalize != null && destination.equals(cow.positionAtFinalize),
                 Component.literal("Mob finalization must see the entity's destination"));
         helper.assertTrue(
                 !cow.noAiAtFinalize,
@@ -396,8 +396,8 @@ public final class PickerSpawnServiceGameTestsLogic {
 
         private int finalizeCalls;
         private boolean noAiAtFinalize;
-        private BlockPos positionAtFinalize;
-        private EntitySpawnReason spawnType;
+        @Nullable private BlockPos positionAtFinalize;
+        @Nullable private EntitySpawnReason spawnType;
 
         private TrackingCow(Level level) {
             super(EntityType.COW, level);

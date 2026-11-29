@@ -23,6 +23,8 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.profiling.ProfilerFiller;
 
+import org.jspecify.annotations.Nullable;
+
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -73,8 +75,8 @@ public class EyeConfigReloadListener extends SimpleJsonResourceReloadListener<Js
     @Override
     protected void apply(
             Map<Identifier, JsonElement> files,
-            ResourceManager resourceManager,
-            ProfilerFiller profiler) {
+            @Nullable ResourceManager resourceManager,
+            @Nullable ProfilerFiller profiler) {
         Map<Identifier, RuntimeConfigSet> selected = new HashMap<>();
         int skippedModNotInstalled = 0;
         int failedParse = 0;
@@ -168,7 +170,7 @@ public class EyeConfigReloadListener extends SimpleJsonResourceReloadListener<Js
     }
 
     private static RuntimeConfig choose(
-            Identifier entityId, String age, RuntimeConfig existing, RuntimeConfig next) {
+            Identifier entityId, String age, @Nullable RuntimeConfig existing, RuntimeConfig next) {
         if (existing != null) {
             SomeGooglyCommon.LOGGER.warn(
                     "Multiple SomeGoogly entries match {} age {}; keeping the first",

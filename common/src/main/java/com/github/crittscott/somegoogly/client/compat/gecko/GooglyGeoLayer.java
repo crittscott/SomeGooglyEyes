@@ -47,21 +47,28 @@ public final class GooglyGeoLayer<
         super(renderer);
     }
 
-    /** Data belongs to one extracted render state, never to the renderer's shared layer. */
+    /**
+     * Data belongs to one extracted render state, never to the renderer's shared layer. A normal
+     * frame fills helper, overrides, tracker and headBones; a preview frame fills the picker
+     * fields. Bones are null where a token matched no bone in the model currently worn.
+     */
     private static final class Frame {
-        EyeDraft currentEye;
-        String currentPart;
-        GeoBone gizmoBone;
-        GeoBone[] headBones;
-        HeadInfo helper;
-        AppearanceOverride overrides;
+        @Nullable EyeDraft currentEye;
+        @Nullable String currentPart;
+        @Nullable GeoBone gizmoBone;
+        @Nullable GeoBone @Nullable [] headBones;
+        @Nullable HeadInfo helper;
+        @Nullable AppearanceOverride overrides;
         float partialTick;
         boolean preview;
-        GeoBone[] savedEyeBones;
-        List<PickerState.ListedEye> savedEyes;
-        GooglyTracker tracker;
+        @Nullable GeoBone @Nullable [] savedEyeBones;
+        @Nullable List<PickerState.ListedEye> savedEyes;
+        @Nullable GooglyTracker tracker;
     }
 
+    // addRenderData fills the frame group this method reads: the picker fields for a preview frame,
+    // the helper for a normal one.
+    @SuppressWarnings("NullAway")
     @Override
     public void addPerBoneRender(
             RenderPassInfo<R> renderPassInfo, BiConsumer<GeoBone, PerBoneRender<R>> consumer) {
@@ -122,6 +129,9 @@ public final class GooglyGeoLayer<
         }
     }
 
+    // extract supplies helper and tracker together. A null frame is this ticket's "draw nothing",
+    // which addPerBoneRender checks before reading the frame.
+    @SuppressWarnings("NullAway")
     @Override
     public void addRenderData(
             T animatable, @Nullable Void relatedObject, R renderState, float partialTick) {
@@ -132,8 +142,8 @@ public final class GooglyGeoLayer<
                 frame = new Frame();
                 frame.preview = true;
                 frame.currentPart = PickerState.currentPart();
-                frame.currentEye =
-                        PickerState.currentEye() == null ? null : PickerState.currentEye().copy();
+                EyeDraft draft = PickerState.currentEye();
+                frame.currentEye = draft == null ? null : draft.copy();
                 frame.savedEyes = new ArrayList<>();
                 for (PickerState.ListedEye eye : PickerState.previewEyes()) {
                     frame.savedEyes.add(new PickerState.ListedEye(eye.part, eye.eye.copy()));
@@ -149,6 +159,9 @@ public final class GooglyGeoLayer<
         renderState.addGeckolibData(FRAME, frame);
     }
 
+    // Only normal frames reach this method; addRenderData and addPerBoneRender fill their helper,
+    // tracker and bones.
+    @SuppressWarnings("NullAway")
     private void renderEyesAt(
             PoseStack poseStack,
             GeoBone bone,
@@ -174,6 +187,9 @@ public final class GooglyGeoLayer<
         }
     }
 
+    // Only preview frames reach this method; addRenderData and addPerBoneRender fill their saved
+    // eyes and bones.
+    @SuppressWarnings("NullAway")
     private void renderPreviewAt(
             PoseStack poseStack,
             GeoBone bone,
