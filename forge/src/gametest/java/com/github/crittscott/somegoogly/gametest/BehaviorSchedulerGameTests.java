@@ -10,6 +10,9 @@ public final class BehaviorSchedulerGameTests {
 
     private BehaviorSchedulerGameTests() {}
 
+    // Forge 1.21.11 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void affectionEventsPlayLove(GameTestHelper helper) {
         BehaviorSchedulerGameTestsLogic.affectionEventsPlayLove(
                 helper, helper.makeMockServerPlayerInLevel());
@@ -35,26 +38,41 @@ public final class BehaviorSchedulerGameTests {
         BehaviorSchedulerGameTestsLogic.creepyEndermanPulses(helper);
     }
 
+    // Forge 1.21.11 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void eyelessTrackedMobIgnoresGameEvents(GameTestHelper helper) {
         BehaviorSchedulerGameTestsLogic.eyelessTrackedMobIgnoresGameEvents(
                 helper, helper.makeMockServerPlayerInLevel());
     }
 
+    // Forge 1.21.11 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void gameEventTriggersRespectConfig(GameTestHelper helper) {
         BehaviorSchedulerGameTestsLogic.gameEventTriggersRespectConfig(
                 helper, helper.makeMockServerPlayerInLevel());
     }
 
+    // Forge 1.21.11 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void healSwirlIsRateLimited(GameTestHelper helper) {
         BehaviorSchedulerGameTestsLogic.healSwirlIsRateLimited(
                 helper, helper.makeMockServerPlayerInLevel());
     }
 
+    // Forge 1.21.11 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void milkingPlaysGrow(GameTestHelper helper) {
         BehaviorSchedulerGameTestsLogic.milkingPlaysGrow(
                 helper, helper.makeMockServerPlayerInLevel());
     }
 
+    // Forge 1.21.11 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void oneBehaviorAtATimeUntilItElapses(GameTestHelper helper) {
         BehaviorSchedulerGameTestsLogic.oneBehaviorAtATimeUntilItElapses(
                 helper, helper.makeMockServerPlayerInLevel());
@@ -68,11 +86,17 @@ public final class BehaviorSchedulerGameTests {
         BehaviorSchedulerGameTestsLogic.serverOnlyAngerIsShared(helper);
     }
 
+    // Forge 1.21.11 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void shearingPlaysGrow(GameTestHelper helper) {
         BehaviorSchedulerGameTestsLogic.shearingPlaysGrow(
                 helper, helper.makeMockServerPlayerInLevel());
     }
 
+    // Forge 1.21.11 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void sleepingMobPlaysNoBehaviors(GameTestHelper helper) {
         BehaviorSchedulerGameTestsLogic.sleepingMobPlaysNoBehaviors(
                 helper, helper.makeMockServerPlayerInLevel());
@@ -99,16 +123,25 @@ public final class BehaviorSchedulerGameTests {
                 helper, SomeGooglyGameTests.survivalPlayer(helper));
     }
 
+    // Forge 1.21.11 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void completedTradeSwirlsEyes(GameTestHelper helper) {
         BehaviorSchedulerGameTestsLogic.completedTradeSwirlsEyes(
                 helper, helper.makeMockServerPlayerInLevel());
     }
 
+    // Forge 1.21.11 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void healAtFullHealthPlaysNoSwirl(GameTestHelper helper) {
         BehaviorSchedulerGameTestsLogic.healAtFullHealthPlaysNoSwirl(
                 helper, helper.makeMockServerPlayerInLevel());
     }
 
+    // Forge 1.21.11 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void playerHitBulgesEyes(GameTestHelper helper) {
         BehaviorSchedulerGameTestsLogic.playerHitBulgesEyes(
                 helper, helper.makeMockServerPlayerInLevel());

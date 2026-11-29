@@ -20,7 +20,6 @@ import net.minecraft.client.model.object.skull.PiglinHeadModel;
 import net.minecraft.client.model.object.skull.SkullModel;
 import net.minecraft.client.model.object.skull.SkullModelBase;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
@@ -30,6 +29,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
 
+import org.jetbrains.annotations.Contract;
 import org.joml.Quaternionf;
 import org.jspecify.annotations.Nullable;
 
@@ -85,8 +85,8 @@ public final class SkullEyeRenderer {
     /**
      * Fitted placements by Heads-mod head model and eye attach token; empty where fitting failed.
      */
-    private static final Map<SkullModelBase, Map<String, Optional<Placement>>> PLACEMENTS =
-            new IdentityHashMap<>();
+    private static final IdentityHashMap<SkullModelBase, Map<String, Optional<Placement>>>
+            PLACEMENTS = new IdentityHashMap<>();
 
     /**
      * The item draw whose eyes were last submitted: a head item can submit an additional wool
@@ -98,6 +98,8 @@ public final class SkullEyeRenderer {
     private SkullEyeRenderer() {}
 
     /** A cube and the parts below a searched part that lead to it, outermost first. */
+    // The chain is read-only and walked directly by the fit; value equality is unused.
+    @SuppressWarnings("ArrayRecordComponent")
     private record FoundCube(ModelPart.Cube cube, ModelPart[] chain) {
 
         float depth() {
@@ -123,6 +125,8 @@ public final class SkullEyeRenderer {
      * (front-face centers matched, scaled by the smaller of the width and height ratios), then back
      * up {@code mobChain} to the mob's eye part.
      */
+    // The chains are read-only and walked directly on the draw path; value equality is unused.
+    @SuppressWarnings("ArrayRecordComponent")
     private record Placement(
             ModelPart[] headsChain,
             float headsX,
@@ -212,11 +216,9 @@ public final class SkullEyeRenderer {
     @Nullable
     private static Placement fit(ModelPart head, Identifier entity, String token) {
         LivingEntity sample = ModelPartVocabulary.sampleFor(entity);
-        EntityRenderer<?, ?> renderer =
-                sample == null
-                        ? null
-                        : Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(sample);
-        if (!(renderer instanceof LivingEntityRenderer<?, ?, ?> livingRenderer)) {
+        if (sample == null
+                || !(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(sample)
+                        instanceof LivingEntityRenderer<?, ?, ?> livingRenderer)) {
             return null;
         }
         EntityModel<?> mobModel = ModelPartVocabulary.modelFor(livingRenderer, sample);
@@ -311,6 +313,7 @@ public final class SkullEyeRenderer {
     }
 
     /** Whether eyes of {@code entity}'s kind of head may show on this client now. */
+    @Contract("null -> false")
     private static boolean mayShow(@Nullable Identifier entity) {
         return entity != null && ClientEyeConfigs.eyesVisible(entity);
     }
@@ -347,6 +350,9 @@ public final class SkullEyeRenderer {
      * after submission, so it is posed here the same way first. The model's head part, a reflective
      * read for other mods' heads, is looked up only once there are eyes to draw.
      */
+    // A draw context's head is a placed-head presentation and an animated head item is a head
+    // presentation; both are built with their entity, helper and snapshot.
+    @SuppressWarnings("NullAway")
     public static void render(
             PoseStack pose,
             SubmitNodeCollector collector,

@@ -20,6 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ItemFrameRenderer.class)
 abstract class ItemFrameRendererMixin {
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(
             method =
                     "extractRenderState(Lnet/minecraft/world/entity/decoration/ItemFrame;"

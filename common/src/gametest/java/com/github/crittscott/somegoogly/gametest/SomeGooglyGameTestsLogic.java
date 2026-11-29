@@ -147,6 +147,9 @@ public final class SomeGooglyGameTestsLogic {
      * book combines with shears but not with a pickaxe, and the enchantment never appears in an
      * enchanting table.
      */
+    // Minecraft 1.21.11 deprecates this query, but it reads the enchantment definition's own
+    // supported items, which is the rule under test rather than a loader's item-side override.
+    @SuppressWarnings("deprecation")
     public static void optometristAcceptsOnlyShears(GameTestHelper helper) {
         Holder.Reference<Enchantment> optometrist =
                 helper.getLevel()

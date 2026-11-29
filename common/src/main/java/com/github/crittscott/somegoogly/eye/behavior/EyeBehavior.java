@@ -55,6 +55,8 @@ public enum EyeBehavior {
      * wobbling underneath.
      */
     BLINK("blink", 1, 8) {
+        // BehaviorInstance.start builds the blink mask before this behavior can run.
+        @SuppressWarnings("NullAway")
         @Override
         public void influence(BehaviorInstance i, int head, int eye, EyeInfluence out) {
             if (i.mask[head][eye]) {
@@ -289,7 +291,10 @@ public enum EyeBehavior {
         }
     }
 
+    // These exact Identifier instances contain only final namespace/path strings.
+    @SuppressWarnings("ImmutableEnumChecker")
     private final Identifier id;
+
     private final int defaultDuration;
     private final int wireId;
 

@@ -32,6 +32,9 @@ public class GooglyEyeItem extends Item {
         super(properties);
     }
 
+    // Minecraft 1.21.11 deprecates this override point, but it still adds an item's own tooltip
+    // lines, which is where this eye's appearance is described.
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(
             ItemStack stack,

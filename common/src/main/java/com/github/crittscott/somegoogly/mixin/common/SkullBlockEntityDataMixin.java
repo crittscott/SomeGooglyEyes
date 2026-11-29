@@ -47,6 +47,8 @@ abstract class SkullBlockEntityDataMixin implements SkullEyeState.Holder {
         return somegoogly$data;
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "applyImplicitComponents", at = @At("TAIL"))
     private void somegoogly$applyComponents(DataComponentGetter input, CallbackInfo callback) {
         EyeState.Snapshot snapshot = input.get(ModContent.HEAD_EYES.get());
@@ -58,6 +60,8 @@ abstract class SkullBlockEntityDataMixin implements SkullEyeState.Holder {
         }
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "collectImplicitComponents", at = @At("TAIL"))
     private void somegoogly$collectComponents(
             DataComponentMap.Builder components, CallbackInfo callback) {
@@ -69,6 +73,8 @@ abstract class SkullBlockEntityDataMixin implements SkullEyeState.Holder {
         }
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "loadAdditional", at = @At("TAIL"))
     private void somegoogly$load(ValueInput input, CallbackInfo callback) {
         somegoogly$data =
@@ -76,11 +82,15 @@ abstract class SkullBlockEntityDataMixin implements SkullEyeState.Holder {
                         input.read(SkullEyeState.DATA_KEY, CompoundTag.CODEC).orElse(null));
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "removeComponentsFromTag", at = @At("TAIL"))
     private void somegoogly$removeComponents(ValueOutput output, CallbackInfo callback) {
         output.discard(SkullEyeState.DATA_KEY);
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "saveAdditional", at = @At("TAIL"))
     private void somegoogly$save(ValueOutput output, CallbackInfo callback) {
         if (somegoogly$data != null && somegoogly$data.getBooleanOr(EyeState.HAS_EYES, false)) {
@@ -88,6 +98,8 @@ abstract class SkullBlockEntityDataMixin implements SkullEyeState.Holder {
         }
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "getUpdateTag", at = @At("RETURN"))
     private void somegoogly$updateTag(
             HolderLookup.Provider registries, CallbackInfoReturnable<CompoundTag> callback) {

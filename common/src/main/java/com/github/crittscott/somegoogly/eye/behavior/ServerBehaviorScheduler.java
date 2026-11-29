@@ -78,7 +78,7 @@ public final class ServerBehaviorScheduler {
      * The last reaction of a loose Googly Eye in one hand, kept while the same item stays there.
      */
     private static final class HandState {
-        EyeBehavior behavior;
+        @Nullable EyeBehavior behavior;
         long healReadyAt; // earliest server tick a heal may swirl this eye again
         final ItemStack item;
         long readyAt; // server tick the playing reaction ends
@@ -92,7 +92,7 @@ public final class ServerBehaviorScheduler {
 
     /** Per-mob schedule state. {@code busyUntil == 0} means idle. */
     private static final class MobState {
-        EyeBehavior activeBehavior; // the playing behavior (for mid-join catch-up)
+        @Nullable EyeBehavior activeBehavior; // the playing behavior (for mid-join catch-up)
         long activeSeed;
         boolean angry; // the anger last sent to this mob's trackers
         int ambientCooldown; // idle ticks remaining before the next ambient roll
@@ -104,6 +104,8 @@ public final class ServerBehaviorScheduler {
     }
 
     /** {@code mob}'s playing behavior for a viewer joining it partway through. */
+    // Only busy MobState entries are sent; start installs activeBehavior before making them busy.
+    @SuppressWarnings("NullAway")
     private static EyeBehaviorTriggerPacket catchUpPacket(LivingEntity mob, MobState state) {
         return new EyeBehaviorTriggerPacket(
                 mob.getId(),
@@ -114,6 +116,8 @@ public final class ServerBehaviorScheduler {
     }
 
     /** The server clock shared by scheduling, cooldowns, and catch-up. */
+    // Scheduler entry points and tracked state are server-side, so their levels have a server.
+    @SuppressWarnings("NullAway")
     private static long clock(LivingEntity mob) {
         return mob.level().getServer().getTickCount();
     }
@@ -134,6 +138,8 @@ public final class ServerBehaviorScheduler {
                 : null;
     }
 
+    // A hand packet is sent only for an installed, still-active expression.
+    @SuppressWarnings("NullAway")
     private static EyeBehaviorTriggerPacket handPacket(
             LivingEntity holder, InteractionHand hand, HandState state) {
         return new EyeBehaviorTriggerPacket(
@@ -199,6 +205,7 @@ public final class ServerBehaviorScheduler {
      * is not a target. Returns {@code null} (caller no-ops) otherwise — so reactions never fire for
      * off-screen or eyeless mobs.
      */
+    @Nullable
     private static MobState eventTarget(LivingEntity mob) {
         MobState state = STATES.get(mob);
         if (!ServerConfig.GOOGLY_EYES_ENABLED.get() || state == null || !EyeState.hasEyes(mob)) {
@@ -420,9 +427,9 @@ public final class ServerBehaviorScheduler {
             if (time < state.readyAt
                     || settings.handAmbientBusy(
                             holder.getUUID(), hand, holder.level().getGameTime())
-                    || behavior == EyeBehavior.SWIRL
-                            && !settings.canSwirlOnHeal(time, state.healReadyAt)
-                    || behavior == EyeBehavior.GROW && !settings.rollGrowOnHit(RANDOM)) {
+                    || (behavior == EyeBehavior.SWIRL
+                            && !settings.canSwirlOnHeal(time, state.healReadyAt))
+                    || (behavior == EyeBehavior.GROW && !settings.rollGrowOnHit(RANDOM))) {
                 continue;
             }
             state.behavior = behavior;
@@ -513,7 +520,8 @@ public final class ServerBehaviorScheduler {
             // Resuming, a viewer added while disabled still needs to hear of anger that didn't
             // change.
             boolean angry = OngoingBehavior.ANGER.serverAngry(mob);
-            if ((angry != state.angry || resuming && angry) && (!angry || EyeState.hasEyes(mob))) {
+            if ((angry != state.angry || (resuming && angry))
+                    && (!angry || EyeState.hasEyes(mob))) {
                 state.angry = angry;
                 Networking.sendTrackingAndSelf(mob, new EyeAngerPacket(mob.getId(), angry));
             }
@@ -530,7 +538,7 @@ public final class ServerBehaviorScheduler {
         // trigger. A behavior whose end tick has passed is over even before this tick's sweep
         // retires it.
         long now = clock(mob);
-        if (state.busyUntil != 0 && now < state.busyUntil || mob.isSleeping()) {
+        if ((state.busyUntil != 0 && now < state.busyUntil) || mob.isSleeping()) {
             return false;
         }
         state.activeBehavior = behavior;
