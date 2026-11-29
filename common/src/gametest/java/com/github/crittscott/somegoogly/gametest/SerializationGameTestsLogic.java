@@ -31,6 +31,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 
+import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.handler.codec.DecoderException;
 
@@ -49,6 +50,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
@@ -94,7 +96,14 @@ public final class SerializationGameTestsLogic {
     }
 
     private static RegistryFriendlyByteBuf buffer(GameTestHelper helper) {
-        return new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
+        return buffer(helper, Unpooled.buffer());
+    }
+
+    // Shared GameTest code needs a registry buffer, and this constructor, though deprecated in
+    // Minecraft 26.2, is available on every loader of this fixed version.
+    @SuppressWarnings("deprecation")
+    private static RegistryFriendlyByteBuf buffer(GameTestHelper helper, ByteBuf bytes) {
+        return new RegistryFriendlyByteBuf(bytes, helper.getLevel().registryAccess());
     }
 
     private static <T> byte[] bytes(
@@ -116,10 +125,7 @@ public final class SerializationGameTestsLogic {
             T packet,
             String description) {
         byte[] first = bytes(helper, codec, packet);
-        T decoded =
-                codec.decode(
-                        new RegistryFriendlyByteBuf(
-                                Unpooled.wrappedBuffer(first), helper.getLevel().registryAccess()));
+        T decoded = codec.decode(buffer(helper, Unpooled.wrappedBuffer(first)));
         byte[] second = bytes(helper, codec, decoded);
         helper.assertTrue(
                 Arrays.equals(first, second),
@@ -128,8 +134,7 @@ public final class SerializationGameTestsLogic {
     }
 
     private static RuntimeConfigSet sampleConfigSet() {
-        HeadConfig head = new HeadConfig();
-        head.attachPoint = "head";
+        HeadConfig head = new HeadConfig("head");
         head.eyes = List.of(EyeDefinition.DEFAULT);
         Variant variant = new Variant();
         variant.weight = 1.0;
@@ -255,7 +260,8 @@ public final class SerializationGameTestsLogic {
         try {
             EyeBehaviorTriggerPacket.STREAM_CODEC.decode(unknown);
         } catch (DecoderException e) {
-            rejected = e.getMessage().contains("Unknown eye behavior");
+            String message = e.getMessage();
+            rejected = message != null && message.contains("Unknown eye behavior");
         } finally {
             unknown.release();
         }
@@ -320,10 +326,10 @@ public final class SerializationGameTestsLogic {
         EyeConfigSyncPacket packet = new EyeConfigSyncPacket(configs, encoded);
         EyeConfigSyncPacket decoded =
                 EyeConfigSyncPacket.STREAM_CODEC.decode(
-                        new RegistryFriendlyByteBuf(
+                        buffer(
+                                helper,
                                 Unpooled.wrappedBuffer(
-                                        bytes(helper, EyeConfigSyncPacket.STREAM_CODEC, packet)),
-                                helper.getLevel().registryAccess()));
+                                        bytes(helper, EyeConfigSyncPacket.STREAM_CODEC, packet))));
         helper.assertTrue(
                 ServerEyeConfigs.encode(decoded.configs()).equals(encoded),
                 Component.literal("the definitions should survive the round-trip"));
@@ -412,17 +418,23 @@ public final class SerializationGameTestsLogic {
                         "config sync must reject an oversized outer count before allocating entries"));
 
         RuntimeConfigSet tooManyVariants = sampleConfigSet();
-        tooManyVariants.any.variants =
+        RuntimeConfig tooManyAny =
+                Objects.requireNonNull(tooManyVariants.any, "expected fixture value");
+        tooManyAny.variants =
                 Collections.nCopies(
-                        EyeConfigLimits.MAX_VARIANTS_PER_CONFIG + 1,
-                        tooManyVariants.any.variants.get(0));
+                        EyeConfigLimits.MAX_VARIANTS_PER_CONFIG + 1, tooManyAny.variants.get(0));
         RegistryFriendlyByteBuf counted = singleConfigPayload(helper, tooManyVariants);
         helper.assertTrue(
                 rejectsConfig(counted, "variant count"),
                 Component.literal("config sync must reject a config over the variant limit"));
 
         RuntimeConfigSet unsafe = sampleConfigSet();
-        HeadConfig head = unsafe.any.variants.get(0).heads.get(0);
+        HeadConfig head =
+                Objects.requireNonNull(unsafe.any, "expected fixture value")
+                        .variants
+                        .get(0)
+                        .heads
+                        .get(0);
         head.eyes =
                 List.of(
                         new EyeDefinition(
@@ -451,7 +463,8 @@ public final class SerializationGameTestsLogic {
             EyeConfigSyncPacket.STREAM_CODEC.decode(buffer);
             return false;
         } catch (DecoderException e) {
-            return e.getMessage().contains(diagnostic);
+            String message = e.getMessage();
+            return message != null && message.contains(diagnostic);
         } finally {
             buffer.release();
         }

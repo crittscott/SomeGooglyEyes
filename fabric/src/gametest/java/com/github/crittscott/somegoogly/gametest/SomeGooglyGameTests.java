@@ -12,7 +12,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.phys.EntityHitResult;
 
 /**
@@ -117,9 +116,7 @@ public final class SomeGooglyGameTests {
                                         helper.getLevel(),
                                         InteractionHand.MAIN_HAND,
                                         target,
-                                        target instanceof ArmorStand
-                                                ? new EntityHitResult(target, target.position())
-                                                : null);
+                                        new EntityHitResult(target, target.position()));
                     }
                     return UseItemCallback.EVENT
                             .invoker()

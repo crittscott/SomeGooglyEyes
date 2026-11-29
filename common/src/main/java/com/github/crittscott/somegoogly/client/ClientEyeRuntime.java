@@ -37,6 +37,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiConsumer;
@@ -141,6 +142,8 @@ public final class ClientEyeRuntime {
      * A resting head item's resolved eyes: the kind of head they were resolved for, that kind's
      * layout for the item's variant roll, and the layout's heads shown on the item.
      */
+    // Cached draw indices are read-only; drawing consumes the array directly, not value equality.
+    @SuppressWarnings("ArrayRecordComponent")
     public record RestingHead(Identifier entity, HeadInfo helper, int[] parts) {}
 
     private static final class BoatEntry {
@@ -155,7 +158,7 @@ public final class ClientEyeRuntime {
             this.eyes = eyes;
         }
 
-        boolean matches(AbstractBoat boat, RuntimeConfig current) {
+        boolean matches(AbstractBoat boat, @Nullable RuntimeConfig current) {
             return config == current && attachment.equals(BoatEyeLayout.attachment(boat));
         }
     }
@@ -410,9 +413,9 @@ public final class ClientEyeRuntime {
                 display == ItemDisplayContext.THIRD_PERSON_LEFT_HAND
                         || display == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
         if (holder == null
-                || !firstPerson && !thirdPerson
+                || (!firstPerson && !thirdPerson)
                 || !PresentationEyes.supports(stack)
-                || firstPerson && !stack.is(ModContent.GOOGLY_EYE.get())) {
+                || (firstPerson && !stack.is(ModContent.GOOGLY_EYE.get()))) {
             return PresentationEyes.Draw.NONE;
         }
         Minecraft minecraft = Minecraft.getInstance();
@@ -476,6 +479,8 @@ public final class ClientEyeRuntime {
     }
 
     /** A boat's eye state arrived from the server; a differing state replaces its simulation. */
+    // BOATS contains only configured presentations created with a non-null snapshot.
+    @SuppressWarnings("NullAway")
     public static void onBoatState(Entity boat, EyeState.Snapshot snapshot) {
         BoatEntry entry = BOATS.get(boat);
         if (entry != null && !entry.eyes.snapshot.equals(snapshot)) {
@@ -598,7 +603,7 @@ public final class ClientEyeRuntime {
                 eyes = null;
             }
         }
-        if (eyes == null || !eyes.entity.equals(entity)) {
+        if (eyes == null || !Objects.equals(entity, eyes.entity)) {
             var snapshot = SkullEyeState.snapshot(skull);
             var layout = ClientEyeConfigs.resolveHead(entity, snapshot.variantRoll());
             int[] parts = SkullEyeState.headParts(layout);
@@ -606,9 +611,11 @@ public final class ClientEyeRuntime {
                 SKULLS.remove(skull.getBlockPos());
                 return null;
             }
-            eyes =
-                    PresentationEyes.placedHead(
-                            Mth.getSeed(skull.getBlockPos()), entity, snapshot, layout, parts);
+            // Minecraft 26.2 deprecates this helper, but it still supplies the stable
+            // per-position seed for a placed head's eye simulation in this fixed version.
+            @SuppressWarnings("deprecation")
+            long seed = Mth.getSeed(skull.getBlockPos());
+            eyes = PresentationEyes.placedHead(seed, entity, snapshot, layout, parts);
             eyes.headData = data;
             SKULLS.put(skull.getBlockPos().immutable(), eyes);
         }

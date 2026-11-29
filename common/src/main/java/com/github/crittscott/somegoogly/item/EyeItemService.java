@@ -171,6 +171,8 @@ public final class EyeItemService {
      * the head loses its eyes, the shears in {@code hand} lose one durability, the shearing sound
      * plays, and {@link GameEvent#SHEAR} is emitted.
      */
+    // useOnSkull accepts a registered, loaded head before invoking this harvest path.
+    @SuppressWarnings("NullAway")
     private static InteractionResult harvestSkull(
             ServerPlayer player, InteractionHand hand, SkullBlockEntity skull) {
         ItemStack shears = player.getItemInHand(hand);
@@ -527,6 +529,8 @@ public final class EyeItemService {
      * Whether the placed head {@code skull} can receive eyes, by what its side knows: its mob needs
      * an adult definition, which the head borrows, with eyes the head shows.
      */
+    // Callers pass a loaded head in the world, so its level is attached.
+    @SuppressWarnings("NullAway")
     public static Verdict verdictFor(SkullBlockEntity skull) {
         Level level = skull.getLevel();
         Identifier entity = SkullEyeState.entityFor(skull.getBlockState().getBlock());
