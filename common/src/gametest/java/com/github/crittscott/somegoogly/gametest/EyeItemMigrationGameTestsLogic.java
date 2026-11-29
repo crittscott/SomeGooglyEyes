@@ -44,6 +44,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /** Loading-path coverage for converting released 1.20.1 eye-item NBT into the current component. */
 public final class EyeItemMigrationGameTestsLogic {
@@ -101,8 +102,7 @@ public final class EyeItemMigrationGameTestsLogic {
     }
 
     private static RuntimeConfig usableConfig() {
-        HeadConfig head = new HeadConfig();
-        head.attachPoint = "head";
+        HeadConfig head = new HeadConfig("head");
         head.eyes = List.of();
         Variant variant = new Variant();
         variant.heads = List.of(head);
@@ -178,7 +178,11 @@ public final class EyeItemMigrationGameTestsLogic {
 
         for (Item item : eyeItems()) {
             ItemStack source = legacyStack(item, expected, 5);
-            CompoundTag customTag = source.get(DataComponents.CUSTOM_DATA).copyTag();
+            CompoundTag customTag =
+                    Objects.requireNonNull(
+                                    source.get(DataComponents.CUSTOM_DATA),
+                                    "legacy eye fixture must carry custom data")
+                            .copyTag();
             customTag.putBoolean("keep", true);
             source.set(DataComponents.CUSTOM_DATA, CustomData.of(customTag));
             source.set(DataComponents.CUSTOM_NAME, name);
@@ -394,7 +398,9 @@ public final class EyeItemMigrationGameTestsLogic {
                 BlockEntity.loadStatic(pos, Blocks.CHEST.defaultBlockState(), saved, registries);
         helper.assertTrue(
                 loaded instanceof ChestBlockEntity, "the saved chest must load as a chest");
-        ItemStack migrated = ((ChestBlockEntity) loaded).getItem(0);
+        ItemStack migrated =
+                ((ChestBlockEntity) Objects.requireNonNull(loaded, "the saved chest must load"))
+                        .getItem(0);
         helper.assertTrue(
                 migrated.getCount() == 4 && EyeItemProperties.get(migrated).equals(expected),
                 "an eye in a chest must migrate through the chest loading path");

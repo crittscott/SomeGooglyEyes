@@ -63,12 +63,12 @@ abstract class ModelPartTreeResolver implements EyeAttachmentResolver {
      */
     protected abstract List<NamedRoot> roots(EntityModel<?> model);
 
-    /** Name a part group {@code base}, {@code base1}, {@code base2}, … in iteration order. */
+    /** Name a part group with {@code base}, then successive numeric suffixes in iteration order. */
     protected static void index(
             List<NamedRoot> roots,
             String base,
             Iterable<ModelPart> parts,
-            Consumer<PoseStack> preTransform) {
+            @Nullable Consumer<PoseStack> preTransform) {
         int i = 0;
         for (ModelPart part : parts) {
             roots.add(new NamedRoot(i == 0 ? base : base + i, part, preTransform));
@@ -115,6 +115,9 @@ abstract class ModelPartTreeResolver implements EyeAttachmentResolver {
      * The parts from a subtree root down to the attach part, inclusive, in the order they
      * transform.
      */
+    // This private attachment owns its read-only chain; rendering never compares attachments by
+    // value.
+    @SuppressWarnings("ArrayRecordComponent")
     private record PartChain(@Nullable Consumer<PoseStack> preTransform, ModelPart[] chain)
             implements Attachment {
         @Override

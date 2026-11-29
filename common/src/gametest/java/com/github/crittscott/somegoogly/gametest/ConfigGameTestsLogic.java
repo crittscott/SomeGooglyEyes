@@ -18,6 +18,9 @@ import net.minecraft.server.packs.resources.Resource;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+
+import javax.annotation.Nullable;
 
 /**
  * Checks on the datapack-loaded {@link ServerEyeConfigs} (the shipped configs are loaded by the
@@ -31,7 +34,7 @@ public final class ConfigGameTestsLogic {
 
     private ConfigGameTestsLogic() {}
 
-    private static boolean usable(RuntimeConfig config) {
+    private static boolean usable(@Nullable RuntimeConfig config) {
         return RuntimeConfig.isUsable(config);
     }
 
@@ -39,7 +42,9 @@ public final class ConfigGameTestsLogic {
      * An exact {@code entityOverrides} id wins over a wildcard, and an unmatched id uses {@code
      * globalPercent}. In game: set {@code globalPercent = 2} and {@code entityOverrides =
      * ["minecraft:zombie,100", "minecraft:*,50"]} in the server config, then spawn mobs from eggs:
-     * every zombie has eyes, about half of the cows do, and only the occasional modded mob.
+     * every zombie has eyes, about half of the cows do, and only the occasional modded mob. Add
+     * malformed entries such as {@code "minecraft:cow,100,"}; they are rejected without changing
+     * the valid overrides.
      */
     public static void percentForResolvesExactBeforeWildcard(GameTestHelper helper) {
         int originalGlobal = ServerConfig.GLOBAL_PERCENT.get();
@@ -48,7 +53,19 @@ public final class ConfigGameTestsLogic {
             ServerConfig.GLOBAL_PERCENT.set(2);
             // List an exact id and a broad wildcard; the exact id must win regardless of list
             // order, and an unmatched id must fall through to globalPercent.
-            ServerConfig.ENTITY_OVERRIDES.set(List.of("minecraft:zombie,100", "minecraft:*,50"));
+            ServerConfig.ENTITY_OVERRIDES.set(
+                    List.of(
+                            "minecraft:cow,100,",
+                            "minecraft:pig,100,,",
+                            "minecraft:sheep,",
+                            ",100",
+                            "minecraft:zombie,100",
+                            "minecraft:*,50"));
+            helper.assertTrue(
+                    ServerConfig.ENTITY_OVERRIDES
+                            .get()
+                            .equals(List.of("minecraft:zombie,100", "minecraft:*,50")),
+                    "malformed override fields are rejected while valid entries remain");
 
             int zombie =
                     ServerConfig.percentFor(
@@ -134,7 +151,7 @@ public final class ConfigGameTestsLogic {
                 continue;
             }
             RuntimeConfigSet set = ServerEyeConfigs.all().get(id);
-            helper.assertTrue(set != null, "shipped eye definition " + id + " failed to load");
+            Objects.requireNonNull(set, "shipped eye definition " + id + " failed to load");
             for (RuntimeConfig config : new RuntimeConfig[] {set.adult, set.baby, set.any}) {
                 helper.assertTrue(
                         config == null || usable(config),
@@ -176,7 +193,7 @@ public final class ConfigGameTestsLogic {
             new TestReloadListener().applyFiles(Map.of(id, json));
             RuntimeConfig adult = ServerEyeConfigs.get(id, false);
             RuntimeConfig baby = ServerEyeConfigs.get(id, true);
-            helper.assertTrue(adult != null, "the exact Minecraft generation must be selected");
+            Objects.requireNonNull(adult, "the exact Minecraft generation must be selected");
             helper.assertTrue(
                     adult.variants.get(0).weight == 2.0,
                     "exact selection must pick the running version's entry (weight 2), got "

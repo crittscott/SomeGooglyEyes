@@ -21,6 +21,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin({LivingEntity.class, Player.class})
 abstract class HurtReactionMixin {
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "actuallyHurt", at = @At("TAIL"))
     private void somegoogly$afterHurt(DamageSource source, float amount, CallbackInfo callback) {
         // Only a hit with damage is a hurt: one a shield blocked arrives here with none.

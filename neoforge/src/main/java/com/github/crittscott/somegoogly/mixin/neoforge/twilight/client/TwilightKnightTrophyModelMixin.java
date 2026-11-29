@@ -25,8 +25,13 @@ import org.spongepowered.asm.mixin.injection.Redirect;
         targets = {"twilightforest.client.model.entity.KnightPhantomModel"},
         remap = false)
 abstract class TwilightKnightTrophyModelMixin {
-    @Shadow private ModelPart helmet;
+    // Mixin aliases the initialized KnightPhantomModel field; this class never constructs it.
+    @SuppressWarnings("NullAway.Init")
+    @Shadow
+    private ModelPart helmet;
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Redirect(
             method = "renderTrophy",
             at =

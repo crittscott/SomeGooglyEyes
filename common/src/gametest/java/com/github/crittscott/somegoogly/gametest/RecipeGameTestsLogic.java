@@ -21,6 +21,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -202,8 +203,8 @@ public final class RecipeGameTestsLogic {
     public static void slimyEyeRecipeUnlocksByAdvancement(GameTestHelper helper) {
         AdvancementHolder advancement =
                 helper.getLevel().getServer().getAdvancements().get(SLIMY_EYE_ADVANCEMENT);
-        helper.assertTrue(
-                advancement != null, "the Slimy Eye recipe should have an unlock advancement");
+        Objects.requireNonNull(
+                advancement, "the Slimy Eye recipe should have an unlock advancement");
         helper.assertTrue(
                 advancement.value().rewards().recipes().contains(SLIMY_EYE),
                 "the advancement should reward the Slimy Eye recipe");

@@ -31,6 +31,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import org.jetbrains.annotations.Contract;
 import org.joml.Quaternionf;
 
 import java.lang.reflect.Field;
@@ -71,12 +72,14 @@ public final class SkullEyeRenderer {
     /**
      * Fitted placements by Heads-mod head model and eye attach token; empty where fitting failed.
      */
-    private static final Map<ModelPart, Map<String, Optional<Placement>>> PLACEMENTS =
+    private static final IdentityHashMap<ModelPart, Map<String, Optional<Placement>>> PLACEMENTS =
             new IdentityHashMap<>();
 
     private SkullEyeRenderer() {}
 
     /** A cube and the parts below a searched part that lead to it, outermost first. */
+    // This private search result owns its read-only chain and is never compared by value.
+    @SuppressWarnings("ArrayRecordComponent")
     private record FoundCube(ModelPart.Cube cube, ModelPart[] chain) {
 
         float depth() {
@@ -102,6 +105,8 @@ public final class SkullEyeRenderer {
      * (front-face centers matched, scaled by the smaller of the width and height ratios), then back
      * up {@code mobChain} to the mob's eye part.
      */
+    // These private, read-only chains replay live model transforms; placement equality is unused.
+    @SuppressWarnings("ArrayRecordComponent")
     private record Placement(
             ModelPart[] headsChain,
             float headsX,
@@ -265,6 +270,7 @@ public final class SkullEyeRenderer {
     }
 
     /** Whether eyes of {@code entity}'s kind of head may show on this client now. */
+    @Contract("null -> false")
     private static boolean mayShow(@Nullable ResourceLocation entity) {
         return entity != null && ClientEyeConfigs.eyesVisible(entity);
     }
@@ -312,6 +318,9 @@ public final class SkullEyeRenderer {
      * Draw on a trophy's {@code trophyHead}, or else on {@code model}'s head part, which is looked
      * up only once there are eyes to draw because a Heads-mod model's lookup is a reflective read.
      */
+    // Callers pass a model or a trophy head; presentations carry their helper and snapshot
+    // together, and the head part is looked up only after a presentation exists.
+    @SuppressWarnings("NullAway")
     private static void render(
             PoseStack pose,
             MultiBufferSource bufferSource,
@@ -336,7 +345,7 @@ public final class SkullEyeRenderer {
             }
             PresentationEyes eyes = ClientEyeRuntime.skullEyes(skull, entity);
             ModelPart head = eyes == null ? null : trophy ? trophyHead : headPart(model);
-            if (head != null) {
+            if (eyes != null && head != null) {
                 eyes.markRendered(ClientEyeRuntime.clientTicks());
                 renderEyes(
                         pose,
@@ -364,7 +373,7 @@ public final class SkullEyeRenderer {
                     framed == null && resting == null
                             ? null
                             : trophy ? trophyHead : headPart(model);
-            if (head == null) {
+            if (head == null || (framed == null && resting == null)) {
                 return;
             }
             boolean fitted = usesFit(item.getBlock(), entity, trophy);

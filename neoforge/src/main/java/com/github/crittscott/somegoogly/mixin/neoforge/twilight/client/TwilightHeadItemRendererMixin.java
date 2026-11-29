@@ -23,6 +23,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "twilightforest.client.ISTER", remap = false)
 abstract class TwilightHeadItemRendererMixin {
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "renderByItem", at = @At("HEAD"))
     private void somegoogly$begin(
             ItemStack stack,
@@ -35,6 +37,8 @@ abstract class TwilightHeadItemRendererMixin {
         ClientEyeRuntime.beginHeadItem(stack);
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "renderByItem", at = @At("RETURN"))
     private void somegoogly$end(
             ItemStack stack,

@@ -73,6 +73,9 @@ public final class EyeItemServiceGameTests {
      * durability; the mod refills your hand as it would after vanilla shearing.
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
+    // Forge 1.21.1 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void harvestBreakingShearsReportsThem(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         // Creative skips durability.
@@ -105,6 +108,9 @@ public final class EyeItemServiceGameTests {
      * Optometrist shears; its eyes come off and the shears stay in your hand.
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
+    // Forge 1.21.1 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void optometristActsOnArmorStandBeforeItTakesTheShears(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         ArmorStand stand = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(2, 2, 2));
@@ -129,6 +135,9 @@ public final class EyeItemServiceGameTests {
      * to a cow in survival. The slot is refilled.
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
+    // Forge 1.21.1 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void usingTheLastSlimyEyeReportsIt(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         // Creative skips consumption.

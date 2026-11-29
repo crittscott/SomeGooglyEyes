@@ -88,6 +88,9 @@ abstract class TwilightTrophyDataMixin extends BlockEntity implements SkullEyeSt
         somegoogly$data = SkullEyeState.loadedData(tag);
     }
 
+    // Minecraft 1.21.1 deprecates this hook against direct calls, but still runs it when a block
+    // entity's data moves into item components, so the eye key is stripped like vanilla's own.
+    @SuppressWarnings("deprecation")
     @Override
     public void removeComponentsFromTag(CompoundTag tag) {
         super.removeComponentsFromTag(tag);

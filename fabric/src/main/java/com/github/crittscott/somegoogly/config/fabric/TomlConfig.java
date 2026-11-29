@@ -213,6 +213,9 @@ public final class TomlConfig {
     /**
      * Values from exactly the schema's declared table; similarly named keys elsewhere do not apply.
      */
+    // The night-config on this checkout's Fabric classpath deprecates valueMap, but it still
+    // returns the table's key-value view, which callers only read.
+    @SuppressWarnings("deprecation")
     public static Map<String, Object> section(UnmodifiableConfig values, String section) {
         Object table = values.get(List.of(section));
         if (table == null) {

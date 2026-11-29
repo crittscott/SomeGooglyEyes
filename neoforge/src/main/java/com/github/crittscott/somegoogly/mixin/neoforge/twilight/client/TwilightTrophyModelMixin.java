@@ -34,6 +34,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
         remap = false)
 abstract class TwilightTrophyModelMixin {
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Redirect(
             method = "renderTrophy",
             at =

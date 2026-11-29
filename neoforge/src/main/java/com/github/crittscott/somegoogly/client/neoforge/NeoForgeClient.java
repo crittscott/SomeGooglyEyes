@@ -32,11 +32,16 @@ import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
+import javax.annotation.Nullable;
+
 /** Physical-client registration for NeoForge client services. */
 public final class NeoForgeClient {
 
     private NeoForgeClient() {}
 
+    // Skin models and entity types come from this event's renderer maps, so each lookup names an
+    // installed renderer.
+    @SuppressWarnings("NullAway")
     private static void addRendererLayers(EntityRenderersEvent.AddLayers event) {
         ClientRenderLayers.clearCaches();
         for (PlayerSkin.Model skin : event.getSkins()) {
@@ -108,7 +113,7 @@ public final class NeoForgeClient {
     private static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerItem(
                 new IClientItemExtensions() {
-                    private GooglyEyeItemRenderer renderer;
+                    @Nullable private GooglyEyeItemRenderer renderer;
 
                     @Override
                     public BlockEntityWithoutLevelRenderer getCustomRenderer() {

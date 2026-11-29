@@ -42,7 +42,13 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - 1.21.1: an item's data component values are immutable; `ItemStack.set` stores a new value, and `get` returns the stored instance until then, so a weak identity-keyed cache by component value goes stale only by losing its key. [recalled]
 - 1.20.1: `ResourceLocation.isValidNamespace` is private [tested on 1.20.1: compile error]; its visibility on 1.21.1 has not been checked, so namespaces are tested with `ResourceLocation.tryBuild(namespace, "x") != null`.
 - 1.20.1: `BlockItem` merges a stack's `BlockEntityTag` into the block entity and calls `load`, and heads are not an op-only block entity. A creative player needs no operator rights to supply that NBT, so a `load` that keeps a whole compound stores and rebroadcasts whatever was sent. [recalled]
+- 1.21.1: `BlockEntity.removeComponentsFromTag` is deprecated against direct calls, yet vanilla still runs it when a block entity's data moves into item components, so an override that strips a saved key stays. [deprecation: compiled; the call path is recalled]
+- 1.21.1: `BlockEntity.loadStatic`, `LivingEntity.getAttribute`, and `ItemStack.get` for a component are declared nullable, so a GameTest fixture that requires the result asserts it first. [compiled: NullAway diagnostics]
 - A non-special recipe needs an unlock advancement, or `doLimitedCrafting` blocks it and the recipe book never offers it. The path is `data/<ns>/advancements/recipes/...` on 1.20.1 and uses the `advancement` directory on later versions. [tested on 1.20.1]
+
+### Deprecations retained
+
+- 1.21.1: `Mth.getSeed(Vec3i)`, `Enchantment.isSupportedItem`, and the `RegistryFriendlyByteBuf(ByteBuf, RegistryAccess)` constructor are deprecated on common's compile classpath, and each still compiles for every loader of this checkout. [compiled: deprecation warnings]
 
 ### Commands
 
@@ -70,6 +76,9 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - 1.20.1: a loot modifier is the normal way to change existing loot, because Forge has no way to add a function to an existing pool. [recalled]
 - 1.20.1: `AddLayers.getRenderer` casts generically and throws `ClassCastException` for non-living renderers. Walk `EntityRenderDispatcher.renderers`, widened by an access widener, instead. [tested]
 - There is no Forge `FakePlayer` after 1.20.1.
+- 1.21.1: `GameTestHelper.makeMockServerPlayerInLevel` is marked for removal on the Forge GameTest classpath; with no Forge `FakePlayer`, it is the server player Forge GameTests can create. [compiled: removal warnings]
+- 1.21.1: `EntityRenderersEvent.AddLayers.getSkins()` lists the player-skin models that have a renderer, so `getPlayerSkin` for a listed model is non-null although declared nullable. [recalled]
+- NeoForge 1.21.1: `EntityRenderersEvent.AddLayers.getSkins()` and `getEntityTypes()` list the keys of the event's renderer maps, so `getSkin` and `getRenderer` for a listed key are non-null although declared nullable. [recalled]
 
 ## Fabric
 
@@ -104,6 +113,12 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - GeckoLib publishes no common artifact for 1.20.1. Common compiles against the Fabric artifact with `modCompileOnly`. Only `GeoRenderEvent` differs by loader. [tested]
 
 ## Libraries and other mods
+
+- 1.21.1: NullAway 0.14.4 runs under Error Prone 2.53.0 on JDK 21 with `AnnotatedPackages=com.github.crittscott.somegoogly`, `AcknowledgeRestrictiveAnnotations=true`, and `CheckContracts=true`, checking production and GameTest sources against the existing `javax.annotation.Nullable`. [tested: Analyze before the NullAway carry]
+- 1.21.1: JetBrains `@Contract("null -> false")` is on common's compile classpath without a new dependency, and with `CheckContracts` NullAway checks the predicate and narrows its argument at callers. [recalled from 1.20.1, where it was tested]
+- 1.21.1: `ResourceLocation` keeps its namespace and path in private final `String` fields, so the fixed IDs held by the behavior enums have immutable state despite lacking Error Prone's `@Immutable`. [recalled]
+- GeckoLib for 1.21.1: `GeoRenderLayer.preRender` and `render` declare their `RenderType` parameter `@Nullable`, so overrides declare it nullable too. [compiled: NullAway override diagnostic]
+- 1.21.1 Fabric: the night-config on the Fabric classpath deprecates `UnmodifiableConfig.valueMap()`; it still returns the table's key-value view. [deprecation: compiled; the view is recalled]
 
 - Witchery 0.5.40 (NeoForge, 1.21.1 and 26.1.2) uses identical builder geometry in both JARs. Its `AbstractGhostEntityRenderer` draws the ghost model itself and never dispatches render layers; the final `PoseStack.popPose` still holds the complete model pose and follows model animation. The 1.21.1 Fabric 0.3.7 renderer follows the same flow, but Spectre uses the older upright head (local y=-8..0 rather than 8..16). Nightmare retains its head as its first bare model-part root in 1.21.1 (`#0`); 26.1.2 exposes it as `head`. The active Werewolf renderer uses `werewolf.png`, not the differently laid-out `werewolf_grey.png`. [source: owner-authorized inspection of only the local Witchery JARs, model builders, renderers, and textures; not verified in game]
 

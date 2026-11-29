@@ -35,6 +35,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import java.util.Objects;
+
 /**
  * Twilight Forest-only head scenarios: trophies and skull candles taking, keeping, and giving up
  * eyes. They need Twilight Forest loaded.
@@ -133,11 +135,13 @@ public final class TwilightHeadGameTests {
 
     private static BlockEntity reload(GameTestHelper helper, BlockEntity head) {
         var registries = helper.getLevel().registryAccess();
-        return BlockEntity.loadStatic(
-                head.getBlockPos(),
-                head.getBlockState(),
-                head.saveWithFullMetadata(registries),
-                registries);
+        return Objects.requireNonNull(
+                BlockEntity.loadStatic(
+                        head.getBlockPos(),
+                        head.getBlockState(),
+                        head.saveWithFullMetadata(registries),
+                        registries),
+                "saved head fixture must reload");
     }
 
     private static void requireTwilightForest(GameTestHelper helper) {

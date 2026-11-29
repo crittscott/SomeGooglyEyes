@@ -27,6 +27,8 @@ import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
+import org.jetbrains.annotations.Contract;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
@@ -160,10 +162,10 @@ public final class SkullEyeState {
      */
     private static final class HeadBlocks {
 
-        static final Map<Block, ResourceLocation> ENTITIES = build();
+        static final IdentityHashMap<Block, ResourceLocation> ENTITIES = build();
 
-        private static Map<Block, ResourceLocation> build() {
-            Map<Block, ResourceLocation> entities = new IdentityHashMap<>();
+        private static IdentityHashMap<Block, ResourceLocation> build() {
+            IdentityHashMap<Block, ResourceLocation> entities = new IdentityHashMap<>();
             for (Block block : BuiltInRegistries.BLOCK) {
                 ResourceLocation entity = headEntity(block);
                 if (entity != null) {
@@ -312,7 +314,8 @@ public final class SkullEyeState {
     }
 
     /** Whether the placed head has eyes; cheap enough to ask every frame. */
-    public static boolean hasEyes(BlockEntity skull) {
+    @Contract("null -> false")
+    public static boolean hasEyes(@Nullable BlockEntity skull) {
         CompoundTag data = data(skull);
         return data != null && data.getBoolean(EyeState.HAS_EYES);
     }
@@ -480,6 +483,8 @@ public final class SkullEyeState {
      * Replace the placed head's eye state and send it to every client in range through a block
      * update; server side only.
      */
+    // Mutation callers supply a loaded head; its level owns the block update.
+    @SuppressWarnings("NullAway")
     public static void set(BlockEntity skull, Snapshot snapshot) {
         snapshot.write(((Holder) skull).somegoogly$get());
         skull.setChanged();
