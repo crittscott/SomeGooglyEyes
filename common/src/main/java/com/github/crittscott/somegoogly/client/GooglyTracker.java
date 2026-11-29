@@ -7,6 +7,7 @@ import com.github.crittscott.somegoogly.eye.behavior.EyeBehavior;
 import com.github.crittscott.somegoogly.eye.behavior.EyeInfluence;
 import com.github.crittscott.somegoogly.eye.behavior.OngoingBehavior;
 import com.github.crittscott.somegoogly.eye.state.AppearanceOverride;
+import com.github.crittscott.somegoogly.eye.state.EyeColor;
 import com.github.crittscott.somegoogly.eye.state.EyeState;
 
 import net.minecraft.SharedConstants;
@@ -42,7 +43,7 @@ import org.jspecify.annotations.Nullable;
  * behavior: each sits on top of whatever plays. A sleeping entity starts no new behavior whether or
  * not its squint is on.
  */
-public class GooglyTracker {
+public final class GooglyTracker {
     // Reused each tick on the single client tick thread (one tracker updated at a time), so folding
     // the active behavior into the simulation allocates nothing per tick.
     private static final EyeInfluence INFLUENCE = new EyeInfluence();
@@ -63,7 +64,7 @@ public class GooglyTracker {
     public static final int SLEEP_LID_EASE_TICKS = 20;
 
     /** Sleeping villager eyelid color. */
-    public static final float[] SLEEP_LID_COLOR = {0.82F, 0.68F, 0.52F};
+    public static final EyeColor SLEEP_LID_COLOR = new EyeColor(0.82F, 0.68F, 0.52F);
 
     /** Off-hand eye height multiplier while fully aiming. */
     public static final float AIM_SQUASH_Y = 0.15F;
@@ -74,7 +75,7 @@ public class GooglyTracker {
     public static final int AIM_EASE_TICKS = 4;
 
     /** Pupil color while fully angry. */
-    public static final float[] ANGER_IRIS_COLOR = {0.9F, 0.05F, 0.05F};
+    public static final EyeColor ANGER_IRIS_COLOR = new EyeColor(0.9F, 0.05F, 0.05F);
 
     /** Ticks to ease fully into or out of angry red pupils. */
     public static final int ANGER_EASE_TICKS = 10;
@@ -352,7 +353,7 @@ public class GooglyTracker {
         public float tintAmount, prevTintAmount;
 
         /** Color-change target color; see {@link #scaleMul}. */
-        public float[] tintColor;
+        public float @Nullable [] tintColor;
 
         /** How far the pupil is blended toward {@link #ANGER_IRIS_COLOR}; see {@link #scaleMul}. */
         public float irisTintAmount, prevIrisTintAmount;
@@ -683,7 +684,7 @@ public class GooglyTracker {
      */
     private boolean isAngry(BehaviorSettings settings) {
         return level(OngoingBehavior.ANGER, settings) > 0F
-                || angry && settings.enabled(OngoingBehavior.ANGER);
+                || (angry && settings.enabled(OngoingBehavior.ANGER));
     }
 
     /**
@@ -699,7 +700,7 @@ public class GooglyTracker {
      * its head lowered to ram, each while its switch is on.
      */
     private boolean isSquinting(BehaviorSettings settings) {
-        return !(parent instanceof Villager) && level(OngoingBehavior.SLEEP_SQUINT, settings) > 0F
+        return (!(parent instanceof Villager) && level(OngoingBehavior.SLEEP_SQUINT, settings) > 0F)
                 || level(OngoingBehavior.RAM_SQUINT, settings) > 0F;
     }
 

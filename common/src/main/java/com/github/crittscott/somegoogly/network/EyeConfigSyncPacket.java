@@ -86,6 +86,9 @@ public class EyeConfigSyncPacket implements CustomPacketPayload {
      * {@link #configs} encoded through {@link RuntimeConfigSet#CODEC}; read-only. Server-built
      * packets only.
      */
+    // Only server-built packets expose encoded data; the receive-only constructor deliberately
+    // omits it.
+    @SuppressWarnings("NullAway")
     public Map<Identifier, CompoundTag> encoded() {
         return encoded;
     }
@@ -129,6 +132,8 @@ public class EyeConfigSyncPacket implements CustomPacketPayload {
      * definitions ask of a client, then its size. Shared by reload and picker export, so an export
      * is checked exactly as the reload it triggers will be. Server-built packets only.
      */
+    // Reload and export validate server-built packets, whose constructor computes compressed bytes.
+    @SuppressWarnings("NullAway")
     public EyeConfigLimits.@Nullable Issue refusal() {
         EyeConfigLimits.Issue limits = EyeConfigLimits.validateSync(configs);
         if (limits != null) {
@@ -151,6 +156,9 @@ public class EyeConfigSyncPacket implements CustomPacketPayload {
         return TYPE;
     }
 
+    // Only server-built packets are encoded; a received packet is decoded on the client and never
+    // sent again.
+    @SuppressWarnings("NullAway")
     private void write(FriendlyByteBuf buffer) {
         buffer.writeBytes(body);
     }

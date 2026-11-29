@@ -15,6 +15,9 @@ import org.jspecify.annotations.Nullable;
  */
 public final class EntityPersistentDataImpl {
 
+    // The Fabric API of this checkout deprecates the builder entry point, but it still registers
+    // the persistent attachment that saved entity data is read from.
+    @SuppressWarnings("deprecation")
     private static final AttachmentType<CompoundTag> TYPE =
             AttachmentRegistry.<CompoundTag>builder()
                     .persistent(CompoundTag.CODEC)
