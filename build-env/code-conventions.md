@@ -65,7 +65,7 @@ Other accepted suppressions require evidence specific to the declaration:
 
 ## Nullability contracts
 
-Where NullAway is configured, use the existing `javax.annotation.Nullable` for a supported absent value and carry that contract through fields, parameters, and returns. Keep required codec/construction state non-null and supply it during construction; an empty collection can represent no selected entries when that is the model's meaning.
+Where NullAway is configured, use the `@Nullable` the checkout's build already declares (JSR 305's `javax.annotation.Nullable` or JSpecify's `org.jspecify.annotations.Nullable`) for a supported absent value and carry that contract through fields, parameters, and returns. Keep required codec/construction state non-null and supply it during construction; an empty collection can represent no selected entries when that is the model's meaning.
 
 A null-rejecting predicate can use JetBrains `@Contract("null -> false")`, with argument positions adjusted for its signature. Enable NullAway's `CheckContracts` when relying on these predicates so the implementation is checked against its promise. Use the annotations already supplied by the checkout's compile classpath; adding a dependency remains subject to the dependency rule.
 
