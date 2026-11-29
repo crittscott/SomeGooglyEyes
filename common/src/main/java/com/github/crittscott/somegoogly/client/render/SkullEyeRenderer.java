@@ -19,6 +19,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
 
+import org.jetbrains.annotations.Contract;
+
 import javax.annotation.Nullable;
 
 /**
@@ -64,6 +66,7 @@ public final class SkullEyeRenderer {
     }
 
     /** Whether eyes of {@code entity}'s kind of head may show on this client now. */
+    @Contract("null -> false")
     private static boolean mayShow(@Nullable ResourceLocation entity) {
         return entity != null && ClientEyeConfigs.eyesVisible(entity);
     }
@@ -72,6 +75,9 @@ public final class SkullEyeRenderer {
      * Draw the current placed head's or head item's eyes, if it has any to show, with {@code pose}
      * in the space {@code model} was just drawn in and the head's {@code packedLight}.
      */
+    // Presentations carry their helper and snapshot together, and a resting head exists whenever
+    // no framed presentation does and a head part was found.
+    @SuppressWarnings("NullAway")
     public static void render(
             PoseStack pose, MultiBufferSource bufferSource, int packedLight, SkullModelBase model) {
         ClientEyeRuntime.DrawContext draw = ClientEyeRuntime.currentDraw();
@@ -87,7 +93,7 @@ public final class SkullEyeRenderer {
             }
             PresentationEyes eyes = ClientEyeRuntime.skullEyes(skull, entity);
             ModelPart head = eyes == null ? null : headPart(model);
-            if (head != null) {
+            if (eyes != null && head != null) {
                 eyes.markRendered(ClientEyeRuntime.clientTicks());
                 renderEyes(
                         pose,

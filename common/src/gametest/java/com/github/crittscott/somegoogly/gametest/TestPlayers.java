@@ -9,6 +9,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 
+import java.util.Objects;
 import java.util.UUID;
 
 /** Distinct test players with actual player permission checks and the template's connection. */
@@ -28,8 +29,14 @@ final class TestPlayers {
      * nothing; the returned action restores its aim and reaches.
      */
     static Runnable aimAtNothing(Player player) {
-        AttributeInstance block = player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
-        AttributeInstance entity = player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
+        AttributeInstance block =
+                Objects.requireNonNull(
+                        player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE),
+                        "players must have a block interaction range");
+        AttributeInstance entity =
+                Objects.requireNonNull(
+                        player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE),
+                        "players must have an entity interaction range");
         double blockReach = block.getBaseValue();
         double entityReach = entity.getBaseValue();
         float xRot = player.getXRot();

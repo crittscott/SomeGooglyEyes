@@ -41,7 +41,12 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - 1.21.x: the client ignores a block-entity data packet whose tag is empty (vanilla's handler and NeoForge's `onDataPacket` both check `isEmpty`), so state that clears to "save nothing" must still put something in the update tag or clients keep the old state. 1.20.1 behaves the same: an empty update tag reaches its client as no tag, which the client skips. [recalled; matches in-game head-shearing behavior on 1.21.1/1.21.4]
 - 1.21.4: `ClientboundBlockEntityDataPacket.create(blockEntity)` builds its tag from `getUpdateTag` with the level's registries, and `loadWithComponents(tag, registries)` is the load a client copy of the block entity takes it through. [recalled]
 - 1.20.1: `BlockItem` merges a stack's `BlockEntityTag` into the block entity and calls `load`, and heads are not an op-only block entity. A creative player needs no operator rights to supply that NBT, so a `load` that keeps a whole compound stores and rebroadcasts whatever was sent. [recalled]
+- 1.21.4: `LivingEntity.getAttribute` is declared nullable, so a GameTest fixture that requires the result asserts it first. [compiled: NullAway diagnostic] `BlockEntity.loadStatic` and `ItemStack.get` for a component are likewise nullable. [recalled]
 - A non-special recipe needs an unlock advancement, or `doLimitedCrafting` blocks it and the recipe book never offers it. The path is `data/<ns>/advancements/recipes/...` on 1.20.1 and uses the `advancement` directory on later versions. [tested on 1.20.1]
+
+### Deprecations retained
+
+- 1.21.4: `Mth.getSeed(Vec3i)`, `Enchantment.isSupportedItem`, the `RegistryFriendlyByteBuf(ByteBuf, RegistryAccess)` constructor, and `AgeableMobRenderer` are deprecated on common's compile classpath, and each still compiles for every loader of this checkout; the age-swapping renderers still keep their adult and baby models on `AgeableMobRenderer`. [compiled: deprecation warnings; the renderer layout is recalled]
 
 ### Commands
 
@@ -68,6 +73,9 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - 1.20.1: a loot modifier is the normal way to change existing loot, because Forge has no way to add a function to an existing pool. [recalled]
 - 1.20.1: `AddLayers.getRenderer` casts generically and throws `ClassCastException` for non-living renderers. Walk `EntityRenderDispatcher.renderers`, widened by an access widener, instead. [tested]
 - There is no Forge `FakePlayer` after 1.20.1.
+- 1.21.4: `GameTestHelper.makeMockServerPlayerInLevel` is marked for removal on the Forge GameTest classpath; with no Forge `FakePlayer`, it is the server player Forge GameTests can create. [compiled: removal warnings]
+- 1.21.4: `EntityRenderersEvent.AddLayers.getSkins()` lists the player-skin models that have a renderer, so `getPlayerSkin` for a listed model is non-null although declared nullable. [recalled]
+- NeoForge 1.21.4: `EntityRenderersEvent.AddLayers.getSkins()` and `getEntityTypes()` list the keys of the event's renderer maps, so `getSkin` and `getRenderer` for a listed key are non-null although declared nullable. [recalled]
 - 1.21.4: Forge fires `PlayerDestroyItemEvent` from `hurtAndBreak` (the Forge `harvestBreakingShearsReportsThem` gametest counts one event with no report of our own), but not for a stack a use empties; `ForgeEventFactory.onPlayerDestroyItem(Player, ItemStack, InteractionHand)` reports that. [recalled]
 
 ## Fabric
@@ -82,6 +90,7 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - `getAttachedOrCreate` on a persistent attachment makes a read write to the save. Use `getAttached` for reads. [tested]
 - For a tracking broadcast, build one packet with `ServerPlayNetworking.createS2CPacket` and send it with `ServerChunkCache.broadcastAndSend`, the mechanism Forge's `TRACKING_ENTITY_AND_SELF` uses. [tested]
 - 1.21.4: `EntityTrackingEvents.START_TRACKING` fires at the tail of `ServerEntity.addPairing` (fabric-networking-api-v1 `EntityTrackerEntryMixin`), after the entity's spawn packet is sent, so a packet about the entity sent from it reaches a client that already has the entity. (Fabric API's 1.21.1 branch fires it at the head, before the spawn packet.) [source]
+- Fabric API 0.119.4+1.21.4 deprecates `HudRenderCallback` and `AttachmentRegistry.builder()`; both still compile and register on this version. [compiled: deprecation warnings]
 - Fabric API 0.119.4+1.21.4: `LootTableEvents` has no `MODIFY_DROPS`, so a loot function added through `MODIFY` applies to every item its pool rolls. [compiled]
 - `ClientPlayConnectionEvents.JOIN` passes the live `ClientPacketListener`; use it instead of looking one up. [tested]
 - A login query reply can carry a version, which distinguishes a version mismatch from a missing mod. [tested]
@@ -102,6 +111,12 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - GeckoLib publishes no common artifact for 1.20.1. Common compiles against the Fabric artifact with `modCompileOnly`. Only `GeoRenderEvent` differs by loader. [tested]
 
 ## Libraries and other mods
+
+- 1.21.4: NullAway 0.14.4 runs under Error Prone 2.53.0 on JDK 21 with `AnnotatedPackages=com.github.crittscott.somegoogly`, `AcknowledgeRestrictiveAnnotations=true`, and `CheckContracts=true`, checking production and GameTest sources against the existing `javax.annotation.Nullable`. [tested: Analyze before the NullAway carry]
+- 1.21.4: JetBrains `@Contract("null -> false")` is on common's compile classpath without a new dependency, and with `CheckContracts` NullAway checks the predicate and narrows its argument at callers. [recalled from 1.20.1, where it was tested]
+- 1.21.4: `ResourceLocation` keeps its namespace and path in private final `String` fields, so the fixed IDs held by the behavior enums have immutable state despite lacking Error Prone's `@Immutable`. [recalled]
+- GeckoLib 4.8.5 for 1.21.4: `GeoRenderLayer.preRender` and `render` declare their `RenderType` parameter `@Nullable`, so overrides declare it nullable too. [compiled: NullAway override diagnostic]
+- 1.21.4 Fabric: the night-config on the Fabric classpath deprecates `UnmodifiableConfig.valueMap()`; it still returns the table's key-value view. [deprecation: compiled; the view is recalled]
 
 - Maven `VersionRange` reads a bare version as a soft recommendation that matches everything, so it is not a drop-in reader for data where a bare version means an exact one. [recalled]
 - Twilight Forest's `AbstractTrophyBlock.use` always consumes the click, so an item's `useOn` never runs on a trophy unless the player sneaks. [recalled]

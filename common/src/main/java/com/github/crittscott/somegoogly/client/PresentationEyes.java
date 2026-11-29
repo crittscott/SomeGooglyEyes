@@ -210,7 +210,7 @@ public final class PresentationEyes {
     /** Whether this item carries a loose eye or an eligible head-eye snapshot. */
     public static boolean supports(ItemStack stack) {
         return stack.is(ModContent.GOOGLY_EYE.get())
-                || SkullEyeState.itemHasEyes(stack) && SkullEyeState.entityFor(stack) != null;
+                || (SkullEyeState.itemHasEyes(stack) && SkullEyeState.entityFor(stack) != null);
     }
 
     /**
@@ -226,6 +226,8 @@ public final class PresentationEyes {
      * Step with the world's actual owner motion; render poses supply gravity and the eye-plane
      * basis.
      */
+    // A nonempty ambient pool installs slotBehavior before the current slot is evaluated.
+    @SuppressWarnings("NullAway")
     public void tick(long gameTime, BehaviorSettings behaviors, @Nullable Entity owner) {
         boolean resetMotion =
                 this.owner != owner || motionTick == Long.MIN_VALUE || gameTime != motionTick + 1;

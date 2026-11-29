@@ -57,6 +57,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiConsumer;
@@ -80,8 +81,7 @@ public final class SkullEyeGameTestsLogic {
      * and its unpaired pupil never crosses.
      */
     public static void placedHeadUsesSharedAmbientSlots(GameTestHelper helper) {
-        HeadConfig head = new HeadConfig();
-        head.attachPoint = "head";
+        HeadConfig head = new HeadConfig("head");
         head.eyes =
                 List.of(
                         new EyeDefinition(
@@ -92,10 +92,15 @@ public final class SkullEyeGameTestsLogic {
         RuntimeConfig config = new RuntimeConfig();
         config.variants = List.of(variant);
         HeadInfo layout = new HeadInfo(config, 0);
-        var entity = SkullEyeState.entityFor(Blocks.SKELETON_SKULL);
+        var entity =
+                Objects.requireNonNull(
+                        SkullEyeState.entityFor(Blocks.SKELETON_SKULL),
+                        "skeleton skulls must map to their mob");
         Snapshot snapshot = new Snapshot(true, 0F, AppearanceOverride.EMPTY);
         int[] parts = SkullEyeState.headParts(layout);
         helper.assertTrue(parts.length == 1, "the skull renders the single-eye layout");
+        // Placed heads seed their simulation with this helper, deprecated in Minecraft 1.21.4.
+        @SuppressWarnings("deprecation")
         long seed = Mth.getSeed(new BlockPos(1, 2, 3));
         var watched = PresentationEyes.placedHead(seed, entity, snapshot, layout, parts);
         var returning = PresentationEyes.placedHead(seed, entity, snapshot, layout, parts);
@@ -126,7 +131,9 @@ public final class SkullEyeGameTestsLogic {
         returning.tick(duration * 2L - 1, settings);
         helper.assertTrue(
                 returning.active != null
-                        && returning.active.behavior == watched.active.behavior
+                        && returning.active.behavior
+                                == Objects.requireNonNull(watched.active, "expected fixture value")
+                                        .behavior
                         && returning.active.age == watched.active.age,
                 "a newly visible head joins the expression at its current age");
         helper.succeed();
@@ -562,7 +569,9 @@ public final class SkullEyeGameTestsLogic {
 
     private static SkullBlockEntity placeHead(GameTestHelper helper, Block head) {
         helper.setBlock(HEAD, head);
-        return (SkullBlockEntity) helper.getBlockEntity(HEAD);
+        return (SkullBlockEntity)
+                Objects.requireNonNull(
+                        helper.getBlockEntity(HEAD), "placed skull fixture must exist");
     }
 
     private static Snapshot purpleEyes() {

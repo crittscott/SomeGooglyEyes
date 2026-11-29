@@ -31,6 +31,9 @@ public final class SomeGooglyGameTests {
      * Forge's {@code makeMockPlayer} is not a {@code ServerPlayer}, so those paths need the
      * in-level mock instead.
      */
+    // Forge 1.21.4 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     static ServerPlayer survivalPlayer(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         player.setGameMode(GameType.SURVIVAL);
@@ -78,6 +81,9 @@ public final class SomeGooglyGameTests {
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
+    // Forge 1.21.4 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void realShearsKillsHarvestAnEye(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.realShearsKillsHarvestAnEye(
                 helper, helper.makeMockServerPlayerInLevel());

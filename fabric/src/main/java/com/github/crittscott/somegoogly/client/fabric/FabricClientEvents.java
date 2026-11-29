@@ -37,6 +37,9 @@ public final class FabricClientEvents {
     private FabricClientEvents() {}
 
     /** Register the client's Fabric event callbacks. */
+    // Fabric API 0.119.4+1.21.4 deprecates HudRenderCallback, but it still draws the picker HUD
+    // above the vanilla HUD on this fixed version, so the callback is retained here.
+    @SuppressWarnings("deprecation")
     public static void register() {
         // Not helper.register: it appends after a slime's outer jelly layer, hiding the eyes behind
         // it, so the shared installer inserts into the renderer's layer list itself.

@@ -15,6 +15,9 @@ import javax.annotation.Nullable;
  */
 public final class EntityPersistentDataImpl {
 
+    // Fabric API 0.119.4+1.21.4 deprecates this builder, but it still registers the persistent
+    // attachment saved worlds already hold under this id, so it is retained for this fixed version.
+    @SuppressWarnings("deprecation")
     public static final AttachmentType<CompoundTag> TYPE =
             AttachmentRegistry.<CompoundTag>builder()
                     .persistent(CompoundTag.CODEC)

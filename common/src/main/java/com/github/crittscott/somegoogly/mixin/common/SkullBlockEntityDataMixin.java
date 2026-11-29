@@ -46,6 +46,8 @@ abstract class SkullBlockEntityDataMixin implements SkullEyeState.Holder {
         return somegoogly$data;
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "applyImplicitComponents", at = @At("TAIL"))
     private void somegoogly$applyComponents(
             BlockEntity.DataComponentInput input, CallbackInfo callback) {
@@ -58,6 +60,8 @@ abstract class SkullBlockEntityDataMixin implements SkullEyeState.Holder {
         }
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "collectImplicitComponents", at = @At("TAIL"))
     private void somegoogly$collectComponents(
             DataComponentMap.Builder components, CallbackInfo callback) {
@@ -69,23 +73,31 @@ abstract class SkullBlockEntityDataMixin implements SkullEyeState.Holder {
         }
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "loadAdditional", at = @At("TAIL"))
     private void somegoogly$load(
             CompoundTag tag, HolderLookup.Provider registries, CallbackInfo callback) {
         somegoogly$data = SkullEyeState.loadedData(tag);
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "removeComponentsFromTag", at = @At("TAIL"))
     private void somegoogly$removeComponents(CompoundTag tag, CallbackInfo callback) {
         tag.remove(SkullEyeState.DATA_KEY);
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "saveAdditional", at = @At("TAIL"))
     private void somegoogly$save(
             CompoundTag tag, HolderLookup.Provider registries, CallbackInfo callback) {
         somegoogly$saveEyes(tag);
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = "getUpdateTag", at = @At("RETURN"))
     private void somegoogly$updateTag(
             HolderLookup.Provider registries, CallbackInfoReturnable<CompoundTag> callback) {

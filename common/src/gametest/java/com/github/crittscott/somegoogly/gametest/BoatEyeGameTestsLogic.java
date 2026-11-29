@@ -109,8 +109,7 @@ public final class BoatEyeGameTestsLogic {
                         EntityType.OAK_BOAT.create(helper.getLevel(), EntitySpawnReason.LOAD));
         var source = ServerEyeConfigs.get(EntityType.getKey(EntityType.OAK_BOAT), false);
         var state = new EyeState.Snapshot(true, 0F, AppearanceOverride.EMPTY);
-        HeadConfig pair = new HeadConfig();
-        pair.attachPoint = "hull";
+        HeadConfig pair = new HeadConfig("hull");
         pair.eyes =
                 List.of(
                         new EyeDefinition(
@@ -162,8 +161,7 @@ public final class BoatEyeGameTestsLogic {
                 firstAnchor * influence.anchorX < 0F,
                 "the paired pupils converge from opposite sides");
         for (int count : List.of(1, 2)) {
-            HeadConfig head = new HeadConfig();
-            head.attachPoint = "hull";
+            HeadConfig head = new HeadConfig("hull");
             head.eyes =
                     java.util.stream.IntStream.range(0, count)
                             .mapToObj(index ->
@@ -222,7 +220,7 @@ public final class BoatEyeGameTestsLogic {
                     "recently rendered boats simulate");
             cache.tick(2L, blink);
             helper.assertTrue(
-                    eyes.active.age == 1,
+                    Objects.requireNonNull(eyes.active, "expected fixture value").age == 1,
                     "unrendered boats stop simulating after their grace tick");
             for (int tick = 0; tick < 12; tick++) {
                 cache.tick(3L + tick, blink);
@@ -248,7 +246,8 @@ public final class BoatEyeGameTestsLogic {
             boat.discard();
             cache.tick(100003L, blink);
             helper.assertTrue(
-                    cache.get(boat) == null, "removed boats cannot retain or rebuild a simulation");
+                    cache.find(boat) == null,
+                    "removed boats cannot retain or rebuild a simulation");
         } finally {
             ClientEyeConfigs.replaceAll(definitions);
             ClientEyeConfigs.applySettings(enabled, behaviors);
@@ -288,7 +287,11 @@ public final class BoatEyeGameTestsLogic {
                     var hullPose =
                             new Matrix3f()
                                     .scaling(-1F, -1F, 1F)
-                                    .rotate(eyes.helper.placementAt(0, index).orientation());
+                                    .rotate(
+                                            Objects.requireNonNull(
+                                                            eyes.helper, "expected fixture value")
+                                                    .placementAt(0, index)
+                                                    .orientation());
                     eyes.eyes[0][index].capturePose(hullPose);
                 }
             }
@@ -631,15 +634,22 @@ public final class BoatEyeGameTestsLogic {
                             EntityType.BAMBOO_RAFT.create(
                                     helper.getLevel(), EntitySpawnReason.LOAD));
             EyeState.applySnapshot(raft, new EyeState.Snapshot(true, 0F, AppearanceOverride.EMPTY));
-            var raftEyes = ClientEyeRuntime.boatEyes(raft);
+            var raftEyes =
+                    Objects.requireNonNull(
+                            ClientEyeRuntime.boatEyes(raft), "expected fixture value");
             helper.assertTrue(
-                    raftEyes != changed && raftEyes.helper.getAttachToken(0).equals("raft"),
+                    raftEyes != changed
+                            && Objects.requireNonNull(raftEyes.helper, "expected fixture value")
+                                    .getAttachToken(0)
+                                    .equals("raft"),
                     "raft entities have an independent geometry and simulation");
             var current = ClientEyeRuntime.boatEyes(boat);
-            current.tick(1L, settings(List.of(EyeBehavior.BLINK)));
+            Objects.requireNonNull(current, "expected fixture value")
+                    .tick(1L, settings(List.of(EyeBehavior.BLINK)));
             ClientEyeRuntime.tick(helper.getLevel(), false, null);
             helper.assertTrue(
-                    current.active.age == 1, "pause leaves the cached expression unchanged");
+                    Objects.requireNonNull(current.active, "expected fixture value").age == 1,
+                    "pause leaves the cached expression unchanged");
             ClientEyeRuntime.onEntityRemoved(boat);
             helper.assertTrue(
                     ClientEyeRuntime.boatEyes(boat) != current,
@@ -679,9 +689,6 @@ public final class BoatEyeGameTestsLogic {
      * {@code "enabled": false} and {@code /reload}; neither takes one.
      */
     public static void boatsRequireMatchingEnabledAttachments(GameTestHelper helper) {
-        AbstractBoat boat =
-                Objects.requireNonNull(
-                        EntityType.OAK_BOAT.create(helper.getLevel(), EntitySpawnReason.LOAD));
         var config = ServerEyeConfigs.get(EntityType.getKey(EntityType.OAK_BOAT), false);
         helper.assertTrue(
                 EyeConfigLimits.validateSync(
@@ -694,11 +701,15 @@ public final class BoatEyeGameTestsLogic {
         RuntimeConfig hullOnly = new RuntimeConfig();
         Variant variant = new Variant();
         variant.heads =
-                config.variants.getFirst().heads.stream()
+                Objects.requireNonNull(config, "expected fixture value")
+                        .variants
+                        .getFirst()
+                        .heads
+                        .stream()
                         .filter(head -> head.attachPoint.equals("hull"))
                         .toList();
         hullOnly.variants = List.of(variant);
-        boat =
+        AbstractBoat boat =
                 Objects.requireNonNull(
                         EntityType.BAMBOO_RAFT.create(helper.getLevel(), EntitySpawnReason.LOAD));
         helper.assertTrue(
@@ -740,6 +751,9 @@ public final class BoatEyeGameTestsLogic {
             helper.assertTrue(
                     restored.getType() == original.getType(),
                     "the wood/cargo/raft entity type survives saving");
+            // Shared GameTest code needs a registry buffer, and this constructor, though deprecated
+            // in Minecraft 1.21.4, is available on every loader of this fixed version.
+            @SuppressWarnings("deprecation")
             var buffer =
                     new RegistryFriendlyByteBuf(
                             Unpooled.buffer(), helper.getLevel().registryAccess());

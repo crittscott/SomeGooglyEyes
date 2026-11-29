@@ -8,6 +8,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.AbstractBoat;
 
+import org.jetbrains.annotations.Contract;
+
 import java.util.Set;
 
 import javax.annotation.Nullable;
@@ -54,6 +56,7 @@ public final class BoatEyeLayout {
      * Whether {@code boat} is a supported hull and {@code config} has a usable variant with eyes on
      * its attachment.
      */
+    @Contract("_, null -> false")
     public static boolean isEligible(AbstractBoat boat, @Nullable RuntimeConfig config) {
         return supports(boat)
                 && RuntimeConfig.isUsable(config)
@@ -75,7 +78,8 @@ public final class BoatEyeLayout {
                 token);
     }
 
-    public static boolean supports(Entity entity) {
+    @Contract("null -> false")
+    public static boolean supports(@Nullable Entity entity) {
         return entity instanceof AbstractBoat && TYPES.contains(entity.getType());
     }
 }
