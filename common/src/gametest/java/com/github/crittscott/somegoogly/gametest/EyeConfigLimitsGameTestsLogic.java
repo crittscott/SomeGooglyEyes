@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Semantic-bound coverage for {@link EyeConfigLimits#validateRuntimeConfig(RuntimeConfig)} — the
@@ -30,8 +31,7 @@ public final class EyeConfigLimitsGameTestsLogic {
     }
 
     private static HeadConfig head(EyeDefinition... eyes) {
-        HeadConfig head = new HeadConfig();
-        head.attachPoint = "head";
+        HeadConfig head = new HeadConfig("head");
         head.eyes = List.of(eyes);
         return head;
     }
@@ -70,7 +70,7 @@ public final class EyeConfigLimitsGameTestsLogic {
 
     private static void assertRejected(GameTestHelper helper, RuntimeConfig config, String reason) {
         EyeConfigLimits.Issue error = EyeConfigLimits.validateRuntimeConfig(config);
-        helper.assertTrue(error != null, Component.literal("expected rejection for " + reason));
+        Objects.requireNonNull(error, "expected rejection for " + reason);
         while (!error.arguments().isEmpty()
                 && error.arguments().getLast() instanceof EyeConfigLimits.Issue nested) {
             error = nested;

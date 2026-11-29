@@ -94,6 +94,9 @@ public final class EyeItemServiceGameTests {
      * an eyed armor stand with Optometrist shears. Its eyes come off and the stand does not equip
      * the shears.
      */
+    // Forge 26.3 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void optometristActsOnArmorStandBeforeItTakesTheShears(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         ArmorStand stand = helper.spawn(EntityTypes.ARMOR_STAND, new BlockPos(2, 2, 2));
