@@ -423,11 +423,6 @@ public final class PickerState {
         send(PickerFreezePacket.freeze(clientEntity.getUUID()));
     }
 
-    /** Whether a live draft eye is currently being shaped (vs the empty state). */
-    public static boolean hasDraft() {
-        return currentEye != null;
-    }
-
     /** Whether the picker is on (preview layers, HUD, and keybinds all key off this). */
     public static boolean isActive() {
         return active;
@@ -644,8 +639,7 @@ public final class PickerState {
     }
 
     /** Set the current draft eye's configured cornea RGB channels. */
-    // Shaping commands call requireDraft before this operation; fixture callers create a draft
-    // first.
+    // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setCorneaColor(float r, float g, float b) {
         currentEye.corneaColors = new float[] {r, g, b};
@@ -678,40 +672,35 @@ public final class PickerState {
     }
 
     /** Thickness multiplier along the look axis (1 = standard). */
-    // Shaping commands call requireDraft before this operation; fixture callers create a draft
-    // first.
+    // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setDepth(float v) {
         currentEye.depth = v;
     }
 
     /** Set the current draft eye's overall scale. */
-    // Shaping commands call requireDraft before this operation; fixture callers create a draft
-    // first.
+    // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setEyeScale(float v) {
         currentEye.eyeScale = v;
     }
 
     /** Set whether the current draft eye renders full-bright. */
-    // Shaping commands call requireDraft before this operation; fixture callers create a draft
-    // first.
+    // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setGlow(boolean v) {
         currentEye.glows = v;
     }
 
     /** Set the current draft eye's configured iris RGB channels. */
-    // Shaping commands call requireDraft before this operation; fixture callers create a draft
-    // first.
+    // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setIrisColor(float r, float g, float b) {
         currentEye.irisColors = new float[] {r, g, b};
     }
 
     /** Set the current draft eye's iris scale. */
-    // Shaping commands call requireDraft before this operation; fixture callers create a draft
-    // first.
+    // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setIrisScale(float v) {
         currentEye.irisScale = v;
@@ -748,8 +737,7 @@ public final class PickerState {
      * The CLI {@code move x y z} op: set absolute position; an empty value leaves that axis
      * unchanged.
      */
-    // Shaping commands call requireDraft before this operation; fixture callers create a draft
-    // first.
+    // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setPosition(Optional<Float> x, Optional<Float> y, Optional<Float> z) {
         x.ifPresent(v -> currentEye.position[0] = v);
@@ -758,8 +746,7 @@ public final class PickerState {
     }
 
     /** The CLI {@code rot inclination azimuth} op; an empty value leaves that angle unchanged. */
-    // Shaping commands call requireDraft before this operation; fixture callers create a draft
-    // first.
+    // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setRotation(Optional<Float> inclination, Optional<Float> azimuth) {
         inclination.ifPresent(v -> currentEye.inclination = v);
