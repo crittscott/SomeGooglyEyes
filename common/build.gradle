@@ -4,7 +4,6 @@ architectury {
 
 loom {
     accessWidenerPath = file('src/main/resources/somegoogly.accesswidener')
-
     // The common Mixins need their own refmap. Architectury names it in the production Mixin configs and
     // rewrites it to SRG names for Forge, so the configs must not name it: development runs use Mojang names.
     mixin {
@@ -17,12 +16,6 @@ dependencies {
     // Supplies Fabric's @Environment annotation types, which the common Minecraft jar references, and the
     // Mixin annotations for the common Mixins. Do NOT use Fabric Loader API from common.
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
-
-    // Optional at runtime; needed at compile time by the GeckoLib render integration. GeckoLib publishes no
-    // common artifact for this version, so common compiles against the Fabric one, whose API Forge's matches.
-    modCompileOnly("software.bernie.geckolib:geckolib-fabric-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
-        transitive = false
-    }
 }
 
 // Expands ${...} placeholders in pack.mcmeta and the common Mixin configs.
@@ -33,4 +26,9 @@ tasks.named('processResources', ProcessResources).configure {
     filesMatching(['pack.mcmeta', '*.mixins.json']) {
         expand replaceProperties
     }
+}
+
+// The mod's own additions to this module: dependencies, repositories, and resource handling.
+if (file('mod.gradle').exists()) {
+    apply from: 'mod.gradle'
 }

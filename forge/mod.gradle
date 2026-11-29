@@ -1,0 +1,48 @@
+// The mod's additions to this module, applied at the end of the managed build.gradle.
+
+loom {
+    forge {
+        // This module's own Mixins, beside the common ones the managed build registers.
+        mixinConfig 'somegoogly-forge.mixins.json'
+    }
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://api.modrinth.com/maven' }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://cursemaven.com' }
+        }
+        filter {
+            includeGroup 'curse.maven'
+        }
+    }
+}
+
+dependencies {
+    // Optional at runtime; needed at compile time to subscribe to GeckoLib's render-layer event. Not transitive,
+    // so GeckoLib's declared dependencies cannot raise the API versions this module compiles against.
+    modCompileOnly("software.bernie.geckolib:geckolib-forge-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
+        transitive = false
+    }
+    // Also loaded in development runs, so the integration's gate and listener run; never bundled. Not
+    // transitive: Forge-family runs would load its dependencies as second copies of the game's libraries.
+    modLocalRuntime("software.bernie.geckolib:geckolib-forge-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
+        transitive = false
+    }
+
+    // Heads, loaded in development runs and GameTests only, so its heads can be checked; the mod never
+    // references it and neither compiles against nor publishes it.
+    modLocalRuntime "maven.modrinth:heads:$rootProject.heads_version"
+
+    // Twilight Forest, loaded in development runs and GameTests only, so its heads can be checked; the
+    // mod reaches it only through Mixins and neither compiles against nor publishes it.
+    modLocalRuntime "curse.maven:the-twilight-forest-227639:$rootProject.twilight_version"
+}

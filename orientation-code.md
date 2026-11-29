@@ -119,4 +119,4 @@ GameTests: Fabric 192, Forge 197. Visuals, multiplayer, Fabric protection orderi
 
 ## Operational boundaries
 
-- `build-env/` mirrors build inputs; update it with them.
+- The shared instructions, platform notes, and build come from modkit; `CLAUDE.md` lists them. Change them in modkit, not here.

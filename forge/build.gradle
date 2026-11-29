@@ -17,9 +17,7 @@ loom {
         // production JAR's accesstransformer.cfg. Development runs apply the widener directly.
         convertAccessWideners = true
         extraAccessWideners.add loom.accessWidenerPath.get().asFile.name
-
         mixinConfig 'somegoogly-common.mixins.json'
-        mixinConfig 'somegoogly-forge.mixins.json'
     }
 
     // Forge runs on SRG names, so its own Mixins need a refmap written in this module.
@@ -49,25 +47,6 @@ loom {
     }
 }
 
-repositories {
-    exclusiveContent {
-        forRepository {
-            maven { url = 'https://api.modrinth.com/maven' }
-        }
-        filter {
-            includeGroup 'maven.modrinth'
-        }
-    }
-    exclusiveContent {
-        forRepository {
-            maven { url = 'https://cursemaven.com' }
-        }
-        filter {
-            includeGroup 'curse.maven'
-        }
-    }
-}
-
 configurations {
     common {
         canBeResolved = true
@@ -89,25 +68,6 @@ configurations {
 
 dependencies {
     forge "net.minecraftforge:forge:$rootProject.minecraft_version-$rootProject.forge_version"
-
-    // Optional at runtime; needed at compile time to subscribe to GeckoLib's render-layer event. Not transitive,
-    // so GeckoLib's declared dependencies cannot raise the API versions this module compiles against.
-    modCompileOnly("software.bernie.geckolib:geckolib-forge-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
-        transitive = false
-    }
-    // Also loaded in development runs, so the integration's gate and listener run; never bundled. Not
-    // transitive: Forge-family runs would load its dependencies as second copies of the game's libraries.
-    modLocalRuntime("software.bernie.geckolib:geckolib-forge-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
-        transitive = false
-    }
-
-    // Heads, loaded in development runs and GameTests only, so its heads can be checked; the mod never
-    // references it and neither compiles against nor publishes it.
-    modLocalRuntime "maven.modrinth:heads:$rootProject.heads_version"
-
-    // Twilight Forest, loaded in development runs and GameTests only, so its heads can be checked; the
-    // mod reaches it only through Mixins and neither compiles against nor publishes it.
-    modLocalRuntime "curse.maven:the-twilight-forest-227639:$rootProject.twilight_version"
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
@@ -146,13 +106,18 @@ tasks.named('processGametestResources', ProcessResources).configure {
 }
 
 shadowJar {
+    configurations = [project.configurations.shadowBundle]
+    archiveClassifier = 'dev-shadow'
     filesMatching('pack.mcmeta') {
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     }
-    configurations = [project.configurations.shadowBundle]
-    archiveClassifier = 'dev-shadow'
 }
 
 remapJar {
     inputFile.set shadowJar.archiveFile
+}
+
+// The mod's own additions to this module: dependencies, repositories, Mixin configs, and resource handling.
+if (file('mod.gradle').exists()) {
+    apply from: 'mod.gradle'
 }

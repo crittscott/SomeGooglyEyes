@@ -1,8 +1,9 @@
 # Written by Copier from modkit; edit with `copier update`, not by hand.
-_commit: v5
+_commit: v10
 _src_path: D:\Dropbox\Vault\code\minecraft\intellijprojects\modkit
 java_package: com.github.crittscott.somegoogly
 kind: branch
 minecraft_version: 1.20.1
 mod_id: somegoogly
 mod_name: Some Googly Eyes
+release_versions: 1.20.1,1.21.1,1.21.4,1.21.8,1.21.11,26.1,26.1.1,26.1.2,26.2,26.3

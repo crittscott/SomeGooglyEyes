@@ -1,0 +1,9 @@
+// The mod's additions to this module, applied at the end of the managed build.gradle.
+
+dependencies {
+    // Optional at runtime; needed at compile time by the GeckoLib render integration. GeckoLib publishes no
+    // common artifact for this version, so common compiles against the Fabric one, whose API Forge's matches.
+    modCompileOnly("software.bernie.geckolib:geckolib-fabric-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
+        transitive = false
+    }
+}
