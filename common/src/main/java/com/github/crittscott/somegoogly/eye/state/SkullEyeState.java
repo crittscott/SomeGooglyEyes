@@ -400,6 +400,8 @@ public final class SkullEyeState {
      * Replace the placed head's eye state and send it to every client in range through a block
      * update; server side only.
      */
+    // Mutation callers supply a loaded head; its level owns the block update.
+    @SuppressWarnings("NullAway")
     public static void set(BlockEntity skull, Snapshot snapshot) {
         snapshot.write(((Holder) skull).somegoogly$get());
         skull.setChanged();

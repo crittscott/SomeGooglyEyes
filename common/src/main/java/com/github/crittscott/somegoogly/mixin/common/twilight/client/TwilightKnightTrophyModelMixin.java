@@ -27,6 +27,8 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
         targets = {"twilightforest.client.model.entity.KnightPhantomModel"},
         remap = false)
 abstract class TwilightKnightTrophyModelMixin {
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @ModifyArgs(
             method = "renderTrophy",
             at =

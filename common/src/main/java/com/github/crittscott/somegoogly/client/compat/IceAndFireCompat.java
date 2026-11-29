@@ -108,6 +108,8 @@ public final class IceAndFireCompat {
      *
      * @return whether the feature was added
      */
+    // Successful handle loading binds the whole legacy-renderer API; available() gates this access.
+    @SuppressWarnings("NullAway")
     public static boolean install(EntityRenderer<?, ?> renderer) {
         if (!HANDLES.available() || !HANDLES.rendererClass().isInstance(renderer)) {
             return false;
@@ -165,6 +167,9 @@ public final class IceAndFireCompat {
      * an Ice and Fire CE legacy mob renderer or the cockatrice's, its model is not loaded yet, or
      * the lookup failed.
      */
+    // Successful handle loading binds the whole legacy-renderer API, and a found cockatrice class
+    // comes with both of its model fields; available() and the class check gate these accesses.
+    @SuppressWarnings("NullAway")
     @Nullable
     public static Object model(EntityRenderer<?, ?> renderer, LivingEntity living) {
         if (!HANDLES.available()) {
@@ -216,6 +221,8 @@ public final class IceAndFireCompat {
      * that submission, while {@code poseStack} still holds the model pose and the shared model is
      * posed for this entity.
      */
+    // Successful handle loading binds the whole legacy-renderer API; available() gates this access.
+    @SuppressWarnings("NullAway")
     public static void submitAfterModel(
             EntityRenderer<?, ?> renderer,
             LivingEntityRenderState state,

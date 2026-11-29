@@ -70,6 +70,8 @@ public class RootModelResolver implements EyeAttachmentResolver {
     }
 
     /** The parts from the root down to the attach part, inclusive, in the order they transform. */
+    // The chain is read-only and walked directly on the draw path; value equality is unused.
+    @SuppressWarnings("ArrayRecordComponent")
     private record PartChain(ModelPart[] chain) implements Attachment {
         @Override
         public boolean apply(PoseStack poseStack) {

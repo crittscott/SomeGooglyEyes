@@ -51,6 +51,8 @@ public class LayerGooglyEyes<S extends LivingEntityRenderState, M extends Entity
         }
     }
 
+    // The caller gates on data.helper; extract creates helper and tracker together.
+    @SuppressWarnings("NullAway")
     private static void renderEyes(
             PoseStack poseStack,
             SubmitNodeCollector collector,

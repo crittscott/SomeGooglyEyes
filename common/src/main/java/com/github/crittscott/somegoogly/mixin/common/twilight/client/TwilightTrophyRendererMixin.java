@@ -31,6 +31,8 @@ abstract class TwilightTrophyRendererMixin {
                     + "Lcom/mojang/blaze3d/vertex/PoseStack;"
                     + "Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V";
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(
             method =
                     "extractRenderState(Ltwilightforest/block/entity/TrophyBlockEntity;"
@@ -48,6 +50,8 @@ abstract class TwilightTrophyRendererMixin {
                 .somegoogly$setEyes(SkullEyeRenderer.extract(head), partialTick);
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = SUBMIT, at = @At("HEAD"))
     private void somegoogly$begin(
             @Coerce Object state,
@@ -59,6 +63,8 @@ abstract class TwilightTrophyRendererMixin {
         ClientEyeRuntime.beginHead(placed.somegoogly$eyes(), placed.somegoogly$partialTick());
     }
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(method = SUBMIT, at = @At("RETURN"))
     private void somegoogly$end(CallbackInfo callback) {
         ClientEyeRuntime.endItemDraw();

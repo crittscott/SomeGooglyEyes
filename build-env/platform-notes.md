@@ -40,8 +40,14 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - 1.21.x and later: the client ignores a block-entity data packet whose tag is empty (vanilla's handler and NeoForge's `onDataPacket` both check `isEmpty`), so state that clears to "save nothing" must still put something in the update tag or clients keep the old state. 1.20.1 behaves the same: an empty update tag reaches its client as no tag, which the client skips. [recalled; head-shearing fix tested in game on 1.21.1/1.21.4]
 - 26.1.2: `ClientboundBlockEntityDataPacket.create(blockEntity)` carries `getUpdateTag`, and the client applies it with `loadWithComponents` on a `TagValueInput`, so a test can replay an update on a detached copy of the block entity that way. [recalled]
 - 1.20.1: `BlockItem` merges a stack's `BlockEntityTag` into the block entity and calls `load`, and heads are not an op-only block entity. A creative player needs no operator rights to supply that NBT, so a `load` that keeps a whole compound stores and rebroadcasts whatever was sent. [recalled]
+- 26.1.2: Minecraft's own classes are null-annotated for NullAway: `LivingEntity.getAttribute` and `BlockEntity.loadStatic` are declared nullable, so a GameTest fixture that requires the result asserts it first; `ItemStack.get` for a component is likewise declared nullable, and `Identifier.equals` declares its argument non-null, so a possibly absent identifier is compared through `Objects.equals`. [compiled: NullAway diagnostics]
 - 26.1.2: `PackMetadataSection` takes a description and an `InclusiveRange<PackFormat>` of supported formats, and `PackMetadataSection.SERVER_TYPE` is the data-pack `MetadataSectionType` whose `name()` is `pack` and whose `codec()` writes the section; `WorldVersion.packVersion(PackType)` returns a `PackFormat`. [recalled; the format accessor is compiled in this checkout]
 - A non-special recipe needs an unlock advancement, or `doLimitedCrafting` blocks it and the recipe book never offers it. The path is `data/<ns>/advancements/recipes/...` on 1.20.1 and uses the `advancement` directory on later versions. [tested on 1.20.1]
+
+### Deprecations retained
+
+- 26.1.2: `Mth.getSeed(Vec3i)`, `Enchantment.isSupportedItem`, the `RegistryFriendlyByteBuf(ByteBuf, RegistryAccess)` constructor, `AgeableMobRenderer`, `Item.appendHoverText`, and `BlockEntity.removeComponentsFromTag(ValueOutput)` are deprecated on common's compile classpath, and each still compiles for every loader of this checkout. [compiled: deprecation warnings]
+- 26.1.2: vanilla's age-swapping mob renderers still extend `AgeableMobRenderer`, which holds their separate adult and baby models; `Item.appendHoverText` still adds an item's own tooltip lines; and vanilla still calls `removeComponentsFromTag` to strip item-carried data from a block entity's saved form. [recalled]
 
 ### Commands
 
@@ -68,6 +74,9 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - 1.20.1: a loot modifier is the normal way to change existing loot, because Forge has no way to add a function to an existing pool. [recalled]
 - 1.20.1: `AddLayers.getRenderer` casts generically and throws `ClassCastException` for non-living renderers. Walk `EntityRenderDispatcher.renderers`, widened by an access widener, instead. [tested]
 - There is no Forge `FakePlayer` after 1.20.1.
+- 26.1.2: `GameTestHelper.makeMockServerPlayerInLevel` is marked for removal on the Forge GameTest classpath; with no Forge `FakePlayer`, it is the server player Forge GameTests can create. [compiled: removal warnings]
+- 26.1.2: `EntityRenderersEvent.AddLayers.getModelTypes()` lists the player-model types that have player and mannequin renderers, so `getPlayerRenderer` and `getMannequinRenderer` for a listed type are non-null although declared nullable. [recalled]
+- NeoForge 26.1.2: `EntityRenderersEvent.AddLayers.getSkins()` and `getEntityTypes()` list the keys of the event's renderer maps, so `getPlayerRenderer`, `getMannequinRenderer` and `getRenderer` for a listed key are non-null although declared nullable. [recalled]
 
 ## Fabric
 
@@ -86,6 +95,9 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - A login query reply can carry a version, which distinguishes a version mismatch from a missing mod. [tested]
 - Fabric API 0.155.3+26.1.2: networking classes use `createClientboundPacket`, packet contexts expose `packetListener()`, and `PayloadTypeRegistry` uses `clientboundPlay`, `serverboundPlay`, `clientboundConfiguration`, and `serverboundConfiguration`. [source]
 - Fabric API 0.155.3+26.1.2: `SYNC_DATA_PACK_CONTENTS` passes `(player, joined)` and fires for joining players as well as successful reloads. [source]
+- 26.1.2: the Fabric API of this checkout deprecates `AttachmentRegistry.builder()`, which still registers a persistent attachment. [deprecation: compiled; the registration is tested by the persistence GameTests]
+- 26.1.2: the night-config on the Fabric classpath deprecates `UnmodifiableConfig.valueMap()`; it still returns the table's key-value view. [deprecation: compiled; the view is recalled]
+- Fabric API 0.155.3+26.1.2: `UseEntityCallback`'s hit-result parameter is declared non-null to NullAway, yet Fabric fires the callback without a hit result for an ordinary entity use and with one only for a precise interaction such as an armor stand's. [declaration: compiled NullAway diagnostic; the null call is recalled]
 
 ## Mixin
 
@@ -113,6 +125,10 @@ Upgrade the mark when a build or test settles a fact, and correct or delete a fa
 - 26.1.2: vanilla's `LivingEntityRenderState` has no `partialTick` field (common compile failed on it), though NeoForge-built mods such as Ice and Fire CE read `state.partialTick`, so it comes from NeoForge. [tested for vanilla; NeoForge origin inferred from source]
 
 - Guava `MapMaker().weakKeys()` compares keys by identity and holds values strongly, so a value that references its own key keeps the entry alive. [recalled]
+- 26.1.2: NullAway 0.14.4 runs under Error Prone 2.53.0 on JDK 25 with `AnnotatedPackages=com.github.crittscott.somegoogly`, `AcknowledgeRestrictiveAnnotations=true`, and `CheckContracts=true`, checking production and GameTest sources against JSpecify `@Nullable`. [tested: Analyze before the NullAway carry]
+- 26.1.2: JetBrains `@Contract("null -> false")` is on common's compile classpath without a new dependency, and with `CheckContracts` NullAway checks the predicate and narrows its argument at callers. [recalled from 1.20.1, 1.21.1, 26.1 and 26.1.1, where it was tested]
+- 26.1.2: `Identifier` keeps its namespace and path in private final `String` fields, so the fixed IDs held by the behavior enums have immutable state despite lacking Error Prone's `@Immutable`. [recalled]
+- GeckoLib 5.5.2 for 26.1.2: `GeoRenderState.addGeckolibData` declares its value non-null; a null value stored for a ticket reads back as null through `getGeckolibData`. [declaration: compiled NullAway diagnostic; the null round trip is recalled and is what the existing layer relies on]
 - Maven `VersionRange` reads a bare version as a soft recommendation that matches everything, so it is not a drop-in reader for data where a bare version means an exact one. [recalled]
 - GeckoLib's 26.1 branch: `GeoEntityRenderer.createRenderState(entity, partialTick)` is `@ApiStatus.Internal` and final, but not marked for removal. [source]
 - Twilight Forest's `EntityEvents.createSkullCandle` skips a sneaking player, so a candle click on a skull needs sneak released, including on a shared fake player. [source, 1.21.x branch]

@@ -27,6 +27,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "com.iafenvoy.iceandfire.render.entity.CockatriceEntityRenderer", remap = false)
 abstract class IceAndFireModelRendererMixin {
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @Inject(
             method =
                     "submit(Lcom/iafenvoy/iceandfire/render/entity/LegacyEntityRenderState;"

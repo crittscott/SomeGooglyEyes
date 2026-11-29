@@ -97,6 +97,9 @@ public final class SomeGooglyGameTests {
      * Fabric's registered use callbacks; see the shared test for the in-game steps.
      * Protection-listener ordering is checked by hand, so no refusal is exercised here.
      */
+    // Fabric fires UseEntityCallback without a hit result for an ordinary entity use, as this
+    // fixture reproduces for every target but the armor stand's precise interaction.
+    @SuppressWarnings("NullAway")
     @GameTest(structure = TEMPLATE, maxTicks = 40)
     public void nativeUseHooksHonorResults(GameTestHelper helper) {
         LoaderInteractionGameTestsLogic.useHooksHonorResults(

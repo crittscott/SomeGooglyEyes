@@ -3,6 +3,8 @@ package com.github.crittscott.somegoogly.client.render.resolver;
 import com.github.crittscott.somegoogly.client.compat.ClientIntegrationFailures;
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import org.jspecify.annotations.Nullable;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
@@ -33,12 +35,12 @@ public class LLibraryResolver extends ReflectedBoxResolver {
     private static final Handles HANDLES = Handles.load();
 
     private record Handles(
-            Class<?> modelClass,
-            Class<?> boxClass,
-            Class<?> advancedBoxClass,
-            Field boxList,
-            Method getParent,
-            Method translateRotate) {
+            @Nullable Class<?> modelClass,
+            @Nullable Class<?> boxClass,
+            @Nullable Class<?> advancedBoxClass,
+            @Nullable Field boxList,
+            @Nullable Method getParent,
+            @Nullable Method translateRotate) {
         static final Handles ABSENT = new Handles(null, null, null, null, null, null);
 
         boolean available() {
@@ -81,16 +83,22 @@ public class LLibraryResolver extends ReflectedBoxResolver {
     }
 
     @Override
+    // Successful handle loading initializes the entire API; available() gates this access.
+    @SuppressWarnings("NullAway")
     protected Class<?> boxClass() {
         return HANDLES.boxClass();
     }
 
     @Override
+    // Successful handle loading initializes the entire API; available() gates this access.
+    @SuppressWarnings("NullAway")
     public boolean handles(Object model) {
         return available() && HANDLES.modelClass().isInstance(model) && !failed(model);
     }
 
     @Override
+    // Successful handle loading initializes the entire API; available() gates this access.
+    @SuppressWarnings("NullAway")
     protected Object rawParts(Object model) throws ReflectiveOperationException {
         return HANDLES.boxList().get(model);
     }
@@ -101,6 +109,9 @@ public class LLibraryResolver extends ReflectedBoxResolver {
     }
 
     @Override
+    // Successful handle loading initializes the entire API; available() gates this access.
+    @SuppressWarnings("NullAway")
+    @Nullable
     protected Object rawParent(Object part) throws ReflectiveOperationException {
         return HANDLES.advancedBoxClass().isInstance(part)
                 ? HANDLES.getParent().invoke(part)
@@ -108,6 +119,8 @@ public class LLibraryResolver extends ReflectedBoxResolver {
     }
 
     @Override
+    // Successful handle loading initializes the entire API; available() gates this access.
+    @SuppressWarnings("NullAway")
     protected void rawTransform(Object part, PoseStack poseStack)
             throws ReflectiveOperationException {
         HANDLES.translateRotate().invoke(part, poseStack);

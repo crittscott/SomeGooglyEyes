@@ -35,6 +35,8 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
+import java.util.Objects;
+
 /**
  * Twilight Forest-only head scenarios: a head keeping its eyes when a candle, placed by hand or by
  * dispenser, turns it into a skull candle, and trophies taking, keeping, and giving up eyes and
@@ -170,11 +172,13 @@ public final class TwilightHeadGameTests {
 
     private static BlockEntity reload(GameTestHelper helper, BlockEntity head) {
         var registries = helper.getLevel().registryAccess();
-        return BlockEntity.loadStatic(
-                head.getBlockPos(),
-                head.getBlockState(),
-                head.saveWithFullMetadata(registries),
-                registries);
+        return Objects.requireNonNull(
+                BlockEntity.loadStatic(
+                        head.getBlockPos(),
+                        head.getBlockState(),
+                        head.saveWithFullMetadata(registries),
+                        registries),
+                "a saved head reloads as a block entity");
     }
 
     private static void requireTwilightForest(GameTestHelper helper) {

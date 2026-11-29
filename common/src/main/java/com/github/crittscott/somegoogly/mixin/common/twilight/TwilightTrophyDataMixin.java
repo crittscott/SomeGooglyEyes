@@ -93,6 +93,9 @@ abstract class TwilightTrophyDataMixin extends BlockEntity implements SkullEyeSt
                         input.read(SkullEyeState.DATA_KEY, CompoundTag.CODEC).orElse(null));
     }
 
+    // Minecraft 26.1.2 deprecates this hook, but vanilla still calls it to strip item-carried data
+    // from a block entity's saved form; the trophy discards its eyes there as a vanilla head does.
+    @SuppressWarnings("deprecation")
     @Override
     public void removeComponentsFromTag(ValueOutput output) {
         super.removeComponentsFromTag(output);

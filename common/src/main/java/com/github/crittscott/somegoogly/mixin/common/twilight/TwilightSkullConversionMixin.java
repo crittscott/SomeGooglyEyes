@@ -36,6 +36,8 @@ abstract class TwilightSkullConversionMixin {
     private static final ThreadLocal<Deque<Snapshot>> somegoogly$conversion =
             ThreadLocal.withInitial(ArrayDeque::new);
 
+    // Mixin invokes this redirect handler.
+    @SuppressWarnings("UnusedMethod")
     @Redirect(
             method = {"makeFloorSkull", "makeWallSkull", "makeSkullCandle"},
             at =
@@ -54,6 +56,8 @@ abstract class TwilightSkullConversionMixin {
         return replaced;
     }
 
+    // Mixin invokes this redirect handler.
+    @SuppressWarnings("UnusedMethod")
     @Redirect(
             method = {"makeFloorSkull", "makeWallSkull", "makeSkullCandle"},
             at =

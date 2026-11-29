@@ -63,6 +63,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiConsumer;
@@ -86,8 +87,7 @@ public final class SkullEyeGameTestsLogic {
      * and its unpaired pupil never crosses.
      */
     public static void placedHeadUsesSharedAmbientSlots(GameTestHelper helper) {
-        HeadConfig head = new HeadConfig();
-        head.attachPoint = "head";
+        HeadConfig head = new HeadConfig("head");
         head.eyes =
                 List.of(
                         new EyeDefinition(
@@ -98,11 +98,16 @@ public final class SkullEyeGameTestsLogic {
         RuntimeConfig config = new RuntimeConfig();
         config.variants = List.of(variant);
         HeadInfo layout = new HeadInfo(config, 0);
-        var entity = SkullEyeState.entityFor(Blocks.SKELETON_SKULL);
+        var entity =
+                Objects.requireNonNull(
+                        SkullEyeState.entityFor(Blocks.SKELETON_SKULL),
+                        "skeleton skulls must map to their mob");
         Snapshot snapshot = new Snapshot(true, 0F, AppearanceOverride.EMPTY);
         int[] parts = SkullEyeState.headParts(entity, layout);
         helper.assertTrue(
                 parts.length == 1, Component.literal("the skull renders the single-eye layout"));
+        // Placed heads seed their simulation with this helper, deprecated in Minecraft 26.1.2.
+        @SuppressWarnings("deprecation")
         long seed = Mth.getSeed(new BlockPos(1, 2, 3));
         var watched = PresentationEyes.placedHead(seed, entity, snapshot, layout, parts, false);
         var returning = PresentationEyes.placedHead(seed, entity, snapshot, layout, parts, false);
@@ -134,7 +139,9 @@ public final class SkullEyeGameTestsLogic {
         returning.tick(duration * 2L - 1, settings);
         helper.assertTrue(
                 returning.active != null
-                        && returning.active.behavior == watched.active.behavior
+                        && returning.active.behavior
+                                == Objects.requireNonNull(watched.active, "expected fixture value")
+                                        .behavior
                         && returning.active.age == watched.active.age,
                 Component.literal("a newly visible head joins the expression at its current age"));
         helper.succeed();
@@ -645,11 +652,13 @@ public final class SkullEyeGameTestsLogic {
                         "zombified_piglin_wall_skull", EntityType.ZOMBIFIED_PIGLIN);
         expected.forEach((path, type) ->
                 helper.assertTrue(
-                        EntityType.getKey(type).equals(SkullEyeState.entityFor(headsId(path))),
+                        Objects.equals(
+                                SkullEyeState.entityFor(headsId(path)), EntityType.getKey(type)),
                         Component.literal(path + " maps to its mob")));
         helper.assertTrue(
-                EntityType.getKey(EntityType.SQUID)
-                        .equals(SkullEyeState.entityFor(headsId("squid_head"))),
+                Objects.equals(
+                        SkullEyeState.entityFor(headsId("squid_head")),
+                        EntityType.getKey(EntityType.SQUID)),
                 Component.literal("a squid head maps to the squid"));
         helper.assertTrue(
                 SkullEyeState.entityFor(Identifier.fromNamespaceAndPath("minecraft", "cow_head"))

@@ -1,7 +1,6 @@
 package com.github.crittscott.somegoogly.gametest;
 
 import com.electronwill.nightconfig.core.CommentedConfig;
-import com.github.crittscott.somegoogly.config.ConfigValue;
 import com.github.crittscott.somegoogly.config.ServerConfig;
 import com.github.crittscott.somegoogly.config.fabric.TomlConfig;
 
@@ -9,10 +8,10 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 
+import java.io.Closeable;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -23,6 +22,24 @@ import java.util.Map;
 public final class ConfigGameTests {
 
     private static final String TEMPLATE = "somegoogly:empty";
+
+    /** A disposable config file, deleted with its directory and backup when closed. */
+    private static final class TomlFixture implements Closeable {
+        final Path directory;
+        final Path file;
+
+        TomlFixture() throws IOException {
+            directory = Files.createTempDirectory("somegoogly-toml-test");
+            file = directory.resolve("server.toml");
+        }
+
+        @Override
+        public void close() throws IOException {
+            Files.deleteIfExists(directory.resolve("server.toml.bak"));
+            Files.deleteIfExists(file);
+            Files.deleteIfExists(directory);
+        }
+    }
 
     @GameTest(structure = TEMPLATE, maxTicks = 60)
     public void percentForResolvesExactBeforeWildcard(GameTestHelper helper) {
@@ -102,53 +119,45 @@ public final class ConfigGameTests {
                     "*:*_horse,50"
                 ]
                 """;
-        try {
-            Path dir = Files.createTempDirectory("somegoogly-toml-test");
-            Path file = dir.resolve("server.toml");
-            try {
-                Map<String, Object> written =
-                        TomlConfig.section(TomlConfig.readOrCreate(file, defaults), "server");
-                helper.assertTrue(
-                        Files.exists(file),
-                        Component.literal(
-                                "readOrCreate writes the defaults when the file is absent"));
-                helper.assertTrue(
-                        !TomlConfig.bool(written, "googlyEyesEnabled", true),
-                        Component.literal("a boolean round-trips"));
-                helper.assertTrue(
-                        TomlConfig.integer(written, "globalPercent", 5) == 17,
-                        Component.literal("an integer round-trips"));
-                helper.assertTrue(
-                        TomlConfig.strings(written, "entityOverrides", List.of())
-                                .equals(List.of("minecraft:zombie,100", "*:*_horse,50")),
-                        Component.literal(
-                                "a quoted string list round-trips with colons and wildcards intact"));
+        try (TomlFixture fixture = new TomlFixture()) {
+            Path file = fixture.file;
+            Map<String, Object> written =
+                    TomlConfig.section(TomlConfig.readOrCreate(file, defaults), "server");
+            helper.assertTrue(
+                    Files.exists(file),
+                    Component.literal("readOrCreate writes the defaults when the file is absent"));
+            helper.assertTrue(
+                    !TomlConfig.bool(written, "googlyEyesEnabled", true),
+                    Component.literal("a boolean round-trips"));
+            helper.assertTrue(
+                    TomlConfig.integer(written, "globalPercent", 5) == 17,
+                    Component.literal("an integer round-trips"));
+            helper.assertTrue(
+                    TomlConfig.strings(written, "entityOverrides", List.of())
+                            .equals(List.of("minecraft:zombie,100", "*:*_horse,50")),
+                    Component.literal(
+                            "a quoted string list round-trips with colons and wildcards intact"));
 
-                Files.writeString(
-                        file,
-                        """
-                        [server]
-                        googlyEyesEnabled = true
-                        globalPercent = 3
-                        entityOverrides = []
-                        """);
-                Map<String, Object> reread =
-                        TomlConfig.section(TomlConfig.readOrCreate(file, defaults), "server");
-                helper.assertTrue(
-                        TomlConfig.bool(reread, "googlyEyesEnabled", false),
-                        Component.literal(
-                                "an existing file is re-read, not overwritten by the defaults"));
-                helper.assertTrue(
-                        TomlConfig.integer(reread, "globalPercent", 5) == 3,
-                        Component.literal("the re-read picks up the edited value"));
-                helper.assertTrue(
-                        TomlConfig.strings(reread, "entityOverrides", List.of("x")).isEmpty(),
-                        Component.literal("an empty list parses as empty"));
-            } finally {
-                Files.deleteIfExists(file.resolveSibling(file.getFileName() + ".bak"));
-                Files.deleteIfExists(file);
-                Files.deleteIfExists(dir);
-            }
+            Files.writeString(
+                    file,
+                    """
+                    [server]
+                    googlyEyesEnabled = true
+                    globalPercent = 3
+                    entityOverrides = []
+                    """);
+            Map<String, Object> reread =
+                    TomlConfig.section(TomlConfig.readOrCreate(file, defaults), "server");
+            helper.assertTrue(
+                    TomlConfig.bool(reread, "googlyEyesEnabled", false),
+                    Component.literal(
+                            "an existing file is re-read, not overwritten by the defaults"));
+            helper.assertTrue(
+                    TomlConfig.integer(reread, "globalPercent", 5) == 3,
+                    Component.literal("the re-read picks up the edited value"));
+            helper.assertTrue(
+                    TomlConfig.strings(reread, "entityOverrides", List.of("x")).isEmpty(),
+                    Component.literal("an empty list parses as empty"));
         } catch (IOException e) {
             throw new RuntimeException("TOML round-trip raised an IOException", e);
         }
@@ -172,32 +181,24 @@ public final class ConfigGameTests {
                 [server]
                 globalPercent = 5.0
                 """;
-        try {
-            Path dir = Files.createTempDirectory("somegoogly-toml-test");
-            Path file = dir.resolve("server.toml");
-            try {
-                Files.writeString(file, source);
-                CommentedConfig document = TomlConfig.readOrCreate(file, "");
-                Map<String, Object> values = TomlConfig.section(document, "picker");
-                helper.assertTrue(
-                        TomlConfig.strings(values, "spawnExcludedMods", List.of())
-                                .equals(List.of("minecolonies", "create")),
-                        Component.literal("literal and basic strings mix in one array"));
-                helper.assertTrue(
-                        TomlConfig.strings(values, "spawnExcludedEntities", List.of())
-                                .equals(List.of("mod:a#b", "mod:c]d")),
-                        Component.literal(
-                                "a literal string keeps # and ] and a trailing comment is stripped"));
-                helper.assertTrue(
-                        TomlConfig.integer(
-                                        TomlConfig.section(document, "server"), "globalPercent", 7)
-                                == 7,
-                        Component.literal("a floating-point value uses the integer default"));
-            } finally {
-                Files.deleteIfExists(file.resolveSibling(file.getFileName() + ".bak"));
-                Files.deleteIfExists(file);
-                Files.deleteIfExists(dir);
-            }
+        try (TomlFixture fixture = new TomlFixture()) {
+            Path file = fixture.file;
+            Files.writeString(file, source);
+            CommentedConfig document = TomlConfig.readOrCreate(file, "");
+            Map<String, Object> values = TomlConfig.section(document, "picker");
+            helper.assertTrue(
+                    TomlConfig.strings(values, "spawnExcludedMods", List.of())
+                            .equals(List.of("minecolonies", "create")),
+                    Component.literal("literal and basic strings mix in one array"));
+            helper.assertTrue(
+                    TomlConfig.strings(values, "spawnExcludedEntities", List.of())
+                            .equals(List.of("mod:a#b", "mod:c]d")),
+                    Component.literal(
+                            "a literal string keeps # and ] and a trailing comment is stripped"));
+            helper.assertTrue(
+                    TomlConfig.integer(TomlConfig.section(document, "server"), "globalPercent", 7)
+                            == 7,
+                    Component.literal("a floating-point value uses the integer default"));
         } catch (IOException e) {
             throw new RuntimeException("TOML literal-string read raised an IOException", e);
         }
@@ -212,10 +213,8 @@ public final class ConfigGameTests {
      */
     @GameTest(structure = TEMPLATE, maxTicks = 60)
     public void tomlCompletionPreservesAuthoredContent(GameTestHelper helper) {
-        Path dir = null;
-        try {
-            dir = Files.createTempDirectory("somegoogly-toml-completion");
-            Path file = dir.resolve("server.toml");
+        try (TomlFixture fixture = new TomlFixture()) {
+            Path file = fixture.file;
             String source =
                     """
                     ["Server Settings"]
@@ -273,37 +272,7 @@ public final class ConfigGameTests {
                     Component.literal("syntax failure preserves the administrator's file"));
         } catch (IOException e) {
             throw new RuntimeException(e);
-        } finally {
-            if (dir != null) {
-                try {
-                    Files.deleteIfExists(dir.resolve("server.toml.bak"));
-                    Files.deleteIfExists(dir.resolve("server.toml"));
-                    Files.deleteIfExists(dir);
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
-            }
         }
         helper.succeed();
-    }
-
-    /** Capture each shared runtime value without changing the native server configuration. */
-    private static List<Runnable> snapshotServerConfig() {
-        List<Runnable> restore = new ArrayList<>();
-        try {
-            for (var field : ServerConfig.class.getFields()) {
-                if (field.get(null) instanceof ConfigValue<?> value) {
-                    restore.add(restoreValue(value));
-                }
-            }
-        } catch (IllegalAccessException e) {
-            throw new AssertionError(e);
-        }
-        return restore;
-    }
-
-    private static <T> Runnable restoreValue(ConfigValue<T> value) {
-        T original = value.get();
-        return () -> value.set(original);
     }
 }

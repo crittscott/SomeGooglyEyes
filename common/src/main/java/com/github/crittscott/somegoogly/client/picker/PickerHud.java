@@ -15,6 +15,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,7 +42,7 @@ public final class PickerHud {
     /**
      * The panel's text, rebuilt at most once per client tick; {@code null} while the picker is off.
      */
-    private static List<Component> cachedRows;
+    @Nullable private static List<Component> cachedRows;
 
     private static int cachedRowsTick;
 
@@ -96,6 +98,9 @@ public final class PickerHud {
         return key.getTranslatedKeyMessage();
     }
 
+    // lockOn publishes a selected draft with its live target; neither changes during this
+    // client-thread draw.
+    @SuppressWarnings("NullAway")
     private static List<Component> lines() {
         List<Component> out = new ArrayList<>();
         if (PickerState.target() == null) {
@@ -183,7 +188,7 @@ public final class PickerHud {
         return out;
     }
 
-    private static Component partOrNone(String part) {
+    private static Component partOrNone(@Nullable String part) {
         return part != null
                 ? Component.literal(part)
                 : Component.translatable("somegoogly.picker.hud.none");
@@ -217,7 +222,7 @@ public final class PickerHud {
                 BACKDROP);
         int y = TOP_MARGIN;
         for (Component row : rows) {
-            graphics.text(font, row, left, y, ARGB.opaque(ChatFormatting.WHITE.getColor()));
+            graphics.text(font, row, left, y, ARGB.opaque(EyeColor.WHITE.toRgb24()));
             y += lineHeight;
         }
     }

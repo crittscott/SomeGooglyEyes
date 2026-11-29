@@ -26,6 +26,8 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(SpecialModelWrapper.class)
 abstract class SpecialModelWrapperMixin {
 
+    // Mixin invokes this handler; unused parameters preserve its injection signature.
+    @SuppressWarnings({"UnusedMethod", "UnusedVariable"})
     @WrapOperation(
             method = "update",
             at =

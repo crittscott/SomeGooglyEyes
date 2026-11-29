@@ -74,6 +74,9 @@ public final class PickerAuthGameTests {
         PickerAuthGameTestsLogic.pickerCommandsFailForSurvivalOperators(helper, player);
     }
 
+    // Forge 26.1.2 has no FakePlayer; GameTestHelper's mock is the server player these tests can
+    // create, so this helper, though marked for removal, is retained for this fixed version.
+    @SuppressWarnings("removal")
     public static void pickerRequestsThrottlePerTick(GameTestHelper helper) {
         PickerAuthGameTestsLogic.pickerRequestsThrottlePerTick(
                 helper, helper.makeMockServerPlayerInLevel());

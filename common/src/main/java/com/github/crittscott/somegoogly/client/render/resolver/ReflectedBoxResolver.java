@@ -98,6 +98,7 @@ abstract class ReflectedBoxResolver implements EyeAttachmentResolver {
     protected abstract String intrinsicName(Object part);
 
     /** The box's parent, or {@code null} for a root. */
+    @Nullable
     protected abstract Object rawParent(Object part) throws ReflectiveOperationException;
 
     /** Apply the box's local pose transform (the family's translate+rotate). */
@@ -130,6 +131,7 @@ abstract class ReflectedBoxResolver implements EyeAttachmentResolver {
      * The parent box of {@code model}'s {@code part}, or {@code null} for a root or on reflection
      * failure.
      */
+    @Nullable
     private Object parentOf(Object model, Object part) {
         try {
             Object parent = rawParent(part);
@@ -158,7 +160,7 @@ abstract class ReflectedBoxResolver implements EyeAttachmentResolver {
         if (parts.isEmpty()) {
             return ModelIndex.EMPTY;
         }
-        Map<Object, String> fallbackNames = fallbackNames(model, parts);
+        IdentityHashMap<Object, String> fallbackNames = fallbackNames(model, parts);
         List<String> paths = new ArrayList<>(parts.size());
         for (Object part : parts) {
             paths.add(pathOf(model, part, fallbackNames));
@@ -175,8 +177,8 @@ abstract class ReflectedBoxResolver implements EyeAttachmentResolver {
      * {@code #N}. An unlisted, unnamed, field-less box (a stray ancestor) has no entry and is
      * skipped when it appears mid-path.
      */
-    private Map<Object, String> fallbackNames(Object model, List<Object> parts) {
-        Map<Object, String> names = new IdentityHashMap<>();
+    private IdentityHashMap<Object, String> fallbackNames(Object model, List<Object> parts) {
+        IdentityHashMap<Object, String> names = new IdentityHashMap<>();
         for (int i = 0; i < parts.size(); i++) {
             names.put(parts.get(i), EyeConfigModel.attachmentIndex(i));
         }
@@ -228,7 +230,8 @@ abstract class ReflectedBoxResolver implements EyeAttachmentResolver {
      * fallback (field name / {@code #N}); ancestors with neither are skipped. The part itself is
      * always listed, so its own segment — and hence the path — is never empty.
      */
-    private String pathOf(Object model, Object part, Map<Object, String> fallbackNames) {
+    private String pathOf(
+            Object model, Object part, IdentityHashMap<Object, String> fallbackNames) {
         ArrayDeque<String> segments = new ArrayDeque<>();
         for (Object box = part; box != null; box = parentOf(model, box)) {
             String segment = segmentName(box, fallbackNames);
@@ -239,7 +242,8 @@ abstract class ReflectedBoxResolver implements EyeAttachmentResolver {
         return EyeConfigModel.attachmentPath(segments);
     }
 
-    private String segmentName(Object box, Map<Object, String> fallbackNames) {
+    @Nullable
+    private String segmentName(Object box, IdentityHashMap<Object, String> fallbackNames) {
         String named = intrinsicName(box);
         if (!EyeAttachmentResolver.normalize(named).isEmpty()) {
             return named;
