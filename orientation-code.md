@@ -97,4 +97,4 @@ GameTest scenarios: Fabric 187, Forge 192, NeoForge 194.
 ## Operational boundaries
 
 - Optional renderer failures log once.
-- `build-env/` mirrors build inputs as described in `orientation-build.md`; keep covered files synchronized.
+- The shared instructions, platform notes, and build come from modkit; `CLAUDE.md` lists them. Change them in modkit, not here.

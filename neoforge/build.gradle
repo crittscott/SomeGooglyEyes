@@ -9,20 +9,14 @@ architectury {
 
 repositories {
     maven { url = 'https://maven.neoforged.net/releases/' }
-    exclusiveContent {
-        forRepository {
-            maven { url = 'https://api.modrinth.com/maven' }
-        }
-        filter {
-            includeGroup 'maven.modrinth'
-        }
-    }
 }
 
 rootProject.configureGameTests(project)
 
 loom {
-    accessWidenerPath = project(':common').loom.accessWidenerPath
+    if (project(':common').loom.accessWidenerPath.isPresent()) {
+        accessWidenerPath = project(':common').loom.accessWidenerPath
+    }
 
     mods {
         main {
@@ -72,25 +66,11 @@ configurations {
 dependencies {
     neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
 
-    // Optional Heads integration: development runs and GameTests only; never bundled.
-    modLocalRuntime "maven.modrinth:heads:$rootProject.heads_version"
-
-    // Optional at runtime; needed at compile time to subscribe to GeckoLib's render-layer event. Not transitive,
-    // so GeckoLib's declared dependencies cannot raise the API versions this module compiles against.
-    modCompileOnly("software.bernie.geckolib:geckolib-neoforge-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
-        transitive = false
-    }
-    // Also loaded in development runs, so the integration's gate and listener run; never bundled. Not
-    // transitive: Forge-family runs would load its dependencies as second copies of the game's libraries.
-    modLocalRuntime("software.bernie.geckolib:geckolib-neoforge-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
-        transitive = false
-    }
-
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
 }
 
-// Expands ${...} placeholders in neoforge.mods.toml and common's pack.mcmeta.
+// Expands ${...} placeholders in neoforge.mods.toml, common's pack.mcmeta, and this module's Mixin configs.
 tasks.named('processResources', ProcessResources).configure {
     // This loader's resource root must be a data pack in development as well as in the bundled jar.
     from project(':common').file('src/main/resources/pack.mcmeta')
@@ -101,7 +81,7 @@ tasks.named('processResources', ProcessResources).configure {
     ]
     inputs.properties replaceProperties
 
-    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta', '*.mixins.json']) {
         expand replaceProperties
     }
 }
@@ -116,9 +96,12 @@ tasks.named('processGametestResources', ProcessResources).configure {
             minecraft_version_range      : minecraft_version_range,
     ] + rootProject.packFormatProperties
     inputs.properties replaceProperties
+    inputs.property('modGameTestProperties', providers.provider {
+        project.findProperty('modGameTestProperties') ?: [:]
+    })
 
     filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties
+        expand replaceProperties + (project.findProperty('modGameTestProperties') ?: [:])
     }
 }
 
@@ -136,5 +119,12 @@ shadowJar {
 remapJar {
     inputFile.set shadowJar.archiveFile
     // NeoForge reads access transformers, not wideners; dev runs apply the widener directly.
-    atAccessWideners.add loom.accessWidenerPath.get().asFile.name
+    if (loom.accessWidenerPath.isPresent()) {
+        atAccessWideners.add loom.accessWidenerPath.get().asFile.name
+    }
+}
+
+// The mod's own additions to this module: dependencies, repositories, Mixin configs, and resource handling.
+if (file('mod.gradle').exists()) {
+    apply from: 'mod.gradle'
 }
