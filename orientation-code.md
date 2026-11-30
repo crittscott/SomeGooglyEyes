@@ -99,4 +99,4 @@ GameTest scenarios: Fabric 186, Forge 190, NeoForge 190. Fabric client tests (`f
 ## Operational boundaries
 
 - Optional renderers log failures once.
-- `build-env/` mirrors build inputs as described in `orientation-build.md`.
+- The shared instructions, platform notes, and build come from modkit; `CLAUDE.md` lists them. Change them in modkit, not here.
