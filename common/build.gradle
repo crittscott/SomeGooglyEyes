@@ -3,12 +3,17 @@ architectury {
 }
 
 loom {
-    accessWidenerPath = file('src/main/resources/somegoogly.accesswidener')
+    def widener = file('src/main/resources/somegoogly.accesswidener')
+    if (widener.exists()) {
+        accessWidenerPath = widener
+    }
     // The common Mixins need their own refmap. Architectury names it in the production Mixin configs and
     // rewrites it to SRG names for Forge, so the configs must not name it: development runs use Mojang names.
-    mixin {
-        useLegacyMixinAp = true
-        defaultRefmapName = 'somegoogly-common.refmap.json'
+    if (file('src/main/resources/somegoogly-common.mixins.json').exists()) {
+        mixin {
+            useLegacyMixinAp = true
+            defaultRefmapName = 'somegoogly-common.refmap.json'
+        }
     }
 }
 

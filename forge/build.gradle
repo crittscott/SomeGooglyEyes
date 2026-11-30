@@ -10,14 +10,20 @@ architectury {
 rootProject.configureGameTests(project)
 
 loom {
-    accessWidenerPath = project(':common').loom.accessWidenerPath
+    if (project(':common').loom.accessWidenerPath.isPresent()) {
+        accessWidenerPath = project(':common').loom.accessWidenerPath
+    }
 
     forge {
         // Forge reads access transformers, not wideners: remapping converts common's widener into the
         // production JAR's accesstransformer.cfg. Development runs apply the widener directly.
-        convertAccessWideners = true
-        extraAccessWideners.add loom.accessWidenerPath.get().asFile.name
-        mixinConfig 'somegoogly-common.mixins.json'
+        if (loom.accessWidenerPath.isPresent()) {
+            convertAccessWideners = true
+            extraAccessWideners.add loom.accessWidenerPath.get().asFile.name
+        }
+        if (project(':common').file('src/main/resources/somegoogly-common.mixins.json').exists()) {
+            mixinConfig 'somegoogly-common.mixins.json'
+        }
     }
 
     // Forge runs on SRG names, so its own Mixins need a refmap written in this module.
@@ -99,9 +105,12 @@ tasks.named('processGametestResources', ProcessResources).configure {
             minecraft_version_range   : minecraft_version_range,
     ] + rootProject.packFormatProperties
     inputs.properties replaceProperties
+    inputs.property('modGameTestProperties', providers.provider {
+        project.findProperty('modGameTestProperties') ?: [:]
+    })
 
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties
+        expand replaceProperties + (project.findProperty('modGameTestProperties') ?: [:])
     }
 }
 
