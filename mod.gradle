@@ -1,0 +1,12 @@
+// The mod's additions to the root project, applied at the end of the managed build.gradle, before any
+// module is configured.
+
+// Loader metadata declares the GeckoLib version the optional integration was built against.
+sharedModProperties.geckolib_version = geckolib_version
+
+subprojects {
+    repositories {
+        // Hosts GeckoLib, the optional render integration's compile-time API.
+        maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+    }
+}

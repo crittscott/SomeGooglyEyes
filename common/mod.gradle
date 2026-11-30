@@ -1,17 +1,6 @@
-architectury {
-    common rootProject.enabled_platforms.split(',')
-}
-
-loom {
-    accessWidenerPath = file('src/main/resources/somegoogly.accesswidener')
-}
+// The mod's additions to this module, applied at the end of the managed build.gradle.
 
 dependencies {
-    compileOnly "io.github.llamalad7:mixinextras-common:$rootProject.mixinextras_version"
-
-    // Supplies the Mixin annotations for the common Mixins. Do NOT use Fabric Loader API from common.
-    compileOnly "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
-
     // Optional at runtime; needed at compile time by the GeckoLib render integration. Not transitive, so
     // GeckoLib's declared dependencies cannot raise the API versions this module compiles against.
     compileOnly("com.geckolib:geckolib-common-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
@@ -26,15 +15,5 @@ dependencies {
 configurations.named('compileClasspath') {
     resolutionStrategy.dependencySubstitution {
         substitute module('net.fabricmc:sponge-mixin') using module("net.fabricmc:sponge-mixin:$rootProject.mixin_compile_version")
-    }
-}
-
-// Expands ${...} placeholders in pack.mcmeta and the common Mixin configs.
-tasks.named('processResources', ProcessResources).configure {
-    var replaceProperties = rootProject.sharedModProperties
-    inputs.properties replaceProperties
-
-    filesMatching(['pack.mcmeta', '*.mixins.json']) {
-        expand replaceProperties
     }
 }
