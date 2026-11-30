@@ -3,7 +3,10 @@ architectury {
 }
 
 loom {
-    accessWidenerPath = file('src/main/resources/somegoogly.accesswidener')
+    def widener = file('src/main/resources/somegoogly.accesswidener')
+    if (widener.exists()) {
+        accessWidenerPath = widener
+    }
 }
 
 dependencies {
@@ -11,12 +14,6 @@ dependencies {
 
     // Supplies the Mixin annotations for the common Mixins. Do NOT use Fabric Loader API from common.
     compileOnly "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
-
-    // Optional at runtime; needed at compile time by the GeckoLib render integration. Not transitive, so
-    // GeckoLib's declared dependencies cannot raise the API versions this module compiles against.
-    compileOnly("com.geckolib:geckolib-common-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
-        transitive = false
-    }
 }
 
 // Expands ${...} placeholders in pack.mcmeta and the common Mixin configs.
@@ -27,4 +24,9 @@ tasks.named('processResources', ProcessResources).configure {
     filesMatching(['pack.mcmeta', '*.mixins.json']) {
         expand replaceProperties
     }
+}
+
+// The mod's own additions to this module: dependencies, repositories, and resource handling.
+if (file('mod.gradle').exists()) {
+    apply from: 'mod.gradle'
 }
