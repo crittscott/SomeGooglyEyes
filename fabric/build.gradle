@@ -10,7 +10,9 @@ architectury {
 rootProject.configureGameTests(project)
 
 loom {
-    accessWidenerPath = project(':common').loom.accessWidenerPath
+    if (project(':common').loom.accessWidenerPath.isPresent()) {
+        accessWidenerPath = project(':common').loom.accessWidenerPath
+    }
 
     mixin {
         useLegacyMixinAp = true
@@ -56,27 +58,9 @@ configurations {
 }
 
 dependencies {
-    // Fabric has no native config parser. Bundle both NightConfig modules in the loader artifact.
-    implementation "com.electronwill.night-config:core:$rootProject.nightconfig_version"
-    implementation "com.electronwill.night-config:toml:$rootProject.nightconfig_version"
-    include "com.electronwill.night-config:core:$rootProject.nightconfig_version"
-    include "com.electronwill.night-config:toml:$rootProject.nightconfig_version"
-
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
     modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
-
-    // Optional at runtime; needed at compile time to subscribe to GeckoLib's render-layer event. Not transitive,
-    // so GeckoLib's declared dependencies cannot raise the API versions this module compiles against.
-    modCompileOnly("software.bernie.geckolib:geckolib-fabric-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
-        transitive = false
-    }
-    // Also loaded in development runs, so the integration's gate and listener run; never bundled. Not
-    // transitive, so GeckoLib's declared dependencies cannot change the versions this build resolves for
-    // development runs.
-    modLocalRuntime("software.bernie.geckolib:geckolib-fabric-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
-        transitive = false
-    }
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
@@ -103,9 +87,12 @@ tasks.named('processGametestResources', ProcessResources).configure {
             fabric_api_version   : fabric_api_version,
     ] + rootProject.packFormatProperties
     inputs.properties replaceProperties
+    inputs.property('modGameTestProperties', providers.provider {
+        project.findProperty('modGameTestProperties') ?: [:]
+    })
 
     filesMatching(['fabric.mod.json', 'pack.mcmeta']) {
-        expand replaceProperties
+        expand replaceProperties + (project.findProperty('modGameTestProperties') ?: [:])
     }
 }
 
@@ -116,4 +103,9 @@ shadowJar {
 
 remapJar {
     inputFile.set shadowJar.archiveFile
+}
+
+// The mod's own additions to this module: dependencies, repositories, runs, and resource handling.
+if (file('mod.gradle').exists()) {
+    apply from: 'mod.gradle'
 }

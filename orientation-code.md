@@ -100,4 +100,4 @@ GameTest scenarios: Fabric 201, Forge 203, NeoForge 208, with thirteen shared bo
 
 ## Operational boundaries
 
-Integration failures log once. Mirror covered build-file edits in the `build-env/` snapshot; see `orientation-build.md`.
+Integration failures log once. The shared instructions, platform notes, and build come from modkit; `CLAUDE.md` lists them. Change them in modkit, not here.
