@@ -97,4 +97,4 @@ GameTest scenarios: Fabric 186, Forge 190, NeoForge 190. Client checklists in `d
 ## Operational boundaries
 
 - Optional renderer integrations log a failure once.
-- `build-env/` mirrors build inputs as `orientation-build.md` describes.
+- The shared instructions, platform notes, and build come from modkit; `CLAUDE.md` lists them. Change them in modkit, not here.
