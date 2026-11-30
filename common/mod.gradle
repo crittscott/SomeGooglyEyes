@@ -1,0 +1,9 @@
+// The mod's additions to this module, applied at the end of the managed build.gradle.
+
+dependencies {
+    // Optional at runtime; needed at compile time by the GeckoLib render integration. Not transitive, so
+    // GeckoLib's declared dependencies cannot raise the API versions this module compiles against.
+    modCompileOnly("software.bernie.geckolib:geckolib-common-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
+        transitive = false
+    }
+}

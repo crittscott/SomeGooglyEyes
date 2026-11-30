@@ -1,0 +1,17 @@
+// The mod's additions to this module, applied at the end of the managed build.gradle.
+
+dependencies {
+    // Optional at runtime; needed at compile time to subscribe to GeckoLib's render-layer event. Not transitive,
+    // so GeckoLib's declared dependencies cannot raise the API versions this module compiles against.
+    modCompileOnly("software.bernie.geckolib:geckolib-forge-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
+        transitive = false
+    }
+    // Also loaded in development runs, so the integration's gate and listener run; never bundled. Not
+    // transitive: Forge-family runs would load its dependencies as second copies of the game's libraries.
+    modLocalRuntime("software.bernie.geckolib:geckolib-forge-${rootProject.geckolib_minecraft}:$rootProject.geckolib_version") {
+        transitive = false
+    }
+    // GeckoLib's Mixins need MixinExtras, which this Forge does not ship. Not a mod dependency: remapping
+    // would strip the common classes it nests.
+    localRuntime "io.github.llamalad7:mixinextras-forge:$rootProject.mixinextras_version"
+}

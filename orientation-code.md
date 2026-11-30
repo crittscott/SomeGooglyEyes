@@ -102,4 +102,4 @@ GameTest scenarios: Fabric 189, Forge 190, NeoForge 190. Item coverage: twelve f
 
 ## Operational boundaries
 
-- `build-env/` mirrors build inputs as described in `orientation-build.md`; keep covered files synchronized.
+- The shared instructions, platform notes, and build come from modkit; `CLAUDE.md` lists them. Change them in modkit, not here.
