@@ -37,17 +37,20 @@ def origin(task):
     return module, source_set
 
 
-def source_origin(root, path, module, source_set, task):
+def source_origin(root, path, module, source_set, task, stage):
     """Attribute a compiler finding by its source path when the path belongs to one module.
 
-    Parallel Gradle output interleaves, so the last task header can belong to another
-    module. A file under a loader module's own source set is compiled only by that
-    module, so its path is authoritative and keeps baseline identity stable. Common
-    sources are compiled by every loader too, so their task context is kept. Only
-    warnings under a compile task are moved: Javadoc prints the same format, and its
-    findings must keep their documentation task for the Javadoc audit.
+    Parallel Gradle output interleaves, and javac can print before its own task header,
+    so the last header can belong to another module or be a non-compile task such as
+    `:forge:classes`. A file under a loader module's own source set is compiled only by
+    that module, so its path is authoritative and keeps baseline identity stable. Common
+    sources are compiled by every loader too, so their task context is kept. Javadoc
+    prints the same format, also before its own header, and its findings must keep their
+    documentation task for the Javadoc audit, so warnings are moved only in the compile
+    stage, which runs no Javadoc, and never under a Javadoc task.
     """
-    if source_set is None:
+    name = (task or "").rsplit(":", 1)[-1]
+    if stage != "compile" or "javadoc" in name.lower():
         return module, source_set, task
     match = re.match(r"([^/]+)/src/([^/]+)/java/", relative(root, path))
     if not match or match[1] == "common" or (match[1], match[2]) == (module, source_set):
@@ -90,7 +93,7 @@ def collect(root, stage, log, started, run, native_exit, new_index=None, baselin
         match = JAVA.match(text)
         if match:
             path, line, column, kind, rule, message = match.groups()
-            module, source_set, origin_task = source_origin(root, path, module, source_set, task)
+            module, source_set, origin_task = source_origin(root, path, module, source_set, task, stage)
             details = []
             for following in lines[number:number + 6]:
                 if not following or TASK.match(following) or JAVA.match(following):
