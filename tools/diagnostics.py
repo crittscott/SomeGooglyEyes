@@ -43,8 +43,12 @@ def source_origin(root, path, module, source_set, task):
     Parallel Gradle output interleaves, so the last task header can belong to another
     module. A file under a loader module's own source set is compiled only by that
     module, so its path is authoritative and keeps baseline identity stable. Common
-    sources are compiled by every loader too, so their task context is kept.
+    sources are compiled by every loader too, so their task context is kept. Only
+    warnings under a compile task are moved: Javadoc prints the same format, and its
+    findings must keep their documentation task for the Javadoc audit.
     """
+    if source_set is None:
+        return module, source_set, task
     match = re.match(r"([^/]+)/src/([^/]+)/java/", relative(root, path))
     if not match or match[1] == "common" or (match[1], match[2]) == (module, source_set):
         return module, source_set, task

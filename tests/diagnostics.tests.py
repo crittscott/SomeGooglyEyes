@@ -141,6 +141,14 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual([("forge", "gametest", ":forge:compileGametestJava"),
                           ("neoforge", "gametest", ":neoforge:compileGametestJava")], origins)
 
+    def test_javadoc_warning_keeps_its_documentation_task(self):
+        own = self.root / "forge/src/main/java/Api.java"
+        self.log.write_text(f"> Task :forge:javadoc\n{own}:7: warning: no comment\n"
+                            f"> Task :forge:gametestJavadoc\n{own}:9: warning: no comment\n", encoding="utf-8")
+        data = self.collect("docs")
+        self.assertEqual([":forge:javadoc", ":forge:gametestJavadoc"], [f["task"] for f in data["findings"]])
+        self.assertEqual([None, None], [f["sourceSet"] for f in data["findings"]])
+
     def test_saved_archive_failure_brief_includes_root_cause(self):
         self.log.write_text((FIXTURES / "archive-failure.log").read_text().replace("{ROOT}", str(self.root)), encoding="utf-8")
         data = self.collect("compile", 1)
