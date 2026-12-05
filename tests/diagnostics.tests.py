@@ -131,6 +131,16 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertIn("value.run();", data["findings"][0]["details"])
         self.assertEqual("unknown", data["compilerCoverage"])
 
+    def test_interleaved_loader_warning_is_attributed_by_its_module_path(self):
+        own = self.root / "forge/src/gametest/java/Logic.java"
+        shared = self.root / "common/src/main/java/Example.java"
+        self.log.write_text(f"> Task :neoforge:compileGametestJava\n{own}:12: warning: [ReferenceEquality] Same object\n"
+                            f"{shared}:3: warning: [NullAway] Required value\n", encoding="utf-8")
+        data = self.collect("compile")
+        origins = [(f["module"], f["sourceSet"], f["task"]) for f in data["findings"]]
+        self.assertEqual([("forge", "gametest", ":forge:compileGametestJava"),
+                          ("neoforge", "gametest", ":neoforge:compileGametestJava")], origins)
+
     def test_saved_archive_failure_brief_includes_root_cause(self):
         self.log.write_text((FIXTURES / "archive-failure.log").read_text().replace("{ROOT}", str(self.root)), encoding="utf-8")
         data = self.collect("compile", 1)
