@@ -149,6 +149,35 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual([":forge:javadoc", ":forge:gametestJavadoc"], [f["task"] for f in data["findings"]])
         self.assertEqual([None, None], [f["sourceSet"] for f in data["findings"]])
 
+    def test_compile_stage_warning_before_its_header_is_attributed_by_path(self):
+        own = self.root / "forge/src/main/java/Events.java"
+        shared = self.root / "common/src/gametest/java/Logic.java"
+        self.log.write_text(f"> Task :forge:classes\n{own}:37: warning: [ReferenceEquality] Same object\n"
+                            f"> Task :common:clean\n{shared}:5: warning: [ReferenceEquality] Same object\n"
+                            f"> Task :forge:javadoc\n{own}:40: warning: no comment\n", encoding="utf-8")
+        data = self.collect("compile")
+        origins = [(f["module"], f["sourceSet"], f["task"]) for f in data["findings"]]
+        self.assertEqual([("forge", "main", ":forge:compileJava"),
+                          ("common", None, ":common:clean"),
+                          ("forge", None, ":forge:javadoc")], origins)
+
+    def test_non_compile_header_outside_compile_stage_keeps_its_task(self):
+        own = self.root / "forge/src/main/java/Events.java"
+        self.log.write_text(f"> Task :forge:classes\n{own}:37: warning: [ReferenceEquality] Same object\n", encoding="utf-8")
+        self.assertEqual([":forge:classes"], [f["task"] for f in self.collect("docs")["findings"]])
+
+    def test_docs_stage_warning_under_a_compile_header_keeps_its_task(self):
+        own = self.root / "neoforge/src/main/java/Api.java"
+        self.log.write_text(f"> Task :forge:compileJava\n{own}:5: warning: no comment\n", encoding="utf-8")
+        self.assertEqual([":forge:compileJava"], [f["task"] for f in self.collect("docs")["findings"]])
+
+    def test_compile_stage_client_gametest_and_headerless_warnings_use_their_path(self):
+        client = self.root / "fabric/src/clientGametest/java/Shots.java"
+        self.log.write_text(f"{client}:3: warning: [deprecation] old\n"
+                            f"> Task :common:compileJava\n{client}:4: warning: [deprecation] old\n", encoding="utf-8")
+        tasks = [f["task"] for f in self.collect("compile")["findings"]]
+        self.assertEqual([":fabric:compileClientGametestJava"] * 2, tasks)
+
     def test_saved_archive_failure_brief_includes_root_cause(self):
         self.log.write_text((FIXTURES / "archive-failure.log").read_text().replace("{ROOT}", str(self.root)), encoding="utf-8")
         data = self.collect("compile", 1)
