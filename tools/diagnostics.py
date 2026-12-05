@@ -37,6 +37,22 @@ def origin(task):
     return module, source_set
 
 
+def source_origin(root, path, module, source_set, task):
+    """Attribute a compiler finding by its source path when the path belongs to one module.
+
+    Parallel Gradle output interleaves, so the last task header can belong to another
+    module. A file under a loader module's own source set is compiled only by that
+    module, so its path is authoritative and keeps baseline identity stable. Common
+    sources are compiled by every loader too, so their task context is kept.
+    """
+    match = re.match(r"([^/]+)/src/([^/]+)/java/", relative(root, path))
+    if not match or match[1] == "common" or (match[1], match[2]) == (module, source_set):
+        return module, source_set, task
+    module, source_set = match[1], match[2]
+    suffix = "" if source_set == "main" else source_set[:1].upper() + source_set[1:]
+    return module, source_set, ":" + module + ":compile" + suffix + "Java"
+
+
 def collect(root, stage, log, started, run, native_exit, new_index=None, baseline=None, fingerprint=None):
     findings, coverage, seen = [], [], set()
 
@@ -70,12 +86,13 @@ def collect(root, stage, log, started, run, native_exit, new_index=None, baselin
         match = JAVA.match(text)
         if match:
             path, line, column, kind, rule, message = match.groups()
+            module, source_set, origin_task = source_origin(root, path, module, source_set, task)
             details = []
             for following in lines[number:number + 6]:
                 if not following or TASK.match(following) or JAVA.match(following):
                     break
                 details.append(following)
-            add("javac", kind, message, task=task, module=module, source_set=source_set,
+            add("javac", kind, message, task=origin_task, module=module, source_set=source_set,
                 file=path, line=int(line), column=int(column) if column else None,
                 rule=rule, evidence=evidence, details=details, raw=text)
         elif re.match(r"(?i)^warning:", text):
