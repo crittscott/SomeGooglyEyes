@@ -31,6 +31,8 @@ public final class ForgeServerConfig {
     /**
      * Register the SERVER config spec and copy its values into {@link ServerConfig} on load and
      * reload.
+     *
+     * @param context the mod loading context
      */
     public static void register(FMLJavaModLoadingContext context) {
         context.registerConfig(ModConfig.Type.SERVER, SPEC, ServerConfig.FILE_NAME);

@@ -13,6 +13,9 @@ import net.minecraft.resources.Identifier;
  * Server → client: the {@code googlyEyesEnabled} master switch and the behavior settings clients
  * run behaviors from. Sent to a joining player and to everyone when either changes. Clients read
  * both afresh every tick, so applying them leaves running eye motion alone.
+ *
+ * @param googlyEyesEnabled the googly eyes enabled
+ * @param behaviors the behaviors
  */
 public record EyeSettingsPacket(boolean googlyEyesEnabled, BehaviorSettings behaviors)
         implements CustomPacketPayload {

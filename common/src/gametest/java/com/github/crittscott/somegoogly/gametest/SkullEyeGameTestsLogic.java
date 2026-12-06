@@ -82,6 +82,8 @@ public final class SkullEyeGameTestsLogic {
      * In game: give a placed head a one-eye layout and enable blink and cross-eye at the shortest
      * interval. Walk away and return during a blink. The head resumes at the current blink phase
      * and its unpaired pupil never crosses.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void placedHeadUsesSharedAmbientSlots(GameTestHelper helper) {
         HeadConfig head = new HeadConfig("head");
@@ -161,6 +163,11 @@ public final class SkullEyeGameTestsLogic {
      * the item, damaging shears, or spawning a drop. No in-game form without a protection mod that
      * denies item use while leaving the click event uncanceled; guards that such a denial leaves
      * the head, the item, and the shears as they were.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
+     * @param interact clicks the given head through the loader's block-use event, with item use
+     *     denied when its flag is true
      */
     public static void deniedItemUseLeavesHeadsUntouched(
             GameTestHelper helper, Player player, BiConsumer<BlockHitResult, Boolean> interact) {
@@ -197,6 +204,9 @@ public final class SkullEyeGameTestsLogic {
      * and right-click the skull with it in survival; the skull gains purple googly eyes, a squelch
      * plays, and the Slimy Eye is used up. Right-click the same skull with a second Slimy Eye;
      * nothing happens and it is kept.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void slimyEyeGivesAPlacedHeadEyes(GameTestHelper helper, Player player) {
         SkullBlockEntity skull = placeHead(helper, Blocks.SKELETON_SKULL);
@@ -230,6 +240,9 @@ public final class SkullEyeGameTestsLogic {
      * game: right-click a placed dragon head with a Slimy Eye; nothing happens and the Slimy Eye is
      * kept. Set {@code googlyEyesEnabled = false} and right-click a skeleton skull; nothing happens
      * either.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void slimyEyeRefusesUnconfiguredHeadsAndTheSwitch(
             GameTestHelper helper, Player player) {
@@ -266,6 +279,9 @@ public final class SkullEyeGameTestsLogic {
      * (nothing happens), then with Optometrist shears; the eyes vanish, a purple Googly Eye pops
      * out, the shearing sound plays, and the shears lose one durability. Right-clicking again with
      * the same shears does nothing.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void optometristHarvestsAPlacedHead(GameTestHelper helper, Player player) {
         SkullBlockEntity skull = placeHead(helper, Blocks.SKELETON_SKULL);
@@ -322,6 +338,9 @@ public final class SkullEyeGameTestsLogic {
      * skull; its tooltip lists googly eyes and the iris color. Place it again; it shows the same
      * purple eyes in the same arrangement. Remove the eyes and break it again; the plain dropped
      * skull carries no eye component and stacks with ordinary skulls.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void brokenHeadKeepsItsEyes(GameTestHelper helper, Player player) {
         SkullBlockEntity skull = placeHead(helper, Blocks.SKELETON_SKULL);
@@ -364,6 +383,8 @@ public final class SkullEyeGameTestsLogic {
      *
      * <p>TODO: this test fails on both loaders for reasons not yet understood, though the behavior
      * works in game; its loader wrappers are commented out until the cause is found.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void eyedMobDropsAnEyedHead(GameTestHelper helper) {
         Skeleton eyed = helper.spawnWithNoFreeWill(EntityType.SKELETON, MOB);
@@ -395,6 +416,8 @@ public final class SkullEyeGameTestsLogic {
     /**
      * A head's eyes survive saving and loading its block entity. In game: give a placed skeleton
      * skull purple eyes, leave and rejoin the world; the eyes are still there.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void headEyesSurviveSaveLoad(GameTestHelper helper) {
         SkullBlockEntity skull = placeHead(helper, Blocks.SKELETON_SKULL);
@@ -421,6 +444,8 @@ public final class SkullEyeGameTestsLogic {
      * [can_place_on={blocks:"minecraft:skeleton_skull"}]} and right-click a skeleton skull's side;
      * it gains eyes. Hold one listing {@code minecraft:stone} and right-click the top of another
      * skull standing on stone; nothing happens.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void adventureCanPlaceOnReadsTheClickedHead(GameTestHelper helper) {
         ServerPlayer player =
@@ -463,6 +488,8 @@ public final class SkullEyeGameTestsLogic {
      * and Shears on the Statistics screen's Items tab, apply a Slimy Eye to a cow and to a skeleton
      * skull, and take the skull's eyes with Optometrist shears; Slimy Eye rises by two and Shears
      * by one.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void eyeUsesAreCountedInStatistics(GameTestHelper helper) {
         ServerPlayer player =
@@ -502,6 +529,8 @@ public final class SkullEyeGameTestsLogic {
      * {@code block_entity_data} has a {@code somegoogly:data} compound with {@code hasGooglyEyes}
      * true and an extra key, and place it; {@code /data get block} shows the eye state without that
      * key.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void headKeepsOnlyItsEyeState(GameTestHelper helper) {
         SkullBlockEntity skull = placeHead(helper, Blocks.SKELETON_SKULL);
@@ -530,6 +559,8 @@ public final class SkullEyeGameTestsLogic {
      * Spectators cannot use eye items on heads or shear themselves. In game: in spectator mode,
      * hold a Slimy Eye and right-click a skeleton skull, then sneak and right-click with shears
      * while wearing eyes; nothing changes and nothing is used up.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void spectatorsLeaveHeadsAndThemselvesAlone(GameTestHelper helper) {
         ServerPlayer spectator =

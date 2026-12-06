@@ -43,6 +43,7 @@ import java.util.function.Consumer;
  */
 public class GooglyEyeItemRenderer implements SpecialModelRenderer<GooglyEyeItemRenderer.Frame> {
 
+    /** The id of the googly eye item model type. */
     public static final Identifier ID = SomeGooglyCommon.id("googly_eye");
 
     /** Eye-local down for the camera-relative first-person pose. */
@@ -62,7 +63,15 @@ public class GooglyEyeItemRenderer implements SpecialModelRenderer<GooglyEyeItem
      */
     private static final float MODEL_SCALE = 0.22F;
 
-    /** Appearance and display context captured before deferred item submission. */
+    /** Creates the googly eye item renderer. */
+    public GooglyEyeItemRenderer() {}
+
+    /**
+     * Appearance and display context captured before deferred item submission.
+     *
+     * @param appearance the appearance override the item carries
+     * @param context the display context the item is drawn in
+     */
     public record Frame(AppearanceOverride appearance, ItemDisplayContext context) {}
 
     /** The unbaked form named by the item definition; it has no fields. */
@@ -90,7 +99,13 @@ public class GooglyEyeItemRenderer implements SpecialModelRenderer<GooglyEyeItem
         return extractArgument(stack, ItemDisplayContext.NONE);
     }
 
-    /** Capture the display context with the appearance before deferred submission. */
+    /**
+     * Capture the display context with the appearance before deferred submission.
+     *
+     * @param stack the item stack to read the appearance from
+     * @param context the display context the item is drawn in
+     * @return the captured frame
+     */
     public Frame extractArgument(ItemStack stack, ItemDisplayContext context) {
         return new Frame(EyeItemProperties.get(stack), context);
     }

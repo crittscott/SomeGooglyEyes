@@ -26,6 +26,11 @@ public final class PickerAuthGameTests {
 
     private PickerAuthGameTests() {}
 
+    /**
+     * An accepted distant spawn does not require immediate UUID lookup visibility.
+     *
+     * @param helper the game-test helper
+     */
     public static void bulkSpawnContinuesBeyondNearbyChunks(GameTestHelper helper) {
         PickerSpawnServiceGameTestsLogic.bulkSpawnContinuesBeyondNearbyChunks(
                 helper, SomeGooglyGameTests.survivalPlayer(helper));
@@ -53,11 +58,22 @@ public final class PickerAuthGameTests {
         }
     }
 
+    /**
+     * Extended entity targeting stops at blocks.
+     *
+     * @param helper the game-test helper
+     */
     public static void entityTargetingStopsAtWalls(GameTestHelper helper) {
         PickerSpawnServiceGameTestsLogic.entityTargetingStopsAtWalls(
                 helper, SomeGooglyGameTests.survivalPlayer(helper));
     }
 
+    /**
+     * The picker verbs reach an operator in any game mode, so tab completion doesn't go stale on
+     * {@code /gamemode}, and refuse at execution outside creative with a failure result.
+     *
+     * @param helper the game-test helper
+     */
     public static void pickerCommandsFailForSurvivalOperators(GameTestHelper helper) {
         var level = helper.getLevel();
         ServerPlayer player =
@@ -76,12 +92,22 @@ public final class PickerAuthGameTests {
 
     // Forge 26.1 has no FakePlayer; GameTestHelper's mock is the server player these tests can
     // create, so this helper, though marked for removal, is retained for this fixed version.
+    /**
+     * A sender gets at most one picker request per tick, and clearing its record resets the limit.
+     *
+     * @param helper the game-test helper
+     */
     @SuppressWarnings("removal")
     public static void pickerRequestsThrottlePerTick(GameTestHelper helper) {
         PickerAuthGameTestsLogic.pickerRequestsThrottlePerTick(
                 helper, helper.makeMockServerPlayerInLevel());
     }
 
+    /**
+     * A bulk spawn whose spawn finalization a Forge listener cancels leaves no terrain behind.
+     *
+     * @param helper the game-test helper
+     */
     public static void refusedFinalizationLeavesTerrain(GameTestHelper helper) {
         int[] refused = {0};
         Consumer<MobSpawnEvent.FinalizeSpawn> refusal =
@@ -103,6 +129,11 @@ public final class PickerAuthGameTests {
         }
     }
 
+    /**
+     * A bulk spawn whose level insertion a Forge listener cancels leaves no terrain behind.
+     *
+     * @param helper the game-test helper
+     */
     public static void refusedInsertionLeavesTerrain(GameTestHelper helper) {
         int[] refused = {0};
         Predicate<EntityJoinLevelEvent> refusal =
@@ -128,16 +159,32 @@ public final class PickerAuthGameTests {
         }
     }
 
+    /**
+     * Refused rider leaves terrain.
+     *
+     * @param helper the game-test helper
+     */
     public static void refusedRiderLeavesTerrain(GameTestHelper helper) {
         checkRiderInsertion(helper, true);
         helper.succeed();
     }
 
+    /**
+     * Rider chain survives insertion.
+     *
+     * @param helper the game-test helper
+     */
     public static void riderChainSurvivesInsertion(GameTestHelper helper) {
         checkRiderInsertion(helper, false);
         helper.succeed();
     }
 
+    /**
+     * {@code allowSpawnAll} arms a server-wide cooldown; a second call inside the window is
+     * refused.
+     *
+     * @param helper the game-test helper
+     */
     public static void spawnAllHasAServerWideCooldown(GameTestHelper helper) {
         PickerAuthGameTestsLogic.spawnAllHasAServerWideCooldown(helper);
     }

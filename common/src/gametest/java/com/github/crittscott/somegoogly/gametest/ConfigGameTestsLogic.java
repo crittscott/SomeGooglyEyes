@@ -46,6 +46,8 @@ public final class ConfigGameTestsLogic {
      * every zombie has eyes, about half of the cows do, and only the occasional modded mob. Add
      * malformed entries such as {@code "minecraft:cow,100,"}; they are rejected without changing
      * the valid overrides.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void percentForResolvesExactBeforeWildcard(GameTestHelper helper) {
         int originalGlobal = ServerConfig.GLOBAL_PERCENT.get();
@@ -103,6 +105,8 @@ public final class ConfigGameTestsLogic {
      * checks names only; the loader-specific scenarios exercise native file correction. In game:
      * open a world saved by the 1.21.11 release whose server config sets {@code globalPercent =
      * 17}; that value remains after the file gains newly introduced keys.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void configSectionsMatchReleasedFiles(GameTestHelper helper) {
         helper.assertTrue(
@@ -124,6 +128,8 @@ public final class ConfigGameTestsLogic {
      * world, the generated {@code serverconfig/somegoogly-server.toml} has {@code allowSpawnAll =
      * false}, {@code spawnExcludedMods = ["minecolonies", "create"]} and {@code
      * spawnExcludedEntities = ["iceandfire:dragon_egg"]}, and {@code /sg spawnall} refuses to run.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void spawnAllDefaultsOff(GameTestHelper helper) {
         helper.assertTrue(
@@ -143,6 +149,8 @@ public final class ConfigGameTestsLogic {
      * set {@code globalPercent = 100}, spawn one of each mob that has a file under {@code
      * data/minecraft/eyes}, and every one of them has eyes; the server log reports no invalid or
      * unsafe eye config.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void everyShippedMinecraftDefinitionLoads(GameTestHelper helper) {
         Map<Identifier, Resource> files =
@@ -185,6 +193,8 @@ public final class ConfigGameTestsLogic {
      * "[1.20,1.21)"} with blue irises and adult and baby entries for the running version with red
      * irises, run {@code /reload}, and set {@code entityOverrides = ["minecraft:zombie,100"]};
      * adult and baby zombies spawn with red irises.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void exactMinecraftGenerationIsSelected(GameTestHelper helper) {
         Identifier id = Identifier.fromNamespaceAndPath("minecraft", "zombie");
@@ -220,6 +230,8 @@ public final class ConfigGameTestsLogic {
      * entry wins. In game: set {@code globalPercent = 2} and {@code entityOverrides =
      * ["*:*_horse,50", "minecraft:*,10"]}, then spawn mobs from eggs: about half of the skeleton
      * horses have eyes, about one zombie in ten, and only the occasional modded mob.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void percentForResolvesWildcardsInListOrder(GameTestHelper helper) {
         int originalGlobal = ServerConfig.GLOBAL_PERCENT.get();
@@ -303,6 +315,8 @@ public final class ConfigGameTestsLogic {
      * No datapack, from any namespace, may install an eye config for the ender dragon. In game: add
      * a datapack with {@code data/minecraft/eyes/ender_dragon.json} and run {@code /reload}; the
      * server log reports the dragon file refused.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void reloadHardExcludesEnderDragon(GameTestHelper helper) {
         Identifier zombie = Identifier.fromNamespaceAndPath("minecraft", "zombie");
@@ -332,6 +346,8 @@ public final class ConfigGameTestsLogic {
      * on every loader. In game: set {@code ambientBehaviorPool = ["not a behavior"]} in the server
      * config and restart; eyed mobs still blink, cross their eyes, side-eye, and stare, and on
      * Fabric the log says the key has no valid entries.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void listSettingWithNoValidEntryUsesDefault(GameTestHelper helper) {
         ConfigValue.Parsed<?> pool = ServerConfig.AMBIENT_BEHAVIOR_POOL;
@@ -363,6 +379,8 @@ public final class ConfigGameTestsLogic {
      * running version beside an entry with no {@code "version"} field, and run {@code /reload}; the
      * log names the file as invalid, the summary counts it as failed to parse, and new zombies
      * spawn without eyes.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void reloadRejectsFileWithMalformedEntry(GameTestHelper helper) {
         Identifier zombie = Identifier.fromNamespaceAndPath("minecraft", "zombie");
@@ -391,6 +409,8 @@ public final class ConfigGameTestsLogic {
      * skeleton.json} has an {@code "elder"} entry beside a valid adult one; {@code /reload} logs
      * the problems and completes, and zombies and skeletons still get eyes, the zombies from the
      * first entry.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void reloadToleratesBadFilesAndDuplicates(GameTestHelper helper) {
         Identifier zombie = Identifier.fromNamespaceAndPath("minecraft", "zombie");
@@ -433,6 +453,8 @@ public final class ConfigGameTestsLogic {
      * An entry with no range covering the loaded version degrades to its nearest generation, not to
      * nothing. In game: add a datapack whose {@code zombie.json} has a single entry for {@code
      * "[1.16,1.17)"}, run {@code /reload}, and zombies still spawn with those eyes.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void reloadFallsBackToNearestGeneration(GameTestHelper helper) {
         Identifier zombie = Identifier.fromNamespaceAndPath("minecraft", "zombie");
@@ -455,6 +477,8 @@ public final class ConfigGameTestsLogic {
      * the installed set. In game: near some eyed mobs, run {@code /reload} with no datapack
      * changes; their pupils keep moving without resetting. Change an eye definition and {@code
      * /reload} again, and every eye resets to the new definition.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void reloadReplacesConfigsOnlyOnContentChange(GameTestHelper helper) {
         Identifier zombie = Identifier.fromNamespaceAndPath("minecraft", "zombie");

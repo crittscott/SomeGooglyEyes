@@ -36,6 +36,9 @@ public class LLibraryResolver extends ReflectedBoxResolver {
             "com.ilexiconn.llibrary.client.model.tools.AdvancedModelRenderer";
     private static final Handles HANDLES = Handles.load();
 
+    /** Creates the LLibrary resolver. */
+    public LLibraryResolver() {}
+
     private record Handles(
             @Nullable Class<?> modelClass,
             @Nullable Class<?> boxClass,

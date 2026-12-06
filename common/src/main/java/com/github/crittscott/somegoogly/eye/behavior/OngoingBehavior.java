@@ -124,13 +124,22 @@ public enum OngoingBehavior {
         this.setting = setting;
     }
 
-    /** Look up a behavior by id, or {@code null} for an unregistered identifier. */
+    /**
+     * Look up a behavior by id, or {@code null} for an unregistered identifier.
+     *
+     * @param id the behavior's identifier
+     * @return the behavior, or {@code null}
+     */
     @Nullable
     public static OngoingBehavior byId(Identifier id) {
         return BY_ID.get(id);
     }
 
-    /** The id (e.g. {@code somegoogly:sleep_squint}); used on the wire. */
+    /**
+     * The id (e.g. {@code somegoogly:sleep_squint}); used on the wire.
+     *
+     * @return the behavior's identifier
+     */
     public Identifier id() {
         return id;
     }
@@ -139,6 +148,9 @@ public enum OngoingBehavior {
      * How strongly this behavior applies to {@code entity} right now, from 0 (not at all) to 1,
      * read from state vanilla syncs to every viewer. Most are on or off; the swell rattle grows
      * with the swell.
+     *
+     * @param entity the entity wearing the eyes
+     * @return the strength, from 0 to 1
      */
     public abstract float level(LivingEntity entity);
 
@@ -151,6 +163,9 @@ public enum OngoingBehavior {
      * golem, zombified piglin, enderman, wolf, bee, ...) with anger time left, or a piglin with
      * someone to be angry at. Always {@code false} for any behavior but {@link #ANGER}, or while
      * its switch is off.
+     *
+     * @param entity the entity to check
+     * @return whether this is the enabled anger behavior and {@code entity} is angry
      */
     public boolean serverAngry(LivingEntity entity) {
         if (this != ANGER || !setting.get()) {
@@ -162,7 +177,11 @@ public enum OngoingBehavior {
                         && entity.getBrain().hasMemoryValue(MemoryModuleType.ANGRY_AT);
     }
 
-    /** The server switch that enables this behavior. */
+    /**
+     * The server switch that enables this behavior.
+     *
+     * @return the config switch
+     */
     public ConfigValue<Boolean> setting() {
         return setting;
     }

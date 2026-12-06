@@ -83,11 +83,13 @@ public final class GooglyTracker {
     /** Slowest and fastest creepy-enderman pupil pulse, in cycles per second. */
     public static final float CREEPY_MIN_HZ = 0.5F;
 
+    /** Fastest creepy-enderman pupil pulse, in cycles per second. */
     public static final float CREEPY_MAX_HZ = 2F;
 
     /** Range of each eye's offset into the creepy pulse, in radians. */
     public static final float CREEPY_MIN_PHASE_OFFSET = Mth.HALF_PI;
 
+    /** Upper end of each eye's offset into the creepy pulse, in radians. */
     public static final float CREEPY_MAX_PHASE_OFFSET = 3F * Mth.HALF_PI;
 
     /** How far a creepy enderman's pupils swell and shrink around their size (fraction of it). */
@@ -172,6 +174,11 @@ public final class GooglyTracker {
      * Build the tracker. {@code angry} is the server-reported anger already known for this entity,
      * so a tracker built for an angry mob starts red, as one built for a sleeping mob starts
      * squinted or lidded; {@code settings} says which ongoing behaviors are on.
+     *
+     * @param parent the entity whose eyes this tracks
+     * @param helper the resolved eye placement for the entity's variant
+     * @param angry whether the server has reported the entity angry
+     * @param settings the server's switches for the ongoing behaviors
      */
     public GooglyTracker(
             @NonNull LivingEntity parent,
@@ -384,6 +391,7 @@ public final class GooglyTracker {
         private float prevYawRate;
         private boolean primed;
 
+        /** Create an eye whose pupil starts at the bottom of the disk. */
         public EyeInfo() {
             prevDeltaY = deltaY = -1F;
         }
@@ -422,6 +430,8 @@ public final class GooglyTracker {
          * later through the model-view matrix, so nothing needs removing. A new simulation's first
          * capture also rests its pupil on the rim toward gravity, so eyes rebuilt after time
          * offscreen come into view already settled.
+         *
+         * @param pose the pose
          */
         public void capturePose(Matrix3fc pose) {
             float determinant = pose.determinant();
@@ -467,6 +477,24 @@ public final class GooglyTracker {
          * any, for its influence (spring and overlays), layer the owner's overlays on it, and step
          * the physics with the spring folded in as a force. {@code influence} is the caller's
          * reusable scratch instance.
+         *
+         * @param influence scratch influence, reset and filled for this eye this tick
+         * @param active the behavior playing on the owner, or {@code null} for none
+         * @param head index of the head this eye belongs to
+         * @param eye index of this eye within its head
+         * @param irisPulse pupil size multiplier from the creepy pulse (1 for none)
+         * @param squash vertical scale multiplier from the squints (1 for none)
+         * @param lid how much of the eye each lid covers (0 for none)
+         * @param irisTint how far the pupil is blended toward {@link #ANGER_IRIS_COLOR} (0 for
+         *     none)
+         * @param rand randomness source (per-tracker / per-held-eye)
+         * @param headYaw the living holder's head yaw, or the boat's yaw, this tick
+         * @param headPitch the holder's pitch this tick ({@code getXRot})
+         * @param motionX the holder's X position delta this tick
+         * @param motionY the holder's Y position delta this tick
+         * @param motionZ the holder's Z position delta this tick
+         * @param agitation 0 to 1; above 0, a pupil slower than its scaled speed floor gets a
+         *     random kick
          */
         public void step(
                 EyeInfluence influence,
@@ -712,12 +740,19 @@ public final class GooglyTracker {
     /**
      * Stamp this tracker as rendered during {@code currentClientTick}, the {@link
      * ClientEyeRuntime#clientTicks()} value (drives eviction and whether to simulate).
+     *
+     * @param currentClientTick the client tick count of this render
      */
     public void markRendered(int currentClientTick) {
         lastRenderTick = currentClientTick;
     }
 
-    /** Whether this tracker was built for the same placement variant as {@code helper}. */
+    /**
+     * Whether this tracker was built for the same placement variant as {@code helper}.
+     *
+     * @param helper the placement variant the entity resolves to now
+     * @return true if this tracker's head list is the same instance as {@code helper}'s
+     */
     public boolean matches(HeadInfo helper) {
         // Compare the selected variant's head list, not just the shared config: two mobs of the
         // same type/age can resolve to different arrangements and must not share a tracker (the
@@ -743,6 +778,8 @@ public final class GooglyTracker {
     /**
      * Advance one client tick: sample the entity's motion and step every eye under the active
      * behavior, with the ongoing behaviors {@code settings} switches on folded in.
+     *
+     * @param settings the server's switches for the ongoing behaviors
      */
     public void update(BehaviorSettings settings) {
         double motionX = parent.getX() - prevX;

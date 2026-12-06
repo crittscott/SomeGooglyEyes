@@ -44,7 +44,11 @@ public final class FabricNetworkTransport {
         }
     }
 
-    /** The client's network version, which must equal the server's. */
+    /**
+     * The client's network version, which must equal the server's.
+     *
+     * @param version the version
+     */
     public record HandshakeReply(String version) implements CustomPacketPayload {
         public static final CustomPacketPayload.Type<HandshakeReply> TYPE =
                 new CustomPacketPayload.Type<>(SomeGooglyCommon.id("handshake_reply"));
@@ -144,12 +148,21 @@ public final class FabricNetworkTransport {
                 key, Language.getInstance().getOrDefault(key), arguments);
     }
 
-    /** The refusal shown to a client without this mod. */
+    /**
+     * The refusal shown to a client without this mod.
+     *
+     * @return the required client message
+     */
     public static Component requiredClientMessage() {
         return refusal("somegoogly.network.required_client");
     }
 
-    /** The refusal shown to a client running network version {@code clientVersion}. */
+    /**
+     * The refusal shown to a client running network version {@code clientVersion}.
+     *
+     * @param clientVersion the client version
+     * @return the version mismatch message
+     */
     public static Component versionMismatchMessage(String clientVersion) {
         return refusal(
                 "somegoogly.network.version_mismatch",

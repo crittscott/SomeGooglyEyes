@@ -77,6 +77,8 @@ public final class RecipeGameTestsLogic {
     /**
      * A cobweb clears every appearance override. In game: craft a Googly Eye with red dye, then
      * craft the result with a cobweb; the new eye's tooltip lists no colors or glow.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void cobwebClearsAllOverrides(GameTestHelper helper) {
         ItemStack tinted =
@@ -93,6 +95,8 @@ public final class RecipeGameTestsLogic {
      * Dye sets the iris color and keeps the eye's other data. In game: rename a Googly Eye in an
      * anvil and craft it with red dye; the result keeps the name and its tooltip shows an iris
      * color.
+     *
+     * @param helper the game-test helper
      */
     public static void dyeSetsIrisAndKeepsUnrelatedComponent(GameTestHelper helper) {
         ItemStack eye = GooglyEyeItem.create(AppearanceOverride.EMPTY, 1);
@@ -112,6 +116,8 @@ public final class RecipeGameTestsLogic {
      * Glowstone forces glow on and redstone forces it off. In game: craft a Googly Eye with
      * glowstone dust and its tooltip shows glow on; craft one with redstone dust and it shows glow
      * off.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void glowstoneAndRedstoneToggleGlow(GameTestHelper helper) {
         ItemStack onResult =
@@ -140,6 +146,8 @@ public final class RecipeGameTestsLogic {
     /**
      * Two Googly Eyes with no modifier are not a recipe. In game: put two Googly Eyes in a crafting
      * grid; no result appears.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void twoEyesDoNotMatch(GameTestHelper helper) {
         CraftingInput grid =
@@ -156,6 +164,8 @@ public final class RecipeGameTestsLogic {
      * A Slimy Eye keeps the Googly Eye's appearance and name. In game: rename a Googly Eye, craft
      * it with blue dye and glowstone dust, then with a slimeball; the Slimy Eye keeps the name, its
      * tooltip shows the same iris color and glow, and its icon's iris is blue.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void slimyEyeCarriesTheEyesAppearance(GameTestHelper helper) {
         EyeColor iris = new EyeColor(0.2F, 0.4F, 0.6F);
@@ -202,6 +212,8 @@ public final class RecipeGameTestsLogic {
      * Picking up a Googly Eye unlocks the Slimy Eye recipe. In game: in a new survival world,
      * {@code /give} yourself a Googly Eye; the recipe book offers the Slimy Eye, and it can be
      * crafted with the {@code doLimitedCrafting} game rule on.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void slimyEyeRecipeUnlocksByAdvancement(GameTestHelper helper) {
         AdvancementHolder advancement =
