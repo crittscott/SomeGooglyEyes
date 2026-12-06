@@ -86,6 +86,8 @@ public final class ModelGooglyEye {
     /**
      * Add the corners of the box enclosing the whole eye, lids included, transformed by {@code
      * pose}, for vanilla's item extents.
+     * @param pose the transform applied to the corners
+     * @param output receives the transformed corners
      */
     public static void addExtents(Matrix4f pose, Consumer<Vector3fc> output) {
         float r = LID_RADIUS * MODEL_UNIT;
@@ -122,7 +124,17 @@ public final class ModelGooglyEye {
                 .setNormal(pose, normalX, normalY, normalZ);
     }
 
-    /** Draw the cornea cylinder in the given color. */
+    /**
+     * Draw the cornea cylinder in the given color.
+     * @param buffer the vertex buffer to draw into
+     * @param packedLight the packed light to draw with
+     * @param red the red channel
+     * @param green the green channel
+     * @param alpha the alpha channel
+     * @param pose the blue channel
+     * @param packedOverlay the packed overlay texture coordinates
+     * @param blue the blue channel
+     */
     public static void renderCornea(
             PoseStack.Pose pose,
             VertexConsumer buffer,
@@ -422,6 +434,17 @@ public final class ModelGooglyEye {
      * the cornea rim at {@code |norm| = 1}. The caller applies the {@code pupilSize} (irisScale) on
      * the pose, so the offset is expressed in the iris's own pre-scale units (hence the {@code /
      * pupilSize}).
+     * @param packedLight the packed light coordinates
+     * @param buffer the vertex consumer to write to
+     * @param normX the pupil's horizontal position in the unit disk, -1 to 1
+     * @param green the green component, 0 to 1
+     * @param red the red component, 0 to 1
+     * @param alpha the opacity, 0 to 1
+     * @param packedOverlay the packed overlay coordinates
+     * @param pose the pose to draw with
+     * @param blue the blue component, 0 to 1
+     * @param normY the pupil's vertical position in the unit disk, -1 to 1
+     * @param pupilSize the pupil size (irisScale) the caller applied to the pose
      */
     public static void renderIris(
             PoseStack.Pose pose,
@@ -469,6 +492,15 @@ public final class ModelGooglyEye {
      * wider than the cornea beyond a horizontal edge, as deep as the whole eye, so it caps the
      * cornea from the front and side; its front face sits ahead of the iris, which shows only
      * between the two edges. Neither has a back face, which would face only the head.
+     * @param pose the pose stack at the eye
+     * @param blue the blue channel
+     * @param buffer the vertex buffer to draw into
+     * @param packedLight the packed light to draw with
+     * @param coverage the fraction of the eye's height each lid covers, at most half
+     * @param red the red channel
+     * @param green the green channel
+     * @param alpha the alpha channel
+     * @param packedOverlay the packed overlay texture coordinates
      */
     public static void renderLids(
             PoseStack.Pose pose,

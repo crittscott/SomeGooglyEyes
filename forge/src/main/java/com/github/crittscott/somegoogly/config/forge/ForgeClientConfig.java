@@ -27,6 +27,7 @@ public final class ForgeClientConfig {
     /**
      * Register the CLIENT config spec and copy its values into {@code ClientConfig} on load and
      * reload.
+     * @param context the mod loading context
      */
     public static void register(FMLJavaModLoadingContext context) {
         context.registerConfig(ModConfig.Type.CLIENT, SPEC, ClientConfig.FILE_NAME);

@@ -15,15 +15,18 @@ import java.util.stream.Collectors;
 /** Client-local rendering preferences shared across loaders. */
 public final class ClientConfig {
 
+    /** The client config file's name. */
     // TOML file and section names, shared by every loader's client config. The section name is the
     // one the previous release's file uses, so an existing file keeps its values when Forge or
     // NeoForge corrects it.
     public static final String FILE_NAME = SomeGooglyCommon.MOD_ID + "-client.toml";
+    /** The client config file's one section. */
     public static final String SECTION = "Client Settings";
 
     // Precedes the settings, whose initializers fill it.
     private static final List<ConfigValue<?>> SETTINGS = new ArrayList<>();
 
+    /** Hides every googly eye on this client. */
     // Declaration order is file order.
     public static final ConfigValue<Boolean> DISABLE_GOOGLY_EYES =
             add(
@@ -32,6 +35,7 @@ public final class ClientConfig {
                             "disableGooglyEyes",
                             false,
                             "Disable display of all googly eyes on this client."));
+    /** Entity type ids that show no eyes on this client. */
     public static final ConfigValue.Parsed<Set<Identifier>> DISABLED_ENTITIES =
             add(
                     ConfigValue.parsedStrings(
@@ -44,6 +48,7 @@ public final class ClientConfig {
                                             .map(Identifier::parse)
                                             .collect(Collectors.toUnmodifiableSet()),
                             "Entity ids that should not display googly eyes"));
+    /** Mod namespaces whose entities show no eyes on this client. */
     public static final ConfigValue.Parsed<Set<String>> DISABLED_MODS =
             add(
                     ConfigValue.parsedStrings(
@@ -63,7 +68,11 @@ public final class ClientConfig {
         return setting;
     }
 
-    /** Whether the client hides eyes on this entity type, by its id or its namespace. */
+    /**
+     * Whether the client hides eyes on this entity type, by its id or its namespace.
+     * @param entityType the entity type's id
+     * @return whether eyes are hidden on that type
+     */
     public static boolean isEntityDisabled(Identifier entityType) {
         return DISABLED_MODS.parsed().contains(entityType.getNamespace())
                 || DISABLED_ENTITIES.parsed().contains(entityType);
@@ -83,7 +92,10 @@ public final class ClientConfig {
         }
     }
 
-    /** Every setting, in the order of the client config file. */
+    /**
+     * Every setting, in the order of the client config file.
+     * @return an unmodifiable view of the client settings
+     */
     public static List<ConfigValue<?>> settings() {
         return Collections.unmodifiableList(SETTINGS);
     }

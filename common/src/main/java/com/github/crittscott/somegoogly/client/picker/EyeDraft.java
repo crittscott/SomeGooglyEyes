@@ -18,17 +18,25 @@ import net.minecraft.world.phys.Vec3;
  * at.
  */
 public class EyeDraft {
+    /** Offset from the attach joint as x, y, z. */
     public float[] position;
+    /** Overall size of the eye. */
     public float eyeScale;
+    /** Pupil size relative to the eye. */
     public float irisScale;
 
     /** Thickness multiplier along the look axis (1 = standard googly proportions). */
     public float depth;
 
+    /** Aim angle from the part's +Y axis, in degrees. */
     public float inclination;
+    /** Aim angle from the part's +X axis, in degrees. */
     public float azimuth;
+    /** Cornea color as red, green, blue. */
     public float[] corneaColors;
+    /** Iris (pupil) color as red, green, blue. */
     public float[] irisColors;
+    /** Whether the eye glows in the dark. */
     public boolean glows;
 
     /**
@@ -40,12 +48,15 @@ public class EyeDraft {
      */
     public int crossTarget = EyePlacement.NO_CROSS_TARGET;
 
+    /** Create a draft holding {@link EyeDefinition#DEFAULT}. */
     public EyeDraft() {
         loadDefinition(EyeDefinition.DEFAULT);
     }
 
     /**
      * Build a working draft from an immutable definition (the inverse of {@link #toDefinition}).
+     * @param def the definition to copy
+     * @return a new draft holding its values
      */
     public static EyeDraft fromDefinition(EyeDefinition def) {
         EyeDraft d = new EyeDraft();
@@ -67,7 +78,10 @@ public class EyeDraft {
         glows = a.glow();
     }
 
-    /** An independent copy of this draft. */
+    /**
+     * An independent copy of this draft.
+     * @return a new draft with the same values and its own arrays
+     */
     public EyeDraft copy() {
         EyeDraft d = new EyeDraft();
         d.position = position.clone();
@@ -88,6 +102,9 @@ public class EyeDraft {
      * resolvedCrossTarget} — the on-disk <i>within-head</i> index the caller computed from this
      * draft's flat {@link #crossTarget} (the draft's own value is authoring-space and never written
      * directly).
+     * @param resolvedCrossTarget the cross-eye partner's within-head index, or {@link
+     *     EyePlacement#NO_CROSS_TARGET}
+     * @return the immutable definition of this draft
      */
     public EyeDefinition toDefinition(int resolvedCrossTarget) {
         EyePlacement placement =

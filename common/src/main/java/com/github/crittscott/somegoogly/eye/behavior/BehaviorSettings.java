@@ -58,6 +58,7 @@ public record BehaviorSettings(
     public static final StreamCodec<FriendlyByteBuf, BehaviorSettings> STREAM_CODEC =
             StreamCodec.ofMember(BehaviorSettings::write, BehaviorSettings::read);
 
+    /** Copies the pool and ongoing set into unmodifiable collections. */
     public BehaviorSettings {
         pool = List.copyOf(pool);
         EnumSet<OngoingBehavior> copy = EnumSet.noneOf(OngoingBehavior.class);
@@ -65,12 +66,19 @@ public record BehaviorSettings(
         ongoing = Collections.unmodifiableSet(copy);
     }
 
-    /** A deterministic ambient slot shared by the presentation and held-reaction eligibility. */
+    /**
+     * A deterministic ambient slot shared by the presentation and held-reaction eligibility.
+     * @param behavior the behavior
+     * @param startsAt the starts at
+     * @param seed the random seed
+     */
     public record AmbientSlot(EyeBehavior behavior, long seed, long startsAt) {}
 
     /**
      * The ambient pool for an eye; a lone eye skips cross-eye, which needs a partner to cross
      * toward.
+     * @param hasPartner whether the eye has a partner eye, which cross-eye needs
+     * @return the pool, without cross-eye when there is no partner
      */
     public List<EyeBehavior> ambientPool(boolean hasPartner) {
         return hasPartner
@@ -81,6 +89,11 @@ public record BehaviorSettings(
     /**
      * The expression, seed, and start tick of ambient slot {@code slot} for an eye seeded with
      * {@code seed}.
+     * @param seed the presentation seed
+     * @param eligible the behaviors that may fill the slot
+     * @param slotTicks the slot length in ticks
+     * @param slot the slot index
+     * @return the slot's behavior, its seed and its start time
      */
     public AmbientSlot ambientSlot(
             long seed, long slot, int slotTicks, List<EyeBehavior> eligible) {
@@ -90,7 +103,12 @@ public record BehaviorSettings(
         return new AmbientSlot(behavior, random.nextLong(), start);
     }
 
-    /** Shared heal reaction gate; the caller arms it only after an expression actually starts. */
+    /**
+     * Shared heal reaction gate; the caller arms it only after an expression actually starts.
+     * @param now the current game time
+     * @param readyAt the ready at
+     * @return {@code true} if it can swirl on heal
+     */
     public boolean canSwirlOnHeal(long now, long readyAt) {
         return swirlOnHeal && now >= readyAt;
     }
@@ -99,17 +117,28 @@ public record BehaviorSettings(
      * A wait between ambient expressions: uniform between {@code min} and {@code max}, or {@code
      * min} alone when {@code max} doesn't exceed it. Server-scheduled mob expressions draw it here;
      * presentations use deterministic world-time slots.
+     * @param rand the random source to draw from
+     * @param max the longest wait in ticks (exclusive)
+     * @param min the shortest wait in ticks
+     * @return the wait in ticks
      */
     public static int drawAmbientTicks(int min, int max, RandomSource rand) {
         return max <= min ? min : min + rand.nextInt(max - min);
     }
 
-    /** Whether {@code behavior}'s switch is on. */
+    /**
+     * Whether {@code behavior}'s switch is on.
+     * @param behavior the ongoing behavior to check
+     * @return whether it is enabled
+     */
     public boolean enabled(OngoingBehavior behavior) {
         return ongoing.contains(behavior);
     }
 
-    /** The server's current settings. */
+    /**
+     * The server's current settings.
+     * @return settings read from the server config
+     */
     public static BehaviorSettings fromConfig() {
         return new BehaviorSettings(
                 ServerConfig.AMBIENT_BEHAVIORS.get(),
@@ -122,7 +151,13 @@ public record BehaviorSettings(
                 switchedOn());
     }
 
-    /** Reactions never interrupt the ambient expression already occupying a loose held eye. */
+    /**
+     * Reactions never interrupt the ambient expression already occupying a loose held eye.
+     * @param holder the holding entity's UUID
+     * @param hand the hand holding the eye
+     * @param gameTime the current game time
+     * @return whether an ambient expression is playing on that hand's eye now
+     */
     public boolean handAmbientBusy(UUID holder, InteractionHand hand, long gameTime) {
         List<EyeBehavior> eligible = ambientPool(false);
         if (!ambient || eligible.isEmpty()) {
@@ -139,7 +174,12 @@ public record BehaviorSettings(
         return elapsed >= 0 && elapsed < slot.behavior().defaultDuration();
     }
 
-    /** A hand uses the holder identity, with an independent stable offhand seed. */
+    /**
+     * A hand uses the holder identity, with an independent stable offhand seed.
+     * @param hand the hand holding the eye
+     * @param holder the holding entity's UUID
+     * @return the holder's UUID for the main hand, or a derived UUID for the offhand
+     */
     public static UUID handIdentity(UUID holder, InteractionHand hand) {
         return hand == InteractionHand.MAIN_HAND
                 ? holder
@@ -151,17 +191,26 @@ public record BehaviorSettings(
     /**
      * The mean wait between ambient expressions, as the server's own scheduler draws it: uniform
      * between the two bounds, or the minimum alone when the maximum doesn't exceed it.
+     * @return the mean wait in ticks
      */
     public int meanTicks() {
         return maxTicks <= minTicks ? minTicks : (minTicks + maxTicks) / 2;
     }
 
-    /** When a heal reaction that starts at {@code now} may next start. */
+    /**
+     * When a heal reaction that starts at {@code now} may next start.
+     * @param now the current game time
+     * @return the game time at which the next heal reaction may start
+     */
     public long nextHealReadyAt(long now) {
         return now + swirlHealCooldownTicks;
     }
 
-    /** A presentation's stable seed for {@code identity}. */
+    /**
+     * A presentation's stable seed for {@code identity}.
+     * @param identity the entity or hand identity
+     * @return the seed mixed from both halves of the identity
+     */
     public static long presentationSeed(UUID identity) {
         return identity.getMostSignificantBits()
                 ^ Long.rotateLeft(identity.getLeastSignificantBits(), 1);
@@ -222,13 +271,19 @@ public record BehaviorSettings(
         return ticks;
     }
 
-    /** Roll the {@code growOnHitPercent} chance. */
+    /**
+     * Roll the {@code growOnHitPercent} chance.
+     * @param random the random source
+     * @return {@code true} if the roll succeeds
+     */
     public boolean rollGrowOnHit(RandomSource random) {
         return ServerConfig.roll(random, growOnHitPercent);
     }
 
     /**
      * Ambient slot length: the mean wait, but never shorter than the longest eligible expression.
+     * @param eligible the behaviors that may fill a slot
+     * @return the slot length in ticks
      */
     public int slotTicks(List<EyeBehavior> eligible) {
         return Math.max(

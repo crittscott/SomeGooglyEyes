@@ -18,6 +18,9 @@ import java.util.List;
  *
  * <p>Serialized as a {@code [r, g, b]} list, the datapack JSON's color layout. Both codecs reject a
  * channel outside 0..1 on decode, so every decoded color is in range.
+ * @param g the g
+ * @param b the b
+ * @param r the r
  */
 public record EyeColor(float r, float g, float b) {
 
@@ -65,18 +68,29 @@ public record EyeColor(float r, float g, float b) {
         return Math.round(v * 255F);
     }
 
-    /** A color from a three-element {@code [r, g, b]} array. */
+    /**
+     * A color from a three-element {@code [r, g, b]} array.
+     * @param rgb the channels, each 0..1
+     * @return the color
+     */
     public static EyeColor of(float[] rgb) {
         return new EyeColor(rgb[0], rgb[1], rgb[2]);
     }
 
-    /** A color from a packed {@code 0xRRGGBB} integer. */
+    /**
+     * A color from a packed {@code 0xRRGGBB} integer.
+     * @param rgb the packed color
+     * @return the color
+     */
     public static EyeColor fromRgb24(int rgb) {
         return new EyeColor(
                 ARGB.red(rgb) / 255.0F, ARGB.green(rgb) / 255.0F, ARGB.blue(rgb) / 255.0F);
     }
 
-    /** Whether every channel is within {@code [0, 1]}. */
+    /**
+     * Whether every channel is within {@code [0, 1]}.
+     * @return whether the color is in range
+     */
     public boolean isValid() {
         return channelInRange(r) && channelInRange(g) && channelInRange(b);
     }
@@ -85,17 +99,26 @@ public record EyeColor(float r, float g, float b) {
         return value >= 0.0F && value <= 1.0F;
     }
 
-    /** The renderer/model APIs take a {@code float[3]}. */
+    /**
+     * The renderer/model APIs take a {@code float[3]}.
+     * @return a new {@code [r, g, b]} array
+     */
     public float[] toArray() {
         return new float[] {r, g, b};
     }
 
-    /** Pack to {@code 0xRRGGBB} for hex display (tooltips); alpha byte is left zero. */
+    /**
+     * Pack to {@code 0xRRGGBB} for hex display (tooltips); alpha byte is left zero.
+     * @return the packed color
+     */
     public int toRgb24() {
         return ARGB.color(0, channel(r), channel(g), channel(b));
     }
 
-    /** Pack to opaque {@code 0xFFRRGGBB} for APIs that multiply the alpha channel. */
+    /**
+     * Pack to opaque {@code 0xFFRRGGBB} for APIs that multiply the alpha channel.
+     * @return the packed color
+     */
     public int toOpaqueArgb32() {
         return ARGB.color(255, channel(r), channel(g), channel(b));
     }
@@ -103,6 +126,7 @@ public record EyeColor(float r, float g, float b) {
     /**
      * {@code RRGGBB} — six uppercase hex digits, no leading {@code #}; display templates add their
      * own.
+     * @return the hex string
      */
     public String toHex() {
         return String.format("%06X", toRgb24());

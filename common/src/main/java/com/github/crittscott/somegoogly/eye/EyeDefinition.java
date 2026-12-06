@@ -12,6 +12,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
  * the mob. But they share one <b>flat</b> JSON object: {@link #CODEC} merges both {@link
  * com.mojang.serialization.MapCodec}s at the same level, so each eye in a datapack file is a single
  * flat object ({@code position}, {@code eyeScale}, …, {@code corneaColors}, {@code glows}).
+ * @param placement the placement
+ * @param appearance the appearance
  */
 public record EyeDefinition(EyePlacement placement, EyeAppearance appearance) {
 

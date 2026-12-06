@@ -56,10 +56,15 @@ public final class EyeItemService {
      * Whether a target can receive eyes, and why not; each side answers from the state it holds.
      */
     public enum Verdict {
+        /** The target already has eyes. */
         ALREADY_HAS,
+        /** The target can receive eyes now. */
         CAN_HAVE,
+        /** The target can never receive eyes here. */
         CANNOT,
+        /** The target's kind can have eyes only when grown; it is a baby now. */
         ONLY_AS_ADULT,
+        /** The target's kind can have eyes only as a baby; it is grown now. */
         ONLY_AS_BABY
     }
 
@@ -72,6 +77,10 @@ public final class EyeItemService {
      * exactly the server's application. The mob and boat paths ({@link #interact}) and the sneak
      * self-apply ({@code SlimyEyeItem#use}) route through here. Vanilla records no item use for any
      * of them, so this does.
+     * @param stack the Slimy Eye stack
+     * @param target the entity clicked
+     * @param player the player applying it
+     * @return the interaction result
      */
     public static InteractionResult applySlimyEye(ItemStack stack, Player player, Entity target) {
         if (verdictFor(target) != Verdict.CAN_HAVE) {
@@ -222,6 +231,11 @@ public final class EyeItemService {
      * just-harvested mob eyeless and let vanilla shear it. Irrelevant actions pass through to
      * vanilla. Spectators pass here and at the other use entry points because the loaders' use
      * hooks can fire before vanilla's spectator test.
+     * @param target the entity clicked
+     * @param hand the hand used
+     * @param level the player's level
+     * @param player the interacting player
+     * @return the interaction result
      */
     public static InteractionResult interact(
             Player player, Level level, InteractionHand hand, Entity target) {
@@ -299,6 +313,8 @@ public final class EyeItemService {
      * placed head shows the mob's arrangement and colors. Players are left out: their death drops
      * are their inventory. Each loader routes every stack of the death-loot phase here; any other
      * stack is left alone.
+     * @param stack a stack from its death loot
+     * @param mob the mob that died
      */
     public static void markHeadDrop(LivingEntity mob, ItemStack stack) {
         if (!ServerConfig.GOOGLY_EYES_ENABLED.get()
@@ -342,6 +358,9 @@ public final class EyeItemService {
      * death-loot phase: NeoForge and Forge add it to the {@code LivingDropsEvent} collection,
      * Fabric spawns it from a {@code dropAllDeathLoot} mixin at the same point. Neither depends on
      * {@code mob_drops}, so the rule is checked here.
+     * @param mob the mob that died
+     * @param dropSink where the harvested eye is dropped
+     * @param source the killing damage
      */
     public static void onDeath(
             LivingEntity mob, DamageSource source, Consumer<ItemStack> dropSink) {
@@ -390,6 +409,9 @@ public final class EyeItemService {
      * (spectating, not sneaking, not shears, no eyes, {@code googlyEyesEnabled} off, or aimed at a
      * block or entity, which a passed click on it also brings here) so the vanilla item use
      * proceeds.
+     * @param hand the hand holding them
+     * @param player the player using the shears
+     * @return the interaction result
      */
     public static InteractionResult selfRemoveWithShears(Player player, InteractionHand hand) {
         if (player.isSpectator()) {
@@ -470,6 +492,11 @@ public final class EyeItemService {
      * shears, an eyed head, or a spectator's click, returns {@link InteractionResult#PASS}. The
      * Slimy Eye comes here rather than through {@code Item#useOn} for the reason a mob's click
      * does: a modded head block can have a use of its own that takes the click first.
+     * @param hit the block hit
+     * @param hand the hand used
+     * @param level the player's level
+     * @param player the interacting player
+     * @return the interaction result
      */
     public static InteractionResult useOnSkull(
             Player player, Level level, InteractionHand hand, BlockHitResult hit) {
@@ -501,7 +528,11 @@ public final class EyeItemService {
                 : harvestSkull(serverPlayer, hand, skull);
     }
 
-    /** Whether the entity {@code target} can receive eyes, by what its side knows. */
+    /**
+     * Whether the entity {@code target} can receive eyes, by what its side knows.
+     * @param target the entity to check
+     * @return the verdict
+     */
     public static Verdict verdictFor(Entity target) {
         Level level = target.level();
         Identifier type = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
@@ -528,6 +559,8 @@ public final class EyeItemService {
     /**
      * Whether the placed head {@code skull} can receive eyes, by what its side knows: its mob needs
      * an adult definition, which the head borrows, with eyes the head shows.
+     * @param skull the placed head
+     * @return the verdict
      */
     // Callers pass a loaded head in the world, so its level is attached.
     @SuppressWarnings("NullAway")

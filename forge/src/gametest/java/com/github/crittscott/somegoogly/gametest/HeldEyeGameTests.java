@@ -10,6 +10,11 @@ public final class HeldEyeGameTests {
 
     private HeldEyeGameTests() {}
 
+    /**
+     * A held eye bulges when its holder takes non-player damage, visibly to other viewers too.
+     *
+     * @param helper the game-test helper
+     */
     // Forge 26.2 has no FakePlayer; GameTestHelper's mock is the server player these tests can
     // create, so this helper, though marked for removal, is retained for this fixed version.
     @SuppressWarnings("removal")
@@ -17,6 +22,11 @@ public final class HeldEyeGameTests {
         HeldEyeGameTestsLogic.heldEyeBulgesWhenHurt(helper, helper.makeMockServerPlayerInLevel());
     }
 
+    /**
+     * A held eye skips hit growth and heal swirl while the server switches them off.
+     *
+     * @param helper the game-test helper
+     */
     // Forge 26.2 has no FakePlayer; GameTestHelper's mock is the server player these tests can
     // create, so this helper, though marked for removal, is retained for this fixed version.
     @SuppressWarnings("removal")
@@ -25,6 +35,11 @@ public final class HeldEyeGameTests {
                 helper, helper.makeMockServerPlayerInLevel());
     }
 
+    /**
+     * A held eye keeps a stable ambient blink on the same pupil.
+     *
+     * @param helper the game-test helper
+     */
     // Forge 26.2 has no FakePlayer; GameTestHelper's mock is the server player these tests can
     // create, so this helper, though marked for removal, is retained for this fixed version.
     @SuppressWarnings("removal")
@@ -33,6 +48,11 @@ public final class HeldEyeGameTests {
                 helper, helper.makeMockServerPlayerInLevel());
     }
 
+    /**
+     * Putting a held eye away retires its hand simulation and received reaction.
+     *
+     * @param helper the game-test helper
+     */
     // Forge 26.2 has no FakePlayer; GameTestHelper's mock is the server player these tests can
     // create, so this helper, though marked for removal, is retained for this fixed version.
     @SuppressWarnings("removal")
@@ -41,6 +61,11 @@ public final class HeldEyeGameTests {
                 helper, helper.makeMockServerPlayerInLevel());
     }
 
+    /**
+     * A held eye swirls when its holder heals, but not again within the heal cooldown.
+     *
+     * @param helper the game-test helper
+     */
     // Forge 26.2 has no FakePlayer; GameTestHelper's mock is the server player these tests can
     // create, so this helper, though marked for removal, is retained for this fixed version.
     @SuppressWarnings("removal")
@@ -48,6 +73,11 @@ public final class HeldEyeGameTests {
         HeldEyeGameTestsLogic.heldEyeSwirlsWhenHealed(helper, helper.makeMockServerPlayerInLevel());
     }
 
+    /**
+     * A single held eye blinks closed and never selects the paired cross-eye expression.
+     *
+     * @param helper the game-test helper
+     */
     // Forge 26.2 has no FakePlayer; GameTestHelper's mock is the server player these tests can
     // create, so this helper, though marked for removal, is retained for this fixed version.
     @SuppressWarnings("removal")

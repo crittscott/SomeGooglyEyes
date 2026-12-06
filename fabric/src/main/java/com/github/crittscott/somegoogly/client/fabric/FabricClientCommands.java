@@ -17,7 +17,10 @@ public final class FabricClientCommands {
 
     private FabricClientCommands() {}
 
-    /** Register the client {@code /sg} tree and forward its server-owned branches to the server. */
+    /**
+     * Register the client {@code /sg} tree and forward its server-owned branches to the server.
+     * @param dispatcher the client command dispatcher to register into
+     */
     public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
         GooglyClientCommands.register(dispatcher);
 
@@ -44,6 +47,7 @@ public final class FabricClientCommands {
      * node's children, so when the server already sends {@code /sg} the server's node wins the name
      * merge and the picker verbs land on a discarded copy. A tree built whole before it is added
      * keeps every verb through Brigadier's merge.
+     * @param serverTree the client's copy of the server command tree
      */
     public static void addPickerToServerTree(
             CommandDispatcher<SharedSuggestionProvider> serverTree) {

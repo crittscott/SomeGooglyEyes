@@ -30,6 +30,7 @@ import java.util.UUID;
  */
 public class PickerFreezePacket implements CustomPacketPayload {
 
+    /** The payload's channel id. */
     public static final Identifier ID = SomeGooglyCommon.id("picker_freeze");
 
     /**
@@ -49,6 +50,7 @@ public class PickerFreezePacket implements CustomPacketPayload {
                     packet -> Optional.ofNullable(packet.mobId),
                     mobId -> new PickerFreezePacket(mobId.orElse(null)));
 
+    /** The payload type that identifies this packet. */
     public static final CustomPacketPayload.Type<PickerFreezePacket> TYPE =
             new CustomPacketPayload.Type<>(ID);
 
@@ -58,7 +60,11 @@ public class PickerFreezePacket implements CustomPacketPayload {
         this.mobId = mobId;
     }
 
-    /** A request to freeze the mob with {@code mobId} for the sender's picker. */
+    /**
+     * A request to freeze the mob with {@code mobId} for the sender's picker.
+     * @param mobId the UUID of the mob to freeze
+     * @return the request
+     */
     public static PickerFreezePacket freeze(UUID mobId) {
         return new PickerFreezePacket(mobId);
     }
@@ -66,6 +72,8 @@ public class PickerFreezePacket implements CustomPacketPayload {
     /**
      * Freeze the requested mob for an authorized sender in range, or release the sender's frozen
      * mob.
+     * @param packet the received packet
+     * @param sender the player who sent it
      */
     // Private factories and read guarantee mobId is present exactly when freeze is true.
     @SuppressWarnings("NullAway")
@@ -95,7 +103,10 @@ public class PickerFreezePacket implements CustomPacketPayload {
         return TYPE;
     }
 
-    /** A request to release the sender's frozen mob. */
+    /**
+     * A request to release the sender's frozen mob.
+     * @return the request
+     */
     public static PickerFreezePacket unfreeze() {
         return new PickerFreezePacket(null);
     }

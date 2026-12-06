@@ -14,6 +14,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
  * <p>Serialized with the datapack JSON's flat field names ({@code "corneaColors"}, {@code
  * "irisColors"}, {@code "glows"}), so it embeds directly into {@link
  * com.github.crittscott.somegoogly.eye.EyeDefinition}.
+ * @param cornea the cornea
+ * @param iris the iris
+ * @param glow whether the eye glows
  */
 public record EyeAppearance(EyeColor cornea, EyeColor iris, boolean glow) {
 
@@ -37,7 +40,11 @@ public record EyeAppearance(EyeColor cornea, EyeColor iris, boolean glow) {
                                     Codec.BOOL.fieldOf("glows").forGetter(EyeAppearance::glow))
                             .apply(inst, EyeAppearance::new));
 
-    /** This appearance with the override's present fields layered on top — the single merge op. */
+    /**
+     * This appearance with the override's present fields layered on top — the single merge op.
+     * @param o the override to layer on
+     * @return the merged appearance
+     */
     public EyeAppearance overlay(AppearanceOverride o) {
         if (o.isEmpty()) {
             return this;
@@ -49,6 +56,7 @@ public record EyeAppearance(EyeColor cornea, EyeColor iris, boolean glow) {
     /**
      * A fully-populated override carrying this whole appearance (used when harvesting onto an
      * item).
+     * @return an override setting every field of this appearance
      */
     public AppearanceOverride toOverride() {
         return AppearanceOverride.EMPTY.withCorneaColor(cornea).withIrisColor(iris).withGlow(glow);

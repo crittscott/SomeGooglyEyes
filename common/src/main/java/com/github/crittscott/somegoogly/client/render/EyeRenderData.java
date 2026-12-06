@@ -24,6 +24,10 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>{@link #extract} is the single "should this mob show eyes, and with what geometry" gate,
  * shared by the vanilla {@link LayerGooglyEyes} and the GeckoLib {@code GooglyGeoLayer}.
+ * @param helper the head's eye helper
+ * @param pickerTarget whether the draw is for the picker's target mob
+ * @param tracker the tracker
+ * @param partialTick the partial tick
  */
 public record EyeRenderData(
         boolean pickerTarget,
@@ -37,6 +41,9 @@ public record EyeRenderData(
     /**
      * Take this frame's decision for {@code living}; marks its tracker rendered when eyes will
      * draw.
+     * @param partialTick this frame's partial tick
+     * @param living the mob being rendered
+     * @return what to draw for the mob this frame, or {@link #NONE}
      */
     public static EyeRenderData extract(LivingEntity living, float partialTick) {
         if (PickerState.isActiveTarget(living)) {
@@ -77,15 +84,29 @@ public record EyeRenderData(
         return helper.hasConfig() ? helper : null;
     }
 
-    /** The decision stored on {@code state} by the last extraction. */
+    /**
+     * The decision stored on {@code state} by the last extraction.
+     * @param state the render state to read
+     * @return the state's decision
+     */
     public static EyeRenderData of(LivingEntityRenderState state) {
         return ((Holder) state).somegoogly$eyeData();
     }
 
     /** Implemented on {@link LivingEntityRenderState} by the mod's render-state mixin. */
     public interface Holder {
+        /**
+         * The decision stored by the last extraction.
+         *
+         * @return the stored decision
+         */
         EyeRenderData somegoogly$eyeData();
 
+        /**
+         * Store the decision made at extraction.
+         *
+         * @param data the decision to store
+         */
         void somegoogly$setEyeData(EyeRenderData data);
     }
 }

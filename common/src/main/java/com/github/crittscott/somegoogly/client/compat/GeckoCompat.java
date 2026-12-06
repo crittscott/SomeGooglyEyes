@@ -35,7 +35,12 @@ public final class GeckoCompat {
         }
     }
 
-    /** Bone names for a GeckoLib mob, or an empty list when GeckoLib is unavailable. */
+    /**
+     * Bone names for a GeckoLib mob, or an empty list when GeckoLib is unavailable.
+     * @param renderer the mob's renderer
+     * @param living the mob being rendered
+     * @return the model's bone names; empty when GeckoLib is absent or enumeration fails
+     */
     public static List<String> enumerate(EntityRenderer<?, ?> renderer, LivingEntity living) {
         if (!LOADED) {
             return List.of();
@@ -52,6 +57,7 @@ public final class GeckoCompat {
     /**
      * Whether GeckoLib is present. Loader code checks this before registering its GeckoLib
      * render-layer listener, whose class names GeckoLib's loader-specific event type.
+     * @return true if GeckoLib is loaded
      */
     public static boolean isLoaded() {
         return LOADED;

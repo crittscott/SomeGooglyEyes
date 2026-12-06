@@ -16,7 +16,13 @@ public final class MobSpawning {
 
     private MobSpawning() {}
 
-    /** Finalize {@code mob} at its current position; false when a listener cancelled the spawn. */
+    /**
+     * Finalize {@code mob} at its current position; false when a listener cancelled the spawn.
+     * @param reason the spawn type passed to finalization
+     * @param level the level the mob is spawning into
+     * @param mob the mob to finalize
+     * @return false when a finalize-spawn listener cancelled the spawn, otherwise true
+     */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform

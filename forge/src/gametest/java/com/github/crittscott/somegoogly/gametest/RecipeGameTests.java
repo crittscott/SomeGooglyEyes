@@ -10,26 +10,58 @@ public final class RecipeGameTests {
 
     private RecipeGameTests() {}
 
+    /**
+     * A cobweb clears every appearance override.
+     *
+     * @param helper the game-test helper
+     */
     public static void cobwebClearsAllOverrides(GameTestHelper helper) {
         RecipeGameTestsLogic.cobwebClearsAllOverrides(helper);
     }
 
+    /**
+     * Dye sets the iris color and keeps the eye's other data. In game: rename a Googly Eye in an
+     * anvil and craft it with red dye; the result keeps the name and its tooltip shows an iris
+     * color.
+     *
+     * @param helper the game-test helper
+     */
     public static void dyeSetsIrisAndKeepsUnrelatedComponent(GameTestHelper helper) {
         RecipeGameTestsLogic.dyeSetsIrisAndKeepsUnrelatedComponent(helper);
     }
 
+    /**
+     * Glowstone forces glow on and redstone forces it off.
+     *
+     * @param helper the game-test helper
+     */
     public static void glowstoneAndRedstoneToggleGlow(GameTestHelper helper) {
         RecipeGameTestsLogic.glowstoneAndRedstoneToggleGlow(helper);
     }
 
+    /**
+     * Two Googly Eyes with no modifier are not a recipe.
+     *
+     * @param helper the game-test helper
+     */
     public static void twoEyesDoNotMatch(GameTestHelper helper) {
         RecipeGameTestsLogic.twoEyesDoNotMatch(helper);
     }
 
+    /**
+     * A Slimy Eye keeps the Googly Eye's appearance and name.
+     *
+     * @param helper the game-test helper
+     */
     public static void slimyEyeCarriesTheEyesAppearance(GameTestHelper helper) {
         RecipeGameTestsLogic.slimyEyeCarriesTheEyesAppearance(helper);
     }
 
+    /**
+     * Picking up a Googly Eye unlocks the Slimy Eye recipe.
+     *
+     * @param helper the game-test helper
+     */
     public static void slimyEyeRecipeUnlocksByAdvancement(GameTestHelper helper) {
         RecipeGameTestsLogic.slimyEyeRecipeUnlocksByAdvancement(helper);
     }

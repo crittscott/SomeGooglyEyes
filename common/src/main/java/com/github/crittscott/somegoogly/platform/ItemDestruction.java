@@ -19,6 +19,9 @@ public final class ItemDestruction {
     /**
      * {@code player} broke the tool {@code original}, a copy of the stack, in {@code hand} by
      * wearing it out.
+     * @param hand the hand that held the tool
+     * @param original a copy of the stack before it broke
+     * @param player the player whose tool broke
      */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
@@ -29,6 +32,9 @@ public final class ItemDestruction {
 
     /**
      * {@code player} used up the last of {@code original}, a copy of the stack, in {@code hand}.
+     * @param hand the hand that held the stack
+     * @param original a copy of the stack before it was used up
+     * @param player the player who used up the stack
      */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")

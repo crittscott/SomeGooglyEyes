@@ -17,6 +17,8 @@ import net.minecraft.resources.Identifier;
  * immediately on every tracking client). Both paths follow the entity's own spawn on the same
  * connection, so the client always knows the entity id. The snapshot travels in {@link
  * EyeState.Snapshot#STREAM_CODEC}, the head-item component's wire form.
+ * @param snapshot the eye state snapshot
+ * @param entityId the entity id
  */
 public record EyeStatePacket(int entityId, EyeState.Snapshot snapshot)
         implements CustomPacketPayload {

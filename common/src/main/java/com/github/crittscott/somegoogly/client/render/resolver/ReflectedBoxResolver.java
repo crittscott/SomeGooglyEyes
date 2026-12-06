@@ -66,6 +66,8 @@ abstract class ReflectedBoxResolver implements EyeAttachmentResolver {
     /**
      * Whether reflection on {@code model} has failed since the last reset; other models are
      * unaffected.
+     * @param model the entity model to check
+     * @return whether reflection on the model has failed
      */
     protected final boolean failed(EntityModel<?> model) {
         return failedModels.contains(model);
@@ -74,6 +76,7 @@ abstract class ReflectedBoxResolver implements EyeAttachmentResolver {
     /**
      * The family's name in logs. Defaults to the resolver's class name, which one resolver class
      * serving several libraries must override so its warnings say which one failed.
+     * @return the family's name for log messages
      */
     protected String familyLabel() {
         return getClass().getSimpleName();
@@ -87,23 +90,46 @@ abstract class ReflectedBoxResolver implements EyeAttachmentResolver {
     /**
      * Whether the reflective handles all loaded (the family's classes are present and API-shaped as
      * expected).
+     * @return whether the family's reflective handles are usable
      */
     protected abstract boolean available();
 
-    /** The family's box class, for instance checks and the field-name fallback scan. */
+    /**
+     * The family's box class, for instance checks and the field-name fallback scan.
+     * @return the family's box class
+     */
     protected abstract Class<?> boxClass();
 
-    /** The family's iterable of all the model's boxes, in its stable order. */
+    /**
+     * The family's iterable of all the model's boxes, in its stable order.
+     * @param model the entity model to read
+     * @return the model's boxes as the family returns them, expected to be an {@link Iterable}
+     * @throws java.lang.ReflectiveOperationException if reflective access to the model fails
+     */
     protected abstract Object rawParts(EntityModel<?> model) throws ReflectiveOperationException;
 
-    /** The box's author-set name, or {@code ""} when the family has none / it is unset. */
+    /**
+     * The box's author-set name, or {@code ""} when the family has none / it is unset.
+     * @param part the box to name
+     * @return the box's name, or {@code ""}
+     */
     protected abstract String intrinsicName(Object part);
 
-    /** The box's parent, or {@code null} for a root. */
+    /**
+     * The box's parent, or {@code null} for a root.
+     * @param part the box to look up
+     * @return the parent box, or {@code null} for a root
+     * @throws java.lang.ReflectiveOperationException if reflective access to the model fails
+     */
     @Nullable
     protected abstract Object rawParent(Object part) throws ReflectiveOperationException;
 
-    /** Apply the box's local pose transform (the family's translate+rotate). */
+    /**
+     * Apply the box's local pose transform (the family's translate+rotate).
+     * @param poseStack the pose stack to transform
+     * @param part the box whose transform to apply
+     * @throws java.lang.ReflectiveOperationException if reflective access to the model fails
+     */
     protected abstract void rawTransform(Object part, PoseStack poseStack)
             throws ReflectiveOperationException;
 
