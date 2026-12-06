@@ -36,8 +36,13 @@ import javax.annotation.Nullable;
  */
 public final class EyeConfigModel {
 
+    /** The age name for adult-only configs. */
     public static final String AGE_ADULT = "adult";
+
+    /** The age name for baby-only configs. */
     public static final String AGE_BABY = "baby";
+
+    /** The age name for age-independent configs. */
     public static final String AGE_ANY = "any";
     private static final String ATTACHMENT_INDEX_PREFIX = "#";
     private static final String ATTACHMENT_SEPARATOR = "/";
@@ -48,32 +53,62 @@ public final class EyeConfigModel {
      */
     public static final String PART_BODY = "body";
 
+    /** The attachment token for a model's head. */
     public static final String PART_HEAD = "head";
+
+    /** The attachment token for a model's root. */
     public static final String PART_ROOT = "root";
 
     private EyeConfigModel() {}
 
-    /** A positional name for a model part with no stable named segment. */
+    /**
+     * A positional name for a model part with no stable named segment.
+     *
+     * @param index the part's position among its siblings
+     * @return the positional segment
+     */
     public static String attachmentIndex(int index) {
         return ATTACHMENT_INDEX_PREFIX + index;
     }
 
-    /** Join raw model-part segments in their root-to-leaf order. */
+    /**
+     * Join raw model-part segments in their root-to-leaf order.
+     *
+     * @param segments the raw segments, root first
+     * @return the joined path
+     */
     public static String attachmentPath(Iterable<String> segments) {
         return String.join(ATTACHMENT_SEPARATOR, segments);
     }
 
-    /** Append a raw model-part name, preserving an empty root prefix. */
+    /**
+     * Append a raw model-part name, preserving an empty root prefix.
+     *
+     * @param prefix the parent's path, or empty for a root
+     * @param name the part's raw name
+     * @return the part's path
+     */
     public static String attachmentPath(String prefix, String name) {
         return prefix.isEmpty() ? name : prefix + ATTACHMENT_SEPARATOR + name;
     }
 
-    /** Split an authored path before resolver-specific normalization. */
+    /**
+     * Split an authored path before resolver-specific normalization.
+     *
+     * @param token the attachment path
+     * @return the path's raw segments
+     */
     public static String[] attachmentSegments(String token) {
         return token.split(ATTACHMENT_SEPARATOR);
     }
 
-    /** Resolve a stable 0..1 roll through a runtime config's cumulative variant weights. */
+    /**
+     * Resolve a stable 0..1 roll through a runtime config's cumulative variant weights.
+     *
+     * @param config the runtime config, or {@code null}
+     * @param roll the stable roll in 0..1
+     * @return the chosen variant's index, or 0 if there is none
+     */
     public static int chooseVariantIndex(@Nullable RuntimeConfig config, float roll) {
         return chooseVariantIndex(config, roll, variant -> true);
     }
@@ -81,6 +116,11 @@ public final class EyeConfigModel {
     /**
      * Resolve a stable 0..1 roll through the cumulative weights of the runtime config's {@code
      * eligible} variants alone; 0 when none has weight.
+     *
+     * @param config the runtime config, or {@code null}
+     * @param roll the stable roll in 0..1
+     * @param eligible accepts the variants that may be chosen
+     * @return the chosen variant's index
      */
     public static int chooseVariantIndex(
             @Nullable RuntimeConfig config, float roll, Predicate<Variant> eligible) {
@@ -117,6 +157,11 @@ public final class EyeConfigModel {
      * The partial layout's variant for a stable 0..1 roll: {@link #chooseVariantIndex} among the
      * variants that place eyes on a head {@code shown} accepts, so a variant with eyes only on
      * parts the presentation lacks never leaves it blank.
+     *
+     * @param config the runtime config, or {@code null}
+     * @param roll the stable roll in 0..1
+     * @param shown accepts the heads the partial layout presents
+     * @return the chosen variant's index
      */
     public static int chooseVariantShowing(
             @Nullable RuntimeConfig config, float roll, Predicate<HeadConfig> shown) {
@@ -126,6 +171,10 @@ public final class EyeConfigModel {
     /**
      * Whether a partial layout (a placed head, a boat hull) of {@code config} has eyes to show:
      * {@code config} is usable and has a weighted variant with a head {@code shown} accepts.
+     *
+     * @param config the runtime config, or {@code null}
+     * @param shown accepts the heads the partial layout presents
+     * @return whether some weighted variant has a shown head
      */
     @Contract("null, _ -> false")
     public static boolean hasVariantShowing(
@@ -134,7 +183,12 @@ public final class EyeConfigModel {
                 && config.variants.stream().anyMatch(variant -> shows(variant, shown));
     }
 
-    /** The raw final segment of an authored attachment path. */
+    /**
+     * The raw final segment of an authored attachment path.
+     *
+     * @param token the attachment path
+     * @return the text after the last separator, or the whole token if it has none
+     */
     public static String lastAttachmentSegment(String token) {
         return token.substring(
                 token.lastIndexOf(ATTACHMENT_SEPARATOR) + ATTACHMENT_SEPARATOR.length());
@@ -146,6 +200,7 @@ public final class EyeConfigModel {
 
     /** Raw datapack file structure (one file per entity). */
     public static class ConfigFile {
+        /** Codec for one datapack file. */
         public static final Codec<ConfigFile> CODEC =
                 RecordCodecBuilder.create(inst ->
                         inst.group(
@@ -192,6 +247,9 @@ public final class EyeConfigModel {
          * The version declaration an export writes for {@code namespace}, from its loaded version:
          * the exact game version for Minecraft, the current minor-release range ({@link
          * VersionRangeMatcher#rangeFor}) for any other mod. Empty when nothing owns the namespace.
+         *
+         * @param namespace the namespace being exported
+         * @return the version declaration, or empty if no loaded mod owns the namespace
          */
         public static Optional<String> exportVersion(String namespace) {
             return ModVersionLookup.versionForNamespace(namespace)
@@ -205,6 +263,12 @@ public final class EyeConfigModel {
          * Overlay authored age buckets on a resolved set without mutating it. Untouched buckets,
          * including disabled ones, survive; authored tokens are already canonical. Returns null
          * when no entry remains after pruning.
+         *
+         * @param base the resolved set to overlay, or {@code null} for none
+         * @param authored the authored configs, by age name
+         * @param versionRange the version selector written on every entry
+         * @param canon maps a base head's attach token to its canonical form
+         * @return the overlaid file, or {@code null} if no entry remains
          */
         @Nullable
         public static ConfigFile overlay(
@@ -239,6 +303,9 @@ public final class EyeConfigModel {
         /**
          * Write this file to {@code path} as pretty-printed datapack JSON, creating parent
          * directories.
+         *
+         * @param path the file to write
+         * @throws IOException when the directories or file cannot be written
          */
         public void writeJson(Path path) throws IOException {
             JsonElement json =
@@ -250,6 +317,7 @@ public final class EyeConfigModel {
 
     /** One head attachment and the eyes placed on it. */
     public static class HeadConfig {
+        /** Codec for one head attachment and its eyes. */
         public static final Codec<HeadConfig> CODEC =
                 RecordCodecBuilder.create(inst ->
                         inst.group(
@@ -274,6 +342,11 @@ public final class EyeConfigModel {
         /** Required eye list; installed heads contain at least one eye. */
         public List<EyeDefinition> eyes = List.of();
 
+        /**
+         * A head on the given attachment with no eyes yet.
+         *
+         * @param attachPoint the attachment token
+         */
         public HeadConfig(String attachPoint) {
             this.attachPoint = attachPoint;
         }
@@ -281,6 +354,7 @@ public final class EyeConfigModel {
 
     /** Runtime structure selected by version and age, then synchronized to clients. */
     public static class RuntimeConfig {
+        /** Codec for one selected age config. */
         public static final Codec<RuntimeConfig> CODEC =
                 RecordCodecBuilder.create(inst ->
                         inst.group(
@@ -309,7 +383,12 @@ public final class EyeConfigModel {
          */
         public List<Variant> variants = List.of();
 
-        /** Whether a config is present, enabled, and has at least one variant. */
+        /**
+         * Whether a config is present, enabled, and has at least one variant.
+         *
+         * @param config the config to check, or {@code null}
+         * @return whether the config can be used
+         */
         @Contract("null -> false")
         public static boolean isUsable(@Nullable RuntimeConfig config) {
             return config != null && config.enabled && !config.variants.isEmpty();
@@ -319,6 +398,10 @@ public final class EyeConfigModel {
          * Drop heads with no eyes and variants with no heads, canonicalizing each surviving head's
          * attach token through {@code canon}. Returns {@code null} when {@code config} is {@code
          * null} or nothing survives pruning.
+         *
+         * @param config the config to prune, or {@code null}
+         * @param canon maps each surviving head's attach token to its canonical form
+         * @return the pruned copy, or {@code null} if nothing survives
          */
         @Nullable
         public static RuntimeConfig pruned(
@@ -357,6 +440,7 @@ public final class EyeConfigModel {
 
     /** The adult, baby, and age-independent runtime configs for one entity type. */
     public static class RuntimeConfigSet {
+        /** Codec for the synchronized per-entity config set; each age slot is optional. */
         public static final Codec<RuntimeConfigSet> CODEC =
                 RecordCodecBuilder.create(inst ->
                         inst.group(
@@ -391,6 +475,9 @@ public final class EyeConfigModel {
         /**
          * The runtime config for this age, falling back to the age-independent {@code any} config
          * when the requested age has none of its own; {@code null} when neither exists.
+         *
+         * @param isBaby whether to select the baby config rather than the adult one
+         * @return the config for that age, or {@code null}
          */
         @Nullable
         public RuntimeConfig get(boolean isBaby) {
@@ -398,7 +485,11 @@ public final class EyeConfigModel {
             return ageConfig != null ? ageConfig : any;
         }
 
-        /** Whether any of the three age slots is populated. */
+        /**
+         * Whether any of the three age slots is populated.
+         *
+         * @return whether the set defines at least one age config
+         */
         public boolean hasAnyConfig() {
             return adult != null || baby != null || any != null;
         }
@@ -406,6 +497,7 @@ public final class EyeConfigModel {
 
     /** One weighted placement arrangement. */
     public static class Variant {
+        /** Codec for one weighted variant. */
         public static final Codec<Variant> CODEC =
                 RecordCodecBuilder.create(inst ->
                         inst.group(
@@ -437,6 +529,7 @@ public final class EyeConfigModel {
 
     /** One version- and age-selectable entry in a datapack file. */
     public static class VersionedEntry {
+        /** Codec for one datapack entry. */
         public static final Codec<VersionedEntry> CODEC =
                 RecordCodecBuilder.create(inst ->
                         inst.group(
@@ -479,6 +572,11 @@ public final class EyeConfigModel {
         /**
          * An entry carrying {@code config}'s enabled flag and variants under the given version and
          * age.
+         *
+         * @param versionRange the entry's version or version-range selector
+         * @param age the entry's age selector
+         * @param config the runtime config whose enabled flag and variants the entry carries
+         * @return the new entry
          */
         public static VersionedEntry of(String versionRange, String age, RuntimeConfig config) {
             VersionedEntry entry = new VersionedEntry();

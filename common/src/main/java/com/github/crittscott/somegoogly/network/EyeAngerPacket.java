@@ -13,9 +13,15 @@ import net.minecraft.resources.ResourceLocation;
  */
 public record EyeAngerPacket(int entityId, boolean angry) implements Payload {
 
+    /** The payload's channel id. */
     public static final ResourceLocation ID = SomeGooglyCommon.id("eye_anger");
 
-    /** Decode a received payload. */
+    /**
+     * Decode a received payload.
+     *
+     * @param buffer the buffer to read from
+     * @return the decoded packet
+     */
     public static EyeAngerPacket read(FriendlyByteBuf buffer) {
         return new EyeAngerPacket(buffer.readVarInt(), buffer.readBoolean());
     }

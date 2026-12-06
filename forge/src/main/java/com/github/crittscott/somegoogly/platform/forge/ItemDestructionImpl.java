@@ -13,11 +13,22 @@ public final class ItemDestructionImpl {
     /**
      * Forge calls its item-destroyed event from the interaction code, not from {@code
      * hurtAndBreak}, so report here.
+     *
+     * @param player the player whose tool broke
+     * @param original a copy of the stack before it broke
+     * @param hand the hand that held the tool
      */
     public static void reportBroken(Player player, ItemStack original, InteractionHand hand) {
         ForgeEventFactory.onPlayerDestroyItem(player, original, hand);
     }
 
+    /**
+     * Posts Forge's item-destroyed event for the used-up stack.
+     *
+     * @param player the player who used up the stack
+     * @param original a copy of the stack before it was used up
+     * @param hand the hand that held the stack
+     */
     public static void reportConsumed(Player player, ItemStack original, InteractionHand hand) {
         ForgeEventFactory.onPlayerDestroyItem(player, original, hand);
     }

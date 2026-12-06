@@ -222,6 +222,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">handles</span><wbr><span class="parameters">(net.minecraft.client.model.EntityModel&lt;?&gt;&nbsp;model)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="EyeAttachmentResolver.html#handles(net.minecraft.client.model.EntityModel)">EyeAttachmentResolver</a></code></span></div>
 <div class="block">Whether this resolver knows how to walk the given model's part tree.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model to test</dd>
+<dt>Returns:</dt>
+<dd>whether this resolver can walk the model</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -230,6 +236,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.github.crittscott.somegoogly.client.render.resolver.ModelPartTreeResolver.NamedRoot&gt;</span>&nbsp;<span class="element-name">roots</span><wbr><span class="parameters">(net.minecraft.client.model.EntityModel&lt;?&gt;&nbsp;model)</span></div>
 <div class="block">The subtrees to walk for this model, in a stable order. Only called when <a href="EyeAttachmentResolver.html#handles(net.minecraft.client.model.EntityModel)"><code>EyeAttachmentResolver.handles(net.minecraft.client.model.EntityModel&lt;?&gt;)</code></a> is
  true.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model to walk</dd>
+<dt>Returns:</dt>
+<dd>the model's named root parts</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -250,6 +262,11 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="EyeAttachmentResolver.html#canonicalToken(net.minecraft.client.model.EntityModel,java.lang.String)">canonicalToken</a></code>&nbsp;in interface&nbsp;<code><a href="EyeAttachmentResolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">EyeAttachmentResolver</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model the token belongs to</dd>
+<dd><code>storedToken</code> - the stored attach token</dd>
+<dt>Returns:</dt>
+<dd>the canonical path token, or <code>storedToken</code> if it names no part</dd>
 </dl>
 </section>
 </li>
@@ -263,6 +280,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="EyeAttachmentResolver.html#enumerateParts(net.minecraft.client.model.EntityModel)">enumerateParts</a></code>&nbsp;in interface&nbsp;<code><a href="EyeAttachmentResolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">EyeAttachmentResolver</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model to enumerate</dd>
+<dt>Returns:</dt>
+<dd>the model's selectable attachment tokens</dd>
 </dl>
 </section>
 </li>
@@ -275,6 +296,13 @@ loadScripts(document, 'script');</script>
  @Nullable
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;com.mojang.blaze3d.vertex.PoseStack&gt;&nbsp;preTransform)</span></div>
 <div class="block">Name a part group with <code>base</code>, then successive numeric suffixes in iteration order.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>roots</code> - the list the named roots are appended to</dd>
+<dd><code>base</code> - the name of the first part; later parts append 1, 2, ...</dd>
+<dd><code>parts</code> - the parts to name</dd>
+<dd><code>preTransform</code> - the transform applied before each part's chain, or <code>null</code> for none</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -295,7 +323,11 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="EyeAttachmentResolver.html#resolve(net.minecraft.client.model.EntityModel,java.lang.String)">resolve</a></code>&nbsp;in interface&nbsp;<code><a href="EyeAttachmentResolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">EyeAttachmentResolver</a></code></dd>
 <dt>Specified by:</dt>
 <dd><code><a href="ModelMemo.Resolver.html#resolve(K,java.lang.String)">resolve</a></code>&nbsp;in interface&nbsp;<code><a href="ModelMemo.Resolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">ModelMemo.Resolver</a>&lt;net.minecraft.client.model.EntityModel&lt;?&gt;,<wbr><a href="Attachment.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">Attachment</a>&gt;</code></dd>
+<dt>Parameters:</dt>
+<dd><code>model</code> - the model instance to search</dd>
 <dd><code>partToken</code> - the configured attachment token (a string part name, possibly camelCase)</dd>
+<dt>Returns:</dt>
+<dd>the resolved value, or <code>null</code> if the token names nothing</dd>
 </dl>
 </section>
 </li>

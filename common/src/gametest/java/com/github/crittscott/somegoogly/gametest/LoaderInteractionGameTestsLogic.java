@@ -31,13 +31,31 @@ import javax.annotation.Nullable;
 public final class LoaderInteractionGameTestsLogic {
     private LoaderInteractionGameTestsLogic() {}
 
+    /** Fires a loader's player copy event, as on respawn or returning from the End. */
     @FunctionalInterface
     public interface Copy {
+        /**
+         * Copies the original player's data to its replacement.
+         *
+         * @param original the player being replaced
+         * @param replacement the new player that receives the data
+         * @param alive whether the copy follows a dimension change rather than a death
+         */
         void copy(ServerPlayer original, ServerPlayer replacement, boolean alive);
     }
 
+    /** Fires a loader's native use hook for a player's click on an entity, block, or nothing. */
     @FunctionalInterface
     public interface Use {
+        /**
+         * Fires the use hook as the given player.
+         *
+         * @param player the player who clicks
+         * @param target the clicked entity, or {@code null} for a block or self use
+         * @param hit the clicked block, or {@code null} when no block is clicked
+         * @param refused whether a protection handler refuses the click before the mod sees it
+         * @return the hook's interaction result
+         */
         InteractionResult interact(
                 ServerPlayer player,
                 @Nullable Entity target,
@@ -49,6 +67,10 @@ public final class LoaderInteractionGameTestsLogic {
      * In game: apply a tinted Slimy Eye to yourself, leave the End through its exit portal, and
      * keep the same eyes. Die and respawn: applied eyes are gone. These tests exercise each
      * loader's copy event.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
+     * @param copy fires the loader's player copy event
      */
     public static void playerCopiesKeepEyesOnlyWhileAlive(
             GameTestHelper helper, ServerPlayer template, Copy copy) {
@@ -89,6 +111,11 @@ public final class LoaderInteractionGameTestsLogic {
      * Forge repeat inside a claim that refuses the click: state, items, durability, health, and
      * drops stay unchanged. Fabric executes the normal registered callbacks here; repeat its
      * claim-ordering check manually.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
+     * @param use fires the loader's native use hook for the player's click
+     * @param testRefusal whether to also check that a refused click changes nothing
      */
     public static void useHooksHonorResults(
             GameTestHelper helper, ServerPlayer template, Use use, boolean testRefusal) {

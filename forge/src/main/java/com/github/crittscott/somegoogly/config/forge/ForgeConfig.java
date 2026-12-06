@@ -127,6 +127,8 @@ public final class ForgeConfig {
     /**
      * Register the CLIENT config spec and copy its values into {@link ClientConfig} on load and
      * reload.
+     *
+     * @param context the mod's Forge loading context, whose mod bus gets the config listener
      */
     // This fixed Minecraft 1.20.1 target retains Forge's context accessor.
     @SuppressWarnings("removal")
@@ -139,6 +141,8 @@ public final class ForgeConfig {
     /**
      * Register the SERVER config spec and copy its values into {@link ServerConfig} on load and
      * reload.
+     *
+     * @param context the mod's Forge loading context, whose mod bus gets the config listener
      */
     // This fixed Minecraft 1.20.1 target retains Forge's context accessor.
     @SuppressWarnings("removal")

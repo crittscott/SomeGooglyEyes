@@ -28,8 +28,10 @@ import javax.annotation.Nullable;
  */
 public record EyeColor(float r, float g, float b) {
 
+    /** Pure black. */
     public static final EyeColor BLACK = new EyeColor(0F, 0F, 0F);
 
+    /** Codec for the {@code [r, g, b]} list form, rejecting a channel outside 0..1. */
     public static final Codec<EyeColor> CODEC =
             Codec.FLOAT
                     .listOf()
@@ -48,13 +50,19 @@ public record EyeColor(float r, float g, float b) {
                             },
                             color -> List.of(color.r, color.g, color.b));
 
+    /** Pure white. */
     public static final EyeColor WHITE = new EyeColor(1F, 1F, 1F);
 
     private static int channel(float v) {
         return Math.round(v * 255F);
     }
 
-    /** A color from a three-element {@code [r, g, b]} array. */
+    /**
+     * A color from a three-element {@code [r, g, b]} array.
+     *
+     * @param rgb the channels, each 0..1
+     * @return the color
+     */
     public static EyeColor of(float[] rgb) {
         return new EyeColor(rgb[0], rgb[1], rgb[2]);
     }
@@ -62,6 +70,9 @@ public record EyeColor(float r, float g, float b) {
     /**
      * The {@link #toNbt} form, or nothing unless {@code tag} is a list of three in-range numbers of
      * any type.
+     *
+     * @param tag the stored tag, or {@code null}
+     * @return the decoded color, if valid
      */
     public static Optional<EyeColor> fromNbt(@Nullable Tag tag) {
         if (!(tag instanceof CollectionTag<?> list) || list.size() != 3) {
@@ -78,7 +89,12 @@ public record EyeColor(float r, float g, float b) {
         return color.isValid() ? Optional.of(color) : Optional.empty();
     }
 
-    /** A color from a packed {@code 0xRRGGBB} integer. */
+    /**
+     * A color from a packed {@code 0xRRGGBB} integer.
+     *
+     * @param rgb the packed color
+     * @return the color
+     */
     public static EyeColor fromRgb24(int rgb) {
         return new EyeColor(
                 FastColor.ARGB32.red(rgb) / 255.0F,
@@ -86,7 +102,12 @@ public record EyeColor(float r, float g, float b) {
                 FastColor.ARGB32.blue(rgb) / 255.0F);
     }
 
-    /** Read the network form written by {@link #write}, rejecting a channel outside 0..1. */
+    /**
+     * Read the network form written by {@link #write}, rejecting a channel outside 0..1.
+     *
+     * @param buffer the buffer to read from
+     * @return the decoded color
+     */
     public static EyeColor read(FriendlyByteBuf buffer) {
         EyeColor color = new EyeColor(buffer.readFloat(), buffer.readFloat(), buffer.readFloat());
         if (!color.isValid()) {
@@ -95,14 +116,22 @@ public record EyeColor(float r, float g, float b) {
         return color;
     }
 
-    /** Write the network form: three floats. */
+    /**
+     * Write the network form: three floats.
+     *
+     * @param buffer the buffer to write to
+     */
     public void write(FriendlyByteBuf buffer) {
         buffer.writeFloat(r);
         buffer.writeFloat(g);
         buffer.writeFloat(b);
     }
 
-    /** Whether every channel is within {@code [0, 1]}. */
+    /**
+     * Whether every channel is within {@code [0, 1]}.
+     *
+     * @return whether the color is in range
+     */
     public boolean isValid() {
         return channelInRange(r) && channelInRange(g) && channelInRange(b);
     }
@@ -111,12 +140,20 @@ public record EyeColor(float r, float g, float b) {
         return value >= 0.0F && value <= 1.0F;
     }
 
-    /** The renderer/model APIs take a {@code float[3]}. */
+    /**
+     * The renderer/model APIs take a {@code float[3]}.
+     *
+     * @return a new {@code [r, g, b]} array
+     */
     public float[] toArray() {
         return new float[] {r, g, b};
     }
 
-    /** The NBT form: a list of three floats. */
+    /**
+     * The NBT form: a list of three floats.
+     *
+     * @return the list tag
+     */
     public ListTag toNbt() {
         ListTag list = new ListTag();
         list.add(FloatTag.valueOf(r));
@@ -125,12 +162,20 @@ public record EyeColor(float r, float g, float b) {
         return list;
     }
 
-    /** Pack to {@code 0xRRGGBB} for hex display (tooltips); alpha byte is left zero. */
+    /**
+     * Pack to {@code 0xRRGGBB} for hex display (tooltips); alpha byte is left zero.
+     *
+     * @return the packed color
+     */
     public int toRgb24() {
         return FastColor.ARGB32.color(0, channel(r), channel(g), channel(b));
     }
 
-    /** Pack to opaque {@code 0xFFRRGGBB} for APIs that multiply the alpha channel. */
+    /**
+     * Pack to opaque {@code 0xFFRRGGBB} for APIs that multiply the alpha channel.
+     *
+     * @return the packed color
+     */
     public int toOpaqueArgb32() {
         return FastColor.ARGB32.color(255, channel(r), channel(g), channel(b));
     }
@@ -138,6 +183,8 @@ public record EyeColor(float r, float g, float b) {
     /**
      * {@code RRGGBB} — six uppercase hex digits, no leading {@code #}; display templates add their
      * own.
+     *
+     * @return the hex string
      */
     public String toHex() {
         return String.format("%06X", toRgb24());

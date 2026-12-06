@@ -91,10 +91,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="LoaderInteractionGameTestsLogic.Copy.html" class="type-name-link" title="interface in com.github.crittscott.somegoogly.gametest">LoaderInteractionGameTestsLogic.Copy</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Fires a loader's player copy event, as on respawn or returning from the End.</div>
+</div>
 <div class="col-first odd-row-color"><code>static interface&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="LoaderInteractionGameTestsLogic.Use.html" class="type-name-link" title="interface in com.github.crittscott.somegoogly.gametest">LoaderInteractionGameTestsLogic.Use</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Fires a loader's native use hook for a player's click on an entity, block, or nothing.</div>
+</div>
 </div>
 </section>
 </li>
@@ -151,6 +155,12 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: apply a tinted Slimy Eye to yourself, leave the End through its exit portal, and
  keep the same eyes. Die and respawn: applied eyes are gone. These tests exercise each
  loader's copy event.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+<dd><code>copy</code> - fires the loader's player copy event</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -164,6 +174,13 @@ loadScripts(document, 'script');</script>
  Forge repeat inside a claim that refuses the click: state, items, durability, health, and
  drops stay unchanged. Fabric executes the normal registered callbacks here; repeat its
  claim-ordering check manually.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+<dd><code>use</code> - fires the loader's native use hook for the player's click</dd>
+<dd><code>testRefusal</code> - whether to also check that a refused click changes nothing</dd>
+</dl>
 </section>
 </li>
 </ul>

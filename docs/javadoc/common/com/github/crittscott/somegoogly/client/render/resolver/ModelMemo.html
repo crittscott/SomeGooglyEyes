@@ -195,6 +195,14 @@ loadScripts(document, 'script');</script>
 
  <p>Pass the resolver as an object rather than a bound method reference: a capturing lambda
  would allocate on every call, and this is on the per-frame render path.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the model instance to look in</dd>
+<dd><code>token</code> - the attach token to resolve</dd>
+<dd><code>resolver</code> - computes the value on a miss</dd>
+<dt>Returns:</dt>
+<dd>the cached or newly resolved value, or <code>null</code> if the token names nothing</dd>
+</dl>
 </section>
 </li>
 </ul>

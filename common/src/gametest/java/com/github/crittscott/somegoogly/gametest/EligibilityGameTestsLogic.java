@@ -62,6 +62,8 @@ public final class EligibilityGameTestsLogic {
      * In game: add a datapack whose {@code data/minecraft/eyes/cow.json} has only an {@code
      * "adult"} entry, run {@code /reload}, set {@code entityOverrides = ["minecraft:cow,100"]}, and
      * use a cow spawn egg on an adult cow; the calf has no eyes, and once it grows up it does.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void canEverWearEyesSpansBothAgeBuckets(GameTestHelper helper) {
         var original = ServerEyeConfigs.all();
@@ -120,6 +122,8 @@ public final class EligibilityGameTestsLogic {
      * spawn cows; none has eyes, and they still have none after {@code googlyEyesEnabled} is turned
      * back on, while newly spawned cows do. Then set {@code entityOverrides = ["minecraft:cow,0"]}
      * and rejoin the world; the eyed cows keep their eyes in the same places.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void naturalDecisionRespectsMasterToggleAndIsOneShot(GameTestHelper helper) {
         // Shared 1.20.1 registry reads use the vanilla API backed by Forge registry wrappers.
@@ -179,6 +183,9 @@ public final class EligibilityGameTestsLogic {
      * disabled-definition example (refused, item kept); an eyeless cow with {@code
      * googlyEyesEnabled = false} (refused, item kept); and an eyeless cow with it {@code true} (the
      * cow gains red-iris eyes and one Slimy Eye is used).
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     // Shared 1.20.1 registry reads use the vanilla API backed by Forge registry wrappers.
     @SuppressWarnings("deprecation")
@@ -255,6 +262,9 @@ public final class EligibilityGameTestsLogic {
      * A creative slimy-eye application succeeds and gains the target eyes, but spends no eye from
      * the stack. In game: in creative, right-click an eyeless cow with a Slimy Eye; the cow gains
      * eyes and the stack count does not change.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     // Shared 1.20.1 registry reads use the vanilla API backed by Forge registry wrappers.
     @SuppressWarnings("deprecation")
@@ -290,6 +300,9 @@ public final class EligibilityGameTestsLogic {
      * In game: right-click a cow with red-iris eyes using a blue-iris Slimy Eye; the item is kept
      * and the cow's eyes stay red and in place. Right-click an eyed horse with a Slimy Eye in hand;
      * you mount it.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     // Shared 1.20.1 registry reads use the vanilla API backed by Forge registry wrappers.
     @SuppressWarnings("deprecation")
@@ -336,6 +349,9 @@ public final class EligibilityGameTestsLogic {
      * Each application draws a fresh placement. In game: take a pig's eyes off with Optometrist
      * shears and put them back with a Slimy Eye, over and over; usually the eyes land on its head,
      * but now and then on its rear.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     // Shared 1.20.1 registry reads use the vanilla API backed by Forge registry wrappers.
     @SuppressWarnings("deprecation")
@@ -377,6 +393,9 @@ public final class EligibilityGameTestsLogic {
      * right-click the air and nothing happens; sneak and right-click a mob that already has eyes,
      * or a block, and nothing happens either; sneak and right-click the air, and you have eyes
      * (visible in third person) and the Slimy Eye is used.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     // Shared 1.20.1 registry reads use the vanilla API backed by Forge registry wrappers.
     @SuppressWarnings("deprecation")

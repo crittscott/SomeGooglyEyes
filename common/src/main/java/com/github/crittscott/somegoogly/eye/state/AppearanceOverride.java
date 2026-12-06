@@ -38,6 +38,7 @@ public record AppearanceOverride(
         Optional<EyeColor> cornea, Optional<EyeColor> iris, Optional<Boolean> glow) {
 
     private static final String CORNEA_KEY = "corneaColor";
+    /** The override with no field set. */
     public static final AppearanceOverride EMPTY =
             new AppearanceOverride(Optional.empty(), Optional.empty(), Optional.empty());
     private static final String GLOW_KEY = "glow";
@@ -46,6 +47,9 @@ public record AppearanceOverride(
     /**
      * Decode an override, returning {@link #EMPTY} when {@code tag} is not a compound; a field that
      * is missing or malformed, or a color out of range, reads as unset.
+     *
+     * @param tag the stored tag, or {@code null}
+     * @return the decoded override
      */
     public static AppearanceOverride fromNbt(@Nullable Tag tag) {
         if (!(tag instanceof CompoundTag data)) {
@@ -59,7 +63,12 @@ public record AppearanceOverride(
                         : Optional.empty());
     }
 
-    /** Read the network form written by {@link #write}; an out-of-range color fails the decode. */
+    /**
+     * Read the network form written by {@link #write}; an out-of-range color fails the decode.
+     *
+     * @param buffer the buffer to read from
+     * @return the decoded override
+     */
     public static AppearanceOverride read(FriendlyByteBuf buffer) {
         return new AppearanceOverride(
                 buffer.readOptional(EyeColor::read),
@@ -67,7 +76,11 @@ public record AppearanceOverride(
                 buffer.readOptional(FriendlyByteBuf::readBoolean));
     }
 
-    /** Write the network form: each field prefixed with a presence boolean. */
+    /**
+     * Write the network form: each field prefixed with a presence boolean.
+     *
+     * @param buffer the buffer to write to
+     */
     public void write(FriendlyByteBuf buffer) {
         buffer.writeOptional(cornea, (out, color) -> color.write(out));
         buffer.writeOptional(iris, (out, color) -> color.write(out));
@@ -77,12 +90,18 @@ public record AppearanceOverride(
     /**
      * Whether no field is set, so this override contributes nothing on {@link
      * EyeAppearance#overlay}.
+     *
+     * @return whether every field is unset
      */
     public boolean isEmpty() {
         return cornea.isEmpty() && iris.isEmpty() && glow.isEmpty();
     }
 
-    /** Encode this override as a compound. */
+    /**
+     * Encode this override as a compound.
+     *
+     * @return a compound holding the set fields
+     */
     public CompoundTag toNbt() {
         CompoundTag data = new CompoundTag();
         cornea.ifPresent(color -> data.put(CORNEA_KEY, color.toNbt()));
@@ -91,17 +110,32 @@ public record AppearanceOverride(
         return data;
     }
 
-    /** {@code null} clears the field. */
+    /**
+     * A copy with the cornea color replaced; {@code null} clears the field.
+     *
+     * @param color the new cornea color, or {@code null}
+     * @return the updated override
+     */
     public AppearanceOverride withCorneaColor(@Nullable EyeColor color) {
         return new AppearanceOverride(Optional.ofNullable(color), iris, glow);
     }
 
-    /** {@code null} clears the field. */
+    /**
+     * A copy with the glow flag replaced; {@code null} clears the field.
+     *
+     * @param value the new glow flag, or {@code null}
+     * @return the updated override
+     */
     public AppearanceOverride withGlow(@Nullable Boolean value) {
         return new AppearanceOverride(cornea, iris, Optional.ofNullable(value));
     }
 
-    /** {@code null} clears the field. */
+    /**
+     * A copy with the iris color replaced; {@code null} clears the field.
+     *
+     * @param color the new iris color, or {@code null}
+     * @return the updated override
+     */
     public AppearanceOverride withIrisColor(@Nullable EyeColor color) {
         return new AppearanceOverride(cornea, Optional.ofNullable(color), glow);
     }

@@ -105,6 +105,9 @@ public final class BehaviorSchedulerGameTestsLogic {
      * an eyed cow, watch an eyed iron golem offer a villager a flower, breed eyed villagers, or
      * tame an eyed ocelot with raw fish, and the mob's pupils swell to fill its eyes and shrink
      * back. With {@code loveOnAffection = false} none of them change the eyes.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void affectionEventsPlayLove(GameTestHelper helper, ServerPlayer player) {
         boolean ambient = ServerConfig.AMBIENT_BEHAVIORS.get();
@@ -190,6 +193,8 @@ public final class BehaviorSchedulerGameTestsLogic {
      * whose item use is set by hand, since the squint is derived from the item use vanilla syncs
      * rather than sent. In game: in survival, approach an eyed skeleton; one eye narrows each time
      * it draws its bow and opens when it fires.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void aimingArcherWinks(GameTestHelper helper) {
         Skeleton skeleton =
@@ -254,6 +259,8 @@ public final class BehaviorSchedulerGameTestsLogic {
      * mock players whose item use is set by hand. In game: apply a Slimy Eye to yourself, switch to
      * third person, and draw and hold a bow; the eye on the side away from the bow narrows until
      * you loose the arrow.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void aimingPlayerWinks(GameTestHelper helper) {
         Player archer =
@@ -379,6 +386,8 @@ public final class BehaviorSchedulerGameTestsLogic {
      * while the angry golem remains loaded must keep its red pupils. This test drives the runtime
      * operations; real packet lookup and loader unload delivery require the connected-client
      * reproduction.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void angerFollowsEntityLifetime(GameTestHelper helper) {
         Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
@@ -431,6 +440,8 @@ public final class BehaviorSchedulerGameTestsLogic {
      * reported angry starts red. Drives the client-side {@link GooglyTracker} directly against a
      * server zombie. In game: let an eyed zombie chase you and its pupils turn red; outrun it until
      * it gives up and they fade back.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void angryMobsHaveRedPupils(GameTestHelper helper) {
         Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
@@ -482,6 +493,9 @@ public final class BehaviorSchedulerGameTestsLogic {
      * A completed trade swirls the villager's eyes through the loader's trade hook. In game: with
      * {@code swirlOnTrade = true}, trade with an eyed villager; its eyes swirl as you take the
      * item.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void completedTradeSwirlsEyes(GameTestHelper helper, ServerPlayer player) {
         boolean ambient = ServerConfig.AMBIENT_BEHAVIORS.get();
@@ -515,6 +529,8 @@ public final class BehaviorSchedulerGameTestsLogic {
      * and settle when it calms down. Drives the client-side {@link GooglyTracker} directly against
      * a server enderman made creepy by giving it a target. In game: look an eyed enderman in the
      * face; while it screams its pupils throb, and they settle once it loses interest.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void creepyEndermanPulses(GameTestHelper helper) {
         EnderMan enderMan = helper.spawnWithNoFreeWill(EntityType.ENDERMAN, new BlockPos(1, 2, 1));
@@ -556,6 +572,9 @@ public final class BehaviorSchedulerGameTestsLogic {
      * mobs ready to resume. In game: turn googlyEyesEnabled off near an eyed cow, milk it, and turn
      * the switch back on; no hidden expression is waiting, and later milking starts a new grow
      * normally.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void disabledEyesSuspendAutomaticBehaviors(
             GameTestHelper helper, ServerPlayer player) {
@@ -638,6 +657,9 @@ public final class BehaviorSchedulerGameTestsLogic {
      * A tracked mob with no eyes is not an event target: heal and trade triggers no-op. No in-game
      * form, since an eyeless mob has nothing to show; guards that heal and trade hooks send nothing
      * for eyeless mobs.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void eyelessTrackedMobIgnoresGameEvents(
             GameTestHelper helper, ServerPlayer player) {
@@ -680,6 +702,9 @@ public final class BehaviorSchedulerGameTestsLogic {
      * triggers. In game: set {@code swirlOnHeal = false}, {@code swirlOnTrade = false}, and {@code
      * growOnHitPercent = 0} in the server config and apply it; healing an eyed cow, trading with an
      * eyed villager, and hitting either never changes their eyes.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void gameEventTriggersRespectConfig(GameTestHelper helper, ServerPlayer player) {
         boolean ambient = ServerConfig.AMBIENT_BEHAVIORS.get();
@@ -769,6 +794,9 @@ public final class BehaviorSchedulerGameTestsLogic {
      * A heal that restores nothing plays no swirl and doesn't spend the cooldown. In game: with
      * {@code swirlOnHeal} on, splash an uninjured eyed cow with Instant Health; its eyes don't
      * swirl. Hurt it and splash it again; they do.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void healAtFullHealthPlaysNoSwirl(GameTestHelper helper, ServerPlayer player) {
         boolean ambient = ServerConfig.AMBIENT_BEHAVIORS.get();
@@ -814,6 +842,9 @@ public final class BehaviorSchedulerGameTestsLogic {
      * the mob is idle. In game: hurt an eyed cow, throw a splash potion of healing at it, and its
      * eyes swirl; hurt and heal it again within {@code swirlHealCooldownTicks} (default 200) after
      * the first heal, and they do not.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void healSwirlIsRateLimited(GameTestHelper helper, ServerPlayer player) {
         boolean ambient = ServerConfig.AMBIENT_BEHAVIORS.get();
@@ -917,6 +948,9 @@ public final class BehaviorSchedulerGameTestsLogic {
      * Milking a cow, mooshroom, or goat with a bucket plays grow, and only while {@code growOnMilk}
      * is on. In game: use an empty bucket on an eyed cow, mooshroom, or goat, and its eyes bulge as
      * the bucket fills. With {@code growOnMilk = false} they do not.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void milkingPlaysGrow(GameTestHelper helper, ServerPlayer player) {
         boolean ambient = ServerConfig.AMBIENT_BEHAVIORS.get();
@@ -975,6 +1009,9 @@ public final class BehaviorSchedulerGameTestsLogic {
      * allowed once it elapses. In game: as a creative operator, look at an eyed mob and run {@code
      * /sg admin behavior swirl}, then {@code /sg admin behavior blink} while it swirls; the blink
      * does not play. Run it again after the swirl ends and it does.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void oneBehaviorAtATimeUntilItElapses(
             GameTestHelper helper, ServerPlayer player) {
@@ -1038,6 +1075,9 @@ public final class BehaviorSchedulerGameTestsLogic {
      * A player's real hit bulges the eyes of a mob or of another player. In game: with {@code
      * growOnHitPercent = 100}, hit an eyed cow, then an eyed player on a server with PvP on; both
      * sets of eyes grow.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param attacker the loader's fake player that lands the hit
      */
     public static void playerHitBulgesEyes(GameTestHelper helper, ServerPlayer attacker) {
         boolean ambient = ServerConfig.AMBIENT_BEHAVIORS.get();
@@ -1082,6 +1122,8 @@ public final class BehaviorSchedulerGameTestsLogic {
      * squint is derived from the head position vanilla sets from them rather than sent. In game:
      * stand in front of an eyed goat until it lowers its head and charges; its eyes narrow for the
      * charge and open again afterwards.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void rammingGoatSquints(GameTestHelper helper) {
         Goat goat = helper.spawnWithNoFreeWill(EntityType.GOAT, new BlockPos(2, 2, 2));
@@ -1122,6 +1164,8 @@ public final class BehaviorSchedulerGameTestsLogic {
      * while offscreen. In game: watch an eyed cow with another client, trigger a swirl, and
      * approach it on the second client mid-expression; both see the same progress. Look away and
      * back, and it has not paused.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void receivedExpressionsOutliveRenderTrackers(GameTestHelper helper) {
         Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
@@ -1179,6 +1223,8 @@ public final class BehaviorSchedulerGameTestsLogic {
      * and nothing as angry while {@code angryEyes} is off. In game: hit an eyed iron golem and its
      * pupils turn red even when it is not swinging at you; with {@code angryEyes = false} neither
      * attacking nor server-only anger makes them red.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void serverOnlyAngerIsShared(GameTestHelper helper) {
         boolean angryEyes = ServerConfig.ANGRY_EYES.get();
@@ -1227,6 +1273,9 @@ public final class BehaviorSchedulerGameTestsLogic {
      * Shearing a sheep plays grow, and only while {@code growOnShear} is on. In game: use shears on
      * an eyed sheep, and its eyes bulge as the wool drops. With {@code growOnShear = false} they do
      * not.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void shearingPlaysGrow(GameTestHelper helper, ServerPlayer player) {
         boolean ambient = ServerConfig.AMBIENT_BEHAVIORS.get();
@@ -1289,6 +1338,9 @@ public final class BehaviorSchedulerGameTestsLogic {
      * are all dropped until it wakes. In game: as an operator at night, look at a sleeping eyed
      * villager and run {@code /sg admin behavior swirl}; it reports the behavior dropped. Hit the
      * villager to wake it and run the command again, and it plays.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void sleepingMobPlaysNoBehaviors(GameTestHelper helper, ServerPlayer player) {
         boolean ambient = ServerConfig.AMBIENT_BEHAVIORS.get();
@@ -1357,6 +1409,8 @@ public final class BehaviorSchedulerGameTestsLogic {
      * derived from vanilla's synced sleep state rather than sent. In game: at night, watch an eyed
      * villager go to bed; tan lids slide in over each eye from above and below, leaving a slit
      * across the middle, stay that way until it wakes, then slide back out and vanish.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void sleepingVillagerClosesLids(GameTestHelper helper) {
         Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(2, 2, 2));
@@ -1439,6 +1493,8 @@ public final class BehaviorSchedulerGameTestsLogic {
      * rather than sent; the swell is reversed well before the fuse runs out. In game: walk up to an
      * eyed creeper until it hisses, then back away; its pupils fly around frantically while it
      * swells and drop back to rest after it shrinks.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void swellingCreeperRattles(GameTestHelper helper) {
         Creeper creeper = helper.spawnWithNoFreeWill(EntityType.CREEPER, new BlockPos(2, 2, 2));
@@ -1479,6 +1535,8 @@ public final class BehaviorSchedulerGameTestsLogic {
      * bow keeps both eyes open; with {@code rattleOnSwell}, a hissing eyed creeper's pupils hang
      * still; with {@code pulseWhenCreepy}, a screaming eyed enderman's pupils hold their size; with
      * {@code angryEyes}, an eyed zombie chasing you keeps its pupil color.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void switchedOffOngoingBehaviorsStayNeutral(GameTestHelper helper) {
         Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(1, 2, 1));

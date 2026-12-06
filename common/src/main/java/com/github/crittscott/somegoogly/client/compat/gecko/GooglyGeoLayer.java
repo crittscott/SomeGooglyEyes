@@ -73,6 +73,11 @@ public class GooglyGeoLayer<T extends Entity & GeoAnimatable> extends GeoRenderL
         @Nullable GeoBone gizmoBone;
     }
 
+    /**
+     * Create the eye layer for a GeckoLib renderer.
+     *
+     * @param renderer the renderer the layer draws for
+     */
     public GooglyGeoLayer(GeoRenderer<T> renderer) {
         super(renderer);
         this.vanillaPartSpace = SpellbooksCompat.isHybridRenderer(renderer.getClass().getName());

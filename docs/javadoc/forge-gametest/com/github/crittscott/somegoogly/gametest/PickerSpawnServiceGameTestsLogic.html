@@ -148,6 +148,11 @@ loadScripts(document, 'script');</script>
 <div class="block">An accepted distant spawn does not require immediate UUID lookup visibility. In game: stand
  over air and run <code>/sg spawnall minecraft</code>; mobs and their platforms continue beyond the
  nearby chunk area instead of every remaining type being discarded at the first distant cell.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -158,6 +163,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Extended entity targeting stops at blocks. In game: stand behind a wall from an eyed cow and
  aim at it with an eye item or an admin command; neither inspection nor editing selects it
  through the wall.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -168,6 +178,11 @@ loadScripts(document, 'script');</script>
 <div class="block">A native finalization or insertion refusal leaves planned floors, water basins, and roofs
  untouched. The loader wrapper installs the refusing listener. No in-game form without a mod
  that refuses spawns; guards that a refused spawn leaves terrain and head data as they were.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -179,6 +194,10 @@ loadScripts(document, 'script');</script>
  <code>/sg spawn minecraft:ender</code> and see no ender dragon offered; add <code>
  "minecraft:cow"</code> to <code>spawnExcludedEntities</code>, then <code>/sg spawn minecraft:cow</code>
  reports the cow as excluded and it is no longer suggested.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -189,6 +208,10 @@ loadScripts(document, 'script');</script>
  turns it. In game: as a creative operator, <code>/sg spawn minecraft:zombie</code> at a block; the
  zombie appears frozen, facing you, with the equipment and variants a <code>/summon</code> zombie
  gets, and it is still there after the world is saved and reopened.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 </ul>

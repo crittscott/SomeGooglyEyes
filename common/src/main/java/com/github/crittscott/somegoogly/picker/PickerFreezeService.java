@@ -77,6 +77,12 @@ public final class PickerFreezeService {
      * the player's current freeze, when the mob is out of range or already being edited by someone
      * else; otherwise {@code null} — including the silent no-op cases (not found in this level, or
      * not a {@link Mob}; non-mob living entities have no AI to freeze).
+     *
+     * @param level the level the mob is in
+     * @param playerId the requesting player's UUID
+     * @param requester the requesting player's position
+     * @param mobId the UUID of the mob to freeze
+     * @return error feedback, or {@code null}
      */
     @Nullable
     public static Component freeze(ServerLevel level, UUID playerId, Vec3 requester, UUID mobId) {
@@ -110,14 +116,24 @@ public final class PickerFreezeService {
         return null;
     }
 
-    /** The mob {@code playerId} currently has frozen, or {@code null} if they have none. */
+    /**
+     * The mob {@code playerId} currently has frozen, or {@code null} if they have none.
+     *
+     * @param playerId the player's UUID
+     * @return the frozen mob's UUID, or {@code null}
+     */
     @Nullable
     public static UUID frozenMobId(UUID playerId) {
         FrozenRecord record = FROZEN_BY_PLAYER.get(playerId);
         return record == null ? null : record.mobId();
     }
 
-    /** Release {@code playerId}'s frozen mob (restore NoAi + strip the marker), if there is one. */
+    /**
+     * Release {@code playerId}'s frozen mob (restore NoAi + strip the marker), if there is one.
+     *
+     * @param server the server holding the mob
+     * @param playerId the player's UUID
+     */
     public static void unfreeze(MinecraftServer server, UUID playerId) {
         FrozenRecord record = FROZEN_BY_PLAYER.remove(playerId);
         if (record != null) {
@@ -146,6 +162,9 @@ public final class PickerFreezeService {
      * across but not the marker, and the record names the source's UUID, so otherwise the
      * replacement could never be released. A replacement that isn't a {@link Mob} has no AI to
      * hold, so the freeze simply ends.
+     *
+     * @param source the entity being replaced
+     * @param target its replacement
      */
     public static void onConverted(LivingEntity source, LivingEntity target) {
         UUID sourceId = source.getUUID();
@@ -172,6 +191,8 @@ public final class PickerFreezeService {
      * still claims it, re-assert the freeze (its chunk reloaded mid-edit); otherwise the marker is
      * stale (crash, or an unfreeze that found it unloaded) — restore the pre-picker value and strip
      * it.
+     *
+     * @param mob the mob that joined
      */
     public static void onMobJoin(Mob mob) {
         CompoundTag data = EntityPersistentData.get(mob);
@@ -196,6 +217,8 @@ public final class PickerFreezeService {
     /**
      * Restore every frozen mob synchronously at server stop — before the final world save — so a
      * forced {@code NoAi} is never persisted by a clean shutdown (markers included).
+     *
+     * @param server the stopping server
      */
     public static void onServerStopping(MinecraftServer server) {
         for (FrozenRecord record : FROZEN_BY_PLAYER.values()) {

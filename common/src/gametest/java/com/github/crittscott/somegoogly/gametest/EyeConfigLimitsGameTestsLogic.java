@@ -84,6 +84,8 @@ public final class EyeConfigLimitsGameTestsLogic {
      * A variant weight must be finite and nonnegative. In-game, a datapack eye definition with
      * {@code "weight": -5} is ignored on {@code /reload}, with an "invalid weight" error in the
      * log.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void variantWeightMustBeNonnegative(GameTestHelper helper) {
         Variant negative = variant(1, 1);
@@ -97,6 +99,8 @@ public final class EyeConfigLimitsGameTestsLogic {
      * EyePlacement#NO_CROSS_TARGET}. In game, a datapack eye definition whose only eye has {@code
      * "crossTarget": 0} is ignored on {@code /reload}, with a "cross-eye target" error in the log;
      * with a second eye in that head, it loads.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void crossTargetMustReferenceAnotherEyeInTheSameHead(GameTestHelper helper) {
         EyePlacement selfTarget =
@@ -153,6 +157,8 @@ public final class EyeConfigLimitsGameTestsLogic {
      * definition with {@code "position": [100.0, 0.0, 0.0]}, {@code "eyeScale": 64.0}, or {@code
      * "azimuth": 9000.0} is ignored on {@code /reload}, with an error naming the out-of-range field
      * in the log.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void numericPlacementBoundsAreEnforced(GameTestHelper helper) {
         assertRejected(
@@ -206,6 +212,8 @@ public final class EyeConfigLimitsGameTestsLogic {
      * too many variants, heads, or eyes per variant) is ignored on {@code /reload}, with a count
      * error in the log. A variant with the full {@link EyeConfigLimits#MAX_HEADS_PER_VARIANT} heads
      * of two eyes each loads.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void containerCountCapsAreEnforced(GameTestHelper helper) {
         Variant[] tooManyVariants = new Variant[EyeConfigLimits.MAX_VARIANTS_PER_CONFIG + 1];

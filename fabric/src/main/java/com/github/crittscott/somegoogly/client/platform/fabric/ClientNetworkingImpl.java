@@ -10,6 +10,11 @@ public final class ClientNetworkingImpl {
 
     private ClientNetworkingImpl() {}
 
+    /**
+     * Sends {@code payload} to the server through Fabric's play networking.
+     *
+     * @param payload the serverbound payload to send
+     */
     public static void sendToServer(Payload payload) {
         ClientPlayNetworking.send(new FabricPayload(payload));
     }

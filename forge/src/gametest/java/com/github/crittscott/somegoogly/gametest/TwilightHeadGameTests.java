@@ -52,6 +52,8 @@ public final class TwilightHeadGameTests {
      * In game, give a skeleton skull eyes, right-click it with a red candle, and break it. The
      * skull with a candle and the dropped vanilla skull should show the same eyes, and the dropped
      * candle carries no googly eyes.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void playerConversionKeepsEyes(GameTestHelper helper) {
@@ -74,6 +76,8 @@ public final class TwilightHeadGameTests {
     /**
      * In game, point a dispenser with a red candle at an eyed wall-mounted skeleton skull and power
      * it. The replacement skull candle should keep the eyes.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void dispenserConversionKeepsEyes(GameTestHelper helper) {
@@ -108,6 +112,8 @@ public final class TwilightHeadGameTests {
     /**
      * In game, apply a Slimy Eye to a Lich trophy, break and replace the trophy, then shear it with
      * Optometrist shears. A second client should see the same eyes until they are sheared.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void lichTrophyTakesKeepsAndGivesUpEyes(GameTestHelper helper) {

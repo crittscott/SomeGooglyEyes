@@ -157,7 +157,12 @@ public final class ModelWraps {
      */
     public record Entry(@Nullable Transform adult, Transform baby) {
 
-        /** Apply the branch for the model's current age; holds no reference to any model. */
+        /**
+         * Apply the branch for the model's current age; holds no reference to any model.
+         *
+         * @param young whether the model is currently rendering as a baby
+         * @param poseStack the pose stack to transform
+         */
         public void apply(boolean young, PoseStack poseStack) {
             Transform transform = young ? baby : adult;
             if (transform != null) {
@@ -196,6 +201,10 @@ public final class ModelWraps {
     /**
      * Resolve once with an attachment; recheck age each draw because model instances serve both
      * ages. {@code null} where the group has no wrap.
+     *
+     * @param model the entity model the group belongs to
+     * @param group the part group, such as {@link EyeConfigModel#PART_HEAD}
+     * @return a pose transform for the model's current age, or {@code null} if the group has none
      */
     @Nullable
     public static Consumer<PoseStack> groupTransform(EntityModel<?> model, String group) {
@@ -258,6 +267,9 @@ public final class ModelWraps {
      * The whole-model render transform a listed model applies outside its part tree, or {@code
      * null} for every unlisted model. Fixed for the model instance's life; apply it each draw with
      * the model's current age.
+     *
+     * @param model the entity model to look up
+     * @return the model's whole-model transform, or {@code null} if it has none
      */
     @Nullable
     public static Entry wholeModel(EntityModel<?> model) {

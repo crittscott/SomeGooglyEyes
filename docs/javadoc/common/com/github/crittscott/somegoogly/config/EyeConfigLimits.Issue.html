@@ -99,7 +99,7 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;arguments,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;diagnostic)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an instance of a <code>Issue</code> record class.</div>
+<div class="block">Copies <code>arguments</code> so the issue is immutable.</div>
 </div>
 </div>
 </section>
@@ -173,12 +173,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Issue</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;arguments,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;diagnostic)</span></div>
-<div class="block">Creates an instance of a <code>Issue</code> record class.</div>
+<div class="block">Copies <code>arguments</code> so the issue is immutable.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>key</code> - the value for the <code>key</code> record component</dd>
-<dd><code>arguments</code> - the value for the <code>arguments</code> record component</dd>
-<dd><code>diagnostic</code> - the value for the <code>diagnostic</code> record component</dd>
+<dd><code>key</code> - the translation key of the message</dd>
+<dd><code>arguments</code> - the message arguments; nested issues are translated in place</dd>
+<dd><code>diagnostic</code> - the language-independent log text</dd>
 </dl>
 </section>
 </li>
@@ -195,6 +195,10 @@ loadScripts(document, 'script');</script>
 <h3>message</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.network.chat.Component</span>&nbsp;<span class="element-name">message</span>()</div>
 <div class="block">The complete translatable message, including nested entity and placement context.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the localizable message</dd>
+</dl>
 </section>
 </li>
 <li>

@@ -14,9 +14,15 @@ import net.minecraft.resources.ResourceLocation;
 public record EyeSettingsPacket(boolean googlyEyesEnabled, BehaviorSettings behaviors)
         implements Payload {
 
+    /** The payload's channel id. */
     public static final ResourceLocation ID = SomeGooglyCommon.id("eye_settings");
 
-    /** Decode and validate a received payload. */
+    /**
+     * Decode and validate a received payload.
+     *
+     * @param buffer the buffer to read from
+     * @return the decoded packet
+     */
     public static EyeSettingsPacket read(FriendlyByteBuf buffer) {
         return new EyeSettingsPacket(buffer.readBoolean(), BehaviorSettings.read(buffer));
     }

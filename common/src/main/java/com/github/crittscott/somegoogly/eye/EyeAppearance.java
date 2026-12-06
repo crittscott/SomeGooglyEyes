@@ -17,6 +17,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
  */
 public record EyeAppearance(EyeColor cornea, EyeColor iris, boolean glow) {
 
+    /** A plain white eye with a black iris that does not glow. */
     public static final EyeAppearance DEFAULT =
             new EyeAppearance(EyeColor.WHITE, EyeColor.BLACK, false);
 
@@ -37,7 +38,12 @@ public record EyeAppearance(EyeColor cornea, EyeColor iris, boolean glow) {
                                     Codec.BOOL.fieldOf("glows").forGetter(EyeAppearance::glow))
                             .apply(inst, EyeAppearance::new));
 
-    /** This appearance with the override's present fields layered on top — the single merge op. */
+    /**
+     * This appearance with the override's present fields layered on top — the single merge op.
+     *
+     * @param o the override to layer on
+     * @return the merged appearance
+     */
     public EyeAppearance overlay(AppearanceOverride o) {
         if (o.isEmpty()) {
             return this;
@@ -49,6 +55,8 @@ public record EyeAppearance(EyeColor cornea, EyeColor iris, boolean glow) {
     /**
      * A fully-populated override carrying this whole appearance (used when harvesting onto an
      * item).
+     *
+     * @return an override setting every field of this appearance
      */
     public AppearanceOverride toOverride() {
         return AppearanceOverride.EMPTY.withCorneaColor(cornea).withIrisColor(iris).withGlow(glow);

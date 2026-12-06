@@ -121,6 +121,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">default</span>&nbsp;<span class="return-type">net.minecraft.client.model.geom.ModelPart</span>&nbsp;<span class="element-name">part</span>()</div>
 <div class="block">The attach part itself, for a resolver that walks <code>ModelPart</code>s; otherwise <code>null</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the attach part, or <code>null</code> if this attachment is not a <code>ModelPart</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -130,6 +134,8 @@ loadScripts(document, 'script');</script>
 <div class="block">Move <code>poseStack</code> into the part's current (this-frame, post-animation) space. The caller
  owns the surrounding <code>pushPose()</code>/<code>popPose()</code>.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>poseStack</code> - the pose stack to transform, positioned in the model's base render space</dd>
 <dt>Returns:</dt>
 <dd><code>false</code> if a transform could not be applied (reflection failed on a third-party
      model); the caller should skip drawing.</dd>

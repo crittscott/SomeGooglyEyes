@@ -21,11 +21,16 @@ public record EyeBehaviorTriggerPacket(
         int entityId, Target target, EyeBehavior behavior, long seed, int elapsed)
         implements Payload {
 
+    /** The payload's channel id. */
     public static final ResourceLocation ID = SomeGooglyCommon.id("eye_behavior");
 
+    /** Which eyes the expression plays on. */
     public enum Target {
+        /** The entity's applied eyes. */
         ENTITY(0),
+        /** The eye held in the main hand. */
         MAIN_HAND(1),
+        /** The eye held in the offhand. */
         OFF_HAND(2);
         private final int wireId;
 
@@ -33,16 +38,33 @@ public record EyeBehaviorTriggerPacket(
             this.wireId = wireId;
         }
 
+        /**
+         * Look up a target by its wire number.
+         *
+         * @param wireId the number read from the packet
+         * @return the target, or {@code null} for an unknown number
+         */
         @Nullable
         public static Target byWireId(int wireId) {
             for (Target target : values()) if (target.wireId == wireId) return target;
             return null;
         }
 
+        /**
+         * The target for an eye held in {@code hand}.
+         *
+         * @param hand the holding hand
+         * @return that hand's target
+         */
         public static Target forHand(InteractionHand hand) {
             return hand == InteractionHand.MAIN_HAND ? MAIN_HAND : OFF_HAND;
         }
 
+        /**
+         * The hand this target names; {@link #ENTITY} reads as the offhand.
+         *
+         * @return the hand
+         */
         public InteractionHand hand() {
             return this == MAIN_HAND ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
         }
@@ -53,7 +75,12 @@ public record EyeBehaviorTriggerPacket(
         return ID;
     }
 
-    /** Decode and validate a received payload. */
+    /**
+     * Decode and validate a received payload.
+     *
+     * @param buffer the buffer to read from
+     * @return the decoded packet
+     */
     public static EyeBehaviorTriggerPacket read(FriendlyByteBuf buffer) {
         int entityId = buffer.readVarInt();
         Target target = Target.byWireId(buffer.readVarInt());

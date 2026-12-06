@@ -45,18 +45,29 @@ public final class ClientEyeConfigs {
     /**
      * The immutable synced map, by entity. Callers may retain the snapshot across replacements but
      * must not mutate its {@link RuntimeConfigSet} values.
+     *
+     * @return the synced configs, by entity type id
      */
     public static Map<ResourceLocation, RuntimeConfigSet> all() {
         return configs;
     }
 
-    /** Take the server's {@code googlyEyesEnabled} master switch and behavior settings. */
+    /**
+     * Take the server's {@code googlyEyesEnabled} master switch and behavior settings.
+     *
+     * @param googlyEyesEnabled the server's master switch
+     * @param behaviors the server's behavior settings
+     */
     public static void applySettings(boolean googlyEyesEnabled, BehaviorSettings behaviors) {
         ClientEyeConfigs.behaviors = behaviors;
         ClientEyeConfigs.googlyEyesEnabled = googlyEyesEnabled;
     }
 
-    /** The server's behavior settings, as of the last sync. */
+    /**
+     * The server's behavior settings, as of the last sync.
+     *
+     * @return the synced behavior settings
+     */
     public static BehaviorSettings behaviors() {
         return behaviors;
     }
@@ -93,7 +104,11 @@ public final class ClientEyeConfigs {
         resolved.clear();
     }
 
-    /** Whether the player's own settings let eyes show at all. */
+    /**
+     * Whether the player's own settings let eyes show at all.
+     *
+     * @return whether the player has not disabled googly eyes
+     */
     public static boolean clientShows() {
         return !ClientConfig.DISABLE_GOOGLY_EYES.get();
     }
@@ -101,6 +116,9 @@ public final class ClientEyeConfigs {
     /**
      * Whether the player's own settings let eyes show on {@code entity}'s kind: {@link
      * #clientShows()}, and not hidden for that kind or its mod.
+     *
+     * @param entity the entity type id
+     * @return whether the player's settings let eyes show on that kind
      */
     public static boolean clientShows(ResourceLocation entity) {
         return clientShows() && !ClientConfig.isEntityDisabled(entity);
@@ -109,6 +127,8 @@ public final class ClientEyeConfigs {
     /**
      * Whether eyes may show on this client at all: the server's master switch and the player's own
      * setting.
+     *
+     * @return whether eyes may show at all
      */
     public static boolean eyesVisible() {
         return googlyEyesEnabled && clientShows();
@@ -117,24 +137,44 @@ public final class ClientEyeConfigs {
     /**
      * Whether eyes may show on this client on {@code entity}'s kind: the server's master switch and
      * {@link #clientShows}.
+     *
+     * @param entity the entity type id
+     * @return whether eyes may show on that kind
      */
     public static boolean eyesVisible(ResourceLocation entity) {
         return googlyEyesEnabled && clientShows(entity);
     }
 
-    /** The server's current {@code googlyEyesEnabled} master switch, as of the last sync. */
+    /**
+     * The server's current {@code googlyEyesEnabled} master switch, as of the last sync.
+     *
+     * @return whether the server enables googly eyes
+     */
     public static boolean googlyEyesEnabled() {
         return googlyEyesEnabled;
     }
 
-    /** Return the entity's config for the requested age, including the age-independent fallback. */
+    /**
+     * Return the entity's config for the requested age, including the age-independent fallback.
+     *
+     * @param entity the entity type id
+     * @param baby whether the entity is a baby
+     * @return the config for that age, or {@code null} if the entity type has none
+     */
     @Nullable
     public static RuntimeConfig get(ResourceLocation entity, boolean baby) {
         RuntimeConfigSet set = configs.get(entity);
         return set == null ? null : set.get(baby);
     }
 
-    /** Resolve and cache the selected variant for the requested age, for client rendering. */
+    /**
+     * Resolve and cache the selected variant for the requested age, for client rendering.
+     *
+     * @param entity the entity type id
+     * @param baby whether the entity is a baby
+     * @param variantRoll the entity's random roll used to pick a variant
+     * @return the cached view of the selected variant
+     */
     public static HeadInfo resolve(ResourceLocation entity, boolean baby, float variantRoll) {
         RuntimeConfig config = get(entity, baby);
         return cached(
@@ -148,6 +188,10 @@ public final class ClientEyeConfigs {
     /**
      * Resolve and cache the variant a placed head of {@code entity}'s kind shows ({@link
      * SkullEyeState#variantIndex}), viewing only the heads it shows, for client rendering.
+     *
+     * @param entity the entity type id the head belongs to
+     * @param variantRoll the head's random roll used to pick a variant
+     * @return the cached view of the head's variant
      */
     public static HeadInfo resolveHead(ResourceLocation entity, float variantRoll) {
         RuntimeConfig config = get(entity, false);
@@ -163,6 +207,8 @@ public final class ClientEyeConfigs {
      * Install an immutable top-level snapshot from server synchronization and invalidate every
      * resolved rendering view. The supplied model values become store-owned and must not be mutated
      * afterward.
+     *
+     * @param next the server's configs, by entity type id
      */
     public static void replaceAll(Map<ResourceLocation, RuntimeConfigSet> next) {
         configs = Map.copyOf(next);

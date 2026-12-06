@@ -66,6 +66,9 @@ public final class FabricConfig {
      * Apply {@code document}'s values to {@code settings}. Every table is resolved first, so a
      * malformed one leaves the shared runtime configuration untouched; a setting the document lacks
      * returns to its default.
+     *
+     * @param document the parsed config document
+     * @param settings the settings to apply it to
      */
     public static void apply(UnmodifiableConfig document, List<ConfigValue<?>> settings) {
         for (ConfigValue<?> setting : settings) {
@@ -85,7 +88,13 @@ public final class FabricConfig {
         }
     }
 
-    /** Assign {@code raw} to {@code target}, logging each entry its validator rejects. */
+    /**
+     * Assign {@code raw} to {@code target}, logging each entry its validator rejects.
+     *
+     * @param target the list setting to assign
+     * @param key the setting's key, for the log messages
+     * @param raw the entries read from the file
+     */
     public static void assign(ConfigValue.Parsed<?> target, String key, List<String> raw) {
         target.set(raw);
         boolean anyValid = false;
@@ -105,7 +114,13 @@ public final class FabricConfig {
         }
     }
 
-    /** Assign {@code raw} to {@code target}, logging when its range clamps the value. */
+    /**
+     * Assign {@code raw} to {@code target}, logging when its range clamps the value.
+     *
+     * @param target the integer setting to assign
+     * @param key the setting's key, for the log message
+     * @param raw the value read from the file
+     */
     public static void assign(ConfigValue<Integer> target, String key, int raw) {
         target.set(raw);
         if (target.get() != raw) {
@@ -114,7 +129,14 @@ public final class FabricConfig {
         }
     }
 
-    /** The boolean at {@code key}, or {@code fallback} when absent or, logged, of another type. */
+    /**
+     * The boolean at {@code key}, or {@code fallback} when absent or, logged, of another type.
+     *
+     * @param values the section's values
+     * @param key the setting's key
+     * @param fallback the value to use when the key is absent or not a boolean
+     * @return the key's boolean, or {@code fallback}
+     */
     public static boolean bool(Map<String, Object> values, String key, boolean fallback) {
         Object value = values.get(key);
         if (value == null) {
@@ -131,6 +153,12 @@ public final class FabricConfig {
      * Add only absent schema values, retaining existing values, unknown keys, and parsed comments.
      * The original text is retained in a sibling {@code .bak} file before completion reformats the
      * document.
+     *
+     * @param path the config file, backed up before rewriting
+     * @param values the parsed document, completed in place
+     * @param defaults the default file text supplying absent keys
+     * @return whether any key was added and the file rewritten
+     * @throws IOException when the defaults cannot be parsed or the file cannot be written
      */
     public static boolean completeIfMissing(Path path, CommentedConfig values, String defaults)
             throws IOException {
@@ -148,7 +176,14 @@ public final class FabricConfig {
         return true;
     }
 
-    /** The integer at {@code key}, or {@code fallback} when absent or, logged, of another type. */
+    /**
+     * The integer at {@code key}, or {@code fallback} when absent or, logged, of another type.
+     *
+     * @param values the section's values
+     * @param key the setting's key
+     * @param fallback the value to use when the key is absent or not an integer
+     * @return the key's integer, or {@code fallback}
+     */
     public static int integer(Map<String, Object> values, String key, int fallback) {
         Object value = values.get(key);
         if (value == null) {
@@ -170,6 +205,10 @@ public final class FabricConfig {
      * Load the config file at {@code path} into {@code settings}, writing the defaults there if it
      * is absent and adding any keys it lacks. Returns whether it loaded; a failure is logged and
      * keeps the values already in effect.
+     *
+     * @param path the config file
+     * @param settings the settings to load into
+     * @return whether the file loaded
      */
     public static boolean load(Path path, List<ConfigValue<?>> settings) {
         try {
@@ -221,6 +260,11 @@ public final class FabricConfig {
     /**
      * Parse a whole file before applying any runtime values; a parse failure leaves its text
      * untouched.
+     *
+     * @param path the config file
+     * @param defaults the default file text, written when the file is absent
+     * @return the parsed document
+     * @throws IOException when the file cannot be read or written, or is not valid TOML
      */
     public static CommentedConfig readOrCreate(Path path, String defaults) throws IOException {
         Files.createDirectories(path.getParent());
@@ -248,7 +292,12 @@ public final class FabricConfig {
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> ServerConfig.resetDefaults());
     }
 
-    /** Render {@code settings} at their defaults as a commented file, section by section. */
+    /**
+     * Render {@code settings} at their defaults as a commented file, section by section.
+     *
+     * @param settings the settings to render
+     * @return the default config file's TOML text
+     */
     public static String render(List<ConfigValue<?>> settings) {
         CommentedConfig config = TomlFormat.newConfig(LinkedHashMap::new);
         for (ConfigValue<?> setting : settings) {
@@ -261,6 +310,11 @@ public final class FabricConfig {
 
     /**
      * Values from exactly the schema's declared table; similarly named keys elsewhere do not apply.
+     *
+     * @param values the parsed config document
+     * @param section the schema table name
+     * @return that table's values, or an empty map when the table is absent
+     * @throws IllegalArgumentException when {@code section} is present but not a table
      */
     // Retain valueMap() for the pinned NightConfig dependency.
     @SuppressWarnings("deprecation")
@@ -278,6 +332,11 @@ public final class FabricConfig {
     /**
      * The string array at {@code key}, or {@code fallback} when absent or, logged, not an array.
      * Non-string entries are logged and dropped.
+     *
+     * @param values the section's values
+     * @param key the setting's key
+     * @param fallback the value to use when the key is absent or not an array
+     * @return the key's string entries, or {@code fallback}
      */
     public static List<String> strings(
             Map<String, Object> values, String key, List<String> fallback) {

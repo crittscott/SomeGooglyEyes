@@ -99,7 +99,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="EyeAppearance.html" title="class in com.github.crittscott.somegoogly.eye">EyeAppearance</a></code></div>
 <div class="col-second even-row-color"><code><a href="#DEFAULT" class="member-name-link">DEFAULT</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">A plain white eye with a black iris that does not glow.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final com.mojang.serialization.MapCodec&lt;<a href="EyeAppearance.html" title="class in com.github.crittscott.somegoogly.eye">EyeAppearance</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#MAP_CODEC" class="member-name-link">MAP_CODEC</a></code></div>
 <div class="col-last odd-row-color">
@@ -199,6 +201,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="DEFAULT">
 <h3>DEFAULT</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="EyeAppearance.html" title="class in com.github.crittscott.somegoogly.eye">EyeAppearance</a></span>&nbsp;<span class="element-name">DEFAULT</span></div>
+<div class="block">A plain white eye with a black iris that does not glow.</div>
 </section>
 </li>
 <li>
@@ -246,6 +249,12 @@ loadScripts(document, 'script');</script>
 <h3>overlay</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EyeAppearance.html" title="class in com.github.crittscott.somegoogly.eye">EyeAppearance</a></span>&nbsp;<span class="element-name">overlay</span><wbr><span class="parameters">(<a href="state/AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a>&nbsp;o)</span></div>
 <div class="block">This appearance with the override's present fields layered on top — the single merge op.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>o</code> - the override to layer on</dd>
+<dt>Returns:</dt>
+<dd>the merged appearance</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -254,6 +263,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="state/AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></span>&nbsp;<span class="element-name">toOverride</span>()</div>
 <div class="block">A fully-populated override carrying this whole appearance (used when harvesting onto an
  item).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>an override setting every field of this appearance</dd>
+</dl>
 </section>
 </li>
 <li>

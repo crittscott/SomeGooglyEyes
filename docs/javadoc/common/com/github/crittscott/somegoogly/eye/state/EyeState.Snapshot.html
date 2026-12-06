@@ -234,6 +234,12 @@ loadScripts(document, 'script');</script>
 <h3>read</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a></span>&nbsp;<span class="element-name">read</span><wbr><span class="parameters">(net.minecraft.nbt.CompoundTag&nbsp;data)</span></div>
 <div class="block">Read the state keys of <code>data</code>; absent keys read as <a href="#NONE"><code>NONE</code></a>'s values.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>data</code> - the compound to read</dd>
+<dt>Returns:</dt>
+<dd>the snapshot</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -242,6 +248,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">write</span><wbr><span class="parameters">(net.minecraft.nbt.CompoundTag&nbsp;data)</span></div>
 <div class="block">Write every state key into <code>data</code>, removing the overrides compound when there are
  none and the placement roll when there are no eyes to place.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>data</code> - the compound to write into</dd>
+</dl>
 </section>
 </li>
 <li>

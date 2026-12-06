@@ -9,6 +9,11 @@ public final class ClientNetworking {
 
     private ClientNetworking() {}
 
+    /**
+     * Send a payload to the server through the loader's networking.
+     *
+     * @param payload the serverbound payload to send
+     */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform

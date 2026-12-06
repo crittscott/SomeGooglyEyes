@@ -19,9 +19,15 @@ import net.minecraft.resources.ResourceLocation;
  */
 public record EyeStatePacket(int entityId, EyeState.Snapshot snapshot) implements Payload {
 
+    /** The payload's channel id. */
     public static final ResourceLocation ID = SomeGooglyCommon.id("eye_state");
 
-    /** Decode and validate a received payload. */
+    /**
+     * Decode and validate a received payload.
+     *
+     * @param buffer the buffer to read from
+     * @return the decoded packet
+     */
     public static EyeStatePacket read(FriendlyByteBuf buffer) {
         int entityId = buffer.readVarInt();
         boolean hasGooglyEyes = buffer.readBoolean();

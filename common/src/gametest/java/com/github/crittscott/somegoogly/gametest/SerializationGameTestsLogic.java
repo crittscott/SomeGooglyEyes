@@ -70,6 +70,8 @@ public final class SerializationGameTestsLogic {
     /**
      * The anger report survives the wire. No in-game form; guards that every client sees the anger
      * the server shares.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void angerPacketRoundTrips(GameTestHelper helper) {
         EyeAngerPacket decoded =
@@ -89,6 +91,8 @@ public final class SerializationGameTestsLogic {
      * aim at an eyed cow and run {@code /sg admin tint iris 1 0 0}; on Forge, {@code /data get
      * entity <cow>} shows {@code somegoogly:eyeOverrides} in {@code ForgeData} holding only {@code
      * irisColor}, and after save and reload the cow still has red irises.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void appearanceOverrideSparseNbtRoundTrips(GameTestHelper helper) {
         helper.assertTrue(
@@ -143,6 +147,8 @@ public final class SerializationGameTestsLogic {
      * The behavior trigger survives the wire, and every behavior has its own wire id. No in-game
      * form; guards that every client sees the expression the server started and refuses an unknown
      * number or an elapsed time outside that expression's lifetime.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void behaviorTriggerPacketRoundTrips(GameTestHelper helper) {
         for (EyeBehavior behavior : EyeBehavior.values()) {
@@ -259,6 +265,8 @@ public final class SerializationGameTestsLogic {
      * The eye-definition sync survives the wire: the client decodes exactly the definitions the
      * server encoded, and a full modpack's set fits its budgets. No in-game form; guards that
      * joining clients draw the same eyes the server's datapacks define.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     // Retain 1.20.1 identifier constructors; Forge's warning concerns porting to 1.21.
     @SuppressWarnings("removal")
@@ -316,6 +324,8 @@ public final class SerializationGameTestsLogic {
      * The client refuses an eye-definition sync with too many entries, too many variants, or
      * non-finite geometry. No in-game form with an unmodified server; guards clients against a
      * malicious server.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void configSyncRejectsOversizedAndUnsafePayloads(GameTestHelper helper) {
         FriendlyByteBuf safe = singleConfigPayload(sampleConfigSet());
@@ -394,6 +404,8 @@ public final class SerializationGameTestsLogic {
      * Both color codecs reject a channel outside {@code 0..1} or non-finite on decode. In-game,
      * {@code /give @s somegoogly:googly_eye[somegoogly:eye_properties={irisColor:[2f,0f,0f]}]}
      * fails to parse instead of producing an eye item.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void eyeColorRejectsOutOfRangeChannels(GameTestHelper helper) {
         for (float bad : new float[] {2.0F, -0.5F, Float.NaN, Float.POSITIVE_INFINITY}) {
@@ -419,6 +431,8 @@ public final class SerializationGameTestsLogic {
     /**
      * A color must have exactly three channels. In game: a datapack eye definition with {@code
      * "irisColors": [0.5, 0.5]} is ignored on {@code /reload}, with an error in the log.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void eyeColorRejectsWrongChannelCount(GameTestHelper helper) {
         JsonArray twoChannels = new JsonArray();
@@ -435,6 +449,8 @@ public final class SerializationGameTestsLogic {
      * round-trip can only pass if every field was written. {@code DEFAULT} would round-trip even
      * with a field elided, so the sample deliberately sets each field away from its default. No
      * in-game form; guards that {@code /sg export} writes every eye property an author set.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void eyeDefinitionCodecRoundTripsEveryField(GameTestHelper helper) {
         EyeDefinition sample =
@@ -464,6 +480,8 @@ public final class SerializationGameTestsLogic {
      * files are hand-edited, so this is what keeps them readable. In game: give an eye in the
      * picker a position component of 0.22 and run {@code /sg exportall}; the exported JSON reads
      * {@code 0.22}.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void eyeFieldsSerializeAtFloatPrecision(GameTestHelper helper) {
         EyeDefinition sample =
@@ -486,6 +504,8 @@ public final class SerializationGameTestsLogic {
     /**
      * The client refuses an eye-state packet with a non-finite or out-of-range placement roll. No
      * in-game form with an unmodified server; guards clients against a malicious server.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void eyeStatePacketRejectsNonFiniteValues(GameTestHelper helper) {
         for (float roll : new float[] {Float.NaN, -0.5F, 1.5F}) {
@@ -505,6 +525,8 @@ public final class SerializationGameTestsLogic {
      * Entity eye state survives the wire, with and without appearance overrides. No in-game form;
      * guards that every watching client sees a mob's eyes, placement, and colors as the server has
      * them.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void eyeStatePacketRoundTrips(GameTestHelper helper) {
         AppearanceOverride overrides =
@@ -530,6 +552,8 @@ public final class SerializationGameTestsLogic {
     /**
      * Every payload id is unique. No in-game form; guards that no two payloads are misread as each
      * other.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void networkProtocolIdsAreUnique(GameTestHelper helper) {
         List<ResourceLocation> typedPayloads =
@@ -563,6 +587,8 @@ public final class SerializationGameTestsLogic {
      * The picker export request survives the wire; a request with no definition or an unsupported
      * age is refused on decode. No in-game form; guards that {@code /sg export} delivers exactly
      * the definition the client authored.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     // Retain 1.20.1 identifier constructors; Forge's warning concerns porting to 1.21.
     @SuppressWarnings("removal")
@@ -602,6 +628,8 @@ public final class SerializationGameTestsLogic {
     /**
      * Picker choose and release requests survive the wire. No in-game form; guards that {@code V}
      * in the picker freezes and releases the intended mob.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void pickerFreezePacketRoundTrips(GameTestHelper helper) {
         roundTrip(
@@ -621,6 +649,8 @@ public final class SerializationGameTestsLogic {
      * Picker numbers print the way {@code /sg} parses them on any computer. In game, on a system
      * set to German: {@code /sg list eyes} and the picker HUD show {@code 1.250}, not {@code
      * 1,250}.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void pickerNumbersIgnoreTheComputersLanguage(GameTestHelper helper) {
         Locale original = Locale.getDefault();
@@ -688,6 +718,8 @@ public final class SerializationGameTestsLogic {
      * The master switch and behavior settings survive the wire. No in-game form; guards that
      * clients run ongoing behaviors and placed heads' and the held eye's expressions from the
      * server's settings.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void settingsPacketRoundTrips(GameTestHelper helper) {
         BehaviorSettings behaviors =

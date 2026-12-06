@@ -59,7 +59,12 @@ public final class PickerGate {
 
     private PickerGate() {}
 
-    /** Whether {@code player} may use the picker at all: creative mode and permission level 2. */
+    /**
+     * Whether {@code player} may use the picker at all: creative mode and permission level 2.
+     *
+     * @param player the player to check
+     * @return whether the player is in creative mode with the picker permission level
+     */
     public static boolean mayUsePicker(Player player) {
         return player.isCreative() && player.hasPermissions(PERMISSION_LEVEL);
     }
@@ -68,6 +73,9 @@ public final class PickerGate {
      * The stable half of {@link #mayUsePicker}, for a command tree's {@code requires}: whether
      * {@code source} has the permission level. Game mode is checked at execution, since the command
      * tree isn't resent when it changes.
+     *
+     * @param source the command source to check
+     * @return whether the source has the picker permission level
      */
     public static boolean hasPickerPermission(CommandSourceStack source) {
         return source.hasPermission(PERMISSION_LEVEL);
@@ -76,19 +84,32 @@ public final class PickerGate {
     /**
      * Whether {@code sender} may drive one picker request now: {@link #mayUsePicker}, and not
      * rate-limited this tick.
+     *
+     * @param sender the player sending the request
+     * @return whether the request may proceed
      */
     public static boolean authorized(ServerPlayer sender) {
         return mayUsePicker(sender) && allowRequest(sender);
     }
 
-    /** Permit at most one picker request per player in one server tick. */
+    /**
+     * Permit at most one picker request per player in one server tick.
+     *
+     * @param player the requesting player, whose request tick is recorded
+     * @return whether this is the player's first request this tick
+     */
     public static boolean allowRequest(ServerPlayer player) {
         int now = player.serverLevel().getServer().getTickCount();
         Integer last = LAST_REQUEST_TICK.put(player.getUUID(), now);
         return last == null || last != now;
     }
 
-    /** Arm a server-wide cooldown for the destructive bulk-spawn operation. */
+    /**
+     * Arm a server-wide cooldown for the destructive bulk-spawn operation.
+     *
+     * @param server the server whose tick count times the cooldown
+     * @return whether the cooldown had expired, in which case it is armed again
+     */
     public static boolean allowSpawnAll(MinecraftServer server) {
         int now = server.getTickCount();
         if (lastSpawnAllTick != Integer.MIN_VALUE
@@ -102,6 +123,10 @@ public final class PickerGate {
     /**
      * Arm the export attempt throttle and check both export limits. Returns {@code null} when the
      * export may proceed, or the feedback explaining why it may not.
+     *
+     * @param server the server whose tick count times the throttles
+     * @param playerId the exporting player's UUID
+     * @return {@code null} if the export may proceed, otherwise the refusal message
      */
     @Nullable
     public static Component tryExport(MinecraftServer server, UUID playerId) {
@@ -125,7 +150,12 @@ public final class PickerGate {
         return null;
     }
 
-    /** Arm the success cooldown after an export was written. */
+    /**
+     * Arm the success cooldown after an export was written.
+     *
+     * @param server the server whose tick count starts the cooldown
+     * @param playerId the exporting player's UUID
+     */
     public static void exportSucceeded(MinecraftServer server, UUID playerId) {
         LAST_EXPORT_TICK.put(playerId, server.getTickCount());
     }
@@ -133,6 +163,8 @@ public final class PickerGate {
     /**
      * Forget a player's request and export throttles; called from {@code
      * ServerServices.onPlayerLeft}.
+     *
+     * @param playerId the UUID of the player who left
      */
     public static void onPlayerLeft(UUID playerId) {
         LAST_REQUEST_TICK.remove(playerId);
@@ -151,12 +183,22 @@ public final class PickerGate {
         lastSpawnAllTick = Integer.MIN_VALUE;
     }
 
-    /** Send {@code message} to {@code player} under the shared picker prefix. */
+    /**
+     * Send {@code message} to {@code player} under the shared picker prefix.
+     *
+     * @param player the player to tell
+     * @param message the message to send
+     */
     public static void tell(ServerPlayer player, Component message) {
         player.sendSystemMessage(Component.translatable(PICKER_PREFIX, message));
     }
 
-    /** Report an {@code /sg admin} refusal to the command's sender, under the admin prefix. */
+    /**
+     * Report an {@code /sg admin} refusal to the command's sender, under the admin prefix.
+     *
+     * @param source the command's sender
+     * @param message the refusal message
+     */
     public static void tellAdminFailure(CommandSourceStack source, Component message) {
         source.sendFailure(Component.translatable(ADMIN_PREFIX, message));
     }
@@ -164,12 +206,21 @@ public final class PickerGate {
     /**
      * Report an {@code /sg admin} change to the command's sender under the admin prefix, and to
      * other operators and the console, as vanilla does for operator commands that change the world.
+     *
+     * @param source the command's sender
+     * @param message the success message
      */
     public static void tellAdminSuccess(CommandSourceStack source, Component message) {
         source.sendSuccess(() -> Component.translatable(ADMIN_PREFIX, message), true);
     }
 
-    /** Report a refusal to the command's sender, under the shared picker prefix. */
+    /**
+     * Report a refusal to the command's sender, under the shared picker prefix.
+     *
+     * @param source the command's sender
+     * @param key the translation key of the refusal message
+     * @param args the translation arguments
+     */
     public static void tellFailure(CommandSourceStack source, String key, Object... args) {
         source.sendFailure(
                 Component.translatable(PICKER_PREFIX, Component.translatable(key, args)));
@@ -179,6 +230,11 @@ public final class PickerGate {
      * Report a result to the command's sender under the shared picker prefix; {@code broadcast}
      * also tells other operators and the console, as vanilla does for commands that change the
      * world.
+     *
+     * @param source the command's sender
+     * @param broadcast whether to also tell other operators and the console
+     * @param key the translation key of the result message
+     * @param args the translation arguments
      */
     public static void tellSuccess(
             CommandSourceStack source, boolean broadcast, String key, Object... args) {

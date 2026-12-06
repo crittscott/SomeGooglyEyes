@@ -125,21 +125,44 @@ public final class NetworkingImpl {
                         payload.handler().accept(payload.type().cast(packet.body()), player));
     }
 
-    /** The refusal shown to a client without this mod. */
+    /**
+     * The refusal shown to a client without this mod.
+     *
+     * @return the translated refusal message
+     */
     public static Component requiredClientMessage() {
         return refusal("somegoogly.network.required_client");
     }
 
+    /**
+     * Send a clientbound payload to every player on {@code server}, encoding it once.
+     *
+     * @param server the server whose players receive the payload
+     * @param payload the payload to send
+     */
     public static void sendToAll(MinecraftServer server, Payload payload) {
         // 1.20.1 has no typed createS2CPacket overload; encode once for vanilla's broadcast.
         server.getPlayerList()
                 .broadcastAll(ServerPlayNetworking.createS2CPacket(payload.id(), encode(payload)));
     }
 
+    /**
+     * Send a clientbound payload to one player.
+     *
+     * @param player the receiving player
+     * @param payload the payload to send
+     */
     public static void sendToPlayer(ServerPlayer player, Payload payload) {
         ServerPlayNetworking.send(player, new FabricPayload(payload));
     }
 
+    /**
+     * Send a clientbound payload to every player tracking {@code entity}, and to the entity when it
+     * is a player.
+     *
+     * @param entity the entity whose viewers receive the payload
+     * @param payload the payload to send
+     */
     public static void sendTrackingAndSelf(Entity entity, Payload payload) {
         // Vanilla's tracking broadcast reuses one encoded packet for every viewer, including the
         // entity itself.
@@ -149,14 +172,24 @@ public final class NetworkingImpl {
                         ServerPlayNetworking.createS2CPacket(payload.id(), encode(payload)));
     }
 
-    /** The single Fabric type for a shared payload id, used by registration and sends. */
+    /**
+     * The single Fabric type for a shared payload id, used by registration and sends.
+     *
+     * @param id the shared payload id
+     * @return the Fabric packet type registered for {@code id}
+     */
     // Registration installs every declared payload ID before any transport uses its type.
     @SuppressWarnings("NullAway")
     public static PacketType<FabricPayload> type(ResourceLocation id) {
         return PACKET_TYPES.get(id);
     }
 
-    /** The refusal shown to a client running network version {@code clientVersion}. */
+    /**
+     * The refusal shown to a client running network version {@code clientVersion}.
+     *
+     * @param clientVersion the network version the client reported
+     * @return the translated refusal message
+     */
     public static Component versionMismatchMessage(String clientVersion) {
         return refusal(
                 "somegoogly.network.version_mismatch", Payload.NETWORK_VERSION, clientVersion);

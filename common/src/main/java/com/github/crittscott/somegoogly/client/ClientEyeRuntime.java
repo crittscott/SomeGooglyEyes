@@ -67,6 +67,7 @@ public final class ClientEyeRuntime {
     private static final Map<GuiKey, GuiEntry> GUI = new HashMap<>();
     private static final Map<HandKey, HandBehavior> HAND_BEHAVIORS = new HashMap<>();
     private static final Map<HandKey, HandEntry> HANDS = new HashMap<>();
+    /** The GUI view key for items drawn on the HUD rather than in a screen. */
     public static final Object HUD = new Object();
     private static final long NANOS_PER_TICK = 1_000_000_000L / SharedConstants.TICKS_PER_SECOND;
 
@@ -105,13 +106,27 @@ public final class ClientEyeRuntime {
 
     private ClientEyeRuntime() {}
 
+    /** What a GUI presentation's key identifies its item by. */
     public enum GuiKind {
+        /** The item carried on the cursor. */
         CURSOR,
+        /** A hotbar slot on the HUD. */
         HOTBAR,
+        /** A draw position in the current screen or on the HUD. */
         POSITION,
+        /** A menu slot in the current screen. */
         SLOT
     }
 
+    /**
+     * The state of the innermost draw: what is being drawn and the eyes animating it.
+     *
+     * @param block the head block being drawn, if any
+     * @param item the head item being drawn, if any
+     * @param partialTick the head block's partial tick
+     * @param draw the animation for the item being drawn
+     * @param guiKey the GUI identity of the enclosing presentation, if any
+     */
     public record DrawContext(
             @Nullable BlockEntity block,
             @Nullable ItemStack item,
@@ -119,6 +134,15 @@ public final class ClientEyeRuntime {
             PresentationEyes.Draw draw,
             @Nullable GuiKey guiKey) {}
 
+    /**
+     * Identifies a GUI item's presentation across frames.
+     *
+     * @param view the screen showing the item, or {@link #HUD}
+     * @param kind what the remaining fields identify the item by
+     * @param x the draw x position, or the slot or hotbar index
+     * @param y the draw y position, or zero for an index
+     * @param seed the draw's seed, or zero for an index
+     */
     public record GuiKey(Object view, GuiKind kind, int x, int y, int seed) {}
 
     private record HandBehavior(LivingEntity holder, ReceivedBehavior received) {}
@@ -171,6 +195,9 @@ public final class ClientEyeRuntime {
     /**
      * {@code frame}'s item draw starts, with its eye if the item has one; ended by {@link
      * #endItemDraw}.
+     *
+     * @param frame the item frame being drawn
+     * @param partialTick the frame's partial tick
      */
     public static void beginFrame(ItemFrame frame, float partialTick) {
         PresentationEyes eyes = frameEye(frame);
@@ -180,6 +207,15 @@ public final class ClientEyeRuntime {
                         : new PresentationEyes.Draw(eyes, partialTick));
     }
 
+    /**
+     * A GUI item draw starts, with its eyes if the item can have them; ended by {@link
+     * #endItemDraw}.
+     *
+     * @param stack the item being drawn
+     * @param x the draw x position
+     * @param y the draw y position
+     * @param seed the draw's seed, which tells apart items drawn at the same position
+     */
     public static void beginGuiDraw(ItemStack stack, int x, int y, int seed) {
         beginItemDraw(
                 PresentationEyes.supports(stack)
@@ -191,6 +227,11 @@ public final class ClientEyeRuntime {
      * GUI identity and selected animations inherit through the one nested draw stack; ended by
      * {@link #endItemDraw}. {@code stack} is the one item the scope draws, or null for a scope over
      * several items (the hotbar); a scope for an item that can have no eyes changes nothing.
+     *
+     * @param view the screen that draws the items, or {@link #HUD}
+     * @param kind what {@code index} identifies the item by
+     * @param index the slot or hotbar index, or zero for the cursor
+     * @param stack the item the scope draws, or {@code null} for several
      */
     public static void beginGuiPresentation(
             Object view, GuiKind kind, int index, @Nullable ItemStack stack) {
@@ -207,12 +248,20 @@ public final class ClientEyeRuntime {
                         new GuiKey(view, kind, index, 0, 0)));
     }
 
+    /**
+     * A placed head's draw starts; ended by {@link #endItemDraw}.
+     *
+     * @param block the head block being drawn
+     * @param partialTick the draw's partial tick
+     */
     public static void beginHead(BlockEntity block, float partialTick) {
         push(new DrawContext(block, null, partialTick, current.draw(), current.guiKey()));
     }
 
     /**
      * Unsupported built-in renderers may cancel before RETURN; only head items own this bracket.
+     *
+     * @param stack the item whose built-in draw starts; only a head item opens a draw
      */
     public static void beginHeadItem(ItemStack stack) {
         if (SkullEyeState.entityFor(stack) != null) {
@@ -220,7 +269,11 @@ public final class ClientEyeRuntime {
         }
     }
 
-    /** An item draw starts, animated by {@code draw}; ended by {@link #endItemDraw}. */
+    /**
+     * An item draw starts, animated by {@code draw}; ended by {@link #endItemDraw}.
+     *
+     * @param draw the animation for the item being drawn
+     */
     public static void beginItemDraw(PresentationEyes.Draw draw) {
         push(
                 draw == current.draw()
@@ -233,7 +286,12 @@ public final class ClientEyeRuntime {
                                 current.guiKey()));
     }
 
-    /** The current boat layout, rebuilt only when its state, geometry, or definition changes. */
+    /**
+     * The current boat layout, rebuilt only when its state, geometry, or definition changes.
+     *
+     * @param boat the boat being drawn
+     * @return the boat's eyes, or {@code null} when it shows none
+     */
     @Nullable
     public static PresentationEyes boatEyes(Boat boat) {
         var type = EntityType.getKey(boat.getType());
@@ -274,15 +332,29 @@ public final class ClientEyeRuntime {
         TRACKERS.clear();
     }
 
-    /** The world-presentation counter advanced on each unpaused simulation tick. */
+    /**
+     * The world-presentation counter advanced on each unpaused simulation tick.
+     *
+     * @return the number of simulation ticks so far
+     */
     public static int clientTicks() {
         return clientTicks;
     }
 
+    /**
+     * The innermost draw's state.
+     *
+     * @return the current draw context
+     */
     public static DrawContext currentDraw() {
         return current;
     }
 
+    /**
+     * A head item's built-in draw ends, closing the draw {@link #beginHeadItem} opened for it.
+     *
+     * @param stack the item whose built-in draw ends
+     */
     public static void endHeadItem(ItemStack stack) {
         if (current.item() == stack) endItemDraw();
     }
@@ -322,6 +394,10 @@ public final class ClientEyeRuntime {
      * The tracker for this entity's current placement, creating one on first use and replacing any
      * existing tracker whose {@link HeadInfo} no longer matches (the eye array is shaped from it,
      * so a variant or age change cannot reuse the old tracker).
+     *
+     * @param living the entity being drawn
+     * @param helper the entity's current head placement
+     * @return the entity's tracker
      */
     public static GooglyTracker get(LivingEntity living, HeadInfo helper) {
         GooglyTracker tracker = TRACKERS.get(living);
@@ -362,6 +438,13 @@ public final class ClientEyeRuntime {
                                 1F));
     }
 
+    /**
+     * The presentation for a GUI item, created on first use and replaced when the item changes.
+     *
+     * @param key the item's GUI identity
+     * @param stack the item being drawn
+     * @return the item's eyes, or {@code null} when it has none
+     */
     @Nullable
     public static PresentationEyes guiEyes(GuiKey key, ItemStack stack) {
         GuiEntry entry = GUI.get(key);
@@ -379,6 +462,14 @@ public final class ClientEyeRuntime {
         return entry.eyes;
     }
 
+    /**
+     * The animation for an item drawn in an entity's hand, if it shows eyes there.
+     *
+     * @param holder the entity holding the item, or {@code null} when none
+     * @param stack the item being drawn
+     * @param display where the item is being drawn
+     * @return the item's animation, or {@link PresentationEyes.Draw#NONE}
+     */
     public static PresentationEyes.Draw handContext(
             @Nullable LivingEntity holder, ItemStack stack, ItemDisplayContext display) {
         if (holder == null
@@ -409,6 +500,15 @@ public final class ClientEyeRuntime {
                 : new PresentationEyes.Draw(eyes, minecraft.getFrameTime());
     }
 
+    /**
+     * The presentation for an item in a hand, created on first use and replaced when the holder
+     * or the item changes.
+     *
+     * @param holder the entity holding the item
+     * @param hand the hand that holds it
+     * @param stack the held item
+     * @return the item's eyes, or {@code null} when it has none
+     */
     @Nullable
     public static PresentationEyes handEyes(
             LivingEntity holder, InteractionHand hand, ItemStack stack) {
@@ -432,7 +532,12 @@ public final class ClientEyeRuntime {
         return entry.eyes;
     }
 
-    /** The animation for {@code stack} in the current item draw, if its state still matches. */
+    /**
+     * The animation for {@code stack} in the current item draw, if its state still matches.
+     *
+     * @param stack the item being drawn
+     * @return the current animation, or {@link PresentationEyes.Draw#NONE}
+     */
     public static PresentationEyes.Draw itemDraw(ItemStack stack) {
         return current.draw().eyes() != null && current.draw().eyes().matches(stack)
                 ? current.draw()
@@ -446,7 +551,12 @@ public final class ClientEyeRuntime {
                 && ClientEyeConfigs.eyesVisible(type);
     }
 
-    /** A boat's eye state arrived from the server; a differing state replaces its simulation. */
+    /**
+     * A boat's eye state arrived from the server; a differing state replaces its simulation.
+     *
+     * @param boat the boat whose state arrived
+     * @param snapshot the boat's new eye state
+     */
     // BOATS contains only configured presentations created with a non-null snapshot.
     @SuppressWarnings("NullAway")
     public static void onBoatState(Entity boat, EyeState.Snapshot snapshot) {
@@ -456,7 +566,11 @@ public final class ClientEyeRuntime {
         }
     }
 
-    /** Forget a removed entity's simulation and server-reported anger. */
+    /**
+     * Forget a removed entity's simulation and server-reported anger.
+     *
+     * @param entity the removed entity
+     */
     public static void onEntityRemoved(Entity entity) {
         BOATS.remove(entity);
         removeHands(entity.getUUID());
@@ -481,6 +595,9 @@ public final class ClientEyeRuntime {
     /**
      * The live tracker for this entity, or {@code null} if none exists yet (no rebuild on
      * mismatch).
+     *
+     * @param living the entity to look up
+     * @return the entity's tracker, or {@code null}
      */
     @Nullable
     public static GooglyTracker peek(LivingEntity living) {
@@ -492,12 +609,20 @@ public final class ClientEyeRuntime {
         current = frame;
     }
 
+    /**
+     * Forget the presentations of both of a holder's hands.
+     *
+     * @param holder the holder's UUID
+     */
     public static void removeHands(UUID holder) {
         HANDS.keySet().removeIf(key -> key.holder().equals(holder));
     }
 
     /**
      * Record the server-reported anger of {@code living} and pass it to its live tracker, if any.
+     *
+     * @param living the entity whose anger was reported
+     * @param angry whether the entity is angry
      */
     public static void setAngry(LivingEntity living, boolean angry) {
         if (angry) {
@@ -514,6 +639,10 @@ public final class ClientEyeRuntime {
     /**
      * The eyes to draw on {@code stack}, a head item of {@code entity}'s kind drawn without an
      * animation, decoded once per eye state; {@code null} when it has none to show.
+     *
+     * @param stack the head item being drawn
+     * @param entity the kind of entity whose head the item is
+     * @return the item's decoded eyes, or {@code null}
      */
     @Nullable
     public static RestingHead restingHead(ItemStack stack, ResourceLocation entity) {
@@ -539,6 +668,9 @@ public final class ClientEyeRuntime {
     /**
      * The appearance of {@code stack}, a loose eye drawn without an animation, decoded once per
      * appearance.
+     *
+     * @param stack the loose eye being drawn
+     * @return the eye's appearance
      */
     public static AppearanceOverride restingLook(ItemStack stack) {
         CompoundTag tag = stack.getTagElement(EyeItemProperties.TAG_EYE_PROPERTIES);
@@ -547,7 +679,14 @@ public final class ClientEyeRuntime {
                 : RESTING_LOOKS.computeIfAbsent(tag, AppearanceOverride::fromNbt);
     }
 
-    /** Retain the latest server expression even before this known entity has rendered. */
+    /**
+     * Retain the latest server expression even before this known entity has rendered.
+     *
+     * @param living the entity that plays the expression
+     * @param behavior the expression
+     * @param seed the expression's random seed
+     * @param elapsed the ticks the expression had already played when it was sent
+     */
     public static void setBehavior(
             LivingEntity living, EyeBehavior behavior, long seed, int elapsed) {
         BEHAVIORS.put(living, new ReceivedBehavior(behavior, seed, simulationTicks - elapsed));
@@ -557,7 +696,15 @@ public final class ClientEyeRuntime {
         }
     }
 
-    /** Keep received hand reactions independent of disposable presentation entries. */
+    /**
+     * Keep received hand reactions independent of disposable presentation entries.
+     *
+     * @param holder the entity holding the eye
+     * @param hand the hand that holds it
+     * @param behavior the reaction
+     * @param seed the reaction's random seed
+     * @param elapsed the ticks the reaction had already played when it was sent
+     */
     public static void setHandBehavior(
             LivingEntity holder,
             InteractionHand hand,
@@ -575,6 +722,10 @@ public final class ClientEyeRuntime {
      * first use and replacing any built for another kind of head at the same position or from
      * another state; {@code null} when the client's definitions give it nothing to draw. A load
      * with unchanged state keeps the pupils.
+     *
+     * @param skull the head block being drawn
+     * @param entity the kind of entity whose head it is
+     * @return the head's eyes, or {@code null}
      */
     @Nullable
     public static PresentationEyes skullEyes(BlockEntity skull, ResourceLocation entity) {
@@ -656,6 +807,10 @@ public final class ClientEyeRuntime {
      * Advance the tick counter, evict any tracker idle past {@link #EVICT_IDLE_TICKS}, and step the
      * physics of those rendered this tick or last when {@code simulate} is true. The client
      * lifecycle disables simulation while there is no level or the game is paused.
+     *
+     * @param level the client's level, or {@code null} when none is loaded
+     * @param simulate whether to step world-owned presentations this tick
+     * @param activeView the open screen, or {@code null} when none is open
      */
     public static void tick(@Nullable Level level, boolean simulate, @Nullable Object activeView) {
         lastGuiTickNanos = System.nanoTime();
@@ -697,7 +852,13 @@ public final class ClientEyeRuntime {
                 });
     }
 
-    /** Advance view time even while the world is paused. */
+    /**
+     * Advance view time even while the world is paused.
+     *
+     * @param view the open screen, or {@code null} when none is open; entries for other screens
+     *     are dropped
+     * @param settings the behavior settings in effect
+     */
     public static void tickGui(@Nullable Object view, BehaviorSettings settings) {
         guiTicks++;
         sweep(
@@ -708,7 +869,12 @@ public final class ClientEyeRuntime {
                 (key, entry) -> entry.eyes.tick(guiTicks, settings));
     }
 
-    /** A single world clock serves every world-owned presentation cache. */
+    /**
+     * A single world clock serves every world-owned presentation cache.
+     *
+     * @param gameTime the level's game time
+     * @param settings the behavior settings in effect
+     */
     public static void tickWorld(long gameTime, BehaviorSettings settings) {
         clientTicks++;
         tickBehaviors();

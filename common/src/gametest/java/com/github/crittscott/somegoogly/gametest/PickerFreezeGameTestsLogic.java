@@ -40,6 +40,8 @@ public final class PickerFreezeGameTestsLogic {
      * Choosing a mob freezes it, and releasing it restores its AI. In game: as a creative operator,
      * press {@code K} to open the picker and {@code V} on a cow; it stops moving. Press {@code V}
      * again and it wanders as before.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void freezeCapturesAndUnfreezeRestores(GameTestHelper helper) {
         Cow cow = spawnCow(helper, new BlockPos(2, 2, 2));
@@ -68,6 +70,8 @@ public final class PickerFreezeGameTestsLogic {
     /**
      * A mob that had no AI before the picker keeps none after release. In game: {@code /summon cow
      * ~ ~ ~ {NoAI:1b}}, choose it with {@code V}, and release it; it still stands still.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void freezePreservesAlreadyForcedNoAi(GameTestHelper helper) {
         // The "mob was already NoAi before the picker" case; forced explicitly, since
@@ -91,6 +95,8 @@ public final class PickerFreezeGameTestsLogic {
      * freeze; one within range is frozen. No in-game form: the picker only targets mobs under the
      * crosshair, so only a modified client sends a distant freeze request. This guards the server's
      * bound against such a client freezing any loaded mob by UUID.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void freezeRefusesDistantMob(GameTestHelper helper) {
         Cow held = spawnCow(helper, new BlockPos(2, 2, 2));
@@ -135,6 +141,8 @@ public final class PickerFreezeGameTestsLogic {
      * Only one player may edit a mob at a time. In game: with two creative operators, one chooses a
      * cow with {@code V}; the second's {@code V} on it is refused with a message, and the cow stays
      * frozen until the first releases it.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void freezeRefusesSecondEditor(GameTestHelper helper) {
         Cow cow = spawnCow(helper, new BlockPos(2, 2, 2));
@@ -162,6 +170,8 @@ public final class PickerFreezeGameTestsLogic {
     /**
      * Choosing a new mob releases the previous one. In game: choose one cow with {@code V}, then
      * another; the first starts wandering again while the second is frozen.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void switchingMobsReleasesThePreviousOne(GameTestHelper helper) {
         Cow first = spawnCow(helper, new BlockPos(2, 2, 2));
@@ -185,6 +195,8 @@ public final class PickerFreezeGameTestsLogic {
      * A mob left frozen by a crash recovers when it next loads. In game: choose a cow with {@code
      * V}, run {@code /save-all}, then end the server process without a clean stop; after restarting
      * and returning, the cow wanders again.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void staleMarkerIsRestoredOnJoin(GameTestHelper helper) {
         Cow cow = spawnCow(helper, new BlockPos(2, 2, 2));
@@ -206,6 +218,8 @@ public final class PickerFreezeGameTestsLogic {
      * A chosen mob whose chunk reloads mid-edit stays frozen. In game: choose a cow with {@code V},
      * fly far enough away that its chunk unloads, and come back; it is still frozen, and releasing
      * it with {@code V} lets it wander.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void joinDuringLiveEditReassertsTheFreeze(GameTestHelper helper) {
         Cow cow = spawnCow(helper, new BlockPos(2, 2, 2));

@@ -22,6 +22,9 @@ public final class EyeStateOverrideGameTestsLogic {
     /**
      * In game: set iris and cornea tint and glow, clear tint, then use glow config. Glow survives
      * tint clear.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void adminAppearanceCommands(GameTestHelper helper, ServerPlayer template) {
         ServerPlayer player = TestPlayers.create(template, true, 2);
@@ -56,6 +59,9 @@ public final class EyeStateOverrideGameTestsLogic {
     /**
      * In game: try admin commands in survival, without op, with no target, and with invalid color
      * arguments.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void adminCommandsRefuseUnauthorizedOrInvalidUse(
             GameTestHelper helper, ServerPlayer template) {
@@ -93,6 +99,9 @@ public final class EyeStateOverrideGameTestsLogic {
     /**
      * In game: eyes false/true changes the cow, then behavior swirl starts and a second behavior is
      * dropped.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void adminEyesAndBehaviorCommands(GameTestHelper helper, ServerPlayer template) {
         ServerPlayer player = TestPlayers.create(template, true, 2);

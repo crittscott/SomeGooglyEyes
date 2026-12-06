@@ -8,6 +8,11 @@ public final class ClientNetworkingImpl {
 
     private ClientNetworkingImpl() {}
 
+    /**
+     * Sends {@code payload} to the server through the mod's Forge channel.
+     *
+     * @param payload the serverbound payload to send
+     */
     public static void sendToServer(Payload payload) {
         NetworkingImpl.CHANNEL.sendToServer(payload);
     }

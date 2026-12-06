@@ -356,7 +356,12 @@ public class GooglyClientCommands {
         return 1;
     }
 
-    /** Build the {@code /sg} picker command tree into the given dispatcher. */
+    /**
+     * Build the {@code /sg} picker command tree into the given dispatcher.
+     *
+     * @param <S> the dispatcher's command source type
+     * @param dispatcher the client command dispatcher to register into
+     */
     // spotless:off
     public static <S> void register(CommandDispatcher<S> dispatcher) {
         LiteralArgumentBuilder<S> sg = LiteralArgumentBuilder.literal(GooglyServerCommands.ROOT);

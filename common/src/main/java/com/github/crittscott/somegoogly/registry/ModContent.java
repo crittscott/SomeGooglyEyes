@@ -33,11 +33,14 @@ import java.util.function.Supplier;
  */
 public final class ModContent {
 
+    /** The shears-only Optometrist enchantment. */
     public static final Supplier<Enchantment> OPTOMETRIST =
             Registration.enchantment("optometrist", OptometristEnchantment::new);
 
+    /** The Googly Eye, the crafting ingredient that carries an eye's appearance. */
     public static final Supplier<GooglyEyeItem> GOOGLY_EYE =
             Registration.item("googly_eye", GooglyEyeItemFactory::create);
+    /** The Slimy Eye, the applicator crafted from a Googly Eye. */
     public static final Supplier<SlimyEyeItem> SLIMY_EYE =
             Registration.item("slimy_eye", SlimyEyeItem::new);
 
@@ -57,11 +60,13 @@ public final class ModContent {
                         output.accept(optometristBook());
                     });
 
+    /** The serializer for the eye-modifier recipe. */
     public static final Supplier<SimpleCraftingRecipeSerializer<EyeModifierRecipe>>
             EYE_MODIFIER_RECIPE =
                     Registration.recipeSerializer(
                             "eye_modifier",
                             () -> new SimpleCraftingRecipeSerializer<>(EyeModifierRecipe::new));
+    /** The serializer for the Slimy Eye recipe. */
     public static final Supplier<SlimyEyeRecipe.Serializer> SLIMY_EYE_RECIPE =
             Registration.recipeSerializer("slimy_eye", SlimyEyeRecipe.Serializer::new);
 

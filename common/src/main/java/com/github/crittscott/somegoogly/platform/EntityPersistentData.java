@@ -18,6 +18,9 @@ public final class EntityPersistentData {
     /**
      * The entity's compound for reading, or {@code null} if it has none. Forge has no read that
      * doesn't create it, so only Fabric returns {@code null}.
+     *
+     * @param entity the entity whose compound to find
+     * @return the entity's persistent compound, or {@code null} if it has none
      */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
@@ -27,7 +30,12 @@ public final class EntityPersistentData {
         throw new AssertionError();
     }
 
-    /** The entity's live, mutable persistent compound; never null, and written in place. */
+    /**
+     * The entity's live, mutable persistent compound; never null, and written in place.
+     *
+     * @param entity the entity whose compound to get
+     * @return the entity's persistent compound, created if absent
+     */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform

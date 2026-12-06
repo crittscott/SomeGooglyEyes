@@ -109,7 +109,9 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final net.minecraft.resources.ResourceLocation</code></div>
 <div class="col-second even-row-color"><code><a href="#ID" class="member-name-link">ID</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The payload's channel id.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#MAX_COMPRESSED_BYTES" class="member-name-link">MAX_COMPRESSED_BYTES</a></code></div>
 <div class="col-last odd-row-color">
@@ -205,6 +207,7 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <section class="detail" id="ID">
 <h3>ID</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.resources.ResourceLocation</span>&nbsp;<span class="element-name">ID</span></div>
+<div class="block">The payload's channel id.</div>
 </section>
 </li>
 <li>
@@ -251,6 +254,11 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">EyeConfigSyncPacket</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.ResourceLocation,<wbr><a href="../config/EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a>&gt;&nbsp;configs,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.ResourceLocation,<wbr>net.minecraft.nbt.CompoundTag&gt;&nbsp;encoded)</span></div>
 <div class="block"><code>encoded</code> must hold exactly <code>configs</code>, each encoded through <a href="../config/EyeConfigModel.RuntimeConfigSet.html#CODEC"><code>EyeConfigModel.RuntimeConfigSet.CODEC</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>configs</code> - the resolved definitions, by entity type</dd>
+<dd><code>encoded</code> - the same definitions encoded as NBT</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -266,6 +274,10 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <h3>configs</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.ResourceLocation,<wbr><a href="../config/EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a>&gt;</span>&nbsp;<span class="element-name">configs</span>()</div>
 <div class="block">The resolved eye definitions, by entity type; read-only, values included.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the definitions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -274,6 +286,10 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.ResourceLocation,<wbr>net.minecraft.nbt.CompoundTag&gt;</span>&nbsp;<span class="element-name">encoded</span>()</div>
 <div class="block"><code>configs</code> encoded through <a href="../config/EyeConfigModel.RuntimeConfigSet.html#CODEC"><code>EyeConfigModel.RuntimeConfigSet.CODEC</code></a>; read-only. Server-built
  packets only.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the encoded definitions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -285,6 +301,8 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Payload.html#id()">id</a></code>&nbsp;in interface&nbsp;<code><a href="Payload.html" title="interface in com.github.crittscott.somegoogly.network">Payload</a></code></dd>
+<dt>Returns:</dt>
+<dd>the channel id</dd>
 </dl>
 </section>
 </li>
@@ -293,6 +311,12 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <h3>read</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeConfigSyncPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeConfigSyncPacket</a></span>&nbsp;<span class="element-name">read</span><wbr><span class="parameters">(net.minecraft.network.FriendlyByteBuf&nbsp;buffer)</span></div>
 <div class="block">Decode and validate a received payload.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>buffer</code> - the buffer to read from</dd>
+<dt>Returns:</dt>
+<dd>the decoded packet</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -304,6 +328,10 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
  definitions ask of a client, then its decoded and transmitted sizes. Shared by reload and
  picker export, so an export is checked exactly as the reload it triggers will be.
  Server-built packets only.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the refusal, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -315,6 +343,8 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Payload.html#write(net.minecraft.network.FriendlyByteBuf)">write</a></code>&nbsp;in interface&nbsp;<code><a href="Payload.html" title="interface in com.github.crittscott.somegoogly.network">Payload</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>buffer</code> - the buffer to write to</dd>
 </dl>
 </section>
 </li>

@@ -93,13 +93,19 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="ClientEyeRuntime.DrawContext.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime.DrawContext</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The state of the innermost draw: what is being drawn and the eyes animating it.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="ClientEyeRuntime.GuiKey.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime.GuiKey</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Identifies a GUI item's presentation across frames.</div>
+</div>
 <div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="ClientEyeRuntime.GuiKind.html" class="type-name-link" title="enum class in com.github.crittscott.somegoogly.client">ClientEyeRuntime.GuiKind</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">What a GUI presentation's key identifies its item by.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="ClientEyeRuntime.RestingHead.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime.RestingHead</a></code></div>
 <div class="col-last odd-row-color">
@@ -119,7 +125,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
 <div class="col-second even-row-color"><code><a href="#HUD" class="member-name-link">HUD</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The GUI view key for items drawn on the HUD rather than in a screen.</div>
+</div>
 </div>
 </section>
 </li>
@@ -145,7 +153,9 @@ loadScripts(document, 'script');</script>
  int&nbsp;x,
  int&nbsp;y,
  int&nbsp;seed)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">A GUI item draw starts, with its eyes if the item can have them; ended by <a href="#endItemDraw()"><code>endItemDraw()</code></a>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#beginGuiPresentation(java.lang.Object,com.github.crittscott.somegoogly.client.ClientEyeRuntime.GuiKind,int,net.minecraft.world.item.ItemStack)" class="member-name-link">beginGuiPresentation</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;view,
  <a href="ClientEyeRuntime.GuiKind.html" title="enum class in com.github.crittscott.somegoogly.client">ClientEyeRuntime.GuiKind</a>&nbsp;kind,
@@ -158,7 +168,9 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#beginHead(net.minecraft.world.level.block.entity.BlockEntity,float)" class="member-name-link">beginHead</a><wbr>(net.minecraft.world.level.block.entity.BlockEntity&nbsp;block,
  float&nbsp;partialTick)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">A placed head's draw starts; ended by <a href="#endItemDraw()"><code>endItemDraw()</code></a>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#beginHeadItem(net.minecraft.world.item.ItemStack)" class="member-name-link">beginHeadItem</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -186,10 +198,14 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="ClientEyeRuntime.DrawContext.html" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime.DrawContext</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#currentDraw()" class="member-name-link">currentDraw</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The innermost draw's state.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#endHeadItem(net.minecraft.world.item.ItemStack)" class="member-name-link">endHeadItem</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">A head item's built-in draw ends, closing the draw <a href="#beginHeadItem(net.minecraft.world.item.ItemStack)"><code>beginHeadItem(net.minecraft.world.item.ItemStack)</code></a> opened for it.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#endItemDraw()" class="member-name-link">endItemDraw</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -206,17 +222,24 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PresentationEyes.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#guiEyes(com.github.crittscott.somegoogly.client.ClientEyeRuntime.GuiKey,net.minecraft.world.item.ItemStack)" class="member-name-link">guiEyes</a><wbr>(<a href="ClientEyeRuntime.GuiKey.html" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime.GuiKey</a>&nbsp;key,
  net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The presentation for a GUI item, created on first use and replaced when the item changes.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PresentationEyes.Draw.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes.Draw</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#handContext(net.minecraft.world.entity.LivingEntity,net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemDisplayContext)" class="member-name-link">handContext</a><wbr>(net.minecraft.world.entity.LivingEntity&nbsp;holder,
  net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.item.ItemDisplayContext&nbsp;display)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The animation for an item drawn in an entity's hand, if it shows eyes there.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PresentationEyes.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#handEyes(net.minecraft.world.entity.LivingEntity,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack)" class="member-name-link">handEyes</a><wbr>(net.minecraft.world.entity.LivingEntity&nbsp;holder,
  net.minecraft.world.InteractionHand&nbsp;hand,
  net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The presentation for an item in a hand, created on first use and replaced when the holder
+ or the item changes.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PresentationEyes.Draw.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes.Draw</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#itemDraw(net.minecraft.world.item.ItemStack)" class="member-name-link">itemDraw</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -246,7 +269,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#removeHands(java.util.UUID)" class="member-name-link">removeHands</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;holder)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Forget the presentations of both of a holder's hands.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="ClientEyeRuntime.RestingHead.html" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime.RestingHead</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#restingHead(net.minecraft.world.item.ItemStack,net.minecraft.resources.ResourceLocation)" class="member-name-link">restingHead</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.resources.ResourceLocation&nbsp;entity)</code></div>
@@ -332,6 +357,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="HUD">
 <h3>HUD</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name">HUD</span></div>
+<div class="block">The GUI view key for items drawn on the HUD rather than in a screen.</div>
 </section>
 </li>
 </ul>
@@ -348,6 +374,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">beginFrame</span><wbr><span class="parameters">(net.minecraft.world.entity.decoration.ItemFrame&nbsp;frame,
  float&nbsp;partialTick)</span></div>
 <div class="block"><code>frame</code>'s item draw starts, with its eye if the item has one; ended by <a href="#endItemDraw()"><code>endItemDraw()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>frame</code> - the item frame being drawn</dd>
+<dd><code>partialTick</code> - the frame's partial tick</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -357,6 +388,14 @@ loadScripts(document, 'script');</script>
  int&nbsp;x,
  int&nbsp;y,
  int&nbsp;seed)</span></div>
+<div class="block">A GUI item draw starts, with its eyes if the item can have them; ended by <a href="#endItemDraw()"><code>endItemDraw()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item being drawn</dd>
+<dd><code>x</code> - the draw x position</dd>
+<dd><code>y</code> - the draw y position</dd>
+<dd><code>seed</code> - the draw's seed, which tells apart items drawn at the same position</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -370,6 +409,13 @@ loadScripts(document, 'script');</script>
 <div class="block">GUI identity and selected animations inherit through the one nested draw stack; ended by
  <a href="#endItemDraw()"><code>endItemDraw()</code></a>. <code>stack</code> is the one item the scope draws, or null for a scope over
  several items (the hotbar); a scope for an item that can have no eyes changes nothing.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>view</code> - the screen that draws the items, or <a href="#HUD"><code>HUD</code></a></dd>
+<dd><code>kind</code> - what <code>index</code> identifies the item by</dd>
+<dd><code>index</code> - the slot or hotbar index, or zero for the cursor</dd>
+<dd><code>stack</code> - the item the scope draws, or <code>null</code> for several</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -377,6 +423,12 @@ loadScripts(document, 'script');</script>
 <h3>beginHead</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">beginHead</span><wbr><span class="parameters">(net.minecraft.world.level.block.entity.BlockEntity&nbsp;block,
  float&nbsp;partialTick)</span></div>
+<div class="block">A placed head's draw starts; ended by <a href="#endItemDraw()"><code>endItemDraw()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>block</code> - the head block being drawn</dd>
+<dd><code>partialTick</code> - the draw's partial tick</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -384,6 +436,10 @@ loadScripts(document, 'script');</script>
 <h3>beginHeadItem</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">beginHeadItem</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Unsupported built-in renderers may cancel before RETURN; only head items own this bracket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item whose built-in draw starts; only a head item opens a draw</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -391,6 +447,10 @@ loadScripts(document, 'script');</script>
 <h3>beginItemDraw</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">beginItemDraw</span><wbr><span class="parameters">(<a href="PresentationEyes.Draw.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes.Draw</a>&nbsp;draw)</span></div>
 <div class="block">An item draw starts, animated by <code>draw</code>; ended by <a href="#endItemDraw()"><code>endItemDraw()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>draw</code> - the animation for the item being drawn</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -399,6 +459,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PresentationEyes.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes</a></span>&nbsp;<span class="element-name">boatEyes</span><wbr><span class="parameters">(net.minecraft.world.entity.vehicle.Boat&nbsp;boat)</span></div>
 <div class="block">The current boat layout, rebuilt only when its state, geometry, or definition changes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>boat</code> - the boat being drawn</dd>
+<dt>Returns:</dt>
+<dd>the boat's eyes, or <code>null</code> when it shows none</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -413,18 +479,32 @@ loadScripts(document, 'script');</script>
 <h3>clientTicks</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">clientTicks</span>()</div>
 <div class="block">The world-presentation counter advanced on each unpaused simulation tick.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the number of simulation ticks so far</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="currentDraw()">
 <h3>currentDraw</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ClientEyeRuntime.DrawContext.html" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime.DrawContext</a></span>&nbsp;<span class="element-name">currentDraw</span>()</div>
+<div class="block">The innermost draw's state.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the current draw context</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="endHeadItem(net.minecraft.world.item.ItemStack)">
 <h3>endHeadItem</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">endHeadItem</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
+<div class="block">A head item's built-in draw ends, closing the draw <a href="#beginHeadItem(net.minecraft.world.item.ItemStack)"><code>beginHeadItem(net.minecraft.world.item.ItemStack)</code></a> opened for it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item whose built-in draw ends</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -442,6 +522,13 @@ loadScripts(document, 'script');</script>
 <div class="block">The tracker for this entity's current placement, creating one on first use and replacing any
  existing tracker whose <a href="../eye/HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye"><code>HeadInfo</code></a> no longer matches (the eye array is shaped from it,
  so a variant or age change cannot reuse the old tracker).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>living</code> - the entity being drawn</dd>
+<dd><code>helper</code> - the entity's current head placement</dd>
+<dt>Returns:</dt>
+<dd>the entity's tracker</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -450,6 +537,14 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PresentationEyes.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes</a></span>&nbsp;<span class="element-name">guiEyes</span><wbr><span class="parameters">(<a href="ClientEyeRuntime.GuiKey.html" title="class in com.github.crittscott.somegoogly.client">ClientEyeRuntime.GuiKey</a>&nbsp;key,
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
+<div class="block">The presentation for a GUI item, created on first use and replaced when the item changes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>key</code> - the item's GUI identity</dd>
+<dd><code>stack</code> - the item being drawn</dd>
+<dt>Returns:</dt>
+<dd>the item's eyes, or <code>null</code> when it has none</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -459,6 +554,15 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.LivingEntity&nbsp;holder,
  net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.item.ItemDisplayContext&nbsp;display)</span></div>
+<div class="block">The animation for an item drawn in an entity's hand, if it shows eyes there.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>holder</code> - the entity holding the item, or <code>null</code> when none</dd>
+<dd><code>stack</code> - the item being drawn</dd>
+<dd><code>display</code> - where the item is being drawn</dd>
+<dt>Returns:</dt>
+<dd>the item's animation, or <a href="PresentationEyes.Draw.html#NONE"><code>PresentationEyes.Draw.NONE</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -468,6 +572,16 @@ loadScripts(document, 'script');</script>
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PresentationEyes.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes</a></span>&nbsp;<span class="element-name">handEyes</span><wbr><span class="parameters">(net.minecraft.world.entity.LivingEntity&nbsp;holder,
  net.minecraft.world.InteractionHand&nbsp;hand,
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
+<div class="block">The presentation for an item in a hand, created on first use and replaced when the holder
+ or the item changes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>holder</code> - the entity holding the item</dd>
+<dd><code>hand</code> - the hand that holds it</dd>
+<dd><code>stack</code> - the held item</dd>
+<dt>Returns:</dt>
+<dd>the item's eyes, or <code>null</code> when it has none</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -475,6 +589,12 @@ loadScripts(document, 'script');</script>
 <h3>itemDraw</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PresentationEyes.Draw.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes.Draw</a></span>&nbsp;<span class="element-name">itemDraw</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">The animation for <code>stack</code> in the current item draw, if its state still matches.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item being drawn</dd>
+<dt>Returns:</dt>
+<dd>the current animation, or <a href="PresentationEyes.Draw.html#NONE"><code>PresentationEyes.Draw.NONE</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -483,6 +603,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onBoatState</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;boat,
  <a href="../eye/state/EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a>&nbsp;snapshot)</span></div>
 <div class="block">A boat's eye state arrived from the server; a differing state replaces its simulation.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>boat</code> - the boat whose state arrived</dd>
+<dd><code>snapshot</code> - the boat's new eye state</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -490,6 +615,10 @@ loadScripts(document, 'script');</script>
 <h3>onEntityRemoved</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onEntityRemoved</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
 <div class="block">Forget a removed entity's simulation and server-reported anger.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the removed entity</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -506,12 +635,23 @@ loadScripts(document, 'script');</script>
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="GooglyTracker.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker</a></span>&nbsp;<span class="element-name">peek</span><wbr><span class="parameters">(net.minecraft.world.entity.LivingEntity&nbsp;living)</span></div>
 <div class="block">The live tracker for this entity, or <code>null</code> if none exists yet (no rebuild on
  mismatch).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>living</code> - the entity to look up</dd>
+<dt>Returns:</dt>
+<dd>the entity's tracker, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="removeHands(java.util.UUID)">
 <h3>removeHands</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">removeHands</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;holder)</span></div>
+<div class="block">Forget the presentations of both of a holder's hands.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>holder</code> - the holder's UUID</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -520,6 +660,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setAngry</span><wbr><span class="parameters">(net.minecraft.world.entity.LivingEntity&nbsp;living,
  boolean&nbsp;angry)</span></div>
 <div class="block">Record the server-reported anger of <code>living</code> and pass it to its live tracker, if any.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>living</code> - the entity whose anger was reported</dd>
+<dd><code>angry</code> - whether the entity is angry</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -530,6 +675,13 @@ loadScripts(document, 'script');</script>
  net.minecraft.resources.ResourceLocation&nbsp;entity)</span></div>
 <div class="block">The eyes to draw on <code>stack</code>, a head item of <code>entity</code>'s kind drawn without an
  animation, decoded once per eye state; <code>null</code> when it has none to show.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the head item being drawn</dd>
+<dd><code>entity</code> - the kind of entity whose head the item is</dd>
+<dt>Returns:</dt>
+<dd>the item's decoded eyes, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -538,6 +690,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../eye/state/AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></span>&nbsp;<span class="element-name">restingLook</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">The appearance of <code>stack</code>, a loose eye drawn without an animation, decoded once per
  appearance.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the loose eye being drawn</dd>
+<dt>Returns:</dt>
+<dd>the eye's appearance</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -548,6 +706,13 @@ loadScripts(document, 'script');</script>
  long&nbsp;seed,
  int&nbsp;elapsed)</span></div>
 <div class="block">Retain the latest server expression even before this known entity has rendered.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>living</code> - the entity that plays the expression</dd>
+<dd><code>behavior</code> - the expression</dd>
+<dd><code>seed</code> - the expression's random seed</dd>
+<dd><code>elapsed</code> - the ticks the expression had already played when it was sent</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -559,6 +724,14 @@ loadScripts(document, 'script');</script>
  long&nbsp;seed,
  int&nbsp;elapsed)</span></div>
 <div class="block">Keep received hand reactions independent of disposable presentation entries.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>holder</code> - the entity holding the eye</dd>
+<dd><code>hand</code> - the hand that holds it</dd>
+<dd><code>behavior</code> - the reaction</dd>
+<dd><code>seed</code> - the reaction's random seed</dd>
+<dd><code>elapsed</code> - the ticks the reaction had already played when it was sent</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -571,6 +744,13 @@ loadScripts(document, 'script');</script>
  first use and replacing any built for another kind of head at the same position or from
  another state; <code>null</code> when the client's definitions give it nothing to draw. A load
  with unchanged state keeps the pupils.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>skull</code> - the head block being drawn</dd>
+<dd><code>entity</code> - the kind of entity whose head it is</dd>
+<dt>Returns:</dt>
+<dd>the head's eyes, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -584,6 +764,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Advance the tick counter, evict any tracker idle past <code>EVICT_IDLE_TICKS</code>, and step the
  physics of those rendered this tick or last when <code>simulate</code> is true. The client
  lifecycle disables simulation while there is no level or the game is paused.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the client's level, or <code>null</code> when none is loaded</dd>
+<dd><code>simulate</code> - whether to step world-owned presentations this tick</dd>
+<dd><code>activeView</code> - the open screen, or <code>null</code> when none is open</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -593,6 +779,12 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;view,
  <a href="../eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a>&nbsp;settings)</span></div>
 <div class="block">Advance view time even while the world is paused.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>view</code> - the open screen, or <code>null</code> when none is open; entries for other screens
+     are dropped</dd>
+<dd><code>settings</code> - the behavior settings in effect</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -601,6 +793,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">tickWorld</span><wbr><span class="parameters">(long&nbsp;gameTime,
  <a href="../eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a>&nbsp;settings)</span></div>
 <div class="block">A single world clock serves every world-owned presentation cache.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>gameTime</code> - the level's game time</dd>
+<dd><code>settings</code> - the behavior settings in effect</dd>
+</dl>
 </section>
 </li>
 </ul>

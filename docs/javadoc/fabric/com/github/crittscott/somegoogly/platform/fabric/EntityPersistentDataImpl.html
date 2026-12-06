@@ -93,7 +93,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final net.fabricmc.fabric.api.attachment.v1.AttachmentType&lt;net.minecraft.nbt.CompoundTag&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#TYPE" class="member-name-link">TYPE</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The persistent attachment holding the mod's compound on each entity.</div>
+</div>
 </div>
 </section>
 </li>
@@ -115,7 +117,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.nbt.CompoundTag</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#get(net.minecraft.world.entity.Entity)" class="member-name-link">get</a><wbr>(net.minecraft.world.entity.Entity&nbsp;entity)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The entity's attached compound, created and attached if absent.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#register()" class="member-name-link">register</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -142,6 +146,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="TYPE">
 <h3>TYPE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.fabricmc.fabric.api.attachment.v1.AttachmentType&lt;net.minecraft.nbt.CompoundTag&gt;</span>&nbsp;<span class="element-name">TYPE</span></div>
+<div class="block">The persistent attachment holding the mod's compound on each entity.</div>
 </section>
 </li>
 </ul>
@@ -158,6 +163,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.nbt.CompoundTag</span>&nbsp;<span class="element-name">find</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
 <div class="block">The attached compound, if any; reading must not add a persistent attachment.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity whose compound to find</dd>
+<dt>Returns:</dt>
+<dd>the entity's persistent compound, or <code>null</code> if it has none</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -171,6 +182,13 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="get(net.minecraft.world.entity.Entity)">
 <h3>get</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.nbt.CompoundTag</span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
+<div class="block">The entity's attached compound, created and attached if absent.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity whose compound to get</dd>
+<dt>Returns:</dt>
+<dd>the entity's persistent compound</dd>
+</dl>
 </section>
 </li>
 </ul>

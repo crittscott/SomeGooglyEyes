@@ -28,6 +28,12 @@ import javax.annotation.Nullable;
  */
 public class EyeModifierRecipe extends CustomRecipe {
 
+    /**
+     * Creates the recipe as its serializer reads it.
+     *
+     * @param id the recipe's id
+     * @param category the recipe book category
+     */
     public EyeModifierRecipe(ResourceLocation id, CraftingBookCategory category) {
         super(id, category);
     }

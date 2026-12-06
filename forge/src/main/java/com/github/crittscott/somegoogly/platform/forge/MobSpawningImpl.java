@@ -12,6 +12,14 @@ public final class MobSpawningImpl {
 
     private MobSpawningImpl() {}
 
+    /**
+     * Finalize {@code mob} through Forge's finalize-spawn event, which a listener may cancel.
+     *
+     * @param mob the mob to finalize
+     * @param level the level the mob is spawning into
+     * @param reason the spawn type passed to finalization
+     * @return false when a listener cancelled the spawn, otherwise true
+     */
     public static boolean finalizeSpawn(Mob mob, ServerLevel level, MobSpawnType reason) {
         ForgeEventFactory.onFinalizeSpawn(
                 mob, level, level.getCurrentDifficultyAt(mob.blockPosition()), reason, null, null);

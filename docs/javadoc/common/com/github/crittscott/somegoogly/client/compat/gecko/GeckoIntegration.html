@@ -132,6 +132,13 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.LivingEntity&nbsp;living)</span></div>
 <div class="block">The bone names of <code>living</code>'s GeckoLib model, or an empty list for a non-GeckoLib
  renderer or unbaked model.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>renderer</code> - the mob's renderer</dd>
+<dd><code>living</code> - the mob being rendered</dd>
+<dt>Returns:</dt>
+<dd>the model's bone names, depth first</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -142,6 +149,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Add the googly-eye layer from a loader's GeckoLib entity compile-render-layers event, which
  fires once per renderer. A failure is logged once and leaves that renderer without eyes
  rather than breaking rendering.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>renderer</code> - the GeckoLib renderer whose layers are being compiled</dd>
+<dd><code>addLayer</code> - the event's callback that adds a layer to that renderer</dd>
+</dl>
 </section>
 </li>
 </ul>

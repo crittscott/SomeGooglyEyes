@@ -12,11 +12,21 @@ public final class VariantSelectionGameTests implements FabricGameTest {
 
     private static final String TEMPLATE = "somegoogly:empty";
 
+    /**
+     * Checks that cumulative weight boundaries pick the expected variant.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public static void cumulativeWeightBoundariesPickExpectedVariant(GameTestHelper helper) {
         VariantSelectionGameTestsLogic.cumulativeWeightBoundariesPickExpectedVariant(helper);
     }
 
+    /**
+     * Checks that degenerate configs fall to the first variant.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public static void degenerateConfigsFallToFirstVariant(GameTestHelper helper) {
         VariantSelectionGameTestsLogic.degenerateConfigsFallToFirstVariant(helper);

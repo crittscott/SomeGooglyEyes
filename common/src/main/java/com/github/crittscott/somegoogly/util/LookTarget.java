@@ -43,6 +43,9 @@ public final class LookTarget {
      * This version has no reach attributes in common code, so the reaches are vanilla's fixed ones
      * by game mode. Both sides answer the same way, so a use the client predicts on air is the use
      * the server performs.
+     *
+     * @param player the player whose aim to test
+     * @return whether no block or pickable entity is within reach under the crosshair
      */
     public static boolean aimsAtNothing(Player player) {
         boolean creative = player.getAbilities().instabuild;
@@ -81,6 +84,10 @@ public final class LookTarget {
     /**
      * The pickable, non-spectator living entity under {@code player}'s crosshair within {@code
      * reach} blocks, or {@code null}.
+     *
+     * @param player the player whose crosshair to test
+     * @param reach the maximum distance, in blocks
+     * @return the living entity under the crosshair, or {@code null} if none
      */
     @Nullable
     public static LivingEntity livingInCrosshair(Player player, double reach) {

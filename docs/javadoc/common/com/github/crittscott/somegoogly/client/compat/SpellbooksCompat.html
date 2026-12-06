@@ -140,6 +140,13 @@ loadScripts(document, 'script');</script>
 <div class="block">GeckoLib's bone callback is in model coordinates after translating away from the pivot. Move
  back to that pivot and turn its X/Y axes into the vanilla part frame used by the nested
  renderer.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose stack at the bone callback, moved in place</dd>
+<dd><code>pivotX</code> - the bone pivot's X, in model pixels</dd>
+<dd><code>pivotY</code> - the bone pivot's Y, in model pixels</dd>
+<dd><code>pivotZ</code> - the bone pivot's Z, in model pixels</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -147,6 +154,12 @@ loadScripts(document, 'script');</script>
 <h3>isHybridRenderer</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isHybridRenderer</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;rendererClass)</span></div>
 <div class="block">Whether this renderer switches between a GeckoLib model and a private vanilla renderer.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>rendererClass</code> - the renderer's fully qualified class name</dd>
+<dt>Returns:</dt>
+<dd>true for one of the known hybrid summon renderers</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -157,6 +170,12 @@ loadScripts(document, 'script');</script>
 <div class="block">The normal renderer behind a hybrid summon, or null for an unrelated or unavailable
  integration. Spellbooks exposes no accessor for this package-private field, so reflection is
  limited to its two known renderer classes and failures leave the other renderers available.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>renderer</code> - the renderer that may wrap a vanilla one</dd>
+<dt>Returns:</dt>
+<dd>the nested vanilla renderer, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 </ul>

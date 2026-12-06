@@ -51,6 +51,8 @@ public final class Resolvers {
     /**
      * The log names of the reflected model families whose library this client found and could bind
      * to.
+     *
+     * @return the available families' log names
      */
     public static List<String> availableFamilies() {
         List<String> families = new ArrayList<>();
@@ -87,12 +89,22 @@ public final class Resolvers {
         }
     }
 
-    /** The specialized resolver for this model, or the child-map fallback. */
+    /**
+     * The specialized resolver for this model, or the child-map fallback.
+     *
+     * @param model the entity model being rendered
+     * @return the resolver bound to the model
+     */
     public static EyeAttachmentResolver forModel(EntityModel<?> model) {
         return BY_MODEL.computeIfAbsent(model, Resolvers::bind).resolver();
     }
 
-    /** The whole-model transform outside this model's part tree, or {@code null}. */
+    /**
+     * The whole-model transform outside this model's part tree, or {@code null}.
+     *
+     * @param model the entity model being rendered
+     * @return the model's whole-model wrap, or {@code null} if it has none
+     */
     @Nullable
     public static ModelWraps.Entry wholeModelWrap(EntityModel<?> model) {
         return BY_MODEL.computeIfAbsent(model, Resolvers::bind).wholeModel();

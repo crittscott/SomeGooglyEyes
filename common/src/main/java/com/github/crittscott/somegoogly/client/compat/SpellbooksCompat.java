@@ -31,13 +31,23 @@ public final class SpellbooksCompat {
      * GeckoLib's bone callback is in model coordinates after translating away from the pivot. Move
      * back to that pivot and turn its X/Y axes into the vanilla part frame used by the nested
      * renderer.
+     *
+     * @param pose the pose stack at the bone callback, moved in place
+     * @param pivotX the bone pivot's X, in model pixels
+     * @param pivotY the bone pivot's Y, in model pixels
+     * @param pivotZ the bone pivot's Z, in model pixels
      */
     public static void applyPartSpace(PoseStack pose, float pivotX, float pivotY, float pivotZ) {
         pose.translate(pivotX / 16F, pivotY / 16F, pivotZ / 16F);
         pose.mulPose(Axis.ZP.rotationDegrees(180F));
     }
 
-    /** Whether this renderer switches between a GeckoLib model and a private vanilla renderer. */
+    /**
+     * Whether this renderer switches between a GeckoLib model and a private vanilla renderer.
+     *
+     * @param rendererClass the renderer's fully qualified class name
+     * @return true for one of the known hybrid summon renderers
+     */
     public static boolean isHybridRenderer(String rendererClass) {
         return HYBRID_RENDERERS.contains(rendererClass);
     }
@@ -46,6 +56,9 @@ public final class SpellbooksCompat {
      * The normal renderer behind a hybrid summon, or null for an unrelated or unavailable
      * integration. Spellbooks exposes no accessor for this package-private field, so reflection is
      * limited to its two known renderer classes and failures leave the other renderers available.
+     *
+     * @param renderer the renderer that may wrap a vanilla one
+     * @return the nested vanilla renderer, or {@code null}
      */
     @Nullable
     public static LivingEntityRenderer<?, ?> vanillaRenderer(EntityRenderer<?> renderer) {

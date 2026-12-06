@@ -27,6 +27,7 @@ import java.util.List;
 @Mod(SomeGooglyCommon.MOD_ID)
 public final class SomeGooglyForge {
 
+    /** Registers the mod's content, networking, config, and event listeners when Forge loads it. */
     public SomeGooglyForge() {
         // This fixed Minecraft 1.20.1 target retains Forge's context accessor.
         @SuppressWarnings("removal")

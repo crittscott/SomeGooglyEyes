@@ -44,6 +44,15 @@ public record BehaviorSettings(
                     List.of(),
                     Set.of());
 
+    /**
+     * Copies the pool and ongoing set into unmodifiable collections.
+     *
+     * @param ambient {@code ambientBehaviors}
+     * @param minTicks {@code ambientMinTicks}
+     * @param maxTicks {@code ambientMaxTicks}; may be below {@code minTicks}, as the server allows
+     * @param pool the {@code ambientBehaviorPool} behaviors the server recognizes
+     * @param ongoing the ongoing behaviors whose switches are on
+     */
     public BehaviorSettings {
         pool = List.copyOf(pool);
         EnumSet<OngoingBehavior> copy = EnumSet.noneOf(OngoingBehavior.class);
@@ -54,13 +63,27 @@ public record BehaviorSettings(
     /** A deterministic ambient slot shared by the presentation and held-reaction eligibility. */
     public record AmbientSlot(EyeBehavior behavior, long seed, long startsAt) {}
 
-    /** Filter the configured pool once when a presentation installs settings. */
+    /**
+     * Filter the configured pool once when a presentation installs settings.
+     *
+     * @param hasPartner whether the eye has a partner eye, which cross-eye needs
+     * @return the pool, without cross-eye when there is no partner
+     */
     public List<EyeBehavior> ambientPool(boolean hasPartner) {
         return hasPartner
                 ? pool
                 : pool.stream().filter(behavior -> behavior != EyeBehavior.CROSS_EYE).toList();
     }
 
+    /**
+     * The ambient expression for one world-time slot, drawn deterministically from the seed.
+     *
+     * @param seed the presentation seed
+     * @param slot the slot index
+     * @param slotTicks the slot length in ticks
+     * @param eligible the behaviors that may fill the slot
+     * @return the slot's behavior, its seed and its start time
+     */
     public AmbientSlot ambientSlot(
             long seed, long slot, int slotTicks, List<EyeBehavior> eligible) {
         RandomSource random = RandomSource.create(seed ^ slot * RandomSupport.GOLDEN_RATIO_64);
@@ -73,17 +96,31 @@ public record BehaviorSettings(
      * A wait between ambient expressions: uniform between {@code min} and {@code max}, or {@code
      * min} alone when {@code max} doesn't exceed it. Server-scheduled mob expressions draw it here;
      * presentations use deterministic world-time slots.
+     *
+     * @param min the shortest wait in ticks
+     * @param max the longest wait in ticks (exclusive)
+     * @param rand the random source to draw from
+     * @return the wait in ticks
      */
     public static int drawAmbientTicks(int min, int max, RandomSource rand) {
         return max <= min ? min : min + rand.nextInt(max - min);
     }
 
-    /** Whether {@code behavior}'s switch is on. */
+    /**
+     * Whether {@code behavior}'s switch is on.
+     *
+     * @param behavior the ongoing behavior to check
+     * @return whether it is enabled
+     */
     public boolean enabled(OngoingBehavior behavior) {
         return ongoing.contains(behavior);
     }
 
-    /** The server's current settings. */
+    /**
+     * The server's current settings.
+     *
+     * @return settings read from the server config
+     */
     public static BehaviorSettings fromConfig() {
         return new BehaviorSettings(
                 ServerConfig.AMBIENT_BEHAVIORS.get(),
@@ -93,7 +130,14 @@ public record BehaviorSettings(
                 switchedOn());
     }
 
-    /** Reactions never interrupt the ambient expression already occupying a loose held eye. */
+    /**
+     * Reactions never interrupt the ambient expression already occupying a loose held eye.
+     *
+     * @param holder the holding entity's UUID
+     * @param hand the hand holding the eye
+     * @param gameTime the current game time
+     * @return whether an ambient expression is playing on that hand's eye now
+     */
     public boolean handAmbientBusy(UUID holder, InteractionHand hand, long gameTime) {
         List<EyeBehavior> eligible = ambientPool(false);
         if (!ambient || eligible.isEmpty()) return false;
@@ -108,7 +152,13 @@ public record BehaviorSettings(
         return elapsed >= 0 && elapsed < slot.behavior().defaultDuration();
     }
 
-    /** A hand uses the holder identity, with an independent stable offhand seed. */
+    /**
+     * A hand uses the holder identity, with an independent stable offhand seed.
+     *
+     * @param holder the holding entity's UUID
+     * @param hand the hand holding the eye
+     * @return the holder's UUID for the main hand, or a derived UUID for the offhand
+     */
     public static UUID handIdentity(UUID holder, InteractionHand hand) {
         return hand == InteractionHand.MAIN_HAND
                 ? holder
@@ -120,17 +170,30 @@ public record BehaviorSettings(
     /**
      * The mean wait between ambient expressions, as the server's own scheduler draws it: uniform
      * between the two bounds, or the minimum alone when the maximum doesn't exceed it.
+     *
+     * @return the mean wait in ticks
      */
     public int meanTicks() {
         return maxTicks <= minTicks ? minTicks : (minTicks + maxTicks) / 2;
     }
 
+    /**
+     * A stable seed for an identity's ambient presentation.
+     *
+     * @param identity the entity or hand identity
+     * @return the seed mixed from both halves of the identity
+     */
     public static long presentationSeed(UUID identity) {
         return identity.getMostSignificantBits()
                 ^ Long.rotateLeft(identity.getLeastSignificantBits(), 1);
     }
 
-    /** Decode and validate settings written by {@link #write}. */
+    /**
+     * Decode and validate settings written by {@link #write}.
+     *
+     * @param buffer the buffer to read from
+     * @return the decoded settings
+     */
     public static BehaviorSettings read(FriendlyByteBuf buffer) {
         boolean ambient = buffer.readBoolean();
         int minTicks = readTicks(buffer);
@@ -170,6 +233,12 @@ public record BehaviorSettings(
         return ticks;
     }
 
+    /**
+     * The length of one ambient slot: the mean wait, or longer if a behavior outlasts it.
+     *
+     * @param eligible the behaviors that may fill a slot
+     * @return the slot length in ticks
+     */
     public int slotTicks(List<EyeBehavior> eligible) {
         return Math.max(
                 meanTicks(),
@@ -187,7 +256,11 @@ public record BehaviorSettings(
         return on;
     }
 
-    /** Encode these settings for the client. */
+    /**
+     * Encode these settings for the client.
+     *
+     * @param buffer the buffer to write to
+     */
     public void write(FriendlyByteBuf buffer) {
         buffer.writeBoolean(ambient);
         buffer.writeVarInt(minTicks);

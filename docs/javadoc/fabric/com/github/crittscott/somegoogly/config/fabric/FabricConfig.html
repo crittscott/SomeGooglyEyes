@@ -206,6 +206,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Apply <code>document</code>'s values to <code>settings</code>. Every table is resolved first, so a
  malformed one leaves the shared runtime configuration untouched; a setting the document lacks
  returns to its default.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>document</code> - the parsed config document</dd>
+<dd><code>settings</code> - the settings to apply it to</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -215,6 +220,12 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;raw)</span></div>
 <div class="block">Assign <code>raw</code> to <code>target</code>, logging each entry its validator rejects.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>target</code> - the list setting to assign</dd>
+<dd><code>key</code> - the setting's key, for the log messages</dd>
+<dd><code>raw</code> - the entries read from the file</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -224,6 +235,12 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  int&nbsp;raw)</span></div>
 <div class="block">Assign <code>raw</code> to <code>target</code>, logging when its range clamps the value.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>target</code> - the integer setting to assign</dd>
+<dd><code>key</code> - the setting's key, for the log message</dd>
+<dd><code>raw</code> - the value read from the file</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -233,6 +250,14 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  boolean&nbsp;fallback)</span></div>
 <div class="block">The boolean at <code>key</code>, or <code>fallback</code> when absent or, logged, of another type.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>values</code> - the section's values</dd>
+<dd><code>key</code> - the setting's key</dd>
+<dd><code>fallback</code> - the value to use when the key is absent or not a boolean</dd>
+<dt>Returns:</dt>
+<dd>the key's boolean, or <code>fallback</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -246,8 +271,14 @@ loadScripts(document, 'script');</script>
  The original text is retained in a sibling <code>.bak</code> file before completion reformats the
  document.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>path</code> - the config file, backed up before rewriting</dd>
+<dd><code>values</code> - the parsed document, completed in place</dd>
+<dd><code>defaults</code> - the default file text supplying absent keys</dd>
+<dt>Returns:</dt>
+<dd>whether any key was added and the file rewritten</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - when the defaults cannot be parsed or the file cannot be written</dd>
 </dl>
 </section>
 </li>
@@ -258,6 +289,14 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  int&nbsp;fallback)</span></div>
 <div class="block">The integer at <code>key</code>, or <code>fallback</code> when absent or, logged, of another type.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>values</code> - the section's values</dd>
+<dd><code>key</code> - the setting's key</dd>
+<dd><code>fallback</code> - the value to use when the key is absent or not an integer</dd>
+<dt>Returns:</dt>
+<dd>the key's integer, or <code>fallback</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -268,6 +307,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Load the config file at <code>path</code> into <code>settings</code>, writing the defaults there if it
  is absent and adding any keys it lacks. Returns whether it loaded; a failure is logged and
  keeps the values already in effect.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>path</code> - the config file</dd>
+<dd><code>settings</code> - the settings to load into</dd>
+<dt>Returns:</dt>
+<dd>whether the file loaded</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -287,8 +333,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Parse a whole file before applying any runtime values; a parse failure leaves its text
  untouched.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>path</code> - the config file</dd>
+<dd><code>defaults</code> - the default file text, written when the file is absent</dd>
+<dt>Returns:</dt>
+<dd>the parsed document</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - when the file cannot be read or written, or is not valid TOML</dd>
 </dl>
 </section>
 </li>
@@ -304,6 +355,12 @@ loadScripts(document, 'script');</script>
 <h3>render</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">render</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.github.crittscott.somegoogly.config.ConfigValue&lt;?&gt;&gt;&nbsp;settings)</span></div>
 <div class="block">Render <code>settings</code> at their defaults as a commented file, section by section.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>settings</code> - the settings to render</dd>
+<dt>Returns:</dt>
+<dd>the default config file's TOML text</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -312,6 +369,15 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name">section</span><wbr><span class="parameters">(com.electronwill.nightconfig.core.UnmodifiableConfig&nbsp;values,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;section)</span></div>
 <div class="block">Values from exactly the schema's declared table; similarly named keys elsewhere do not apply.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>values</code> - the parsed config document</dd>
+<dd><code>section</code> - the schema table name</dd>
+<dt>Returns:</dt>
+<dd>that table's values, or an empty map when the table is absent</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - when <code>section</code> is present but not a table</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -322,6 +388,14 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;fallback)</span></div>
 <div class="block">The string array at <code>key</code>, or <code>fallback</code> when absent or, logged, not an array.
  Non-string entries are logged and dropped.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>values</code> - the section's values</dd>
+<dd><code>key</code> - the setting's key</dd>
+<dd><code>fallback</code> - the value to use when the key is absent or not an array</dd>
+<dt>Returns:</dt>
+<dd>the key's string entries, or <code>fallback</code></dd>
+</dl>
 </section>
 </li>
 </ul>

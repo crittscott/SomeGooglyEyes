@@ -35,6 +35,11 @@ public class LayerGooglyEyes<T extends LivingEntity, M extends EntityModel<T>>
     /** Thickness of the adult sheep's wool beyond its body, in blocks (1.75 model pixels). */
     private static final float SHEEP_WOOL_DEPTH = 1.75F / 16.0F;
 
+    /**
+     * Create the eye layer for a living renderer.
+     *
+     * @param renderer the renderer the layer draws for
+     */
     public LayerGooglyEyes(RenderLayerParent<T, M> renderer) {
         super(renderer);
     }

@@ -21,7 +21,15 @@ public final class Registration {
 
     private Registration() {}
 
-    /** Register a creative tab built from {@code title}, {@code icon}, and {@code displayItems}. */
+    /**
+     * Register a creative tab built from {@code title}, {@code icon}, and {@code displayItems}.
+     *
+     * @param name the tab's registry path in the mod's namespace
+     * @param title the tab's displayed title
+     * @param icon supplies the tab's icon stack
+     * @param displayItems generates the items the tab lists
+     * @return a supplier of the registered tab
+     */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform
@@ -33,7 +41,14 @@ public final class Registration {
         throw new AssertionError();
     }
 
-    /** Register an enchantment. */
+    /**
+     * Register an enchantment.
+     *
+     * @param <T> the enchantment class
+     * @param name the enchantment's registry path in the mod's namespace
+     * @param factory creates the enchantment
+     * @return a supplier of the registered enchantment
+     */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform
@@ -42,7 +57,14 @@ public final class Registration {
         throw new AssertionError();
     }
 
-    /** Register an item; the factory receives fresh item properties. */
+    /**
+     * Register an item; the factory receives fresh item properties.
+     *
+     * @param <T> the item class
+     * @param name the item's registry path in the mod's namespace
+     * @param factory creates the item from fresh properties
+     * @return a supplier of the registered item
+     */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform
@@ -51,7 +73,14 @@ public final class Registration {
         throw new AssertionError();
     }
 
-    /** Register a recipe serializer. */
+    /**
+     * Register a recipe serializer.
+     *
+     * @param <T> the serializer class
+     * @param name the serializer's registry path in the mod's namespace
+     * @param factory creates the serializer
+     * @return a supplier of the registered serializer
+     */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform

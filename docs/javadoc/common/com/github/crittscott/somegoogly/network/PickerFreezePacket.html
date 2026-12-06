@@ -112,7 +112,9 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final net.minecraft.resources.ResourceLocation</code></div>
 <div class="col-second even-row-color"><code><a href="#ID" class="member-name-link">ID</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The payload's channel id.</div>
+</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-com.github.crittscott.somegoogly.network.Payload">Fields inherited from interface&nbsp;com.github.crittscott.somegoogly.network.<a href="Payload.html" title="interface in com.github.crittscott.somegoogly.network">Payload</a></h3>
@@ -182,6 +184,7 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <section class="detail" id="ID">
 <h3>ID</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.resources.ResourceLocation</span>&nbsp;<span class="element-name">ID</span></div>
+<div class="block">The payload's channel id.</div>
 </section>
 </li>
 </ul>
@@ -197,6 +200,12 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <h3>freeze</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PickerFreezePacket.html" title="class in com.github.crittscott.somegoogly.network">PickerFreezePacket</a></span>&nbsp;<span class="element-name">freeze</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;mobId)</span></div>
 <div class="block">A request to freeze the mob with <code>mobId</code> for the sender's picker.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mobId</code> - the UUID of the mob to freeze</dd>
+<dt>Returns:</dt>
+<dd>the request</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -204,6 +213,10 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <h3>unfreeze</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PickerFreezePacket.html" title="class in com.github.crittscott.somegoogly.network">PickerFreezePacket</a></span>&nbsp;<span class="element-name">unfreeze</span>()</div>
 <div class="block">A request to release the sender's frozen mob.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the request</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -211,6 +224,12 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <h3>read</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PickerFreezePacket.html" title="class in com.github.crittscott.somegoogly.network">PickerFreezePacket</a></span>&nbsp;<span class="element-name">read</span><wbr><span class="parameters">(net.minecraft.network.FriendlyByteBuf&nbsp;buffer)</span></div>
 <div class="block">Decode and validate a received payload.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>buffer</code> - the buffer to read from</dd>
+<dt>Returns:</dt>
+<dd>the decoded packet</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -222,6 +241,8 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Payload.html#write(net.minecraft.network.FriendlyByteBuf)">write</a></code>&nbsp;in interface&nbsp;<code><a href="Payload.html" title="interface in com.github.crittscott.somegoogly.network">Payload</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>buffer</code> - the buffer to write to</dd>
 </dl>
 </section>
 </li>
@@ -231,6 +252,11 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">handle</span><wbr><span class="parameters">(<a href="PickerFreezePacket.html" title="class in com.github.crittscott.somegoogly.network">PickerFreezePacket</a>&nbsp;packet,
  net.minecraft.server.level.ServerPlayer&nbsp;sender)</span></div>
 <div class="block">Freeze the requested mob for an authorized sender, or release the sender's frozen mob.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>packet</code> - the received packet</dd>
+<dd><code>sender</code> - the player who sent it</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -242,6 +268,8 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Payload.html#id()">id</a></code>&nbsp;in interface&nbsp;<code><a href="Payload.html" title="interface in com.github.crittscott.somegoogly.network">Payload</a></code></dd>
+<dt>Returns:</dt>
+<dd>the channel id</dd>
 </dl>
 </section>
 </li>

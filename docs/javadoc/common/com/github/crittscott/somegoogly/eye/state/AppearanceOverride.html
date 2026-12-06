@@ -111,7 +111,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></code></div>
 <div class="col-second even-row-color"><code><a href="#EMPTY" class="member-name-link">EMPTY</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The override with no field set.</div>
+</div>
 </div>
 </section>
 </li>
@@ -197,17 +199,17 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withCorneaColor(com.github.crittscott.somegoogly.eye.state.EyeColor)" class="member-name-link">withCorneaColor</a><wbr>(<a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a>&nbsp;color)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block"><code>null</code> clears the field.</div>
+<div class="block">A copy with the cornea color replaced; <code>null</code> clears the field.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withGlow(java.lang.Boolean)" class="member-name-link">withGlow</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block"><code>null</code> clears the field.</div>
+<div class="block">A copy with the glow flag replaced; <code>null</code> clears the field.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withIrisColor(com.github.crittscott.somegoogly.eye.state.EyeColor)" class="member-name-link">withIrisColor</a><wbr>(<a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a>&nbsp;color)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block"><code>null</code> clears the field.</div>
+<div class="block">A copy with the iris color replaced; <code>null</code> clears the field.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#write(net.minecraft.network.FriendlyByteBuf)" class="member-name-link">write</a><wbr>(net.minecraft.network.FriendlyByteBuf&nbsp;buffer)</code></div>
@@ -235,6 +237,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="EMPTY">
 <h3>EMPTY</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></span>&nbsp;<span class="element-name">EMPTY</span></div>
+<div class="block">The override with no field set.</div>
 </section>
 </li>
 </ul>
@@ -275,6 +278,12 @@ loadScripts(document, 'script');</script>
  net.minecraft.nbt.Tag&nbsp;tag)</span></div>
 <div class="block">Decode an override, returning <a href="#EMPTY"><code>EMPTY</code></a> when <code>tag</code> is not a compound; a field that
  is missing or malformed, or a color out of range, reads as unset.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>tag</code> - the stored tag, or <code>null</code></dd>
+<dt>Returns:</dt>
+<dd>the decoded override</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -282,6 +291,12 @@ loadScripts(document, 'script');</script>
 <h3>read</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></span>&nbsp;<span class="element-name">read</span><wbr><span class="parameters">(net.minecraft.network.FriendlyByteBuf&nbsp;buffer)</span></div>
 <div class="block">Read the network form written by <a href="#write(net.minecraft.network.FriendlyByteBuf)"><code>write(net.minecraft.network.FriendlyByteBuf)</code></a>; an out-of-range color fails the decode.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>buffer</code> - the buffer to read from</dd>
+<dt>Returns:</dt>
+<dd>the decoded override</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -289,6 +304,10 @@ loadScripts(document, 'script');</script>
 <h3>write</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">write</span><wbr><span class="parameters">(net.minecraft.network.FriendlyByteBuf&nbsp;buffer)</span></div>
 <div class="block">Write the network form: each field prefixed with a presence boolean.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>buffer</code> - the buffer to write to</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -296,6 +315,10 @@ loadScripts(document, 'script');</script>
 <h3>isEmpty</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isEmpty</span>()</div>
 <div class="block">Whether no field is set, so this override contributes nothing on <a href="../EyeAppearance.html#overlay(com.github.crittscott.somegoogly.eye.state.AppearanceOverride)"><code>EyeAppearance.overlay(com.github.crittscott.somegoogly.eye.state.AppearanceOverride)</code></a>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether every field is unset</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -303,6 +326,10 @@ loadScripts(document, 'script');</script>
 <h3>toNbt</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.nbt.CompoundTag</span>&nbsp;<span class="element-name">toNbt</span>()</div>
 <div class="block">Encode this override as a compound.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a compound holding the set fields</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -310,7 +337,13 @@ loadScripts(document, 'script');</script>
 <h3>withCorneaColor</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></span>&nbsp;<span class="element-name">withCorneaColor</span><wbr><span class="parameters">(@Nullable
  <a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a>&nbsp;color)</span></div>
-<div class="block"><code>null</code> clears the field.</div>
+<div class="block">A copy with the cornea color replaced; <code>null</code> clears the field.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>color</code> - the new cornea color, or <code>null</code></dd>
+<dt>Returns:</dt>
+<dd>the updated override</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -318,7 +351,13 @@ loadScripts(document, 'script');</script>
 <h3>withGlow</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></span>&nbsp;<span class="element-name">withGlow</span><wbr><span class="parameters">(@Nullable
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;value)</span></div>
-<div class="block"><code>null</code> clears the field.</div>
+<div class="block">A copy with the glow flag replaced; <code>null</code> clears the field.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - the new glow flag, or <code>null</code></dd>
+<dt>Returns:</dt>
+<dd>the updated override</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -326,7 +365,13 @@ loadScripts(document, 'script');</script>
 <h3>withIrisColor</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></span>&nbsp;<span class="element-name">withIrisColor</span><wbr><span class="parameters">(@Nullable
  <a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a>&nbsp;color)</span></div>
-<div class="block"><code>null</code> clears the field.</div>
+<div class="block">A copy with the iris color replaced; <code>null</code> clears the field.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>color</code> - the new iris color, or <code>null</code></dd>
+<dt>Returns:</dt>
+<dd>the updated override</dd>
+</dl>
 </section>
 </li>
 <li>

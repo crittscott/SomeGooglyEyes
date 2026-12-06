@@ -29,16 +29,19 @@ import javax.annotation.Nullable;
  */
 public final class PresentationEyes {
 
+    /** The expression playing this tick, or {@code null} for none. */
     @Nullable public EyeBehavior.Instance active;
     @Nullable private EyeBehavior.Instance ambientExpression;
     private long behaviorSeed;
     @Nullable private EyeBehavior.Instance reaction;
     private long reactionSeed;
+    /** The mob whose eye layout is shown, or {@code null} for a loose eye. */
     @Nullable public final ResourceLocation entity;
 
     /** Loose-item pupil; configured heads use the shaped arrays in eyes. */
     public final GooglyTracker.EyeInfo eye = new GooglyTracker.EyeInfo();
 
+    /** Pupils by head and eye index; a loose eye has just {@link #eye}. */
     public final GooglyTracker.EyeInfo[][] eyes;
 
     /**
@@ -47,6 +50,7 @@ public final class PresentationEyes {
      */
     @Nullable CompoundTag headData;
 
+    /** The resolved eye placement, or {@code null} for a loose eye. */
     @Nullable public final HeadInfo helper;
     private final EyeBehavior.Influence influence = new EyeBehavior.Influence();
 
@@ -68,6 +72,7 @@ public final class PresentationEyes {
     @Nullable private BehaviorSettings settings;
     @Nullable private EyeBehavior slotBehavior;
     private int slotTicks;
+    /** The head's eye-state snapshot, or {@code null} for a loose eye. */
     @Nullable public final Snapshot snapshot;
     private long startsAt;
     private final boolean stationaryHead;
@@ -122,11 +127,16 @@ public final class PresentationEyes {
      * draws.
      */
     public record Draw(@Nullable PresentationEyes eyes, float partialTick) {
+        /** No animated draw in progress. */
         public static final Draw NONE = new Draw(null, 0F);
     }
 
     /**
      * Build the item's current layout; plain heads and unsupported definitions have no simulation.
+     *
+     * @param uuid the identity the presentation's seed is derived from
+     * @param stack the presented item
+     * @return the new presentation, or {@code null} when the item has no simulation
      */
     @Nullable
     public static PresentationEyes create(UUID uuid, ItemStack stack) {
@@ -151,7 +161,15 @@ public final class PresentationEyes {
                 false);
     }
 
-    /** Build a validated, enabled layout without item or skull eligibility assumptions. */
+    /**
+     * Build a validated, enabled layout without item or skull eligibility assumptions.
+     *
+     * @param uuid the identity the presentation's seed is derived from
+     * @param entity the mob whose eye layout is shown
+     * @param snapshot the eye-state snapshot to present
+     * @param helper the resolved eye placement
+     * @return the new presentation
+     */
     public static PresentationEyes create(
             UUID uuid, ResourceLocation entity, Snapshot snapshot, HeadInfo helper) {
         return new PresentationEyes(
@@ -163,25 +181,45 @@ public final class PresentationEyes {
                 false);
     }
 
-    /** Use the block position's seed and the attached-eye gravity convention for a placed head. */
+    /**
+     * Use the block position's seed and the attached-eye gravity convention for a placed head.
+     *
+     * @param seed the seed derived from the head's block position
+     * @param entity the mob the head belongs to
+     * @param snapshot the head's eye-state snapshot
+     * @param helper the resolved eye placement for the head
+     * @return the placed head's presentation
+     */
     public static PresentationEyes placedHead(
             long seed, ResourceLocation entity, Snapshot snapshot, HeadInfo helper) {
         return new PresentationEyes(seed, ItemStack.EMPTY, entity, snapshot, helper, true);
     }
 
-    /** Stamp this presentation as rendered during the current client tick. */
+    /**
+     * Stamp this presentation as rendered during the current client tick.
+     *
+     * @param currentClientTick the client tick count of this render
+     */
     public void markRendered(int currentClientTick) {
         lastRenderTick = currentClientTick;
     }
 
     /**
      * Whether {@code stack} is still the presented item; a different count or stack copy still is.
+     *
+     * @param stack the item now being drawn
+     * @return true if it has the same item and tags as the presented copy
      */
     public boolean matches(ItemStack stack) {
         return ItemStack.isSameItemSameTags(item, stack);
     }
 
-    /** Whether this item carries a loose eye or an eligible head-eye snapshot. */
+    /**
+     * Whether this item carries a loose eye or an eligible head-eye snapshot.
+     *
+     * @param stack the item to check
+     * @return true if the item can be drawn as a presentation
+     */
     public static boolean supports(ItemStack stack) {
         return stack.is(ModContent.GOOGLY_EYE.get())
                 || (SkullEyeState.itemHasEyes(stack) && SkullEyeState.entityFor(stack) != null);
@@ -191,6 +229,9 @@ public final class PresentationEyes {
      * Step once on the presentation clock. Absolute expression age catches up after time offscreen;
      * slots are at least the longest expression, so even very short configured intervals cannot
      * overlap.
+     *
+     * @param gameTime the presentation clock's current tick
+     * @param behaviors the server's ambient and ongoing behavior settings
      */
     public void tick(long gameTime, BehaviorSettings behaviors) {
         tick(gameTime, behaviors, null);
@@ -199,6 +240,10 @@ public final class PresentationEyes {
     /**
      * Step with the world's actual owner motion; render poses supply gravity and the eye-plane
      * basis.
+     *
+     * @param gameTime the presentation clock's current tick
+     * @param behaviors the server's ambient and ongoing behavior settings
+     * @param owner the entity carrying the presentation, or {@code null} for none
      */
     // A nonempty ambient pool installs slotBehavior before the current slot is evaluated.
     @SuppressWarnings("NullAway")
@@ -286,7 +331,13 @@ public final class PresentationEyes {
         }
     }
 
-    /** Install or catch up a server-owned hand reaction before its physics tick. */
+    /**
+     * Install or catch up a server-owned hand reaction before its physics tick.
+     *
+     * @param behavior the reaction to play
+     * @param seed the server's seed for this reaction; a new seed restarts it
+     * @param elapsed ticks the reaction has already played
+     */
     public void react(EyeBehavior behavior, long seed, int elapsed) {
         if (reaction == null || reactionSeed != seed || reaction.behavior != behavior) {
             reaction =

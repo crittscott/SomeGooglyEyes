@@ -150,6 +150,12 @@ loadScripts(document, 'script');</script>
 <h3>enumerate</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">enumerate</span><wbr><span class="parameters">(software.bernie.geckolib.cache.object.BakedGeoModel&nbsp;model)</span></div>
 <div class="block">Every bone name in <code>model</code>, depth first.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the baked GeckoLib model</dd>
+<dt>Returns:</dt>
+<dd>the model's nonempty bone names</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -162,6 +168,13 @@ loadScripts(document, 'script');</script>
  token</code> per <a href="../../render/resolver/EyeAttachmentResolver.html#pathMatches(java.lang.String,java.lang.String)"><code>EyeAttachmentResolver.pathMatches(java.lang.String, java.lang.String)</code></a>, or <code>null</code>. A bare bone name
  matches like <code>BakedGeoModel.getBone(java.lang.String)</code>; a slash path disambiguates same-named bones under
  different parents, keeping GeckoLib tokens in the same vocabulary as the vanilla resolvers.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the baked GeckoLib model to search</dd>
+<dd><code>token</code> - a bone name or slash-separated bone path</dd>
+<dt>Returns:</dt>
+<dd>the matching bone, or <code>null</code> when none matches</dd>
+</dl>
 </section>
 </li>
 </ul>

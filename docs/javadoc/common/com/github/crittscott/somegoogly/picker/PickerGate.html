@@ -295,6 +295,12 @@ loadScripts(document, 'script');</script>
 <h3>mayUsePicker</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">mayUsePicker</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player)</span></div>
 <div class="block">Whether <code>player</code> may use the picker at all: creative mode and permission level 2.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player to check</dd>
+<dt>Returns:</dt>
+<dd>whether the player is in creative mode with the picker permission level</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -304,6 +310,12 @@ loadScripts(document, 'script');</script>
 <div class="block">The stable half of <a href="#mayUsePicker(net.minecraft.world.entity.player.Player)"><code>mayUsePicker(net.minecraft.world.entity.player.Player)</code></a>, for a command tree's <code>requires</code>: whether
  <code>source</code> has the permission level. Game mode is checked at execution, since the command
  tree isn't resent when it changes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - the command source to check</dd>
+<dt>Returns:</dt>
+<dd>whether the source has the picker permission level</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -312,6 +324,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">authorized</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;sender)</span></div>
 <div class="block">Whether <code>sender</code> may drive one picker request now: <a href="#mayUsePicker(net.minecraft.world.entity.player.Player)"><code>mayUsePicker(net.minecraft.world.entity.player.Player)</code></a>, and not
  rate-limited this tick.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>sender</code> - the player sending the request</dd>
+<dt>Returns:</dt>
+<dd>whether the request may proceed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -319,6 +337,12 @@ loadScripts(document, 'script');</script>
 <h3>allowRequest</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">allowRequest</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;player)</span></div>
 <div class="block">Permit at most one picker request per player in one server tick.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the requesting player, whose request tick is recorded</dd>
+<dt>Returns:</dt>
+<dd>whether this is the player's first request this tick</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -326,6 +350,12 @@ loadScripts(document, 'script');</script>
 <h3>allowSpawnAll</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">allowSpawnAll</span><wbr><span class="parameters">(net.minecraft.server.MinecraftServer&nbsp;server)</span></div>
 <div class="block">Arm a server-wide cooldown for the destructive bulk-spawn operation.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>server</code> - the server whose tick count times the cooldown</dd>
+<dt>Returns:</dt>
+<dd>whether the cooldown had expired, in which case it is armed again</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -336,6 +366,13 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerId)</span></div>
 <div class="block">Arm the export attempt throttle and check both export limits. Returns <code>null</code> when the
  export may proceed, or the feedback explaining why it may not.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>server</code> - the server whose tick count times the throttles</dd>
+<dd><code>playerId</code> - the exporting player's UUID</dd>
+<dt>Returns:</dt>
+<dd><code>null</code> if the export may proceed, otherwise the refusal message</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -344,6 +381,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">exportSucceeded</span><wbr><span class="parameters">(net.minecraft.server.MinecraftServer&nbsp;server,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerId)</span></div>
 <div class="block">Arm the success cooldown after an export was written.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>server</code> - the server whose tick count starts the cooldown</dd>
+<dd><code>playerId</code> - the exporting player's UUID</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -352,6 +394,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onPlayerLeft</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerId)</span></div>
 <div class="block">Forget a player's request and export throttles; called from <code>
  ServerServices.onPlayerLeft</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>playerId</code> - the UUID of the player who left</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -368,6 +414,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">tell</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;player,
  net.minecraft.network.chat.Component&nbsp;message)</span></div>
 <div class="block">Send <code>message</code> to <code>player</code> under the shared picker prefix.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player to tell</dd>
+<dd><code>message</code> - the message to send</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -376,6 +427,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">tellAdminFailure</span><wbr><span class="parameters">(net.minecraft.commands.CommandSourceStack&nbsp;source,
  net.minecraft.network.chat.Component&nbsp;message)</span></div>
 <div class="block">Report an <code>/sg admin</code> refusal to the command's sender, under the admin prefix.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - the command's sender</dd>
+<dd><code>message</code> - the refusal message</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -385,6 +441,11 @@ loadScripts(document, 'script');</script>
  net.minecraft.network.chat.Component&nbsp;message)</span></div>
 <div class="block">Report an <code>/sg admin</code> change to the command's sender under the admin prefix, and to
  other operators and the console, as vanilla does for operator commands that change the world.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - the command's sender</dd>
+<dd><code>message</code> - the success message</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -394,6 +455,12 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</span></div>
 <div class="block">Report a refusal to the command's sender, under the shared picker prefix.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - the command's sender</dd>
+<dd><code>key</code> - the translation key of the refusal message</dd>
+<dd><code>args</code> - the translation arguments</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -406,6 +473,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Report a result to the command's sender under the shared picker prefix; <code>broadcast</code>
  also tells other operators and the console, as vanilla does for commands that change the
  world.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - the command's sender</dd>
+<dd><code>broadcast</code> - whether to also tell other operators and the console</dd>
+<dd><code>key</code> - the translation key of the result message</dd>
+<dd><code>args</code> - the translation arguments</dd>
+</dl>
 </section>
 </li>
 </ul>

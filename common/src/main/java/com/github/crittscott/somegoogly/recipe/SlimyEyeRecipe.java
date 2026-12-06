@@ -27,6 +27,15 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
  */
 public class SlimyEyeRecipe extends ShapelessRecipe {
 
+    /**
+     * Creates the recipe from its declared shapeless fields.
+     *
+     * @param id the recipe's id
+     * @param group the recipe book group
+     * @param category the recipe book category
+     * @param result the result stack, before the eye's NBT is copied onto it
+     * @param ingredients the fixed ingredients
+     */
     public SlimyEyeRecipe(
             ResourceLocation id,
             String group,

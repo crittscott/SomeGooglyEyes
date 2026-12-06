@@ -138,6 +138,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">availableFamilies</span>()</div>
 <div class="block">The log names of the reflected model families whose library this client found and could bind
  to.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the available families' log names</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -154,6 +158,12 @@ loadScripts(document, 'script');</script>
 <h3>forModel</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeAttachmentResolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">EyeAttachmentResolver</a></span>&nbsp;<span class="element-name">forModel</span><wbr><span class="parameters">(net.minecraft.client.model.EntityModel&lt;?&gt;&nbsp;model)</span></div>
 <div class="block">The specialized resolver for this model, or the child-map fallback.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model being rendered</dd>
+<dt>Returns:</dt>
+<dd>the resolver bound to the model</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -162,6 +172,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ModelWraps.Entry.html" title="class in com.github.crittscott.somegoogly.client.render.resolver">ModelWraps.Entry</a></span>&nbsp;<span class="element-name">wholeModelWrap</span><wbr><span class="parameters">(net.minecraft.client.model.EntityModel&lt;?&gt;&nbsp;model)</span></div>
 <div class="block">The whole-model transform outside this model's part tree, or <code>null</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model being rendered</dd>
+<dt>Returns:</dt>
+<dd>the model's whole-model wrap, or <code>null</code> if it has none</dd>
+</dl>
 </section>
 </li>
 </ul>

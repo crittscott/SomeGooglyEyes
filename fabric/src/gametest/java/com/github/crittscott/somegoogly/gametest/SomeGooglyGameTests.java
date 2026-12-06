@@ -33,16 +33,31 @@ public final class SomeGooglyGameTests implements FabricGameTest {
 
     private static final String TEMPLATE = "somegoogly:empty";
 
+    /**
+     * Checks that a command spawn finalizes before applying picker state.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void commandSpawnFinalizesBeforeApplyingPickerState(GameTestHelper helper) {
         PickerSpawnServiceGameTestsLogic.commandSpawnFinalizesBeforeApplyingPickerState(helper);
     }
 
+    /**
+     * Checks that conversion keeps eye state.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void conversionKeepsEyeState(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.conversionKeepsEyeState(helper, FakePlayer.get(helper.getLevel()));
     }
 
+    /**
+     * Checks that death harvesting rejects nonqualifying kills.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void deathHarvestRejectsNonqualifyingKills(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.deathHarvestRejectsNonqualifyingKills(
@@ -52,6 +67,8 @@ public final class SomeGooglyGameTests implements FabricGameTest {
     /**
      * Exercises Fabric's persistent-data attachment save/load rather than only the shared in-memory
      * boundary. In game: see {@link SomeGooglyGameTestsLogic#entityPersistentDataSurvivesSaveLoad}.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void fabricEntityPersistentDataSurvivesSaveLoad(GameTestHelper helper) {
@@ -63,6 +80,8 @@ public final class SomeGooglyGameTests implements FabricGameTest {
      * and is not written back under the released key. In game: open a world saved by the previous
      * release that has an eyed mob; the mob still shows its eyes, and after saving, its entity data
      * (seen with {@code /data get entity}) no longer has a {@code somegoogly:persistentData} entry.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void fabricReleasedEntityDataMigratesOnLoad(GameTestHelper helper) {
@@ -94,6 +113,8 @@ public final class SomeGooglyGameTests implements FabricGameTest {
      * saved by the previous release and open it; the log warns about setting the data aside, and
      * {@code /data get entity} on the saved mob shows it under {@code
      * somegoogly:unrecognizedReleasedData} in the mod's attachment.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void fabricUnrecognizedReleasedEntityDataIsSetAside(GameTestHelper helper) {
@@ -118,17 +139,31 @@ public final class SomeGooglyGameTests implements FabricGameTest {
         helper.succeed();
     }
 
+    /**
+     * Checks that the Googly Eye item stores appearance override.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void googlyEyeItemStoresAppearanceOverride(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.googlyEyeItemStoresAppearanceOverride(helper);
     }
 
+    /**
+     * Checks that lightning conversion keeps eye state.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void lightningConversionKeepsEyeState(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.lightningConversionKeepsEyeState(helper);
     }
 
-    /** See the shared test for End exit and death reproduction steps. */
+    /**
+     * See the shared test for End exit and death reproduction steps.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void nativePlayerCopiesKeepEyesOnlyWhileAlive(GameTestHelper helper) {
         LoaderInteractionGameTestsLogic.playerCopiesKeepEyesOnlyWhileAlive(
@@ -140,7 +175,11 @@ public final class SomeGooglyGameTests implements FabricGameTest {
                                 .copyFromPlayer(original, replacement, alive));
     }
 
-    /** See the shared test for normal use and protection refusal reproduction steps. */
+    /**
+     * See the shared test for normal use and protection refusal reproduction steps.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void nativeUseHooksHonorResults(GameTestHelper helper) {
         LoaderInteractionGameTestsLogic.useHooksHonorResults(
@@ -171,11 +210,21 @@ public final class SomeGooglyGameTests implements FabricGameTest {
                 false);
     }
 
+    /**
+     * Checks that Optometrist accepts only shears.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void optometristAcceptsOnlyShears(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.optometristAcceptsOnlyShears(helper);
     }
 
+    /**
+     * Checks that kills with real shears harvest an eye.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void realShearsKillsHarvestAnEye(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.realShearsKillsHarvestAnEye(
@@ -186,6 +235,8 @@ public final class SomeGooglyGameTests implements FabricGameTest {
      * A client without the mod reads the refusal in English. In game: join a Fabric server that has
      * this mod from a client that doesn't; the disconnect screen shows a sentence rather than a
      * translation key.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void requiredClientRefusalCarriesItsText(GameTestHelper helper) {
@@ -197,6 +248,11 @@ public final class SomeGooglyGameTests implements FabricGameTest {
         helper.succeed();
     }
 
+    /**
+     * Checks that spawn commands refuse the dragon, players, and excluded types.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void spawnCommandsRefuseDragonPlayersAndExcludedTypes(GameTestHelper helper) {
         PickerSpawnServiceGameTestsLogic.spawnCommandsRefuseDragonPlayersAndExcludedTypes(helper);

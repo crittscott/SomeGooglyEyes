@@ -217,6 +217,15 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;defaultValue,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;comment)</span></div>
 <div class="block">Create a boolean value; no normalization is applied.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>section</code> - the table the key lives in</dd>
+<dd><code>key</code> - the setting's key within its section</dd>
+<dd><code>defaultValue</code> - the factory default</dd>
+<dd><code>comment</code> - the file comment, one line per comment line</dd>
+<dt>Returns:</dt>
+<dd>the new setting</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -224,6 +233,10 @@ loadScripts(document, 'script');</script>
 <h3>comment</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">comment</span>()</div>
 <div class="block">The file comment, one line per comment line.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the setting's file comment</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -231,6 +244,10 @@ loadScripts(document, 'script');</script>
 <h3>defaultValue</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ConfigValue.html" title="type parameter in ConfigValue">T</a></span>&nbsp;<span class="element-name">defaultValue</span>()</div>
 <div class="block">The (already normalized) factory default.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the default value</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -238,6 +255,10 @@ loadScripts(document, 'script');</script>
 <h3>get</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ConfigValue.html" title="type parameter in ConfigValue">T</a></span>&nbsp;<span class="element-name">get</span>()</div>
 <div class="block">The current normalized value.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the setting's value</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -251,6 +272,17 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;comment)</span></div>
 <div class="block">Create an integer value whose default and every subsequently assigned value are clamped to
  <code>[min, max]</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>section</code> - the table the key lives in</dd>
+<dd><code>key</code> - the setting's key within its section</dd>
+<dd><code>defaultValue</code> - the factory default</dd>
+<dd><code>min</code> - the smallest allowed value</dd>
+<dd><code>max</code> - the largest allowed value</dd>
+<dd><code>comment</code> - the file comment, one line per comment line</dd>
+<dt>Returns:</dt>
+<dd>the new setting</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -258,6 +290,10 @@ loadScripts(document, 'script');</script>
 <h3>key</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">key</span>()</div>
 <div class="block">The key within <code>section</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the setting's key</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -274,6 +310,19 @@ loadScripts(document, 'script');</script>
  accepted entries, rebuilt on every assignment and reset, for lists read far more often than
  set. Rejected entries are omitted, and a non-empty list with none accepted means the default;
  reporting them is the job of whichever config reader supplied the raw list.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>D</code> - the derived view's type</dd>
+<dt>Parameters:</dt>
+<dd><code>section</code> - the table the key lives in</dd>
+<dd><code>key</code> - the setting's key within its section</dd>
+<dd><code>defaultValue</code> - the factory default</dd>
+<dd><code>valid</code> - the guard each entry must pass</dd>
+<dd><code>parser</code> - builds the derived view from the accepted entries</dd>
+<dd><code>comment</code> - the file comment, one line per comment line</dd>
+<dt>Returns:</dt>
+<dd>the new setting</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -288,6 +337,10 @@ loadScripts(document, 'script');</script>
 <h3>section</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">section</span>()</div>
 <div class="block">The name of the table this setting's key lives in.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the section name</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -295,6 +348,10 @@ loadScripts(document, 'script');</script>
 <h3 id="set(java.lang.Object)">set</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">set</span><wbr><span class="parameters">(<a href="ConfigValue.html" title="type parameter in ConfigValue">T</a>&nbsp;value)</span></div>
 <div class="block">Assign a value after applying the normalization established by the factory method.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - the new value, before normalization</dd>
+</dl>
 </section>
 </li>
 </ul>

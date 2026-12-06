@@ -50,6 +50,9 @@ public final class SomeGooglyGameTestsLogic {
      * an iris tint with {@code /sg admin}, then shear it; the cow it becomes shows the same eyes in
      * the same color. {@code player} shears it the way a player does, so each loader's own shearing
      * path runs.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void conversionKeepsEyeState(GameTestHelper helper, Player player) {
         BlockPos spawnPos = new BlockPos(2, 2, 2);
@@ -88,6 +91,9 @@ public final class SomeGooglyGameTestsLogic {
      * killed by the Thorns armor of a player holding shears, or an eyed cow with shears while
      * {@code harvestOnKillPercent = 0} or {@code googlyEyesEnabled = false} or the {@code
      * doMobLoot} game rule off.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void deathHarvestRejectsNonqualifyingKills(GameTestHelper helper, Player player) {
         var definitions = ServerEyeConfigs.all();
@@ -162,6 +168,9 @@ public final class SomeGooglyGameTestsLogic {
      * Eye state survives an entity save and load through the loader's own persistent-data store. In
      * game: give a mob eyes and an iris tint with {@code /sg admin}, save and quit, reopen the
      * world, and the mob still shows the same eyes in the same color.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param loader the loader's name, used in failure messages
      */
     public static void entityPersistentDataSurvivesSaveLoad(GameTestHelper helper, String loader) {
         Cow original = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 2, 2));
@@ -194,6 +203,8 @@ public final class SomeGooglyGameTestsLogic {
     /**
      * A Googly Eye stack carries its appearance. In game: harvest an eye from a cow given an iris,
      * cornea, and glow with {@code /sg admin}; the dropped eye's tooltip lists all three.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void googlyEyeItemStoresAppearanceOverride(GameTestHelper helper) {
         AppearanceOverride appearance =
@@ -217,6 +228,8 @@ public final class SomeGooglyGameTestsLogic {
      * Peaceful: give a pig and a villager eyes and an iris tint with {@code /sg admin}, then strike
      * each with {@code /summon lightning_bolt}; the zombified piglin and the witch show the same
      * eyes in the same color.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void lightningConversionKeepsEyeState(GameTestHelper helper) {
         BlockPos pigPos = new BlockPos(1, 2, 1);
@@ -261,6 +274,8 @@ public final class SomeGooglyGameTestsLogic {
      * Optometrist goes only on shears and is treasure-only. In game: in an anvil, an Optometrist
      * book combines with shears but not with a pickaxe, and the enchantment never appears in an
      * enchanting table.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void optometristAcceptsOnlyShears(GameTestHelper helper) {
         Enchantment optometrist = ModContent.OPTOMETRIST.get();
@@ -278,6 +293,9 @@ public final class SomeGooglyGameTestsLogic {
      * A real shears kill harvests through each loader's own death path, and a baby harvests like an
      * adult though it drops no loot of its own. In game: set {@code harvestOnKillPercent = 100} and
      * kill an eyed cow and an eyed calf with shears; each drops one Googly Eye.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void realShearsKillsHarvestAnEye(GameTestHelper helper, Player player) {
         ItemStack held = player.getMainHandItem().copy();

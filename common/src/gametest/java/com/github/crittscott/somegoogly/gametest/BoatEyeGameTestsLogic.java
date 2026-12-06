@@ -65,6 +65,8 @@ public final class BoatEyeGameTestsLogic {
      * raft takes its eyes on its raft attachment and every other wood on its hull. In game: place a
      * boat and a chest boat of each wood; none has eyes. Right-click each with a Slimy Eye; each
      * gains a pair of eyes, one on each side.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void boatsBeginEyelessAndSelectGeometry(GameTestHelper helper) {
         for (var type : List.of(EntityType.BOAT, EntityType.CHEST_BOAT)) {
@@ -108,6 +110,8 @@ public final class BoatEyeGameTestsLogic {
      * datapack {@code data/minecraft/eyes/boat.json} whose hull has two eyes on the same side, each
      * naming the other as its {@code crossTarget}, {@code /reload}, and give a new boat eyes; its
      * pupils turn toward each other.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void boatsCrossOnlyWithConfiguredPartners(GameTestHelper helper) {
         Boat boat = Objects.requireNonNull(EntityType.BOAT.create(helper.getLevel()));
@@ -203,6 +207,8 @@ public final class BoatEyeGameTestsLogic {
      * afresh when seen again, at the current expression rather than replaying missed ones, and a
      * removed boat keeps none. In game: push an eyed boat so its pupils swing, look away for a
      * second or two, and look back; the pupils start again from rest.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void boatsEvictIdleSimulations(GameTestHelper helper) {
         var definitions = ClientEyeConfigs.all();
@@ -262,6 +268,8 @@ public final class BoatEyeGameTestsLogic {
      * {@code ambientBehaviors = false} in {@code somegoogly-server.toml} and {@code /reload}, then
      * row an eyed boat forward and turn it; the pupils swing against the motion, the two sides'
      * pupils swing opposite ways, and both settle downward when the boat stops.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void boatsFollowGravityAndOwnerMotion(GameTestHelper helper) {
         var definitions = ClientEyeConfigs.all();
@@ -330,6 +338,9 @@ public final class BoatEyeGameTestsLogic {
      * glowing Slimy Eye, then right-click it with Optometrist shears in your offhand; the eyes
      * vanish, one Googly Eye drops with that iris and glow and a white cornea, the shears lose one
      * durability, and the chest stays closed.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void boatsHarvestOneEye(GameTestHelper helper, Player player) {
         Boat boat = spawn(helper, EntityType.CHEST_BOAT);
@@ -389,6 +400,8 @@ public final class BoatEyeGameTestsLogic {
      * somegoogly-server.toml}, place two eyed boats side by side; they blink at different times,
      * and pushing one moves only its pupils. Set {@code ambientBehaviors = false} and {@code
      * /reload}; blinking stops while pupils still swing when a boat moves.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void boatsHaveIndependentAmbientAndPhysics(GameTestHelper helper) {
         Boat boat = Objects.requireNonNull(EntityType.BOAT.create(helper.getLevel()));
@@ -427,6 +440,9 @@ public final class BoatEyeGameTestsLogic {
     /**
      * Giving a boat eyes in creative spends no Slimy Eye. In game: in creative, right-click a boat
      * with a Slimy Eye; the boat gains eyes and the stack keeps its count.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void boatsHonorCreativeConsumption(GameTestHelper helper, Player player) {
         boolean creative = player.getAbilities().instabuild;
@@ -459,6 +475,9 @@ public final class BoatEyeGameTestsLogic {
      * datapack {@code data/minecraft/eyes/boat.json} with {@code "enabled": false}, {@code
      * /reload}, and repeat; same result. Right-click an eyed boat with plain shears; you board it,
      * its eyes stay, and the shears lose no durability.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void boatsHonorInteractionGates(GameTestHelper helper, Player player) {
         Boat boat = spawn(helper, EntityType.BOAT);
@@ -505,6 +524,9 @@ public final class BoatEyeGameTestsLogic {
      * the boat's eyes show that iris and glow and one eye is spent. Right-click again with another
      * Slimy Eye; you board the boat and nothing is spent. Repeat from the offhand and on a chest
      * boat.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void boatsReceiveAppearanceAndRefuseRestyling(
             GameTestHelper helper, Player player) {
@@ -546,6 +568,8 @@ public final class BoatEyeGameTestsLogic {
      * never uses the held item; guards that the loaders' entity-use hooks, which can fire before
      * vanilla's spectator test, change nothing for a spectator: no eyes, no spent item, no
      * durability, no drop.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void boatsRefuseSpectatorMutation(GameTestHelper helper) {
         ServerPlayer spectator =
@@ -604,6 +628,8 @@ public final class BoatEyeGameTestsLogic {
      * entity @e[type=boat,limit=1,sort=nearest] {Invisible:1b}}; its eyes disappear. Set {@code
      * googlyEyesEnabled = false} in {@code somegoogly-server.toml} and {@code /reload}; no boat
      * shows eyes.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void boatsReplaceAndClearSimulations(GameTestHelper helper) {
         var definitions = ClientEyeConfigs.all();
@@ -675,6 +701,8 @@ public final class BoatEyeGameTestsLogic {
      * {@code data/minecraft/eyes/boat.json} copied from the bundled one with only its {@code hull}
      * head, and {@code /reload}; an oak boat takes a Slimy Eye and a bamboo raft refuses it. Set
      * {@code "enabled": false} and {@code /reload}; neither takes one.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void boatsRequireMatchingEnabledAttachments(GameTestHelper helper) {
         Boat boat = Objects.requireNonNull(EntityType.BOAT.create(helper.getLevel()));
@@ -715,6 +743,8 @@ public final class BoatEyeGameTestsLogic {
      * A boat's eyes, placement, and appearance survive saving and reach clients unchanged. In game:
      * give a bamboo raft and a bamboo chest raft eyes with a dyed Slimy Eye, then quit and reopen
      * the world; both show the same eyes in the same places with the same iris.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void boatsSaveAndSynchronizeSnapshots(GameTestHelper helper) {
         for (var type : List.of(EntityType.BOAT, EntityType.CHEST_BOAT)) {

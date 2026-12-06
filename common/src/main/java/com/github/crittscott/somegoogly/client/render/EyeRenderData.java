@@ -28,12 +28,17 @@ public record EyeRenderData(
         @Nullable GooglyTracker tracker,
         float partialTick) {
 
+    /** The decision for a mob that shows no eyes this frame. */
     public static final EyeRenderData NONE = new EyeRenderData(false, null, null, 0.0F);
     private static final EyeRenderData PICKER_TARGET = new EyeRenderData(true, null, null, 0.0F);
 
     /**
      * Take this frame's decision for {@code living}; marks its tracker rendered when eyes will
      * draw.
+     *
+     * @param living the mob being rendered
+     * @param partialTick this frame's partial tick
+     * @return what to draw for the mob this frame, or {@link #NONE}
      */
     public static EyeRenderData extract(LivingEntity living, float partialTick) {
         if (PickerState.isActiveTarget(living)) {

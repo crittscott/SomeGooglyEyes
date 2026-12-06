@@ -117,7 +117,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="EyePlacement.html" title="class in com.github.crittscott.somegoogly.eye">EyePlacement</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#DEFAULT" class="member-name-link">DEFAULT</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">A mid-sized eye facing straight ahead with no cross-eye partner.</div>
+</div>
 <div class="col-first even-row-color"><code>static final float</code></div>
 <div class="col-second even-row-color"><code><a href="#DEFAULT_AZIMUTH" class="member-name-link">DEFAULT_AZIMUTH</a></code></div>
 <div class="col-last even-row-color">
@@ -130,7 +132,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color"><code>static final float</code></div>
 <div class="col-second even-row-color"><code><a href="#DEFAULT_INCLINATION" class="member-name-link">DEFAULT_INCLINATION</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Default tilt: level, so the pupil faces the horizon.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final com.mojang.serialization.MapCodec&lt;<a href="EyePlacement.html" title="class in com.github.crittscott.somegoogly.eye">EyePlacement</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#MAP_CODEC" class="member-name-link">MAP_CODEC</a></code></div>
 <div class="col-last odd-row-color">
@@ -302,6 +306,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="DEFAULT_INCLINATION">
 <h3>DEFAULT_INCLINATION</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">DEFAULT_INCLINATION</span></div>
+<div class="block">Default tilt: level, so the pupil faces the horizon.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -346,6 +351,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="DEFAULT">
 <h3>DEFAULT</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="EyePlacement.html" title="class in com.github.crittscott.somegoogly.eye">EyePlacement</a></span>&nbsp;<span class="element-name">DEFAULT</span></div>
+<div class="block">A mid-sized eye facing straight ahead with no cross-eye partner.</div>
 </section>
 </li>
 <li>
@@ -403,6 +409,10 @@ loadScripts(document, 'script');</script>
 <h3>positionArray</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float[]</span>&nbsp;<span class="element-name">positionArray</span>()</div>
 <div class="block">The offset as the <code>float[3]</code> the renderer/model APIs expect.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new <code>[x, y, z]</code> array</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -412,6 +422,10 @@ loadScripts(document, 'script');</script>
 <div class="block">The rotation from the attachment part's frame into this eye's local frame, whose -Z is the
  pupil axis: azimuth turns about the part's vertical axis, then inclination tilts about the
  horizontal.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the rotation into the eye's local frame</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -420,6 +434,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">org.joml.Quaternionf</span>&nbsp;<span class="element-name">orientation</span><wbr><span class="parameters">(double&nbsp;inclination,
  double&nbsp;azimuth)</span></div>
 <div class="block"><a href="#orientation()"><code>orientation()</code></a> for raw authored angles, in degrees.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>inclination</code> - the tilt from the vertical axis, in degrees</dd>
+<dd><code>azimuth</code> - the turn about the vertical axis from +X, in degrees</dd>
+<dt>Returns:</dt>
+<dd>the rotation into the eye's local frame</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -429,6 +450,14 @@ loadScripts(document, 'script');</script>
  double&nbsp;dy,
  double&nbsp;dz)</span></div>
 <div class="block">Project a head-frame direction into this eye's local pupil-plane right/up basis.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dx</code> - the direction's x component in the head frame</dd>
+<dd><code>dy</code> - the direction's y component in the head frame</dd>
+<dd><code>dz</code> - the direction's z component in the head frame</dd>
+<dt>Returns:</dt>
+<dd>the <code>[right, up]</code> components in the pupil plane</dd>
+</dl>
 </section>
 </li>
 <li>

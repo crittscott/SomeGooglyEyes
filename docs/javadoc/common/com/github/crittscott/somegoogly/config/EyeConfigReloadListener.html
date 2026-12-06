@@ -243,6 +243,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Construct the file path for <code>typeId</code>'s eye definition. Does not check filesystem
  containment; callers accepting a client-authored identifier must first require membership in
  the entity registry.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>packRoot</code> - the datapack's root directory</dd>
+<dd><code>typeId</code> - the entity type id</dd>
+<dt>Returns:</dt>
+<dd>the path of the entity type's eye file within the pack</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -268,6 +275,14 @@ loadScripts(document, 'script');</script>
 <div class="block">Run the age bucketing (adult/baby/any, first entry per bucket wins) over the accepted
  entries. The picker export also runs it over the file it is about to write, so it checks the
  definitions a reload would install.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entityId</code> - the entity type the entries belong to, for log messages</dd>
+<dd><code>entries</code> - the accepted entries, in file order</dd>
+<dd><code>versionFilter</code> - accepts the entries that apply to the loaded version</dd>
+<dt>Returns:</dt>
+<dd>the selected config for each age</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -71,6 +71,10 @@ public class EyeConfigReloadListener extends SimpleJsonResourceReloadListener {
      * Construct the file path for {@code typeId}'s eye definition. Does not check filesystem
      * containment; callers accepting a client-authored identifier must first require membership in
      * the entity registry.
+     *
+     * @param packRoot the datapack's root directory
+     * @param typeId the entity type id
+     * @return the path of the entity type's eye file within the pack
      */
     public static Path eyeFile(Path packRoot, ResourceLocation typeId) {
         ResourceLocation file = EYE_FILES.idToFile(typeId);
@@ -243,6 +247,11 @@ public class EyeConfigReloadListener extends SimpleJsonResourceReloadListener {
      * Run the age bucketing (adult/baby/any, first entry per bucket wins) over the accepted
      * entries. The picker export also runs it over the file it is about to write, so it checks the
      * definitions a reload would install.
+     *
+     * @param entityId the entity type the entries belong to, for log messages
+     * @param entries the accepted entries, in file order
+     * @param versionFilter accepts the entries that apply to the loaded version
+     * @return the selected config for each age
      */
     public static RuntimeConfigSet select(
             ResourceLocation entityId,

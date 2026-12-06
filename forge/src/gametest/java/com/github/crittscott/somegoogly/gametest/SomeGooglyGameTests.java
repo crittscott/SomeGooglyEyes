@@ -28,16 +28,32 @@ public final class SomeGooglyGameTests {
 
     private SomeGooglyGameTests() {}
 
+    /**
+     * A command-spawned mob finishes its normal spawn before the picker freezes, persists, and
+     * turns it.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void commandSpawnFinalizesBeforeApplyingPickerState(GameTestHelper helper) {
         PickerSpawnServiceGameTestsLogic.commandSpawnFinalizesBeforeApplyingPickerState(helper);
     }
 
+    /**
+     * A mob Minecraft converts into another keeps its eye state.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void conversionKeepsEyeState(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.conversionKeepsEyeState(helper, survivalPlayer(helper));
     }
 
+    /**
+     * Only a qualifying kill harvests.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void deathHarvestRejectsNonqualifyingKills(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.deathHarvestRejectsNonqualifyingKills(
@@ -47,23 +63,39 @@ public final class SomeGooglyGameTests {
     /**
      * Exercises Forge's native entity persistent compound through an entity save/load cycle. In
      * game: see {@link SomeGooglyGameTestsLogic#entityPersistentDataSurvivesSaveLoad}.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void forgeEntityPersistentDataSurvivesSaveLoad(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.entityPersistentDataSurvivesSaveLoad(helper, "Forge");
     }
 
+    /**
+     * A Googly Eye stack carries its appearance.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void googlyEyeItemStoresAppearanceOverride(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.googlyEyeItemStoresAppearanceOverride(helper);
     }
 
+    /**
+     * A mob lightning turns into another keeps its eye state.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void lightningConversionKeepsEyeState(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.lightningConversionKeepsEyeState(helper);
     }
 
-    /** See the shared test for End exit and death reproduction steps. */
+    /**
+     * See the shared test for End exit and death reproduction steps.
+     *
+     * @param helper the GameTest helper for the test structure
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void nativePlayerCopiesKeepEyesOnlyWhileAlive(GameTestHelper helper) {
         LoaderInteractionGameTestsLogic.playerCopiesKeepEyesOnlyWhileAlive(
@@ -74,7 +106,11 @@ public final class SomeGooglyGameTests {
                                 new PlayerEvent.Clone(replacement, original, !alive)));
     }
 
-    /** See the shared test for normal use and protection refusal reproduction steps. */
+    /**
+     * See the shared test for normal use and protection refusal reproduction steps.
+     *
+     * @param helper the GameTest helper for the test structure
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void nativeUseHooksHonorResults(GameTestHelper helper) {
         LoaderInteractionGameTestsLogic.useHooksHonorResults(
@@ -121,16 +157,33 @@ public final class SomeGooglyGameTests {
                 true);
     }
 
+    /**
+     * Optometrist goes only on shears and is treasure-only.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void optometristAcceptsOnlyShears(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.optometristAcceptsOnlyShears(helper);
     }
 
+    /**
+     * A real shears kill harvests through each loader's own death path, and a baby harvests like an
+     * adult though it drops no loot of its own.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void realShearsKillsHarvestAnEye(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.realShearsKillsHarvestAnEye(helper, survivalPlayer(helper));
     }
 
+    /**
+     * {@code /sg spawn} and {@code /sg spawnall} refuse the ender dragon, players, and
+     * config-excluded types, and {@code /sg spawn} suggests only types it accepts.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void spawnCommandsRefuseDragonPlayersAndExcludedTypes(GameTestHelper helper) {
         PickerSpawnServiceGameTestsLogic.spawnCommandsRefuseDragonPlayersAndExcludedTypes(helper);
@@ -140,6 +193,9 @@ public final class SomeGooglyGameTests {
      * A survival-mode server player for tests whose item and interaction paths run server-side:
      * Forge's fake player. {@code makeMockPlayer} is not a {@code ServerPlayer}, and {@code
      * makeMockServerPlayerInLevel} always reports creative mode.
+     *
+     * @param helper the GameTest helper whose level the player is made in
+     * @return Forge's shared fake player for that level
      */
     static ServerPlayer survivalPlayer(GameTestHelper helper) {
         return FakePlayerFactory.getMinecraft(helper.getLevel());

@@ -23,6 +23,7 @@ import net.minecraft.world.item.enchantment.EnchantmentCategory;
  */
 public class OptometristEnchantment extends Enchantment {
 
+    /** Creates the rare, two-hand enchantment. */
     public OptometristEnchantment() {
         super(
                 Rarity.RARE,
@@ -38,6 +39,9 @@ public class OptometristEnchantment extends Enchantment {
     /**
      * Whether loot rolling enchantments by level may put Optometrist on {@code stack}: shears, or a
      * book.
+     *
+     * @param stack the item being enchanted by loot
+     * @return whether Optometrist may be rolled onto it
      */
     public static boolean canRollOn(ItemStack stack) {
         return stack.is(Items.BOOK) || ModContent.OPTOMETRIST.get().canEnchant(stack);

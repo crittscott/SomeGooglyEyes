@@ -15,6 +15,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
  */
 public record EyeDefinition(EyePlacement placement, EyeAppearance appearance) {
 
+    /** Codec for one eye as a single flat JSON object. */
     public static final Codec<EyeDefinition> CODEC =
             RecordCodecBuilder.create(inst ->
                     inst.group(
@@ -22,6 +23,7 @@ public record EyeDefinition(EyePlacement placement, EyeAppearance appearance) {
                                     EyeAppearance.MAP_CODEC.forGetter(EyeDefinition::appearance))
                             .apply(inst, EyeDefinition::new));
 
+    /** The default placement with the default appearance. */
     public static final EyeDefinition DEFAULT =
             new EyeDefinition(EyePlacement.DEFAULT, EyeAppearance.DEFAULT);
 }

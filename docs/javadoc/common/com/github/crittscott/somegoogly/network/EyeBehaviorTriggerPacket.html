@@ -102,7 +102,9 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="EyeBehaviorTriggerPacket.Target.html" class="type-name-link" title="enum class in com.github.crittscott.somegoogly.network">EyeBehaviorTriggerPacket.Target</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Which eyes the expression plays on.</div>
+</div>
 </div>
 <div class="inherited-list">
 <h2 id="nested-classes-inherited-from-class-com.github.crittscott.somegoogly.network.Payload">Nested classes/interfaces inherited from interface&nbsp;com.github.crittscott.somegoogly.network.<a href="Payload.html" title="interface in com.github.crittscott.somegoogly.network">Payload</a></h2>
@@ -120,7 +122,9 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final net.minecraft.resources.ResourceLocation</code></div>
 <div class="col-second even-row-color"><code><a href="#ID" class="member-name-link">ID</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The payload's channel id.</div>
+</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-com.github.crittscott.somegoogly.network.Payload">Fields inherited from interface&nbsp;com.github.crittscott.somegoogly.network.<a href="Payload.html" title="interface in com.github.crittscott.somegoogly.network">Payload</a></h3>
@@ -233,6 +237,7 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <section class="detail" id="ID">
 <h3>ID</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.resources.ResourceLocation</span>&nbsp;<span class="element-name">ID</span></div>
+<div class="block">The payload's channel id.</div>
 </section>
 </li>
 </ul>
@@ -279,6 +284,8 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Payload.html#id()">id</a></code>&nbsp;in interface&nbsp;<code><a href="Payload.html" title="interface in com.github.crittscott.somegoogly.network">Payload</a></code></dd>
+<dt>Returns:</dt>
+<dd>the channel id</dd>
 </dl>
 </section>
 </li>
@@ -287,6 +294,12 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <h3>read</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeBehaviorTriggerPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeBehaviorTriggerPacket</a></span>&nbsp;<span class="element-name">read</span><wbr><span class="parameters">(net.minecraft.network.FriendlyByteBuf&nbsp;buffer)</span></div>
 <div class="block">Decode and validate a received payload.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>buffer</code> - the buffer to read from</dd>
+<dt>Returns:</dt>
+<dd>the decoded packet</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -298,6 +311,8 @@ implements <a href="Payload.html" title="interface in com.github.crittscott.some
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Payload.html#write(net.minecraft.network.FriendlyByteBuf)">write</a></code>&nbsp;in interface&nbsp;<code><a href="Payload.html" title="interface in com.github.crittscott.somegoogly.network">Payload</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>buffer</code> - the buffer to write to</dd>
 </dl>
 </section>
 </li>

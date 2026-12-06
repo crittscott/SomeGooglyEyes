@@ -30,6 +30,9 @@ public final class VersionRangeMatcher {
      * Turn a loaded version like {@code 1.20.1} into the range {@code [1.20.1,1.21)} — inclusive of
      * the loaded version, exclusive of the next minor. This is for optional-mod versions; Minecraft
      * exports use the exact supported game version. Falls back to an exact match if parsing fails.
+     *
+     * @param loaded the loaded version
+     * @return the range declaration, or {@code loaded} itself if it does not parse
      */
     public static String rangeFor(String loaded) {
         String[] parts = loaded.split("\\.", -1);
@@ -118,7 +121,12 @@ public final class VersionRangeMatcher {
                 trimmed.endsWith("]"));
     }
 
-    /** Whether a declaration is a well-formed exact version or bracket range. */
+    /**
+     * Whether a declaration is a well-formed exact version or bracket range.
+     *
+     * @param range the declaration to check
+     * @return whether the declaration is well-formed
+     */
     public static boolean isValid(String range) {
         return bounds(range) != null;
     }
@@ -141,6 +149,10 @@ public final class VersionRangeMatcher {
     /**
      * Whether {@code version} satisfies {@code range}: an exact version by string equality, or a
      * bracketed range by zero-padded component comparison. Blank or malformed input never matches.
+     *
+     * @param range the exact version or bracket range declared
+     * @param version the installed version
+     * @return whether the version satisfies the declaration
      */
     public static boolean matches(String range, String version) {
         if (range.isBlank() || version.isBlank()) {
@@ -179,6 +191,10 @@ public final class VersionRangeMatcher {
      * generations resolves to the older neighbor (its model at least existed when the entry was
      * authored). Malformed declarations are skipped, matching {@link #matches}. Returns one of the
      * inputs verbatim, or {@code null} when nothing is usable.
+     *
+     * @param declaredVersions the version declarations to choose among
+     * @param loadedVersion the installed version
+     * @return the nearest declaration, or {@code null} if none is usable
      */
     @Nullable
     public static String nearestVersion(Collection<String> declaredVersions, String loadedVersion) {

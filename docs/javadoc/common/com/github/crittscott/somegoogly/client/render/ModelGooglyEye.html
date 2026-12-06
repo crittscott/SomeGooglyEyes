@@ -265,6 +265,12 @@ loadScripts(document, 'script');</script>
  linearly onto the full travel circle so the iris edge just kisses the cornea rim at <code>
  |norm| = 1</code>. The renderer applies the <code>pupilSize</code> (irisScale) on the pose, so the
  offset is expressed in the iris's own pre-scale units (hence the <code>/ pupilSize</code>).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>normX</code> - the pupil's X in the unit disk</dd>
+<dd><code>normY</code> - the pupil's Y in the unit disk</dd>
+<dd><code>pupilSize</code> - the iris scale the renderer will apply</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -279,6 +285,17 @@ loadScripts(document, 'script');</script>
  float&nbsp;blue,
  float&nbsp;alpha)</span></div>
 <div class="block">Draw the cornea cylinder in the given color.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>poseStack</code> - the pose stack at the eye</dd>
+<dd><code>buffer</code> - the vertex buffer to draw into</dd>
+<dd><code>packedLight</code> - the packed light to draw with</dd>
+<dd><code>packedOverlay</code> - the packed overlay texture coordinates</dd>
+<dd><code>red</code> - the red channel</dd>
+<dd><code>green</code> - the green channel</dd>
+<dd><code>blue</code> - the blue channel</dd>
+<dd><code>alpha</code> - the alpha channel</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -293,6 +310,17 @@ loadScripts(document, 'script');</script>
  float&nbsp;blue,
  float&nbsp;alpha)</span></div>
 <div class="block">Draw the iris cylinder in the given color, offset by the current pupil position.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>poseStack</code> - the pose stack at the eye</dd>
+<dd><code>buffer</code> - the vertex buffer to draw into</dd>
+<dd><code>packedLight</code> - the packed light to draw with</dd>
+<dd><code>packedOverlay</code> - the packed overlay texture coordinates</dd>
+<dd><code>red</code> - the red channel</dd>
+<dd><code>green</code> - the green channel</dd>
+<dd><code>blue</code> - the blue channel</dd>
+<dd><code>alpha</code> - the alpha channel</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -312,6 +340,18 @@ loadScripts(document, 'script');</script>
  wider than the cornea beyond a horizontal edge, as deep as the whole eye, so it caps the
  cornea from the front and side; its front face sits ahead of the iris, which shows only
  between the two edges. Neither has a back face, which would face only the head.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>poseStack</code> - the pose stack at the eye</dd>
+<dd><code>buffer</code> - the vertex buffer to draw into</dd>
+<dd><code>packedLight</code> - the packed light to draw with</dd>
+<dd><code>packedOverlay</code> - the packed overlay texture coordinates</dd>
+<dd><code>red</code> - the red channel</dd>
+<dd><code>green</code> - the green channel</dd>
+<dd><code>blue</code> - the blue channel</dd>
+<dd><code>alpha</code> - the alpha channel</dd>
+<dd><code>coverage</code> - the fraction of the eye's height each lid covers, at most half</dd>
+</dl>
 </section>
 </li>
 </ul>

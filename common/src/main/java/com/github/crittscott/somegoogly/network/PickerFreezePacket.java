@@ -24,6 +24,7 @@ import javax.annotation.Nullable;
  */
 public class PickerFreezePacket implements Payload {
 
+    /** The payload's channel id. */
     public static final ResourceLocation ID = SomeGooglyCommon.id("picker_freeze");
 
     private final boolean freeze;
@@ -34,17 +35,31 @@ public class PickerFreezePacket implements Payload {
         this.mobId = mobId;
     }
 
-    /** A request to freeze the mob with {@code mobId} for the sender's picker. */
+    /**
+     * A request to freeze the mob with {@code mobId} for the sender's picker.
+     *
+     * @param mobId the UUID of the mob to freeze
+     * @return the request
+     */
     public static PickerFreezePacket freeze(UUID mobId) {
         return new PickerFreezePacket(true, mobId);
     }
 
-    /** A request to release the sender's frozen mob. */
+    /**
+     * A request to release the sender's frozen mob.
+     *
+     * @return the request
+     */
     public static PickerFreezePacket unfreeze() {
         return new PickerFreezePacket(false, null);
     }
 
-    /** Decode and validate a received payload. */
+    /**
+     * Decode and validate a received payload.
+     *
+     * @param buffer the buffer to read from
+     * @return the decoded packet
+     */
     public static PickerFreezePacket read(FriendlyByteBuf buffer) {
         boolean freeze = buffer.readBoolean();
         return new PickerFreezePacket(freeze, freeze ? buffer.readUUID() : null);
@@ -58,7 +73,12 @@ public class PickerFreezePacket implements Payload {
         }
     }
 
-    /** Freeze the requested mob for an authorized sender, or release the sender's frozen mob. */
+    /**
+     * Freeze the requested mob for an authorized sender, or release the sender's frozen mob.
+     *
+     * @param packet the received packet
+     * @param sender the player who sent it
+     */
     // Private factories and read guarantee mobId is present exactly when freeze is true.
     @SuppressWarnings("NullAway")
     public static void handle(PickerFreezePacket packet, ServerPlayer sender) {

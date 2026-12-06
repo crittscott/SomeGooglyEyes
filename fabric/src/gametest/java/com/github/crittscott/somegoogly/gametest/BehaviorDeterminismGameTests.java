@@ -12,6 +12,11 @@ public final class BehaviorDeterminismGameTests implements FabricGameTest {
 
     private static final String TEMPLATE = "somegoogly:empty";
 
+    /**
+     * Checks that every behavior is seed-deterministic over its whole run.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void everyBehaviorIsSeedDeterministicOverItsRun(GameTestHelper helper) {
         BehaviorDeterminismGameTestsLogic.everyBehaviorIsSeedDeterministicOverItsRun(helper);

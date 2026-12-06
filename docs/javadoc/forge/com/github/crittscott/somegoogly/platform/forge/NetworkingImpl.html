@@ -119,15 +119,22 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendToAll(net.minecraft.server.MinecraftServer,com.github.crittscott.somegoogly.network.Payload)" class="member-name-link">sendToAll</a><wbr>(net.minecraft.server.MinecraftServer&nbsp;server,
  com.github.crittscott.somegoogly.network.Payload&nbsp;payload)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Send a clientbound payload to every player on the server.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendToPlayer(net.minecraft.server.level.ServerPlayer,com.github.crittscott.somegoogly.network.Payload)" class="member-name-link">sendToPlayer</a><wbr>(net.minecraft.server.level.ServerPlayer&nbsp;player,
  com.github.crittscott.somegoogly.network.Payload&nbsp;payload)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Send a clientbound payload to one player.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendTrackingAndSelf(net.minecraft.world.entity.Entity,com.github.crittscott.somegoogly.network.Payload)" class="member-name-link">sendTrackingAndSelf</a><wbr>(net.minecraft.world.entity.Entity&nbsp;entity,
  com.github.crittscott.somegoogly.network.Payload&nbsp;payload)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Send a clientbound payload to every player tracking <code>entity</code>, and to the entity when it
+ is a player.</div>
+</div>
 </div>
 </div>
 </div>
@@ -172,6 +179,12 @@ loadScripts(document, 'script');</script>
 <h3>sendToAll</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendToAll</span><wbr><span class="parameters">(net.minecraft.server.MinecraftServer&nbsp;server,
  com.github.crittscott.somegoogly.network.Payload&nbsp;payload)</span></div>
+<div class="block">Send a clientbound payload to every player on the server.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>server</code> - the server whose players receive the payload</dd>
+<dd><code>payload</code> - the payload to send</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -179,6 +192,12 @@ loadScripts(document, 'script');</script>
 <h3>sendToPlayer</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendToPlayer</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;player,
  com.github.crittscott.somegoogly.network.Payload&nbsp;payload)</span></div>
+<div class="block">Send a clientbound payload to one player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the receiving player</dd>
+<dd><code>payload</code> - the payload to send</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -186,6 +205,13 @@ loadScripts(document, 'script');</script>
 <h3>sendTrackingAndSelf</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendTrackingAndSelf</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity,
  com.github.crittscott.somegoogly.network.Payload&nbsp;payload)</span></div>
+<div class="block">Send a clientbound payload to every player tracking <code>entity</code>, and to the entity when it
+ is a player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity whose viewers receive the payload</dd>
+<dd><code>payload</code> - the payload to send</dd>
+</dl>
 </section>
 </li>
 </ul>

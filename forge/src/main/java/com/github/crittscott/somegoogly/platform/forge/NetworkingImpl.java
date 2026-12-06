@@ -65,14 +65,33 @@ public final class NetworkingImpl {
         return context.get().getSender();
     }
 
+    /**
+     * Send a clientbound payload to every player on the server.
+     *
+     * @param server the server whose players receive the payload
+     * @param payload the payload to send
+     */
     public static void sendToAll(MinecraftServer server, Payload payload) {
         CHANNEL.send(PacketDistributor.ALL.noArg(), payload);
     }
 
+    /**
+     * Send a clientbound payload to one player.
+     *
+     * @param player the receiving player
+     * @param payload the payload to send
+     */
     public static void sendToPlayer(ServerPlayer player, Payload payload) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), payload);
     }
 
+    /**
+     * Send a clientbound payload to every player tracking {@code entity}, and to the entity when it
+     * is a player.
+     *
+     * @param entity the entity whose viewers receive the payload
+     * @param payload the payload to send
+     */
     public static void sendTrackingAndSelf(Entity entity, Payload payload) {
         CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), payload);
     }

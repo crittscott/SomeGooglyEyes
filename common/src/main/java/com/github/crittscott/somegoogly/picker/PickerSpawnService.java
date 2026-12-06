@@ -110,12 +110,15 @@ public final class PickerSpawnService {
      * #NOT_SUMMONABLE}.
      */
     public enum SpawnRefusal {
+        /** The type is hard-excluded from eyes: the ender dragon. */
         ENDER_DRAGON(
                 "somegoogly.command.spawn.ender_dragon_excluded",
                 "somegoogly.command.spawnall.dropped_ender_dragon"),
+        /** The type cannot be summoned by command. */
         NOT_SUMMONABLE(
                 "somegoogly.command.picker.unknown_entity_type",
                 "somegoogly.command.spawnall.dropped_not_summonable"),
+        /** The server config excludes the type from the spawn commands. */
         EXCLUDED(
                 "somegoogly.command.spawn.excluded",
                 "somegoogly.command.spawnall.dropped_excluded");
@@ -132,6 +135,9 @@ public final class PickerSpawnService {
     /**
      * Whether the authoring spawn commands may create {@code type}; the filter for their
      * suggestions too.
+     *
+     * @param type the entity type to check
+     * @return whether no refusal applies to the type
      */
     public static boolean isSpawnable(EntityType<?> type) {
         return refusal(type) == null;
@@ -140,6 +146,9 @@ public final class PickerSpawnService {
     /**
      * The first reason the authoring spawn commands refuse {@code type}, or {@code null} if they
      * don't.
+     *
+     * @param type the entity type to check
+     * @return the first refusal reason, or {@code null} if the type may be spawned
      */
     @Nullable
     public static SpawnRefusal refusal(EntityType<?> type) {
@@ -285,6 +294,8 @@ public final class PickerSpawnService {
     /**
      * Spawn the grid around {@code player} (must run on the server thread). Reports the result.
      *
+     * @param source the command's sender, which receives the report
+     * @param player the player the grid is centered on
      * @param modFilter if non-null/blank, only spawn mobs whose namespace equals it (e.g. {@code
      *     "minecraft"} or {@code "exoticbirds"}), and additionally report each type in that
      *     namespace that was dropped and why — a debugging aid for mods whose mobs don't appear.
@@ -501,6 +512,9 @@ public final class PickerSpawnService {
      * Fails with feedback when no block is targeted or the mob's bounding box doesn't fit at the
      * target.
      *
+     * @param source the command's sender, which receives the feedback
+     * @param player the player whose target block sets the spawn position
+     * @param type the entity type to spawn
      * @return whether the mob spawned
      */
     public static boolean spawnOne(
@@ -599,6 +613,12 @@ public final class PickerSpawnService {
      * {@code /summon} does, so other mods' listeners initialize the mob too. Public for the shared
      * GameTest that checks this ordering, which lives in another module.
      *
+     * @param level the level the entity will be added to
+     * @param entity the entity to place and prepare
+     * @param x the destination x coordinate
+     * @param y the destination y coordinate
+     * @param z the destination z coordinate
+     * @param yaw the facing yaw, in degrees
      * @return false when a finalize-spawn listener cancelled the spawn; the entity must then not be
      *     added
      */

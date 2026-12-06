@@ -71,6 +71,9 @@ public final class HeldEyeGameTestsLogic {
     /**
      * In game: hold a Googly Eye and take nonplayer damage; its bulge is visible to you and another
      * viewer.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void heldEyeBulgesWhenHurt(GameTestHelper helper, ServerPlayer template) {
         try (Context context = new Context(template, helper.makeMockPlayer())) {
@@ -122,6 +125,9 @@ public final class HeldEyeGameTestsLogic {
     /**
      * In game: turn hit growth and heal swirl off; damage and healing leave a held eye without
      * reactions.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void heldEyeHonorsServerSettings(GameTestHelper helper, ServerPlayer template) {
         try (Context context = new Context(template, helper.makeMockPlayer())) {
@@ -140,6 +146,9 @@ public final class HeldEyeGameTestsLogic {
     /**
      * In game: keep a held eye visible through F5; its stable ambient blink continues on the same
      * pupil.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void heldEyePlaysIdleBehaviors(GameTestHelper helper, ServerPlayer template) {
         try (Context context = new Context(template)) {
@@ -168,6 +177,9 @@ public final class HeldEyeGameTestsLogic {
     /**
      * In game: put the eye away and equip it again; the old hand simulation and received reaction
      * are retired.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void heldEyeResetsWhenPutAway(GameTestHelper helper, ServerPlayer template) {
         try (Context context = new Context(template)) {
@@ -194,6 +206,9 @@ public final class HeldEyeGameTestsLogic {
     /**
      * In game: heal while holding an eye, then heal again after its swirl but before the cooldown;
      * no second swirl.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void heldEyeSwirlsWhenHealed(GameTestHelper helper, ServerPlayer template) {
         Context context = new Context(template);
@@ -256,6 +271,9 @@ public final class HeldEyeGameTestsLogic {
 
     /**
      * In game: a single held eye blinks closed and never selects the paired cross-eye expression.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void heldEyeWinksAlone(GameTestHelper helper, ServerPlayer template) {
         try (Context context = new Context(template)) {

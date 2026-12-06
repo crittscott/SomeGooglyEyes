@@ -80,10 +80,18 @@ public interface Payload {
                             PickerExportPacket::read,
                             PickerExportPacket::handle));
 
-    /** The channel id this payload is sent on. */
+    /**
+     * The channel id this payload is sent on.
+     *
+     * @return the channel id
+     */
     ResourceLocation id();
 
-    /** Encode this payload's body. */
+    /**
+     * Encode this payload's body.
+     *
+     * @param buffer the buffer to write to
+     */
     void write(FriendlyByteBuf buffer);
 
     /**

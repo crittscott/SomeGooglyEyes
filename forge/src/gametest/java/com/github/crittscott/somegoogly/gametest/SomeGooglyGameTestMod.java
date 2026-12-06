@@ -9,5 +9,6 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod(SomeGooglyGameTestMod.MOD_ID)
 public final class SomeGooglyGameTestMod {
+    /** The gametest dev-mod's id, as declared in its mods.toml. */
     public static final String MOD_ID = "somegoogly_gametest";
 }

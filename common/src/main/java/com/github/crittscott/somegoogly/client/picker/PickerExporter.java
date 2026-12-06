@@ -53,6 +53,8 @@ public final class PickerExporter {
      * Client-side we only guard the obvious (something committed, small enough to send) and
      * codec-encode the draft; all real validation — and the authoritative feedback — is the
      * server's ({@code PickerExportService}).
+     *
+     * @return feedback saying the export was sent, or why it was not
      */
     // targetType and currentDraftAge describe the same retained draft on this client-thread call.
     @SuppressWarnings("NullAway")
@@ -90,6 +92,8 @@ public final class PickerExporter {
      * namespace ({@link ConfigFile#exportVersion}), exactly as {@code /sg export} declares it; the
      * original entry's declared range isn't preserved in the runtime config, so it can't be
      * recovered.
+     *
+     * @return feedback naming the outcome of the dump
      */
     public static Component exportAll() {
         Map<ResourceLocation, RuntimeConfigSet> synced = ClientEyeConfigs.all();

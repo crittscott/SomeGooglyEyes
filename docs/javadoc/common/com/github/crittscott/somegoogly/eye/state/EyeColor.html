@@ -99,13 +99,19 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a></code></div>
 <div class="col-second even-row-color"><code><a href="#BLACK" class="member-name-link">BLACK</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Pure black.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final com.mojang.serialization.Codec&lt;<a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#CODEC" class="member-name-link">CODEC</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Codec for the <code>[r, g, b]</code> list form, rejecting a channel outside 0..1.</div>
+</div>
 <div class="col-first even-row-color"><code>static final <a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a></code></div>
 <div class="col-second even-row-color"><code><a href="#WHITE" class="member-name-link">WHITE</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Pure white.</div>
+</div>
 </div>
 </section>
 </li>
@@ -245,18 +251,21 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="BLACK">
 <h3>BLACK</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a></span>&nbsp;<span class="element-name">BLACK</span></div>
+<div class="block">Pure black.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="CODEC">
 <h3>CODEC</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">com.mojang.serialization.Codec&lt;<a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a>&gt;</span>&nbsp;<span class="element-name">CODEC</span></div>
+<div class="block">Codec for the <code>[r, g, b]</code> list form, rejecting a channel outside 0..1.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="WHITE">
 <h3>WHITE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a></span>&nbsp;<span class="element-name">WHITE</span></div>
+<div class="block">Pure white.</div>
 </section>
 </li>
 </ul>
@@ -295,6 +304,12 @@ loadScripts(document, 'script');</script>
 <h3>of</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a></span>&nbsp;<span class="element-name">of</span><wbr><span class="parameters">(float[]&nbsp;rgb)</span></div>
 <div class="block">A color from a three-element <code>[r, g, b]</code> array.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>rgb</code> - the channels, each 0..1</dd>
+<dt>Returns:</dt>
+<dd>the color</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -304,6 +319,12 @@ loadScripts(document, 'script');</script>
  net.minecraft.nbt.Tag&nbsp;tag)</span></div>
 <div class="block">The <a href="#toNbt()"><code>toNbt()</code></a> form, or nothing unless <code>tag</code> is a list of three in-range numbers of
  any type.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>tag</code> - the stored tag, or <code>null</code></dd>
+<dt>Returns:</dt>
+<dd>the decoded color, if valid</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -311,6 +332,12 @@ loadScripts(document, 'script');</script>
 <h3>fromRgb24</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a></span>&nbsp;<span class="element-name">fromRgb24</span><wbr><span class="parameters">(int&nbsp;rgb)</span></div>
 <div class="block">A color from a packed <code>0xRRGGBB</code> integer.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>rgb</code> - the packed color</dd>
+<dt>Returns:</dt>
+<dd>the color</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -318,6 +345,12 @@ loadScripts(document, 'script');</script>
 <h3>read</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a></span>&nbsp;<span class="element-name">read</span><wbr><span class="parameters">(net.minecraft.network.FriendlyByteBuf&nbsp;buffer)</span></div>
 <div class="block">Read the network form written by <a href="#write(net.minecraft.network.FriendlyByteBuf)"><code>write(net.minecraft.network.FriendlyByteBuf)</code></a>, rejecting a channel outside 0..1.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>buffer</code> - the buffer to read from</dd>
+<dt>Returns:</dt>
+<dd>the decoded color</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -325,6 +358,10 @@ loadScripts(document, 'script');</script>
 <h3>write</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">write</span><wbr><span class="parameters">(net.minecraft.network.FriendlyByteBuf&nbsp;buffer)</span></div>
 <div class="block">Write the network form: three floats.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>buffer</code> - the buffer to write to</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -332,6 +369,10 @@ loadScripts(document, 'script');</script>
 <h3>isValid</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isValid</span>()</div>
 <div class="block">Whether every channel is within <code>[0, 1]</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether the color is in range</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -339,6 +380,10 @@ loadScripts(document, 'script');</script>
 <h3>toArray</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float[]</span>&nbsp;<span class="element-name">toArray</span>()</div>
 <div class="block">The renderer/model APIs take a <code>float[3]</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new <code>[r, g, b]</code> array</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -346,6 +391,10 @@ loadScripts(document, 'script');</script>
 <h3>toNbt</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.nbt.ListTag</span>&nbsp;<span class="element-name">toNbt</span>()</div>
 <div class="block">The NBT form: a list of three floats.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the list tag</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -353,6 +402,10 @@ loadScripts(document, 'script');</script>
 <h3>toRgb24</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">toRgb24</span>()</div>
 <div class="block">Pack to <code>0xRRGGBB</code> for hex display (tooltips); alpha byte is left zero.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the packed color</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -360,6 +413,10 @@ loadScripts(document, 'script');</script>
 <h3>toOpaqueArgb32</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">toOpaqueArgb32</span>()</div>
 <div class="block">Pack to opaque <code>0xFFRRGGBB</code> for APIs that multiply the alpha channel.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the packed color</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -368,6 +425,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toHex</span>()</div>
 <div class="block"><code>RRGGBB</code> — six uppercase hex digits, no leading <code>#</code>; display templates add their
  own.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the hex string</dd>
+</dl>
 </section>
 </li>
 <li>

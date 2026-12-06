@@ -13,18 +13,33 @@ public final class EyeStateOverrideGameTests implements FabricGameTest {
 
     private static final String TEMPLATE = "somegoogly:empty";
 
+    /**
+     * Checks the admin appearance commands.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void adminAppearanceCommands(GameTestHelper helper) {
         EyeStateOverrideGameTestsLogic.adminAppearanceCommands(
                 helper, FakePlayer.get(helper.getLevel()));
     }
 
+    /**
+     * Checks the admin eyes and behavior commands.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void adminEyesAndBehaviorCommands(GameTestHelper helper) {
         EyeStateOverrideGameTestsLogic.adminEyesAndBehaviorCommands(
                 helper, FakePlayer.get(helper.getLevel()));
     }
 
+    /**
+     * Checks that admin commands refuse unauthorized or invalid use.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void adminCommandsRefuseUnauthorizedOrInvalidUse(GameTestHelper helper) {
         EyeStateOverrideGameTestsLogic.adminCommandsRefuseUnauthorizedOrInvalidUse(

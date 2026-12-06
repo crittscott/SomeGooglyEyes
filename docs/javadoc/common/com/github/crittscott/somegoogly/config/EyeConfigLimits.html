@@ -302,6 +302,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeConfigLimits.Issue.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigLimits.Issue</a></span>&nbsp;<span class="element-name">validateRuntimeConfig</span><wbr><span class="parameters">(<a href="EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config)</span></div>
 <div class="block">Return a structured validation issue, or <code>null</code> when one runtime config is safe.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>config</code> - the runtime config to check</dd>
+<dt>Returns:</dt>
+<dd>the first issue found, or <code>null</code> if the config is safe</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -310,6 +316,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeConfigLimits.Issue.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigLimits.Issue</a></span>&nbsp;<span class="element-name">validateSync</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.ResourceLocation,<wbr><a href="EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a>&gt;&nbsp;configs)</span></div>
 <div class="block">Return a structured validation issue, or <code>null</code> when the complete sync is safe.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>configs</code> - the configs to sync, by entity type id</dd>
+<dt>Returns:</dt>
+<dd>the first issue found, or <code>null</code> if the sync is safe</dd>
+</dl>
 </section>
 </li>
 </ul>
