@@ -113,7 +113,9 @@ block entity that has eyes. Its data files live in this loader's resources; the 
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final com.mojang.serialization.MapCodec<wbr>&lt;<a href="HeadEyesLootModifier.html" title="class in com.github.crittscott.somegoogly.server.forge">HeadEyesLootModifier</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#CODEC" class="member-name-link">CODEC</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The modifier's codec, which reads only the standard loot conditions.</div>
+</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-net.minecraftforge.common.loot.LootModifier">Fields inherited from class&nbsp;net.minecraftforge.common.loot.LootModifier</h3>
@@ -132,7 +134,9 @@ block entity that has eyes. Its data files live in this loader's resources; the 
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.world.level.storage.loot.predicates.LootItemCondition%5B%5D)" class="member-name-link">HeadEyesLootModifier</a><wbr>(net.minecraft.world.level.storage.loot.predicates.LootItemCondition[]&nbsp;conditions)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates the modifier with the loot conditions read from its data file.</div>
+</div>
 </div>
 </section>
 </li>
@@ -185,6 +189,7 @@ block entity that has eyes. Its data files live in this loader's resources; the 
 <h3>CODEC</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">com.mojang.serialization.MapCodec&lt;<a href="HeadEyesLootModifier.html" title="class in com.github.crittscott.somegoogly.server.forge">HeadEyesLootModifier</a>&gt;</span>&nbsp;<span class="element-name">CODEC</span></div>
+<div class="block">The modifier's codec, which reads only the standard loot conditions.</div>
 </div>
 </section>
 </li>
@@ -201,6 +206,11 @@ block entity that has eyes. Its data files live in this loader's resources; the 
 <h3>HeadEyesLootModifier</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">HeadEyesLootModifier</span><wbr><span class="parameters">(net.minecraft.world.level.storage.loot.predicates.LootItemCondition[]&nbsp;conditions)</span></div>
+<div class="block">Creates the modifier with the loot conditions read from its data file.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>conditions</code> - the conditions the loot must meet for the modifier to apply</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -218,6 +228,10 @@ block entity that has eyes. Its data files live in this loader's resources; the 
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">register</span><wbr><span class="parameters">(net.minecraftforge.eventbus.api.bus.BusGroup&nbsp;modBusGroup)</span></div>
 <div class="block">Register the modifier's codec with the mod's bus group; called once from the mod constructor.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>modBusGroup</code> - the mod bus group</dd>
+</dl>
 </div>
 </section>
 </li>

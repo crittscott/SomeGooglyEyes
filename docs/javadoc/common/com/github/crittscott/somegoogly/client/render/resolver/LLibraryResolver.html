@@ -133,7 +133,9 @@ calls reproduces the render-time transform.</div>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">LLibraryResolver</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates the LLibrary resolver.</div>
+</div>
 </div>
 </section>
 </li>
@@ -248,6 +250,7 @@ it).</div>
 <h3>LLibraryResolver</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">LLibraryResolver</span>()</div>
+<div class="block">Creates the LLibrary resolver.</div>
 </div>
 </section>
 </li>
@@ -266,6 +269,10 @@ it).</div>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">available</span>()</div>
 <div class="block">Whether the reflective handles all loaded (the family's classes are present and API-shaped as
 expected).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether the family's reflective handles are usable</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -276,6 +283,10 @@ expected).</div>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">familyLabel</span>()</div>
 <div class="block">The family's name in logs. Defaults to the resolver's class name, which one resolver class
 serving several libraries must override so its warnings say which one failed.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the family's name for log messages</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -285,6 +296,10 @@ serving several libraries must override so its warnings say which one failed.</d
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;</span>&nbsp;<span class="element-name">boxClass</span>()</div>
 <div class="block">The family's box class, for instance checks and the field-name fallback scan.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the family's box class</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -295,6 +310,12 @@ serving several libraries must override so its warnings say which one failed.</d
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">handles</span><wbr><span class="parameters">(net.minecraft.client.model.EntityModel&lt;?&gt;&nbsp;model)</span></div>
 <div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="EyeAttachmentResolver.html#handles(net.minecraft.client.model.EntityModel)">EyeAttachmentResolver</a></code></span></div>
 <div class="block">Whether this resolver knows how to walk the given model's part tree.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model to test</dd>
+<dt>Returns:</dt>
+<dd>whether this resolver can walk the model</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -306,8 +327,12 @@ serving several libraries must override so its warnings say which one failed.</d
                    throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ReflectiveOperationException.html" title="class or interface in java.lang" class="external-link">ReflectiveOperationException</a></span></div>
 <div class="block">The family's iterable of all the model's boxes, in its stable order.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model to read</dd>
+<dt>Returns:</dt>
+<dd>the model's boxes as the family returns them, expected to be an <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Iterable.html" title="class or interface in java.lang" class="external-link"><code>Iterable</code></a></dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ReflectiveOperationException.html" title="class or interface in java.lang" class="external-link">ReflectiveOperationException</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ReflectiveOperationException.html" title="class or interface in java.lang" class="external-link">ReflectiveOperationException</a></code> - if reflective access to the model fails</dd>
 </dl>
 </div>
 </section>
@@ -318,6 +343,12 @@ serving several libraries must override so its warnings say which one failed.</d
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">intrinsicName</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;part)</span></div>
 <div class="block">The box's author-set name, or <code>""</code> when the family has none / it is unset.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>part</code> - the box to name</dd>
+<dt>Returns:</dt>
+<dd>the box's name, or <code>""</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -329,8 +360,12 @@ serving several libraries must override so its warnings say which one failed.</d
                               throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ReflectiveOperationException.html" title="class or interface in java.lang" class="external-link">ReflectiveOperationException</a></span></div>
 <div class="block">The box's parent, or <code>null</code> for a root.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>part</code> - the box to look up</dd>
+<dt>Returns:</dt>
+<dd>the parent box, or <code>null</code> for a root</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ReflectiveOperationException.html" title="class or interface in java.lang" class="external-link">ReflectiveOperationException</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ReflectiveOperationException.html" title="class or interface in java.lang" class="external-link">ReflectiveOperationException</a></code> - if reflective access to the model fails</dd>
 </dl>
 </div>
 </section>
@@ -344,8 +379,11 @@ serving several libraries must override so its warnings say which one failed.</d
                      throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ReflectiveOperationException.html" title="class or interface in java.lang" class="external-link">ReflectiveOperationException</a></span></div>
 <div class="block">Apply the box's local pose transform (the family's translate+rotate).</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>part</code> - the box whose transform to apply</dd>
+<dd><code>poseStack</code> - the pose stack to transform</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ReflectiveOperationException.html" title="class or interface in java.lang" class="external-link">ReflectiveOperationException</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ReflectiveOperationException.html" title="class or interface in java.lang" class="external-link">ReflectiveOperationException</a></code> - if reflective access to the model fails</dd>
 </dl>
 </div>
 </section>
@@ -372,6 +410,12 @@ when the models themselves are replaced. Default: the resolver keeps none.</div>
 <div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">failed</span><wbr><span class="parameters">(net.minecraft.client.model.EntityModel&lt;?&gt;&nbsp;model)</span></div>
 <div class="block">Whether reflection on <code>model</code> has failed since the last reset; other models are
 unaffected.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model to check</dd>
+<dt>Returns:</dt>
+<dd>whether reflection on the model has failed</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -394,6 +438,11 @@ e.g. named bones).</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="EyeAttachmentResolver.html#canonicalToken(net.minecraft.client.model.EntityModel,java.lang.String)">canonicalToken</a></code>&nbsp;in interface&nbsp;<code><a href="EyeAttachmentResolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">EyeAttachmentResolver</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model the token belongs to</dd>
+<dd><code>storedToken</code> - the stored attach token</dd>
+<dt>Returns:</dt>
+<dd>the canonical path token, or <code>storedToken</code> if it names no part</dd>
 </dl>
 </div>
 </section>
@@ -409,6 +458,10 @@ picker). Default: none (the resolver doesn't support enumeration / picker author
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="EyeAttachmentResolver.html#enumerateParts(net.minecraft.client.model.EntityModel)">enumerateParts</a></code>&nbsp;in interface&nbsp;<code><a href="EyeAttachmentResolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">EyeAttachmentResolver</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model to enumerate</dd>
+<dt>Returns:</dt>
+<dd>the model's selectable attachment tokens</dd>
 </dl>
 </div>
 </section>
@@ -432,7 +485,10 @@ candidate path against the token. Called once per (model, token) — see <code>R
 <dt>Specified by:</dt>
 <dd><code><a href="ModelMemo.Resolver.html#resolve(K,java.lang.String)">resolve</a></code>&nbsp;in interface&nbsp;<code><a href="ModelMemo.Resolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">ModelMemo.Resolver</a>&lt;net.minecraft.client.model.EntityModel&lt;?&gt;, <a href="Attachment.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">Attachment</a>&gt;</code></dd>
 <dt>Parameters:</dt>
+<dd><code>model</code> - the model instance to search</dd>
 <dd><code>partToken</code> - the configured attachment token (a string part name, possibly camelCase)</dd>
+<dt>Returns:</dt>
+<dd>the resolved value, or <code>null</code> if the token names nothing</dd>
 </dl>
 </div>
 </section>

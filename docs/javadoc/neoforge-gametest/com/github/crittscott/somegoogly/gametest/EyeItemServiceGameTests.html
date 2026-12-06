@@ -100,7 +100,9 @@ actual assertions.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#anotherPlayersEyesFollowThePvpRules(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">anotherPlayersEyesFollowThePvpRules</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Eyes go on or come off another player only where you could hurt them.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#harvestBreakingShearsReportsThem(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">harvestBreakingShearsReportsThem</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -113,16 +115,28 @@ actual assertions.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#optometristInteractHarvestsEyesForOneDurability(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">optometristInteractHarvestsEyesForOneDurability</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Right-click an eyed, configured mob with Optometrist shears: one eye drops, eyes clear, one
+durability.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#optometristInteractPassesWhenNotApplicable(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">optometristInteractPassesWhenNotApplicable</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Every non-qualifying right-click passes to the vanilla interaction and spends nothing.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#optometristRollsOnlyOntoShearsAndBooks(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">optometristRollsOnlyOntoShearsAndBooks</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Loot that rolls enchantments by level with treasure allowed, as fishing treasure and End City
+chests do, can put Optometrist on shears or a book but on nothing else.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#selfRemoveWithShearsDropsAnEyeAndCostsDurability(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">selfRemoveWithShearsDropsAnEyeAndCostsDurability</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Sneak + shears on air removes your own eyes for one durability, whether or not the shears
+carry Optometrist; a non-sneaking use, or a sneaking one aimed at a mob or a block (which a
+click on that target that passed also brings here), is left to the vanilla item.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#usingTheLastSlimyEyeReportsIt(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">usingTheLastSlimyEyeReportsIt</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -151,6 +165,12 @@ expects.</div>
 <h3>optometristInteractHarvestsEyesForOneDurability</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">optometristInteractHarvestsEyesForOneDurability</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">Right-click an eyed, configured mob with Optometrist shears: one eye drops, eyes clear, one
+durability.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -159,6 +179,11 @@ expects.</div>
 <h3>optometristInteractPassesWhenNotApplicable</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">optometristInteractPassesWhenNotApplicable</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">Every non-qualifying right-click passes to the vanilla interaction and spends nothing.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -167,6 +192,12 @@ expects.</div>
 <h3>optometristRollsOnlyOntoShearsAndBooks</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">optometristRollsOnlyOntoShearsAndBooks</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">Loot that rolls enchantments by level with treasure allowed, as fishing treasure and End City
+chests do, can put Optometrist on shears or a book but on nothing else.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -175,6 +206,13 @@ expects.</div>
 <h3>selfRemoveWithShearsDropsAnEyeAndCostsDurability</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">selfRemoveWithShearsDropsAnEyeAndCostsDurability</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">Sneak + shears on air removes your own eyes for one durability, whether or not the shears
+carry Optometrist; a non-sneaking use, or a sneaking one aimed at a mob or a block (which a
+click on that target that passed also brings here), is left to the vanilla item.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -183,6 +221,11 @@ expects.</div>
 <h3>anotherPlayersEyesFollowThePvpRules</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">anotherPlayersEyesFollowThePvpRules</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">Eyes go on or come off another player only where you could hurt them.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -193,6 +236,10 @@ expects.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">harvestBreakingShearsReportsThem</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A harvest that breaks shears posts one native destruction event. In game, harvest an eyed cow
 with Optometrist shears on their final durability. The item breaks as the eye drops.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -204,6 +251,10 @@ with Optometrist shears on their final durability. The item breaks as the eye dr
 <div class="block">A click on an armor stand reaches Optometrist before the stand can take the shears. In game,
 right-click an eyed armor stand with Optometrist shears. Its eyes come off and the stand does
 not equip the shears.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -215,6 +266,10 @@ not equip the shears.</div>
 <div class="block">Using up the last Slimy Eye posts one native destruction event, as a hotbar-refill mod
 expects. In game, with a mod that refills an emptied hotbar slot, apply your last Slimy Eye
 to a cow in survival. The slot is refilled.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>

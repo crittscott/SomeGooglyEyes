@@ -210,6 +210,14 @@ placement variant, consuming one eye. Any other target passes (<code>PASS</code>
 exactly the server's application. The mob and boat paths (<a href="#interact(net.minecraft.world.entity.player.Player,net.minecraft.world.level.Level,net.minecraft.world.InteractionHand,net.minecraft.world.entity.Entity)"><code>interact(Player, Level, InteractionHand, Entity)</code></a>) and the sneak
 self-apply (<code>SlimyEyeItem#use</code>) route through here. Vanilla records no item use for any
 of them, so this does.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the Slimy Eye stack</dd>
+<dd><code>player</code> - the player applying it</dd>
+<dd><code>target</code> - the entity clicked</dd>
+<dt>Returns:</dt>
+<dd>the interaction result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -227,6 +235,15 @@ Fabric the click's second interact packet: that packet's callback would otherwis
 just-harvested mob eyeless and let vanilla shear it. Irrelevant actions pass through to
 vanilla. Spectators pass here and at the other use entry points because the loaders' use
 hooks can fire before vanilla's spectator test.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the interacting player</dd>
+<dd><code>level</code> - the player's level</dd>
+<dd><code>hand</code> - the hand used</dd>
+<dd><code>target</code> - the entity clicked</dd>
+<dt>Returns:</dt>
+<dd>the interaction result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -241,6 +258,11 @@ is the mob's own kind (<a href="../eye/state/SkullEyeState.html#entityFor(net.mi
 placed head shows the mob's arrangement and colors. Players are left out: their death drops
 are their inventory. Each loader routes every stack of the death-loot phase here; any other
 stack is left alone.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mob</code> - the mob that died</dd>
+<dd><code>stack</code> - a stack from its death loot</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -255,6 +277,12 @@ stack is left alone.</div>
 death-loot phase: NeoForge and Forge add it to the <code>LivingDropsEvent</code> collection,
 Fabric spawns it from a <code>dropAllDeathLoot</code> mixin at the same point. Neither depends on
 <code>mob_drops</code>, so the rule is checked here.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mob</code> - the mob that died</dd>
+<dd><code>source</code> - the killing damage</dd>
+<dd><code>dropSink</code> - where the harvested eye is dropped</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -273,6 +301,13 @@ team rules don't cancel it. Returns <code>InteractionResult.PASS</code> when it 
 (spectating, not sneaking, not shears, no eyes, <code>googlyEyesEnabled</code> off, or aimed at a
 block or entity, which a passed click on it also brings here) so the vanilla item use
 proceeds.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player using the shears</dd>
+<dd><code>hand</code> - the hand holding them</dd>
+<dt>Returns:</dt>
+<dd>the interaction result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -294,6 +329,15 @@ ones, so it neither runs nor sends the item's own use on top. Anything else, inc
 shears, an eyed head, or a spectator's click, returns <code>InteractionResult.PASS</code>. The
 Slimy Eye comes here rather than through <code>Item#useOn</code> for the reason a mob's click
 does: a modded head block can have a use of its own that takes the click first.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the interacting player</dd>
+<dd><code>level</code> - the player's level</dd>
+<dd><code>hand</code> - the hand used</dd>
+<dd><code>hit</code> - the block hit</dd>
+<dt>Returns:</dt>
+<dd>the interaction result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -303,6 +347,12 @@ does: a modded head block can have a use of its own that takes the click first.<
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeItemService.Verdict.html" title="enum class in com.github.crittscott.somegoogly.item">EyeItemService.Verdict</a></span>&nbsp;<span class="element-name">verdictFor</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;target)</span></div>
 <div class="block">Whether the entity <code>target</code> can receive eyes, by what its side knows.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>target</code> - the entity to check</dd>
+<dt>Returns:</dt>
+<dd>the verdict</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -313,6 +363,12 @@ does: a modded head block can have a use of its own that takes the click first.<
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeItemService.Verdict.html" title="enum class in com.github.crittscott.somegoogly.item">EyeItemService.Verdict</a></span>&nbsp;<span class="element-name">verdictFor</span><wbr><span class="parameters">(net.minecraft.world.level.block.entity.SkullBlockEntity&nbsp;skull)</span></div>
 <div class="block">Whether the placed head <code>skull</code> can receive eyes, by what its side knows: its mob needs
 an adult definition, which the head borrows, with eyes the head shows.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>skull</code> - the placed head</dd>
+<dt>Returns:</dt>
+<dd>the verdict</dd>
+</dl>
 </div>
 </section>
 </li>

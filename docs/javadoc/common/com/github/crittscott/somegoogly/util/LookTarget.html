@@ -181,6 +181,12 @@ reach</code> blocks, or <code>null</code>.</div>
 range and no pickable entity within its entity interaction range, the ranges vanilla's own
 crosshair target uses. Both sides answer the same way, so a use the client predicts on air is
 the use the server performs.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player whose aim to test</dd>
+<dt>Returns:</dt>
+<dd>whether no block or pickable entity is within reach under the crosshair</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -192,6 +198,13 @@ the use the server performs.</div>
  double&nbsp;reach)</span></div>
 <div class="block">The pickable, non-spectator living entity under <code>player</code>'s crosshair within <code>
 reach</code> blocks, or <code>null</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player whose crosshair to test</dd>
+<dd><code>reach</code> - the maximum distance, in blocks</dd>
+<dt>Returns:</dt>
+<dd>the living entity under the crosshair, or <code>null</code> if none</dd>
+</dl>
 </div>
 </section>
 </li>

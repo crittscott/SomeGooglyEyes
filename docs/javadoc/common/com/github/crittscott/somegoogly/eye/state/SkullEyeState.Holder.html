@@ -128,6 +128,10 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">@Nullable net.minecraft.nbt.CompoundTag</span>&nbsp;<span class="element-name">somegoogly$find</span>()</div>
 <div class="block">The compound, or <code>null</code> if the head has none; read it, don't write it.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the compound, or <code>null</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -137,6 +141,10 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">net.minecraft.nbt.CompoundTag</span>&nbsp;<span class="element-name">somegoogly$get</span>()</div>
 <div class="block">The live compound, created when absent; written in place.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the compound</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -148,6 +156,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Put the compound into the update tag <code>tag</code> whenever the head has one, eyes or not.
 The client skips an empty update tag, so a plain head that just lost its eyes would
 otherwise send nothing and keep them.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>tag</code> - the block entity's update tag</dd>
+</dl>
 </div>
 </section>
 </li>
