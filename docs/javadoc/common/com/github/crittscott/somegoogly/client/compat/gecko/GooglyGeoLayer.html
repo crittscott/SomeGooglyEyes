@@ -72,7 +72,7 @@ loadScripts(document, 'script');</script>
 <main role="main">
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<h1 title="Class GooglyGeoLayer" class="title">Class GooglyGeoLayer&lt;<span id="type-param-T">T extends net.minecraft.world.entity.Entity &amp; com.geckolib.animatable.GeoAnimatable</span>, <span id="type-param-R">R extends net.minecraft.client.renderer.entity.state.EntityRenderState &amp; com.geckolib.renderer.base.GeoRenderState</span>&gt;</h1>
+<h1 title="Class GooglyGeoLayer" class="title">Class GooglyGeoLayer&lt;T extends net.minecraft.world.entity.Entity &amp; com.geckolib.animatable.GeoAnimatable, R extends net.minecraft.client.renderer.entity.state.EntityRenderState &amp; com.geckolib.renderer.base.GeoRenderState&gt;</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
 <div class="inheritance">com.geckolib.renderer.layer.GeoRenderLayer&lt;T,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>,<wbr>R&gt;
@@ -80,6 +80,11 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="type-param-T"><code>T</code> - the animatable entity type</span></dd>
+<dd><span id="type-param-R"><code>R</code> - the entity render state type</span></dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">GooglyGeoLayer&lt;T extends net.minecraft.world.entity.Entity &amp; com.geckolib.animatable.GeoAnimatable, R extends net.minecraft.client.renderer.entity.state.EntityRenderState &amp; com.geckolib.renderer.base.GeoRenderState&gt;</span>
@@ -108,7 +113,9 @@ tasks at the animated attachment bones. Loaded only when GeckoLib is present.</d
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.geckolib.renderer.base.GeoRenderer)" class="member-name-link">GooglyGeoLayer</a><wbr>(com.geckolib.renderer.base.GeoRenderer&lt;<a href="#type-param-T" title="type parameter in GooglyGeoLayer">T</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>,<wbr><a href="#type-param-R" title="type parameter in GooglyGeoLayer">R</a>&gt;&nbsp;renderer)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Create the layer for <code>renderer</code>.</div>
+</div>
 </div>
 </section>
 </li>
@@ -158,6 +165,11 @@ tasks at the animated attachment bones. Loaded only when GeckoLib is present.</d
 <h3>GooglyGeoLayer</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">GooglyGeoLayer</span><wbr><span class="parameters">(com.geckolib.renderer.base.GeoRenderer&lt;<a href="#type-param-T" title="type parameter in GooglyGeoLayer">T</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>,<wbr><a href="#type-param-R" title="type parameter in GooglyGeoLayer">R</a>&gt;&nbsp;renderer)</span></div>
+<div class="block">Create the layer for <code>renderer</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>renderer</code> - the renderer this layer draws on</dd>
+</dl>
 </div>
 </section>
 </li>

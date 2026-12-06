@@ -144,6 +144,11 @@ tints but keeps the glow, and <code>glow config</code> then drops the last overr
 glow on</code>; the eyes turn red and blue and glow. Run <code>/sg admin tint clear</code>; the colors
 return to the definition's but the glow stays. Run <code>/sg admin glow config</code>; the eyes
 look as the definition says.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -158,6 +163,11 @@ looked-at target, changing nothing. In game: try <code>/sg admin eyes false</cod
 at an eyed cow in survival, then as a creative player without operator status; then, as a
 creative operator, try <code>/sg admin tint iris nope 0 0</code> and <code>/sg admin eyes false</code>
 looking at nothing. Each fails and the cow keeps its eyes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -172,6 +182,11 @@ behavior swirl</code> starts a swirl that a second behavior command can't interr
 <code>/sg admin eyes false</code> and <code>/sg admin eyes true</code> at an eyed cow, then <code>/sg
 admin behavior swirl</code> and, while it swirls, <code>/sg admin behavior blink</code>; the blink is
 reported dropped.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+</dl>
 </div>
 </section>
 </li>

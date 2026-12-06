@@ -92,13 +92,19 @@ client.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>(package private) static final class&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="TestEyeRuntime.BoatCache.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.gametest">TestEyeRuntime.BoatCache</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Drives boat presentations through the client runtime.</div>
+</div>
 <div class="col-first odd-row-color"><code>(package private) static final class&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="TestEyeRuntime.GuiCache.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.gametest">TestEyeRuntime.GuiCache</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Drives GUI item presentations through the client runtime.</div>
+</div>
 <div class="col-first even-row-color"><code>(package private) static final class&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="TestEyeRuntime.HandCache.html" class="type-name-link" title="class in com.github.crittscott.somegoogly.gametest">TestEyeRuntime.HandCache</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Drives held-item presentations through the client runtime.</div>
+</div>
 </div>
 </section>
 </li>
@@ -143,6 +149,13 @@ client.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">com.github.crittscott.somegoogly.client.PresentationEyes</span>&nbsp;<span class="element-name">presentation</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;id,
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Build a supported presentation fixture, failing at setup if its layout cannot be created.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>id</code> - the presentation's identity</dd>
+<dd><code>stack</code> - the stack whose eyes the presentation shows</dd>
+<dt>Returns:</dt>
+<dd>the new presentation</dd>
+</dl>
 </div>
 </section>
 </li>

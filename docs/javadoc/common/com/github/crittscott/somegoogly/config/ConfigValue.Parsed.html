@@ -69,7 +69,7 @@ loadScripts(document, 'script');</script>
 <main role="main">
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<h1 title="Class ConfigValue.Parsed" class="title">Class ConfigValue.Parsed&lt;<span id="type-param-D">D</span>&gt;</h1>
+<h1 title="Class ConfigValue.Parsed" class="title">Class ConfigValue.Parsed&lt;D&gt;</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
 <div class="inheritance"><a href="ConfigValue.html" title="class in com.github.crittscott.somegoogly.config">com.github.crittscott.somegoogly.config.ConfigValue</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&gt;
@@ -77,6 +77,10 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="type-param-D"><code>D</code> - the type of the list's derived view</span></dd>
+</dl>
 <dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><code><a href="ConfigValue.html" title="class in com.github.crittscott.somegoogly.config">ConfigValue</a>&lt;<a href="ConfigValue.html#type-param-T" title="type parameter in ConfigValue">T</a>&gt;</code></dd>
@@ -156,6 +160,10 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-D" title="type parameter in ConfigValue.Parsed">D</a></span>&nbsp;<span class="element-name">parsed</span>()</div>
 <div class="block">The derived view of the current value.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the parser's view of the accepted entries</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -184,6 +192,8 @@ NeoForge's own list correction treat it.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="ConfigValue.html#set(T)">set</a></code>&nbsp;in class&nbsp;<code><a href="ConfigValue.html" title="class in com.github.crittscott.somegoogly.config">ConfigValue</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&gt;</code></dd>
+<dt>Parameters:</dt>
+<dd><code>value</code> - the new value, before normalization</dd>
 </dl>
 </div>
 </section>
@@ -194,6 +204,10 @@ NeoForge's own list correction treat it.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">valid</span>()</div>
 <div class="block">The entry guard.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the predicate each list entry must pass</dd>
+</dl>
 </div>
 </section>
 </li>

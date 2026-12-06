@@ -235,6 +235,14 @@ frozen before. Returns localized error feedback, and keeps the player's current 
 the mob is already being edited by someone else; otherwise <code>null</code> — including the
 silent no-op cases (not found in this level, or not a <code>Mob</code>; non-mob living entities
 have no AI to freeze).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level</dd>
+<dd><code>playerId</code> - the player id</dd>
+<dd><code>mobId</code> - the mob id</dd>
+<dt>Returns:</dt>
+<dd>an error message, or <code>null</code> on success or a silent no-op</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -244,6 +252,12 @@ have no AI to freeze).</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name">frozenMobId</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerId)</span></div>
 <div class="block">The mob <code>playerId</code> currently has frozen, or <code>null</code> if they have none.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>playerId</code> - the player's UUID</dd>
+<dt>Returns:</dt>
+<dd>the frozen mob's UUID, or <code>null</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -254,6 +268,11 @@ have no AI to freeze).</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">unfreeze</span><wbr><span class="parameters">(net.minecraft.server.MinecraftServer&nbsp;server,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerId)</span></div>
 <div class="block">Release <code>playerId</code>'s frozen mob (restore NoAi + strip the marker), if there is one.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>server</code> - the server holding the mob</dd>
+<dd><code>playerId</code> - the player's UUID</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -268,6 +287,11 @@ shearing), hands its freeze to the replacement: vanilla carries the forced <code
 across but not the marker, and the record names the source's UUID, so otherwise the
 replacement could never be released. A replacement that isn't a <code>Mob</code> has no AI to
 hold, so the freeze simply ends.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - the entity being replaced</dd>
+<dd><code>target</code> - its replacement</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -280,6 +304,10 @@ hold, so the freeze simply ends.</div>
 still claims it, re-assert the freeze (its chunk reloaded mid-edit); otherwise the marker is
 stale (crash, or an unfreeze that found it unloaded) — restore the pre-picker value and strip
 it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mob</code> - the mob that joined</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -290,6 +318,10 @@ it.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onServerStopping</span><wbr><span class="parameters">(net.minecraft.server.MinecraftServer&nbsp;server)</span></div>
 <div class="block">Restore every frozen mob synchronously at server stop — before the final world save — so a
 forced <code>NoAi</code> is never persisted by a clean shutdown (markers included).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>server</code> - the stopping server</dd>
+</dl>
 </div>
 </section>
 </li>

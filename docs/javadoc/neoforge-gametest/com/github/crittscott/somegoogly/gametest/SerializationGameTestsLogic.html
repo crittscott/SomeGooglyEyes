@@ -125,8 +125,8 @@ reaction in either hand, at the start, middle, and end of its lifetime.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#configSyncPacketRoundTrips(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">configSyncPacketRoundTrips</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">The eye-definition sync survives the wire: the client decodes exactly the definitions the
-server encoded, and a small definition set passes the sync limits.</div>
+<div class="block">The eye-definition sync survives the wire: the definitions a client decodes encode to the NBT
+the server sent, and a small definition set passes the sync limits.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#configSyncRejectsOversizedAndUnsafePayloads(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">configSyncRejectsOversizedAndUnsafePayloads</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -218,6 +218,10 @@ or an unsupported age is refused on decode.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">networkProtocolIdsAreUnique</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Every payload id is unique. No in-game form; guards that no two payloads are misread as each
 other.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -231,6 +235,10 @@ aim at an eyed cow and run <code>/sg admin tint iris 1 0 0</code>; on NeoForge o
 /data get entity &lt;cow&gt;</code> shows <code>somegoogly:eyeOverrides</code> in <code>NeoForgeData</code> or
 <code>ForgeData</code> holding only <code>irisColor</code>, and after save and reload the cow still has
 red irises.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -244,6 +252,10 @@ reaction in either hand, at the start, middle, and end of its lifetime. No in-ga
 guards that every client sees the expression the server started and refuses an unknown
 behavior or target number, a non-reaction on a held eye, or an elapsed time outside the
 expression's lifetime.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -254,6 +266,10 @@ expression's lifetime.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">angerPacketRoundTrips</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">The anger report survives the wire. No in-game form; guards that every client sees the anger
 the server shares.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -262,9 +278,13 @@ the server shares.</div>
 <h3>configSyncPacketRoundTrips</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">configSyncPacketRoundTrips</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">The eye-definition sync survives the wire: the client decodes exactly the definitions the
-server encoded, and a small definition set passes the sync limits. No in-game form; guards
+<div class="block">The eye-definition sync survives the wire: the definitions a client decodes encode to the NBT
+the server sent, and a small definition set passes the sync limits. No in-game form; guards
 that joining clients draw the same eyes the server's datapacks define.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -276,6 +296,10 @@ that joining clients draw the same eyes the server's datapacks define.</div>
 <div class="block">The master switch and behavior settings survive the wire. No in-game form; guards that
 clients run ongoing behaviors and placed heads' and the held eye's expressions from the
 server's settings.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -287,6 +311,10 @@ server's settings.</div>
 <div class="block">Picker numbers print the way <code>/sg</code> parses them on any computer. In game, on a system
 set to German: <code>/sg list eyes</code> and the picker HUD show <code>1.250</code>, not <code>
 1,250</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -298,6 +326,10 @@ set to German: <code>/sg list eyes</code> and the picker HUD show <code>1.250</c
 <div class="block">The client refuses an eye-definition sync with too many entries, too many variants, or
 non-finite geometry. No in-game form with an unmodified server; guards clients against a
 malicious server.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -308,6 +340,10 @@ malicious server.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">eyeColorRejectsWrongChannelCount</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A color must have exactly three channels. In game: a datapack eye definition with <code>
 "irisColors": [0.5, 0.5]</code> is ignored on <code>/reload</code>, with an error in the log.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -319,6 +355,10 @@ malicious server.</div>
 <div class="block">Both color codecs reject a channel outside <code>0..1</code> or non-finite on decode. In-game,
 <code>/give @s somegoogly:googly_eye[somegoogly:eye_properties={irisColor:[2f,0f,0f]}]</code>
 fails to parse instead of producing an eye item.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -332,6 +372,10 @@ field added to the record from being silently dropped on the way to disk: a valu
 round-trip can only pass if every field was written. <code>DEFAULT</code> would round-trip even
 with a field elided, so the sample deliberately sets each field away from its default. No
 in-game form; guards that <code>/sg export</code> writes every eye property an author set.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -345,6 +389,10 @@ in-game form; guards that <code>/sg export</code> writes every eye property an a
 files are hand-edited, so this is what keeps them readable. In game: give an eye in the
 picker a position component of 0.22 and run <code>/sg exportall</code>; the exported JSON reads
 <code>0.22</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -356,6 +404,10 @@ picker a position component of 0.22 and run <code>/sg exportall</code>; the expo
 <div class="block">The picker export request survives the wire for both ages, and a request with no definition
 or an unsupported age is refused on decode. No in-game form; guards that <code>/sg export</code>
 delivers exactly the definition the client authored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -366,6 +418,10 @@ delivers exactly the definition the client authored.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">pickerFreezePacketRoundTrips</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Picker choose and release requests survive the wire. No in-game form; guards that <code>V</code>
 in the picker freezes and releases the intended mob.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -377,6 +433,10 @@ in the picker freezes and releases the intended mob.</div>
 <div class="block">Entity eye state survives the wire, with and without appearance overrides. No in-game form;
 guards that every watching client sees a mob's eyes, placement, and colors as the server has
 them.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -388,6 +448,10 @@ them.</div>
 <div class="block">The client refuses an eye-state packet or a head-item eye component whose placement roll is
 non-finite or outside 0..1. No in-game form with an unmodified server; guards clients against
 a malicious server.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>

@@ -194,6 +194,12 @@ don't.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isSpawnable</span><wbr><span class="parameters">(net.minecraft.world.entity.EntityType&lt;?&gt;&nbsp;type)</span></div>
 <div class="block">Whether the authoring spawn commands may create <code>type</code>; the filter for their
 suggestions too.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>type</code> - the entity type to check</dd>
+<dt>Returns:</dt>
+<dd>whether no refusal applies to the type</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -204,6 +210,12 @@ suggestions too.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="PickerSpawnService.SpawnRefusal.html" title="enum class in com.github.crittscott.somegoogly.picker">PickerSpawnService.SpawnRefusal</a></span>&nbsp;<span class="element-name">refusal</span><wbr><span class="parameters">(net.minecraft.world.entity.EntityType&lt;?&gt;&nbsp;type)</span></div>
 <div class="block">The first reason the authoring spawn commands refuse <code>type</code>, or <code>null</code> if they
 don't.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>type</code> - the entity type to check</dd>
+<dt>Returns:</dt>
+<dd>the first refusal reason, or <code>null</code> if the type may be spawned</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -217,6 +229,8 @@ don't.</div>
 <div class="block">Spawn the grid around <code>player</code> (must run on the server thread). Reports the result.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>source</code> - the command's sender, which receives the report</dd>
+<dd><code>player</code> - the player the grid is centered on</dd>
 <dd><code>modFilter</code> - if non-null/blank, only spawn mobs whose namespace equals it (e.g. <code>
     "minecraft"</code> or <code>"exoticbirds"</code>), and additionally report each type in that
     namespace that was dropped and why — a debugging aid for mods whose mobs don't appear.</dd>
@@ -239,6 +253,10 @@ terraforms: water mobs spawn wherever the player aims, so aim into water to keep
 Fails with feedback when no block is targeted or the mob's bounding box doesn't fit at the
 target.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - the command's sender, which receives the feedback</dd>
+<dd><code>player</code> - the player whose target block sets the spawn position</dd>
+<dd><code>type</code> - the entity type to spawn</dd>
 <dt>Returns:</dt>
 <dd>whether the mob spawned</dd>
 </dl>
@@ -262,6 +280,13 @@ make it impossible to save. Finalization goes through the loader's finalize-spaw
 <code>/summon</code> does, so other mods' listeners initialize the mob too. Public for the shared
 GameTest that checks this ordering, which lives in another module.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level the entity will be added to</dd>
+<dd><code>entity</code> - the entity to place and prepare</dd>
+<dd><code>x</code> - the destination x coordinate</dd>
+<dd><code>y</code> - the destination y coordinate</dd>
+<dd><code>z</code> - the destination z coordinate</dd>
+<dd><code>yaw</code> - the facing yaw, in degrees</dd>
 <dt>Returns:</dt>
 <dd>false when a finalize-spawn listener cancelled the spawn; the entity must then not be
     added</dd>

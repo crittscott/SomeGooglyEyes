@@ -100,28 +100,49 @@ assertions.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#guiEyesAdvanceWithoutWorldTicks(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">guiEyesAdvanceWithoutWorldTicks</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Inventory icons keep their own clock, so their expressions continue while the world is
+paused.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#guiEyesHonorEligibilityAndSwitch(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">guiEyesHonorEligibilityAndSwitch</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Only eye items get animated icons, and hiding eyes discards icon state, so showing them again
+starts fresh.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#guiEyesKeepPresentationIdentity(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">guiEyesKeepPresentationIdentity</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">A slot keeps its eye's simulation when the stack is copied or its count changes, and the
+pupil falls toward screen-down.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#guiEyesReplaceChangedContents(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">guiEyesReplaceChangedContents</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">A changed appearance gives a slot's eye a new simulation with the new look.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#guiEyesRetireClosedAndHiddenViews(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">guiEyesRetireClosedAndHiddenViews</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Closing a screen frees its icons' state, the hotbar's icons keep theirs, and icons out of
+view expire.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#guiEyesSeparateSlotsAndCursor(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">guiEyesSeparateSlotsAndCursor</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Each slot and the carried stack animate on their own.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#guiHeadUsesConfiguredLayout(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">guiHeadUsesConfiguredLayout</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">An eyed head in the inventory shows its mob's eyes in place, and both eyes can blink and
+cross, independent of the same head in a frame.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nestedDrawContextsRestoreOuterSelection(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">nestedDrawContextsRestoreOuterSelection</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Eyed items drawn in nested contexts each keep their own selection and animation.</div>
+</div>
 </div>
 </div>
 </div>
@@ -144,6 +165,12 @@ assertions.</div>
 <h3>guiEyesAdvanceWithoutWorldTicks</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">guiEyesAdvanceWithoutWorldTicks</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">Inventory icons keep their own clock, so their expressions continue while the world is
+paused.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -152,6 +179,12 @@ assertions.</div>
 <h3>guiEyesHonorEligibilityAndSwitch</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">guiEyesHonorEligibilityAndSwitch</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">Only eye items get animated icons, and hiding eyes discards icon state, so showing them again
+starts fresh.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -160,6 +193,12 @@ assertions.</div>
 <h3>guiEyesKeepPresentationIdentity</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">guiEyesKeepPresentationIdentity</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">A slot keeps its eye's simulation when the stack is copied or its count changes, and the
+pupil falls toward screen-down.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -168,6 +207,11 @@ assertions.</div>
 <h3>guiEyesReplaceChangedContents</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">guiEyesReplaceChangedContents</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">A changed appearance gives a slot's eye a new simulation with the new look.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -176,6 +220,12 @@ assertions.</div>
 <h3>guiEyesRetireClosedAndHiddenViews</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">guiEyesRetireClosedAndHiddenViews</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">Closing a screen frees its icons' state, the hotbar's icons keep theirs, and icons out of
+view expire.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -184,6 +234,11 @@ assertions.</div>
 <h3>guiEyesSeparateSlotsAndCursor</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">guiEyesSeparateSlotsAndCursor</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">Each slot and the carried stack animate on their own.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -192,6 +247,12 @@ assertions.</div>
 <h3>guiHeadUsesConfiguredLayout</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">guiHeadUsesConfiguredLayout</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">An eyed head in the inventory shows its mob's eyes in place, and both eyes can blink and
+cross, independent of the same head in a frame.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -200,6 +261,11 @@ assertions.</div>
 <h3>nestedDrawContextsRestoreOuterSelection</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">nestedDrawContextsRestoreOuterSelection</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">Eyed items drawn in nested contexts each keep their own selection and animation.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>

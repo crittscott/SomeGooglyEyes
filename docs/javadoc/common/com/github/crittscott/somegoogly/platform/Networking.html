@@ -135,6 +135,11 @@ itself a server player, to that player too.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendToAll</span><wbr><span class="parameters">(net.minecraft.server.MinecraftServer&nbsp;server,
  net.minecraft.network.protocol.common.custom.CustomPacketPayload&nbsp;payload)</span></div>
 <div class="block">Send a clientbound payload to every player on <code>server</code>, encoding it once.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>server</code> - the server whose players receive the payload</dd>
+<dd><code>payload</code> - the payload to send</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -145,6 +150,11 @@ itself a server player, to that player too.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendToPlayer</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;player,
  net.minecraft.network.protocol.common.custom.CustomPacketPayload&nbsp;payload)</span></div>
 <div class="block">Send a clientbound payload to one player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the receiving player</dd>
+<dd><code>payload</code> - the payload to send</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -156,6 +166,11 @@ itself a server player, to that player too.</div>
  net.minecraft.network.protocol.common.custom.CustomPacketPayload&nbsp;payload)</span></div>
 <div class="block">Send a clientbound payload to every player tracking <code>entity</code> and, when the entity is
 itself a server player, to that player too.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity whose trackers receive the payload</dd>
+<dd><code>payload</code> - the payload to send</dd>
+</dl>
 </div>
 </section>
 </li>
