@@ -77,7 +77,13 @@ public final class NeoForgeClient {
         ClientLifecycle.logStartup();
     }
 
-    /** Register the client config and every client-side NeoForge listener. */
+    /**
+     * Register the client config and every client-side NeoForge listener.
+     *
+     * @param modBus the mod event bus
+     * @param gameBus the game event bus
+     * @param modContainer the mod container
+     */
     public static void register(IEventBus modBus, IEventBus gameBus, ModContainer modContainer) {
         NeoForgeClientConfig.register(modBus, modContainer);
         modBus.addListener(NeoForgeClient::onClientSetup);

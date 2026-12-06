@@ -16,6 +16,10 @@ import net.minecraft.server.packs.PackType;
  * Fabric entry point for shared content plus Fabric configuration, resources, and server events.
  */
 public final class SomeGooglyFabric implements ModInitializer {
+
+    /** Creates the Fabric entry point. */
+    public SomeGooglyFabric() {}
+
     @Override
     public void onInitialize() {
         ModContent.init();

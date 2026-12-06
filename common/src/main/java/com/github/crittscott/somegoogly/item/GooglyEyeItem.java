@@ -28,11 +28,16 @@ import java.util.function.Consumer;
  */
 public class GooglyEyeItem extends Item {
 
+    /**
+     * Creates the googly eye item.
+     *
+     * @param properties the item properties
+     */
     public GooglyEyeItem(Properties properties) {
         super(properties);
     }
 
-    // Minecraft 26.1.1 deprecates this override point, but it still adds an item's own tooltip
+    // Minecraft 26.1 deprecates this override point, but it still adds an item's own tooltip
     // lines, which is where this eye's appearance is described.
     @SuppressWarnings("deprecation")
     @Override
@@ -45,7 +50,13 @@ public class GooglyEyeItem extends Item {
         EyeItemProperties.appendTooltip(stack, tooltip);
     }
 
-    /** A new eye-item stack carrying {@code properties}. */
+    /**
+     * A new eye-item stack carrying {@code properties}.
+     *
+     * @param properties the appearance to store
+     * @param count the stack size
+     * @return the new stack
+     */
     public static ItemStack create(AppearanceOverride properties, int count) {
         ItemStack stack = new ItemStack(ModContent.GOOGLY_EYE.get(), count);
         EyeItemProperties.set(stack, properties);

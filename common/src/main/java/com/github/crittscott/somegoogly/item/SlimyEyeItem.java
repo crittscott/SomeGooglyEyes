@@ -30,6 +30,11 @@ import net.minecraft.world.level.Level;
  */
 public class SlimyEyeItem extends GooglyEyeItem {
 
+    /**
+     * Creates the slimy eye item.
+     *
+     * @param properties the item properties
+     */
     public SlimyEyeItem(Properties properties) {
         super(properties);
     }

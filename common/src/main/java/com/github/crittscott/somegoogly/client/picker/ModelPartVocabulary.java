@@ -40,6 +40,9 @@ public final class ModelPartVocabulary {
     /**
      * The attachable part vocabulary of {@code living}'s current model, from its vanilla-style
      * model parts or else its GeckoLib bones, or {@code null} when neither yields any.
+     *
+     * @param living the entity whose model is read
+     * @return the model's part vocabulary, or {@code null}
      */
     @Nullable
     public static ModelPartVocabulary forEntity(LivingEntity living) {
@@ -66,7 +69,7 @@ public final class ModelPartVocabulary {
      * adult and baby models and only selects one while rendering, so its current model reflects
      * whichever entity it drew last.
      */
-    // Minecraft 26.1.1 deprecates AgeableMobRenderer, yet vanilla's age-swapping renderers still
+    // Minecraft 26.1 deprecates AgeableMobRenderer, yet vanilla's age-swapping renderers still
     // extend it, and its separate adult and baby models are what this lookup must choose between.
     @SuppressWarnings("deprecation")
     private static EntityModel<?> modelFor(
@@ -80,6 +83,9 @@ public final class ModelPartVocabulary {
     /**
      * Resolve a type through a throwaway client entity so export-all does not depend on nearby
      * mobs.
+     *
+     * @param id the entity type's registry id
+     * @return the type's part vocabulary, or {@code null} when it has none
      */
     @Nullable
     public static ModelPartVocabulary forType(Identifier id) {
@@ -87,12 +93,21 @@ public final class ModelPartVocabulary {
         return sample == null ? null : forEntity(sample);
     }
 
-    /** The canonical attach token for {@code token}. */
+    /**
+     * The canonical attach token for {@code token}.
+     *
+     * @param token an attach token as typed or stored
+     * @return its canonical form, or {@code token} itself when it has none
+     */
     public String canonicalize(String token) {
         return canonicalizer.apply(token);
     }
 
-    /** The model's attachable part tokens, in selection order. */
+    /**
+     * The model's attachable part tokens, in selection order.
+     *
+     * @return the part tokens
+     */
     public List<String> tokens() {
         return tokens;
     }

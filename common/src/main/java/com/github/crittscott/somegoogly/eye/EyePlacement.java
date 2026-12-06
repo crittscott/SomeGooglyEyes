@@ -34,6 +34,14 @@ import java.util.List;
  *
  * <p>Sizes and angles are {@code float}, and {@code position} serializes at float precision, so
  * authored values such as {@code 0.22} are written back to a datapack unchanged.
+ *
+ * @param position the position
+ * @param eyeScale the eye scale
+ * @param irisScale the iris scale
+ * @param depth the depth
+ * @param inclination the inclination
+ * @param azimuth the azimuth
+ * @param crossTarget the cross target
  */
 public record EyePlacement(
         Vec3 position,
@@ -113,7 +121,11 @@ public record EyePlacement(
                                             .forGetter(EyePlacement::crossTarget))
                             .apply(inst, EyePlacement::new));
 
-    /** The offset as the {@code float[3]} the renderer/model APIs expect. */
+    /**
+     * The offset as the {@code float[3]} the renderer/model APIs expect.
+     *
+     * @return a new {@code [x, y, z]} array
+     */
     public float[] positionArray() {
         return new float[] {(float) position.x, (float) position.y, (float) position.z};
     }
@@ -122,19 +134,34 @@ public record EyePlacement(
      * The rotation from the attachment part's frame into this eye's local frame, whose -Z is the
      * pupil axis: azimuth turns about the part's vertical axis, then inclination tilts about the
      * horizontal.
+     *
+     * @return the rotation into the eye's local frame
      */
     public Quaternionf orientation() {
         return orientation(inclination, azimuth);
     }
 
-    /** {@link #orientation()} for raw authored angles, in degrees. */
+    /**
+     * {@link #orientation()} for raw authored angles, in degrees.
+     *
+     * @param inclination the tilt from the vertical axis, in degrees
+     * @param azimuth the turn about the vertical axis from +X, in degrees
+     * @return the rotation into the eye's local frame
+     */
     public static Quaternionf orientation(double inclination, double azimuth) {
         return new Quaternionf()
                 .rotationY((float) Math.toRadians(-(azimuth + AZIMUTH_TO_YAW_OFFSET)))
                 .rotateX((float) Math.toRadians(90.0 - inclination));
     }
 
-    /** Project a head-frame direction into this eye's local pupil-plane right/up basis. */
+    /**
+     * Project a head-frame direction into this eye's local pupil-plane right/up basis.
+     *
+     * @param dx the direction's x component in the head frame
+     * @param dy the direction's y component in the head frame
+     * @param dz the direction's z component in the head frame
+     * @return the {@code [right, up]} components in the pupil plane
+     */
     public float[] projectToPupilPlane(double dx, double dy, double dz) {
         Vector3f local =
                 orientation()

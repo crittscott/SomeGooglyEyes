@@ -12,6 +12,11 @@ final class TestEyeConfigs {
 
     private TestEyeConfigs() {}
 
+    /**
+     * Replaces the server's eye definitions with the given set.
+     *
+     * @param next the eye definitions to install, by entity type
+     */
     static void install(Map<Identifier, RuntimeConfigSet> next) {
         ServerEyeConfigs.replaceIfChanged(ServerEyeConfigs.packetFor(next));
     }

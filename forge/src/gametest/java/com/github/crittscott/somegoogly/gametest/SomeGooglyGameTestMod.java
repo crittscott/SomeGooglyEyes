@@ -11,8 +11,14 @@ import java.util.function.Consumer;
 /** Registers dev-only test functions consumed by the test-instance datapack resources. */
 @Mod(SomeGooglyGameTestMod.MOD_ID)
 public final class SomeGooglyGameTestMod {
+    /** The gametest dev-mod's id, as declared in its mods.toml. */
     public static final String MOD_ID = "somegoogly_gametest";
 
+    /**
+     * Register the dev-only test functions.
+     *
+     * @param context the mod loading context
+     */
     public SomeGooglyGameTestMod(FMLJavaModLoadingContext context) {
         DeferredRegister<Consumer<GameTestHelper>> functions =
                 DeferredRegister.create(Registries.TEST_FUNCTION, "somegoogly");

@@ -96,7 +96,11 @@ public final class ForgeClientBootstrap {
         ClientLifecycle.logStartup();
     }
 
-    /** Register the client config and every client-side Forge listener. */
+    /**
+     * Register the client config and every client-side Forge listener.
+     *
+     * @param context the mod's Forge loading context
+     */
     public static void register(FMLJavaModLoadingContext context) {
         BusGroup modBusGroup = context.getModBusGroup();
         ForgeClientConfig.register(context);

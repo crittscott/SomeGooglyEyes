@@ -44,6 +44,8 @@ public final class VariantSelectionGameTestsLogic {
     /**
      * A stored roll picks the variant whose share of the cumulative weight contains it. No in-game
      * form; guards that every client places a mob's eyes in the same arrangement the server chose.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void cumulativeWeightBoundariesPickExpectedVariant(GameTestHelper helper) {
         // Weights 1 and 3 → total 4. Variant 0 owns roll in [0, 0.25), variant 1 owns [0.25, 1).
@@ -66,6 +68,8 @@ public final class VariantSelectionGameTestsLogic {
     /**
      * A missing, empty, or zero-weight definition picks the first variant. No in-game form; guards
      * that such a definition never breaks the pick.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void degenerateConfigsFallToFirstVariant(GameTestHelper helper) {
         helper.assertTrue(

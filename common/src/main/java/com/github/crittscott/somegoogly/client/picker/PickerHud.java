@@ -194,7 +194,12 @@ public final class PickerHud {
                 : Component.translatable("somegoogly.picker.hud.none");
     }
 
-    /** Draw the picker HUD while the picker is active. */
+    /**
+     * Draw the picker HUD while the picker is active.
+     *
+     * @param graphics the graphics to draw with
+     * @param width the screen width in pixels
+     */
     public static void render(GuiGraphicsExtractor graphics, int width) {
         if (!PickerState.isActive()) {
             cachedRows = null;
