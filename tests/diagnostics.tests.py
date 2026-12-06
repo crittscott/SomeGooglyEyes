@@ -149,6 +149,59 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual([":forge:javadoc", ":forge:gametestJavadoc"], [f["task"] for f in data["findings"]])
         self.assertEqual([None, None], [f["sourceSet"] for f in data["findings"]])
 
+    def test_javadoc_warning_before_its_header_joins_the_next_javadoc_task(self):
+        shared = self.root / "common/src/main/java/Memo.java"
+        own = self.root / "neoforge/src/gametest/java/Tests.java"
+        self.log.write_text("\n".join([
+            "> Task :common:classes UP-TO-DATE", f"{shared}:29: warning: no @param for model",
+            "> Task :common:javadoc", "1 warning",
+            "> Task :fabric:classes UP-TO-DATE", f"{own}:13: warning: no comment",
+            "> Task :neoforge:gametestJavadoc", "1 warning", ""]), encoding="utf-8")
+        tasks = [f["task"] for f in self.collect("docs")["findings"]]
+        self.assertEqual([":common:javadoc", ":neoforge:gametestJavadoc"], tasks)
+
+    def test_early_javadoc_warning_keeps_its_header_when_the_next_task_cannot_own_it(self):
+        own = self.root / "forge/src/main/java/Api.java"
+        self.log.write_text("\n".join([
+            "> Task :forge:classes", f"{own}:3: warning: [deprecation] old() is deprecated",
+            f"{own}:4: warning: no comment", "> Task :fabric:javadoc",
+            "> Task :fabric:classes", f"{own}:5: warning: no comment", ""]), encoding="utf-8")
+        tasks = [f["task"] for f in self.collect("docs")["findings"]]
+        self.assertEqual([":forge:classes", ":forge:classes", ":fabric:classes"], tasks)
+
+    def test_early_javadoc_warning_needs_a_task_documenting_its_source_set(self):
+        shared = self.root / "common/src/gametest/java/Logic.java"
+        api = self.root / "common/src/main/java/Api.java"
+        self.log.write_text("\n".join([
+            "> Task :common:classes", f"{shared}:3: warning: no comment", "> Task :common:javadoc",
+            "> Task :fabric:gametestClasses", f"{shared}:4: warning: no comment",
+            f"{api}:5: warning: no comment", "> Task :fabric:gametestJavadoc",
+            "> Task :forge:classes", f"{api}:6: warning: no comment", ""]), encoding="utf-8")
+        tasks = [f["task"] for f in self.collect("docs")["findings"]]
+        self.assertEqual([":common:classes", ":fabric:gametestJavadoc", ":fabric:gametestClasses", ":forge:classes"], tasks)
+
+    def test_docs_stage_compile_header_keeps_rule_less_prerequisite_warnings(self):
+        mixin = self.root / "fabric/src/main/java/FooMixin.java"
+        shared = self.root / "common/src/main/java/Api.java"
+        self.log.write_text("\n".join([
+            "> Task :fabric:compileJava", f"{mixin}:12: warning: Unable to locate obfuscation mapping",
+            "> Task :common:compileJava", f"{shared}:3: warning: unchecked call",
+            "> Task :fabric:javadoc", "> Task :common:javadoc", ""]), encoding="utf-8")
+        tasks = [f["task"] for f in self.collect("docs")["findings"]]
+        self.assertEqual([":fabric:compileJava", ":common:compileJava"], tasks)
+
+    def test_early_javadoc_warning_without_a_later_javadoc_header_keeps_its_task(self):
+        api = self.root / "common/src/main/java/Api.java"
+        self.log.write_text(f"> Task :common:javadoc\n> Task :common:classes\n{api}:5: warning: no comment\n",
+                            encoding="utf-8")
+        self.assertEqual([":common:classes"], [f["task"] for f in self.collect("docs")["findings"]])
+
+    def test_compile_stage_never_joins_a_javadoc_task(self):
+        shared = self.root / "common/src/main/java/Memo.java"
+        self.log.write_text(f"> Task :common:classes\n{shared}:29: warning: no comment\n> Task :common:javadoc\n",
+                            encoding="utf-8")
+        self.assertEqual([":common:classes"], [f["task"] for f in self.collect("compile")["findings"]])
+
     def test_compile_stage_warning_before_its_header_is_attributed_by_path(self):
         own = self.root / "forge/src/main/java/Events.java"
         shared = self.root / "common/src/gametest/java/Logic.java"
