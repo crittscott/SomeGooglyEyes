@@ -27,6 +27,8 @@ import javax.annotation.Nullable;
  * calls reproduces the render-time transform.
  */
 public class LLibraryResolver extends ReflectedBoxResolver {
+    /** Creates the l library resolver. */
+    public LLibraryResolver() {}
 
     private static final String BASIC_MODEL_BASE =
             "com.ilexiconn.llibrary.client.model.tools.BasicModelBase";

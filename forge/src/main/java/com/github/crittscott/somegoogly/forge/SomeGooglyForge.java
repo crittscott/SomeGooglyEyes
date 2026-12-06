@@ -23,6 +23,11 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 @Mod(SomeGooglyCommon.MOD_ID)
 public final class SomeGooglyForge {
 
+    /**
+     * Creates a some googly forge.
+     *
+     * @param context the mod loading context
+     */
     public SomeGooglyForge(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
         ModContent.init();

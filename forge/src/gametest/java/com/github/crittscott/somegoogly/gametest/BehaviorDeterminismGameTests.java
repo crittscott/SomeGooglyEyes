@@ -17,6 +17,11 @@ public final class BehaviorDeterminismGameTests {
 
     private BehaviorDeterminismGameTests() {}
 
+    /**
+     * Every behavior animates identically from the same seed.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void everyBehaviorIsSeedDeterministicOverItsRun(GameTestHelper helper) {
         BehaviorDeterminismGameTestsLogic.everyBehaviorIsSeedDeterministicOverItsRun(helper);

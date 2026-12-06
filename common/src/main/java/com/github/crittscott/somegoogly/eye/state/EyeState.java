@@ -47,10 +47,13 @@ import javax.annotation.Nullable;
  */
 public final class EyeState {
 
+    /** NBT key of the appearance-override compound. */
     // Persisted NBT keys, so the namespace is written out rather than composed from
     // SomeGooglyCommon.MOD_ID.
     public static final String EYE_OVERRIDES = "somegoogly:eyeOverrides";
+    /** NBT key of the has-eyes flag. */
     public static final String HAS_EYES = "somegoogly:hasGooglyEyes";
+    /** NBT key of the placement-variant roll. */
     public static final String VARIANT_ROLL = "somegoogly:eyeVariantRoll";
 
     private EyeState() {}
@@ -59,6 +62,10 @@ public final class EyeState {
      * The full portable eye state of one supported entity or placed mob head, and its one NBT form:
      * the three keys above in a mod-owned compound. A head item carries it as a data component
      * instead, through {@link #CODEC} and {@link #STREAM_CODEC}.
+     *
+     * @param hasEyes whether the mob has eyes
+     * @param variantRoll the variant roll
+     * @param properties the eye appearance
      */
     public record Snapshot(boolean hasEyes, float variantRoll, AppearanceOverride properties) {
 
@@ -91,7 +98,12 @@ public final class EyeState {
                         Snapshot::properties,
                         Snapshot::new);
 
-        /** Read the state keys of {@code data}; absent keys read as {@link #NONE}'s values. */
+        /**
+         * Read the state keys of {@code data}; absent keys read as {@link #NONE}'s values.
+         *
+         * @param data the compound to read
+         * @return the snapshot
+         */
         public static Snapshot read(CompoundTag data) {
             return new Snapshot(
                     data.getBoolean(HAS_EYES),
@@ -102,6 +114,8 @@ public final class EyeState {
         /**
          * Write every state key into {@code data}, removing the overrides compound when there are
          * none and the placement roll when there are no eyes to place.
+         *
+         * @param data the compound to write into
          */
         public void write(CompoundTag data) {
             data.putBoolean(HAS_EYES, hasEyes);
@@ -114,7 +128,12 @@ public final class EyeState {
         }
     }
 
-    /** Install a synchronized snapshot on the client without broadcasting it. */
+    /**
+     * Install a synchronized snapshot on the client without broadcasting it.
+     *
+     * @param entity the entity the snapshot belongs to
+     * @param snapshot the received state
+     */
     public static void applySnapshot(Entity entity, Snapshot snapshot) {
         snapshot.write(EntityPersistentData.get(entity));
     }
@@ -124,7 +143,11 @@ public final class EyeState {
         return Float.isFinite(roll) ? Mth.clamp(roll, 0.0F, 1.0F) : 0.0F;
     }
 
-    /** Drop both tint overrides so the mob's eyes fall back to their config colors; broadcasts. */
+    /**
+     * Drop both tint overrides so the mob's eyes fall back to their config colors; broadcasts.
+     *
+     * @param entity the entity to update
+     */
     public static void clearTints(Entity entity) {
         AppearanceOverride properties = readProperties(entity);
         setProperties(entity, properties.withIrisColor(null).withCorneaColor(null));
@@ -138,6 +161,9 @@ public final class EyeState {
      * source that never had a chance at eyes (eyeless, no appearance, and a type with no usable
      * definition, such as a tadpole growing into a frog) has no decision worth carrying, so the
      * target keeps its own spawn roll.
+     *
+     * @param source the entity being replaced
+     * @param target its replacement
      */
     public static void copy(LivingEntity source, LivingEntity target) {
         if (!isInitialized(source)
@@ -159,7 +185,11 @@ public final class EyeState {
         return roll;
     }
 
-    /** Disable eyes and clear their entity-wide appearance with one synchronization. */
+    /**
+     * Disable eyes and clear their entity-wide appearance with one synchronization.
+     *
+     * @param entity the entity to update
+     */
     public static void disableAndClearProperties(Entity entity) {
         CompoundTag data = EntityPersistentData.get(entity);
         data.putBoolean(HAS_EYES, false);
@@ -173,7 +203,12 @@ public final class EyeState {
                 .nextFloat();
     }
 
-    /** Apply a portable appearance, reroll placement, and enable eyes with one synchronization. */
+    /**
+     * Apply a portable appearance, reroll placement, and enable eyes with one synchronization.
+     *
+     * @param entity the entity to update
+     * @param properties the appearance to apply
+     */
     public static void enableWithProperties(Entity entity, AppearanceOverride properties) {
         CompoundTag data = EntityPersistentData.get(entity);
         data.putFloat(VARIANT_ROLL, drawRoll(entity));
@@ -188,13 +223,21 @@ public final class EyeState {
      * eyeless mob stores none. Maps onto the current age config's weighted variants. Defaults to 0
      * (the first variant) when unset. A stored value outside 0..1 (an edited save) reads clamped
      * into range, and a non-finite one as 0.
+     *
+     * @param entity the entity to read
+     * @return the roll, 0..1
      */
     public static float getVariantRoll(Entity entity) {
         CompoundTag data = EntityPersistentData.find(entity);
         return data == null ? Snapshot.NONE.variantRoll() : variantRoll(data);
     }
 
-    /** Whether the entity currently has eyes; {@code false} when the flag has never been set. */
+    /**
+     * Whether the entity currently has eyes; {@code false} when the flag has never been set.
+     *
+     * @param entity the entity to check
+     * @return whether it has eyes
+     */
     public static boolean hasEyes(Entity entity) {
         CompoundTag data = EntityPersistentData.find(entity);
         return data != null && data.getBoolean(HAS_EYES);
@@ -206,6 +249,10 @@ public final class EyeState {
      * in the save. Broadcasts to current trackers only when eyes turned on, since an eyeless entity
      * already matches every client's default; later trackers get the state from the start-tracking
      * sync.
+     *
+     * @param entity the entity to initialize
+     * @param hasEyes whether it gets eyes
+     * @param variantRoll its placement roll, stored only when it gets eyes
      */
     public static void initialize(Entity entity, boolean hasEyes, float variantRoll) {
         CompoundTag data = EntityPersistentData.get(entity);
@@ -221,12 +268,20 @@ public final class EyeState {
      * eyes and no appearance overrides. The start-tracking and spawn-time syncs skip the packet in
      * this case; a mid-life mutation always sends, because the client may then hold a snapshot that
      * has to be transitioned back to the default.
+     *
+     * @param entity the entity to check
+     * @return whether it holds the default state
      */
     public static boolean isDefaultState(Entity entity) {
         return !hasEyes(entity) && readProperties(entity).isEmpty();
     }
 
-    /** Whether the server has made this entity's one-time natural-eye decision. */
+    /**
+     * Whether the server has made this entity's one-time natural-eye decision.
+     *
+     * @param entity the entity to check
+     * @return whether the decision is stored
+     */
     public static boolean isInitialized(Entity entity) {
         CompoundTag data = EntityPersistentData.find(entity);
         return data != null && data.contains(HAS_EYES);
@@ -248,6 +303,9 @@ public final class EyeState {
      * AppearanceOverride#EMPTY} when none). The override compound is the same {@link
      * AppearanceOverride#toNbt} schema an eye item carries, so item↔mob transfer is a straight
      * property copy.
+     *
+     * @param entity the entity to read
+     * @return its appearance override
      */
     public static AppearanceOverride readProperties(Entity entity) {
         CompoundTag data = EntityPersistentData.find(entity);
@@ -257,6 +315,9 @@ public final class EyeState {
     /**
      * Send one newly tracking player the entity's snapshot, unless it equals the client default
      * ({@link #isDefaultState}).
+     *
+     * @param entity the tracked entity
+     * @param player the player now tracking it
      */
     public static void sendTo(Entity entity, ServerPlayer player) {
         if (!isDefaultState(entity)) {
@@ -264,12 +325,22 @@ public final class EyeState {
         }
     }
 
-    /** Override the cornea color for every one of the mob's eyes; broadcasts. */
+    /**
+     * Override the cornea color for every one of the mob's eyes; broadcasts.
+     *
+     * @param entity the entity to update
+     * @param color the cornea color
+     */
     public static void setCorneaTint(Entity entity, EyeColor color) {
         setProperties(entity, readProperties(entity).withCorneaColor(color));
     }
 
-    /** {@code null} clears the override (eyes fall back to per-eye config glow). */
+    /**
+     * {@code null} clears the override (eyes fall back to per-eye config glow).
+     *
+     * @param entity the entity to update
+     * @param glow the glow override, or {@code null}
+     */
     public static void setGlow(Entity entity, @Nullable Boolean glow) {
         setProperties(entity, readProperties(entity).withGlow(glow));
     }
@@ -277,6 +348,9 @@ public final class EyeState {
     /**
      * Flip the on/off flag and broadcast, leaving the appearance overrides and any stored variant
      * roll untouched; turning eyes on for an entity that never had a roll draws one.
+     *
+     * @param entity the entity to update
+     * @param hasEyes whether it has eyes
      */
     public static void setHasEyes(Entity entity, boolean hasEyes) {
         CompoundTag data = EntityPersistentData.get(entity);
@@ -287,7 +361,12 @@ public final class EyeState {
         sync(entity);
     }
 
-    /** Override the iris color for every one of the mob's eyes; broadcasts. */
+    /**
+     * Override the iris color for every one of the mob's eyes; broadcasts.
+     *
+     * @param entity the entity to update
+     * @param color the iris color
+     */
     public static void setIrisTint(Entity entity, EyeColor color) {
         setProperties(entity, readProperties(entity).withIrisColor(color));
     }
@@ -295,13 +374,21 @@ public final class EyeState {
     /**
      * Replace the mob's whole appearance override (used by the slimy eye and harvest). Writes the
      * {@link AppearanceOverride} as the {@code somegoogly:eyeOverrides} compound and broadcasts.
+     *
+     * @param entity the entity to update
+     * @param properties the new appearance override
      */
     public static void setProperties(Entity entity, AppearanceOverride properties) {
         writeProperties(EntityPersistentData.get(entity), properties);
         sync(entity);
     }
 
-    /** Read all synchronized fields as one coherent value. */
+    /**
+     * Read all synchronized fields as one coherent value.
+     *
+     * @param entity the entity to read
+     * @return its snapshot
+     */
     public static Snapshot snapshot(Entity entity) {
         return Snapshot.read(EntityPersistentData.get(entity));
     }

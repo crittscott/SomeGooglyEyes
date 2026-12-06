@@ -27,6 +27,10 @@ public final class GeckoIntegration {
     /**
      * The bone names of {@code living}'s GeckoLib model, or an empty list for a non-GeckoLib
      * renderer or unbaked model.
+     *
+     * @param renderer the mob's renderer
+     * @param living the mob being rendered
+     * @return the model's bone names, depth first
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static List<String> enumerate(EntityRenderer<?, ?> renderer, LivingEntity living) {
@@ -43,6 +47,9 @@ public final class GeckoIntegration {
      * Add the googly-eye layer from a loader's GeckoLib entity compile-render-layers event, which
      * fires once per renderer. A failure is logged once and leaves that renderer without eyes
      * rather than breaking rendering.
+     *
+     * @param renderer the GeckoLib renderer whose layers are being compiled
+     * @param addLayer the event's callback that adds a layer to that renderer
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static void compileLayers(

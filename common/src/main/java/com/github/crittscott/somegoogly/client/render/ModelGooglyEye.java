@@ -13,6 +13,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
  * draw upper and lower eyelids in front of both.
  */
 public final class ModelGooglyEye {
+    /** Creates the model googly eye. */
+    public ModelGooglyEye() {}
 
     /**
      * The Z pose-scale that gives the eye its standard thickness (relative to its width). Every
@@ -102,6 +104,10 @@ public final class ModelGooglyEye {
      * linearly onto the full travel circle so the iris edge just kisses the cornea rim at {@code
      * |norm| = 1}. The renderer applies the {@code pupilSize} (irisScale) on the pose, so the
      * offset is expressed in the iris's own pre-scale units (hence the {@code / pupilSize}).
+     *
+     * @param normX the pupil's X in the unit disk
+     * @param normY the pupil's Y in the unit disk
+     * @param pupilSize the iris scale the renderer will apply
      */
     public void moveIris(float normX, float normY, float pupilSize) {
         if (pupilSize <= 0F) {
@@ -119,7 +125,18 @@ public final class ModelGooglyEye {
         irisOffsetY = -normY * preScale;
     }
 
-    /** Draw the cornea cylinder in the given color. */
+    /**
+     * Draw the cornea cylinder in the given color.
+     *
+     * @param poseStack the pose stack at the eye
+     * @param buffer the vertex buffer to draw into
+     * @param packedLight the packed light to draw with
+     * @param packedOverlay the packed overlay texture coordinates
+     * @param red the red channel
+     * @param green the green channel
+     * @param blue the blue channel
+     * @param alpha the alpha channel
+     */
     public void renderCornea(
             PoseStack poseStack,
             VertexConsumer buffer,
@@ -415,7 +432,18 @@ public final class ModelGooglyEye {
                 alpha);
     }
 
-    /** Draw the iris cylinder in the given color, offset by the current pupil position. */
+    /**
+     * Draw the iris cylinder in the given color, offset by the current pupil position.
+     *
+     * @param poseStack the pose stack at the eye
+     * @param buffer the vertex buffer to draw into
+     * @param packedLight the packed light to draw with
+     * @param packedOverlay the packed overlay texture coordinates
+     * @param red the red channel
+     * @param green the green channel
+     * @param blue the blue channel
+     * @param alpha the alpha channel
+     */
     public void renderIris(
             PoseStack poseStack,
             VertexConsumer buffer,
@@ -448,6 +476,16 @@ public final class ModelGooglyEye {
      * wider than the cornea beyond a horizontal edge, as deep as the whole eye, so it caps the
      * cornea from the front and side; its front face sits ahead of the iris, which shows only
      * between the two edges. Neither has a back face, which would face only the head.
+     *
+     * @param poseStack the pose stack at the eye
+     * @param buffer the vertex buffer to draw into
+     * @param packedLight the packed light to draw with
+     * @param packedOverlay the packed overlay texture coordinates
+     * @param red the red channel
+     * @param green the green channel
+     * @param blue the blue channel
+     * @param alpha the alpha channel
+     * @param coverage the fraction of the eye's height each lid covers, at most half
      */
     public void renderLids(
             PoseStack poseStack,

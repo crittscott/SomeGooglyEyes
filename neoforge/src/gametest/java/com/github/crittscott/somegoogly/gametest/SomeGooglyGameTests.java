@@ -27,11 +27,23 @@ public final class SomeGooglyGameTests {
 
     private SomeGooglyGameTests() {}
 
+    /**
+     * A command-spawned mob finishes its normal spawn before the picker freezes, persists, and
+     * turns it.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void commandSpawnFinalizesBeforeApplyingPickerState(GameTestHelper helper) {
         PickerSpawnServiceGameTestsLogic.commandSpawnFinalizesBeforeApplyingPickerState(helper);
     }
 
+    /**
+     * {@code /sg spawn} and {@code /sg spawnall} refuse the ender dragon, players, and
+     * config-excluded types, and {@code /sg spawn} suggests only types it accepts.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void spawnCommandsRefuseDragonPlayersAndExcludedTypes(GameTestHelper helper) {
         PickerSpawnServiceGameTestsLogic.spawnCommandsRefuseDragonPlayersAndExcludedTypes(helper);
@@ -40,40 +52,72 @@ public final class SomeGooglyGameTests {
     /**
      * Exercises NeoForge's native entity persistent compound through an entity save/load cycle. In
      * game: see {@link SomeGooglyGameTestsLogic#entityPersistentDataSurvivesSaveLoad}.
+     *
+     * @param helper the game-test helper
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void neoForgeEntityPersistentDataSurvivesSaveLoad(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.entityPersistentDataSurvivesSaveLoad(helper, "NeoForge");
     }
 
+    /**
+     * A mob Minecraft converts into another keeps its eye state.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void conversionKeepsEyeState(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.conversionKeepsEyeState(helper);
     }
 
+    /**
+     * A Googly Eye stack carries its appearance.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void googlyEyeItemStoresAppearanceOverride(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.googlyEyeItemStoresAppearanceOverride(helper);
     }
 
+    /**
+     * Optometrist goes only on shears and is treasure-only.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void optometristAcceptsOnlyShears(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.optometristAcceptsOnlyShears(helper);
     }
 
+    /**
+     * Only a qualifying kill harvests.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void deathHarvestRejectsNonqualifyingKills(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.deathHarvestRejectsNonqualifyingKills(
                 helper, FakePlayerFactory.getMinecraft(helper.getLevel()));
     }
 
+    /**
+     * A real shears kill harvests through each loader's own death path, and a baby harvests like an
+     * adult though it drops no loot of its own.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public static void realShearsKillsHarvestAnEye(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.realShearsKillsHarvestAnEye(
                 helper, FakePlayerFactory.getMinecraft(helper.getLevel()));
     }
 
-    /** NeoForge's clone event; see the shared test for the End-exit and death steps. */
+    /**
+     * NeoForge's clone event; see the shared test for the End-exit and death steps.
+     *
+     * @param helper the GameTest helper for the test structure
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void nativePlayerCopiesKeepEyesOnlyWhileAlive(GameTestHelper helper) {
         LoaderInteractionGameTestsLogic.playerCopiesKeepEyesOnlyWhileAlive(
@@ -87,6 +131,8 @@ public final class SomeGooglyGameTests {
     /**
      * NeoForge's interaction events, allowed and refused by a temporary highest-priority listener
      * that cancels them as a protection mod would; see the shared test for the in-game steps.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void nativeUseHooksHonorResults(GameTestHelper helper) {

@@ -47,6 +47,8 @@ import java.util.function.Consumer;
  * {@code spawn}, {@code spawnall}, and {@code mob} live directly in the server command tree.
  */
 public class GooglyClientCommands {
+    /** Creates the googly client commands. */
+    public GooglyClientCommands() {}
 
     private static final DynamicCommandExceptionType BAD_CROSS_TARGET =
             new DynamicCommandExceptionType(
@@ -356,7 +358,12 @@ public class GooglyClientCommands {
         return 1;
     }
 
-    /** Build the {@code /sg} picker command tree into the given dispatcher. */
+    /**
+     * Build the {@code /sg} picker command tree into the given dispatcher.
+     *
+     * @param dispatcher the client command dispatcher to register into
+     * @param <S> the command source type
+     */
     // spotless:off
     public static <S> void register(CommandDispatcher<S> dispatcher) {
         LiteralArgumentBuilder<S> sg = LiteralArgumentBuilder.literal(GooglyServerCommands.ROOT);

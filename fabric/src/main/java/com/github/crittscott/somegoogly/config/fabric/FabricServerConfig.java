@@ -45,6 +45,9 @@ public final class FabricServerConfig {
     /**
      * Load the server config at {@code path} into {@link ServerConfig}, writing the defaults there
      * if it is absent and adding any keys it lacks. Returns whether it loaded; a failure is logged.
+     *
+     * @param path the file path
+     * @return {@code true} if the config loaded
      */
     public static boolean load(Path path) {
         return TomlConfig.load(path, ServerConfig.settings());

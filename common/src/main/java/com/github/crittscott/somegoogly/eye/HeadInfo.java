@@ -23,6 +23,12 @@ public final class HeadInfo {
     /** Each selected eye's aim, built on first draw so server-side views never compute it. */
     private final Quaternionf[][] orientations;
 
+    /**
+     * A view of every head in the selected variant.
+     *
+     * @param config the selected age's runtime config, or {@code null}
+     * @param variantIndex the selected variant's index
+     */
     public HeadInfo(@Nullable RuntimeConfig config, int variantIndex) {
         this.entityConfig = config;
         this.heads = headsOfVariant(config, variantIndex);
@@ -32,6 +38,10 @@ public final class HeadInfo {
     /**
      * Resolve only the selected variant's groups on one attachment, preserving within-group eye
      * indexes.
+     *
+     * @param config the config
+     * @param variantIndex the variant index
+     * @param attachToken the attach token
      */
     public HeadInfo(@Nullable RuntimeConfig config, int variantIndex, String attachToken) {
         this.entityConfig = config;
@@ -41,7 +51,13 @@ public final class HeadInfo {
         this.orientations = new Quaternionf[heads.size()][];
     }
 
-    /** The selected eye's config appearance. */
+    /**
+     * The selected eye's config appearance.
+     *
+     * @param headIndex the head's index in this view
+     * @param eyeIndex the eye's index on that head
+     * @return the eye's appearance
+     */
     public EyeAppearance appearanceAt(int headIndex, int eyeIndex) {
         return eyeAt(headIndex, eyeIndex).appearance();
     }
@@ -50,22 +66,40 @@ public final class HeadInfo {
         return heads.get(headIndex).eyes.get(eyeIndex);
     }
 
-    /** The selected head's model attachment token. */
+    /**
+     * The selected head's model attachment token.
+     *
+     * @param headIndex the head's index in this view
+     * @return the head's attachment token
+     */
     public String getAttachToken(int headIndex) {
         return heads.get(headIndex).attachPoint;
     }
 
-    /** How many eyes the selected head carries. */
+    /**
+     * How many eyes the selected head carries.
+     *
+     * @param headIndex the head's index in this view
+     * @return the head's eye count
+     */
     public int getEyeCount(int headIndex) {
         return heads.get(headIndex).eyes.size();
     }
 
-    /** How many heads the selected variant places eyes on; 0 when {@link #hasConfig()} is false. */
+    /**
+     * How many heads the selected variant places eyes on; 0 when {@link #hasConfig()} is false.
+     *
+     * @return the number of heads in this view
+     */
     public int getHeadCount() {
         return hasConfig() ? heads.size() : 0;
     }
 
-    /** Whether this view contains a usable enabled placement variant. */
+    /**
+     * Whether this view contains a usable enabled placement variant.
+     *
+     * @return whether the config is enabled and this view has heads
+     */
     public boolean hasConfig() {
         return entityConfig != null && entityConfig.enabled && !heads.isEmpty();
     }
@@ -78,7 +112,11 @@ public final class HeadInfo {
         return config.variants.get(variantIndex).heads;
     }
 
-    /** The selected variant's head list; its identity invalidates per-mob trackers. */
+    /**
+     * The selected variant's head list; its identity invalidates per-mob trackers.
+     *
+     * @return the heads in this view
+     */
     public List<HeadConfig> headsRef() {
         return heads;
     }
@@ -86,6 +124,10 @@ public final class HeadInfo {
     /**
      * The selected eye's {@link EyePlacement#orientation()}, built once and shared by every draw of
      * this view; callers must not modify it.
+     *
+     * @param headIndex the head's index in this view
+     * @param eyeIndex the eye's index on that head
+     * @return the eye's shared orientation
      */
     public Quaternionf orientationAt(int headIndex, int eyeIndex) {
         Quaternionf[] row = orientations[headIndex];
@@ -99,7 +141,13 @@ public final class HeadInfo {
         return orientation;
     }
 
-    /** The selected eye's placement. */
+    /**
+     * The selected eye's placement.
+     *
+     * @param headIndex the head's index in this view
+     * @param eyeIndex the eye's index on that head
+     * @return the eye's placement
+     */
     public EyePlacement placementAt(int headIndex, int eyeIndex) {
         return eyeAt(headIndex, eyeIndex).placement();
     }

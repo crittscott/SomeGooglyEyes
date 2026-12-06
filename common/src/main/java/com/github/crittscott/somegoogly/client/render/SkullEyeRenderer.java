@@ -43,10 +43,19 @@ public final class SkullEyeRenderer {
     /** An item render state's link to the stack it was last filled from, added by a Mixin. */
     public interface ItemHolder {
 
-        /** The stack, or {@code null} when the state is clear. */
+        /**
+         * The stack, or {@code null} when the state is clear.
+         *
+         * @return the stack, or {@code null} when the state is clear
+         */
         @Nullable
         ItemStack somegoogly$item();
 
+        /**
+         * Store the stack, or clear the state with {@code null}.
+         *
+         * @param stack the stack to store, or {@code null} to clear
+         */
         void somegoogly$setItem(@Nullable ItemStack stack);
     }
 
@@ -74,6 +83,11 @@ public final class SkullEyeRenderer {
     /**
      * Draw the current placed head's or head item's eyes, if it has any to show, with {@code pose}
      * in the space {@code model} was just drawn in and the head's {@code packedLight}.
+     *
+     * @param pose the pose stack in the head model's space
+     * @param bufferSource the buffers to draw into
+     * @param packedLight the head's packed light
+     * @param model the head model just drawn
      */
     // Presentations carry their helper and snapshot together, and a resting head exists whenever
     // no framed presentation does and a head part was found.

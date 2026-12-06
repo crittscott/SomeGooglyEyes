@@ -24,6 +24,8 @@ public final class SpawnGatingGameTestsLogic {
      * {@code globalPercent = 100} always grants eyes and {@code 0} never does. In game: with no
      * {@code entityOverrides}, set {@code globalPercent = 100} and every spawned cow has eyes; set
      * it to {@code 0} and none of the new ones do.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void fullPercentGrantsEyesAndZeroDeniesThem(GameTestHelper helper) {
         int original = ServerConfig.GLOBAL_PERCENT.get();
@@ -51,6 +53,8 @@ public final class SpawnGatingGameTestsLogic {
      * get entity <pig>} shows no {@code somegoogly:eyeVariantRoll} key in {@code NeoForgeData} or
      * {@code ForgeData}. Aiming at it and running {@code /sg admin eyes true} gives it eyes and the
      * key.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void onlyEyedMobsStoreAVariantRoll(GameTestHelper helper) {
         int original = ServerConfig.GLOBAL_PERCENT.get();

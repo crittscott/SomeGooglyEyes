@@ -41,7 +41,10 @@ import javax.annotation.Nullable;
  * drawing path, texture, and pair of render types.
  */
 public class GooglyEyeItemRenderer implements SpecialModelRenderer<AppearanceOverride> {
+    /** Creates the googly eye item renderer. */
+    public GooglyEyeItemRenderer() {}
 
+    /** The id of the googly eye item model type. */
     public static final ResourceLocation ID = SomeGooglyCommon.id("googly_eye");
 
     /** Eye-local down for the camera-relative first-person pose. */

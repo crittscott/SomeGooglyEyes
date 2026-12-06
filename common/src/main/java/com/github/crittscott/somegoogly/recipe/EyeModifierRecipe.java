@@ -27,6 +27,11 @@ import javax.annotation.Nullable;
  */
 public class EyeModifierRecipe extends CustomRecipe {
 
+    /**
+     * Creates an eye modifier recipe.
+     *
+     * @param category the crafting book category
+     */
     public EyeModifierRecipe(CraftingBookCategory category) {
         super(category);
     }

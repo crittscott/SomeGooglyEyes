@@ -29,6 +29,9 @@ public final class EyeStateOverrideGameTestsLogic {
      * glow on}; the eyes turn red and blue and glow. Run {@code /sg admin tint clear}; the colors
      * return to the definition's but the glow stays. Run {@code /sg admin glow config}; the eyes
      * look as the definition says.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void adminAppearanceCommands(GameTestHelper helper, ServerPlayer template) {
         ServerPlayer player = TestPlayers.create(template, true, 2);
@@ -69,6 +72,9 @@ public final class EyeStateOverrideGameTestsLogic {
      * at an eyed cow in survival, then as a creative player without operator status; then, as a
      * creative operator, try {@code /sg admin tint iris nope 0 0} and {@code /sg admin eyes false}
      * looking at nothing. Each fails and the cow keeps its eyes.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void adminCommandsRefuseUnauthorizedOrInvalidUse(
             GameTestHelper helper, ServerPlayer template) {
@@ -107,6 +113,9 @@ public final class EyeStateOverrideGameTestsLogic {
      * {@code /sg admin eyes false} and {@code /sg admin eyes true} at an eyed cow, then {@code /sg
      * admin behavior swirl} and, while it swirls, {@code /sg admin behavior blink}; the blink is
      * reported dropped.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void adminEyesAndBehaviorCommands(GameTestHelper helper, ServerPlayer template) {
         ServerPlayer player = TestPlayers.create(template, true, 2);

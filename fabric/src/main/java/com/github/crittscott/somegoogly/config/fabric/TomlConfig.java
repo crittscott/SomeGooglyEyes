@@ -49,6 +49,9 @@ public final class TomlConfig {
      * Apply {@code document}'s values to {@code settings}. Every table is resolved first, so a
      * malformed one leaves the shared runtime configuration untouched; a setting the document lacks
      * returns to its default.
+     *
+     * @param document the parsed document
+     * @param settings the settings
      */
     public static void apply(UnmodifiableConfig document, List<ConfigValue<?>> settings) {
         for (ConfigValue<?> setting : settings) {
@@ -68,7 +71,13 @@ public final class TomlConfig {
         }
     }
 
-    /** Assign {@code raw} to {@code target}, logging when its range clamps the value. */
+    /**
+     * Assign {@code raw} to {@code target}, logging when its range clamps the value.
+     *
+     * @param target the target
+     * @param key the key
+     * @param raw the raw value
+     */
     public static void assign(ConfigValue<Integer> target, String key, int raw) {
         target.set(raw);
         if (target.get() != raw) {
@@ -77,7 +86,13 @@ public final class TomlConfig {
         }
     }
 
-    /** Assign {@code raw} to {@code target}, logging each entry its validator rejects. */
+    /**
+     * Assign {@code raw} to {@code target}, logging each entry its validator rejects.
+     *
+     * @param target the target
+     * @param key the key
+     * @param raw the raw value
+     */
     public static void assign(ConfigValue.Parsed<?> target, String key, List<String> raw) {
         target.set(raw);
         boolean anyValid = false;
@@ -97,7 +112,14 @@ public final class TomlConfig {
         }
     }
 
-    /** The boolean at {@code key}, or {@code fallback} when absent or, logged, of another type. */
+    /**
+     * The boolean at {@code key}, or {@code fallback} when absent or, logged, of another type.
+     *
+     * @param values the parsed values
+     * @param key the key
+     * @param fallback the value to use when the key is absent
+     * @return the boolean value
+     */
     public static boolean bool(Map<String, Object> values, String key, boolean fallback) {
         Object value = values.get(key);
         if (value == null) {
@@ -114,6 +136,12 @@ public final class TomlConfig {
      * Add only absent schema values, retaining existing values, unknown keys, and parsed comments.
      * The original text is retained in a sibling {@code .bak} file before completion reformats the
      * document.
+     *
+     * @param path the file path
+     * @param values the parsed values
+     * @param defaults the default file text
+     * @return {@code true} if missing values were added and the file rewritten
+     * @throws java.io.IOException if an I/O error occurs
      */
     public static boolean completeIfMissing(Path path, CommentedConfig values, String defaults)
             throws IOException {
@@ -131,7 +159,14 @@ public final class TomlConfig {
         return true;
     }
 
-    /** The integer at {@code key}, or {@code fallback} when absent or, logged, of another type. */
+    /**
+     * The integer at {@code key}, or {@code fallback} when absent or, logged, of another type.
+     *
+     * @param values the parsed values
+     * @param key the key
+     * @param fallback the value to use when the key is absent
+     * @return the integer
+     */
     public static int integer(Map<String, Object> values, String key, int fallback) {
         Object value = values.get(key);
         if (value == null) {
@@ -153,6 +188,10 @@ public final class TomlConfig {
      * Load {@code settings} from the TOML file at {@code path}, writing the defaults there if it is
      * absent and adding any keys it lacks. Returns whether it loaded; a failure is logged and
      * leaves the values in effect.
+     *
+     * @param path the file path
+     * @param settings the settings
+     * @return {@code true} if the config loaded
      */
     public static boolean load(Path path, List<ConfigValue<?>> settings) {
         try {
@@ -183,6 +222,11 @@ public final class TomlConfig {
     /**
      * Parse a whole file before applying any runtime values; a parse failure leaves its text
      * untouched.
+     *
+     * @param path the file path
+     * @param defaults the default file text
+     * @return the parsed document
+     * @throws java.io.IOException if an I/O error occurs
      */
     public static CommentedConfig readOrCreate(Path path, String defaults) throws IOException {
         Files.createDirectories(path.getParent());
@@ -199,7 +243,12 @@ public final class TomlConfig {
         return values;
     }
 
-    /** Render {@code settings} at their defaults as a commented file, section by section. */
+    /**
+     * Render {@code settings} at their defaults as a commented file, section by section.
+     *
+     * @param settings the settings
+     * @return the file text
+     */
     public static String render(List<ConfigValue<?>> settings) {
         CommentedConfig config = TomlFormat.newConfig(LinkedHashMap::new);
         for (ConfigValue<?> setting : settings) {
@@ -212,6 +261,10 @@ public final class TomlConfig {
 
     /**
      * Values from exactly the schema's declared table; similarly named keys elsewhere do not apply.
+     *
+     * @param values the parsed values
+     * @param section the section name
+     * @return the values in the section
      */
     // The night-config on this checkout's Fabric classpath deprecates valueMap, but it still
     // returns the table's key-value view, which callers only read.
@@ -230,6 +283,11 @@ public final class TomlConfig {
     /**
      * The string array at {@code key}, or {@code fallback} when absent or, logged, not an array.
      * Non-string entries are logged and dropped.
+     *
+     * @param values the parsed values
+     * @param key the key
+     * @param fallback the value to use when the key is absent
+     * @return the strings
      */
     public static List<String> strings(
             Map<String, Object> values, String key, List<String> fallback) {

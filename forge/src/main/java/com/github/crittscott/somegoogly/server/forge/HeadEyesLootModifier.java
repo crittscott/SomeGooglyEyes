@@ -26,6 +26,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  */
 public final class HeadEyesLootModifier extends LootModifier {
 
+    /** The modifier's codec, which reads only the standard loot conditions. */
     public static final MapCodec<HeadEyesLootModifier> CODEC =
             RecordCodecBuilder.mapCodec(
                     instance -> codecStart(instance).apply(instance, HeadEyesLootModifier::new));
@@ -33,11 +34,20 @@ public final class HeadEyesLootModifier extends LootModifier {
             DeferredRegister.create(
                     ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, SomeGooglyCommon.MOD_ID);
 
+    /**
+     * Creates the modifier with the loot conditions read from its data file.
+     *
+     * @param conditions the conditions the loot must meet for the modifier to apply
+     */
     public HeadEyesLootModifier(LootItemCondition[] conditions) {
         super(conditions);
     }
 
-    /** Register the modifier's codec on the mod bus; called once from the mod constructor. */
+    /**
+     * Register the modifier's codec on the mod bus; called once from the mod constructor.
+     *
+     * @param modBus the mod event bus
+     */
     public static void register(IEventBus modBus) {
         SERIALIZERS.register("head_eyes", () -> CODEC);
         SERIALIZERS.register(modBus);

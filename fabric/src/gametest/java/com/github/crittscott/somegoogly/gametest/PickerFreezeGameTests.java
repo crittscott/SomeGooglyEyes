@@ -9,34 +9,66 @@ import net.minecraft.gametest.framework.GameTestHelper;
  * actual assertions.
  */
 public final class PickerFreezeGameTests implements FabricGameTest {
+    /** Creates the picker freeze game tests. */
+    public PickerFreezeGameTests() {}
 
     private static final String TEMPLATE = "somegoogly:empty";
 
+    /**
+     * Checks that freeze captures and unfreeze restores.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void freezeCapturesAndUnfreezeRestores(GameTestHelper helper) {
         PickerFreezeGameTestsLogic.freezeCapturesAndUnfreezeRestores(helper);
     }
 
+    /**
+     * Checks that freeze preserves an already-forced NoAI.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void freezePreservesAlreadyForcedNoAi(GameTestHelper helper) {
         PickerFreezeGameTestsLogic.freezePreservesAlreadyForcedNoAi(helper);
     }
 
+    /**
+     * Checks that freeze refuses a second editor.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void freezeRefusesSecondEditor(GameTestHelper helper) {
         PickerFreezeGameTestsLogic.freezeRefusesSecondEditor(helper);
     }
 
+    /**
+     * Checks that switching mobs releases the previous one.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void switchingMobsReleasesThePreviousOne(GameTestHelper helper) {
         PickerFreezeGameTestsLogic.switchingMobsReleasesThePreviousOne(helper);
     }
 
+    /**
+     * Checks that a stale marker is restored on join.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void staleMarkerIsRestoredOnJoin(GameTestHelper helper) {
         PickerFreezeGameTestsLogic.staleMarkerIsRestoredOnJoin(helper);
     }
 
+    /**
+     * Checks that a join during a live edit reasserts the freeze.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void joinDuringLiveEditReassertsTheFreeze(GameTestHelper helper) {
         PickerFreezeGameTestsLogic.joinDuringLiveEditReassertsTheFreeze(helper);

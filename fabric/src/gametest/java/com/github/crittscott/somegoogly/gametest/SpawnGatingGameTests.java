@@ -9,14 +9,26 @@ import net.minecraft.gametest.framework.GameTestHelper;
  * assertions.
  */
 public final class SpawnGatingGameTests implements FabricGameTest {
+    /** Creates the spawn gating game tests. */
+    public SpawnGatingGameTests() {}
 
     private static final String TEMPLATE = "somegoogly:empty";
 
+    /**
+     * Checks that a full percent grants eyes and zero denies them.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void fullPercentGrantsEyesAndZeroDeniesThem(GameTestHelper helper) {
         SpawnGatingGameTestsLogic.fullPercentGrantsEyesAndZeroDeniesThem(helper);
     }
 
+    /**
+     * Checks that only eyed mobs store a variant roll.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void onlyEyedMobsStoreAVariantRoll(GameTestHelper helper) {
         SpawnGatingGameTestsLogic.onlyEyedMobsStoreAVariantRoll(helper);

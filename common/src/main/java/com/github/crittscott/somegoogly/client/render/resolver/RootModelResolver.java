@@ -31,6 +31,8 @@ import javax.annotation.Nullable;
  * <p>It handles every model, so {@link Resolvers} tries it last.
  */
 public class RootModelResolver implements EyeAttachmentResolver {
+    /** Creates the root model resolver. */
+    public RootModelResolver() {}
 
     @Override
     public boolean handles(EntityModel<?> model) {

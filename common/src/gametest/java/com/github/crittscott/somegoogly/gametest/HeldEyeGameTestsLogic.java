@@ -87,6 +87,9 @@ public final class HeldEyeGameTestsLogic {
      * here it is 100, and each hand's eye reacts on its own. In game: with {@code growOnHitPercent
      * = 100}, hold a Googly Eye in each hand and take fall damage; both eyes bulge and settle back,
      * in first person, in F5, and as another player sees them.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void heldEyeBulgesWhenHurt(GameTestHelper helper, ServerPlayer template) {
         try (Context context = new Context(template, helper.makeMockPlayer(GameType.SURVIVAL))) {
@@ -141,6 +144,9 @@ public final class HeldEyeGameTestsLogic {
      * and healing start nothing. In game: set {@code growOnHitPercent = 0} and {@code swirlOnHeal =
      * false} in {@code somegoogly-server.toml}, hold a Googly Eye, take damage and eat a golden
      * apple; the eye only idles.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void heldEyeHonorsServerSettings(GameTestHelper helper, ServerPlayer template) {
         try (Context context = new Context(template, helper.makeMockPlayer(GameType.SURVIVAL))) {
@@ -161,6 +167,9 @@ public final class HeldEyeGameTestsLogic {
      * simulation per hand that stack copies keep. In game: hold a Googly Eye and stand still for up
      * to 40 seconds, switching between first person and F5; it blinks, stares, or glances on the
      * same pupil in both views.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void heldEyePlaysIdleBehaviors(GameTestHelper helper, ServerPlayer template) {
         try (Context context = new Context(template)) {
@@ -198,6 +207,9 @@ public final class HeldEyeGameTestsLogic {
      * Putting the eye away retires its simulation and any received reaction; equipping it again
      * starts afresh. In game: hold a Googly Eye while it bulges from a hit, switch to another item
      * and back; it is at rest.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void heldEyeResetsWhenPutAway(GameTestHelper helper, ServerPlayer template) {
         try (Context context = new Context(template)) {
@@ -226,6 +238,9 @@ public final class HeldEyeGameTestsLogic {
      * while it is busy keeps the current reaction. In game: hold a Googly Eye, get hurt, and eat a
      * golden apple; the eye swirls once, and further regeneration within ten seconds starts no
      * second swirl.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void heldEyeSwirlsWhenHealed(GameTestHelper helper, ServerPlayer template) {
         Context context = new Context(template);
@@ -289,6 +304,9 @@ public final class HeldEyeGameTestsLogic {
     /**
      * A lone eye's blink closes it, and cross-eye, which needs a partner eye, is never chosen. In
      * game: hold a Googly Eye and watch it idle; it winks shut now and then but never crosses.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param template the loader's fake player that test players are created from
      */
     public static void heldEyeWinksAlone(GameTestHelper helper, ServerPlayer template) {
         try (Context context = new Context(template)) {
