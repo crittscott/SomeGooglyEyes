@@ -115,7 +115,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code>static final com.mojang.serialization.Codec<wbr>&lt;<a href="EyeConfigModel.VersionedEntry.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.VersionedEntry</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#CODEC" class="member-name-link">CODEC</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Codec for one datapack entry.</div>
+</div>
 <div class="col-first even-row-color"><code>boolean</code></div>
 <div class="col-second even-row-color"><code><a href="#enabled" class="member-name-link">enabled</a></code></div>
 <div class="col-last even-row-color">
@@ -143,7 +145,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">VersionedEntry</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a VersionedEntry.</div>
+</div>
 </div>
 </section>
 </li>
@@ -187,6 +191,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="CODEC">
 <h3>CODEC</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">com.mojang.serialization.Codec&lt;<a href="EyeConfigModel.VersionedEntry.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.VersionedEntry</a>&gt;</span>&nbsp;<span class="element-name">CODEC</span></div>
+<div class="block">Codec for one datapack entry.</div>
 </section>
 </li>
 <li>
@@ -229,6 +234,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>VersionedEntry</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">VersionedEntry</span>()</div>
+<div class="block">Creates a VersionedEntry.</div>
 </section>
 </li>
 </ul>
@@ -247,6 +253,14 @@ loadScripts(document, 'script');</script>
  <a href="EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config)</span></div>
 <div class="block">An entry carrying <code>config</code>'s enabled flag and variants under the given version and
  age.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>versionRange</code> - the entry's version or version-range selector</dd>
+<dd><code>age</code> - the entry's age selector</dd>
+<dd><code>config</code> - the runtime config whose enabled flag and variants the entry carries</dd>
+<dt>Returns:</dt>
+<dd>the new entry</dd>
+</dl>
 </section>
 </li>
 </ul>

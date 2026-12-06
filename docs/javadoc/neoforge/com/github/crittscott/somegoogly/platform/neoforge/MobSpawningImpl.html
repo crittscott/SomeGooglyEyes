@@ -111,7 +111,9 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#finalizeSpawn(net.minecraft.world.entity.Mob,net.minecraft.server.level.ServerLevel,net.minecraft.world.entity.MobSpawnType)" class="member-name-link">finalizeSpawn</a><wbr>(net.minecraft.world.entity.Mob&nbsp;mob,
  net.minecraft.server.level.ServerLevel&nbsp;level,
  net.minecraft.world.entity.MobSpawnType&nbsp;reason)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Finalize <code>mob</code> at its current position; false when a listener cancelled the spawn.</div>
+</div>
 </div>
 </div>
 </div>
@@ -135,6 +137,15 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">finalizeSpawn</span><wbr><span class="parameters">(net.minecraft.world.entity.Mob&nbsp;mob,
  net.minecraft.server.level.ServerLevel&nbsp;level,
  net.minecraft.world.entity.MobSpawnType&nbsp;reason)</span></div>
+<div class="block">Finalize <code>mob</code> at its current position; false when a listener cancelled the spawn.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mob</code> - the mob to finalize</dd>
+<dd><code>level</code> - the level the mob is spawning into</dd>
+<dd><code>reason</code> - the spawn type passed to finalization</dd>
+<dt>Returns:</dt>
+<dd>false when a finalize-spawn listener cancelled the spawn, otherwise true</dd>
+</dl>
 </section>
 </li>
 </ul>

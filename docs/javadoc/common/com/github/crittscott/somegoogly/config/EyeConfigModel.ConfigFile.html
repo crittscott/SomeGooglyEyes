@@ -110,7 +110,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final com.mojang.serialization.Codec<wbr>&lt;<a href="EyeConfigModel.ConfigFile.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.ConfigFile</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#CODEC" class="member-name-link">CODEC</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Codec for one datapack file.</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="EyeConfigModel.VersionedEntry.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.VersionedEntry</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#entries" class="member-name-link">entries</a></code></div>
 <div class="col-last odd-row-color">
@@ -128,7 +130,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">ConfigFile</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a ConfigFile.</div>
+</div>
 </div>
 </section>
 </li>
@@ -184,6 +188,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="CODEC">
 <h3>CODEC</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">com.mojang.serialization.Codec&lt;<a href="EyeConfigModel.ConfigFile.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.ConfigFile</a>&gt;</span>&nbsp;<span class="element-name">CODEC</span></div>
+<div class="block">Codec for one datapack file.</div>
 </section>
 </li>
 <li>
@@ -205,6 +210,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>ConfigFile</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ConfigFile</span>()</div>
+<div class="block">Creates a ConfigFile.</div>
 </section>
 </li>
 </ul>
@@ -221,6 +227,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">exportVersion</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;namespace)</span></div>
 <div class="block">The version declaration an export writes for <code>namespace</code>, from its loaded version:
  the exact game version for Minecraft, the current minor-release range (<a href="VersionRangeMatcher.html#rangeFor(java.lang.String)"><code>VersionRangeMatcher.rangeFor(java.lang.String)</code></a>) for any other mod. Empty when nothing owns the namespace.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>namespace</code> - the namespace being exported</dd>
+<dt>Returns:</dt>
+<dd>the version declaration, or empty if no loaded mod owns the namespace</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -235,6 +247,15 @@ loadScripts(document, 'script');</script>
 <div class="block">Overlay authored age buckets on a resolved set without mutating it. Untouched buckets,
  including disabled ones, survive; authored tokens are already canonical. Returns null
  when no entry remains after pruning.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>base</code> - the resolved set to overlay, or <code>null</code> for none</dd>
+<dd><code>authored</code> - the authored configs, by age name</dd>
+<dd><code>versionRange</code> - the version selector written on every entry</dd>
+<dd><code>canon</code> - maps a base head's attach token to its canonical form</dd>
+<dt>Returns:</dt>
+<dd>the overlaid file, or <code>null</code> if no entry remains</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -245,8 +266,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Write this file to <code>path</code> as pretty-printed datapack JSON, creating parent
  directories.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>path</code> - the file to write</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - when the directories or file cannot be written</dd>
 </dl>
 </section>
 </li>

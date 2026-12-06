@@ -174,6 +174,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Players keep their applied eyes when the game copies them alive (leaving the End) and lose
  them on death. In game: apply a Slimy Eye tinted to glow to yourself, leave the End through
  its exit portal, and keep the same eyes; die and respawn, and the applied eyes are gone.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+<dd><code>copy</code> - fires the loader's player copy event</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -190,6 +196,13 @@ loadScripts(document, 'script');</script>
  claim that refuses the click, and the eyes, items, shears durability, your health, and drops
  stay unchanged. Fabric runs only the registered callbacks here; check its claim ordering by
  hand.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+<dd><code>use</code> - fires the loader's native use hook for the player's click</dd>
+<dd><code>testRefusal</code> - whether to also check that a refused click changes nothing</dd>
+</dl>
 </section>
 </li>
 </ul>

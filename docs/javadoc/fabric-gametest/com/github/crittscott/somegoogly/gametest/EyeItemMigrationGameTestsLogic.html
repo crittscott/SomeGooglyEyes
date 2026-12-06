@@ -178,6 +178,10 @@ loadScripts(document, 'script');</script>
  game: in a 1.20.1 world with Some Googly Eyes 0.8.2, put a dyed, glowing Googly Eye and Slimy
  Eye in a chest, then open the world in this build; both tooltips show the same colors and
  glow.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -187,6 +191,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A released eye with only some fields set, including glow forced off, keeps exactly those
  fields. In game: as above, with one eye dyed only and one crafted with redstone; the tooltips
  show just the dye color and glow off.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -196,6 +204,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Converting an eye removes only the released key and keeps the stack's other data. In game: as
  above, with a renamed eye; it keeps its name, and <code>/data get</code> on a dropped copy shows
  no <code>EyeProperties</code> custom data.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -205,6 +217,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A current appearance component wins over released data, and released data that does not
  decode stays in custom data and is logged. No in-game form: neither state arises from a
  normal 1.20.1 save.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -213,6 +229,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">conversionIsIdempotentAndPersists</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A converted eye saves only the current form and converting again changes nothing. In game:
  load the converted world, save and reload it; the eyes look the same.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -222,6 +242,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A converted eye crafts like a new one. In game: after loading the 1.20.1 world, craft a
  converted eye with dye, then with a slimeball, then with a cobweb; each result shows the
  expected appearance.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -232,6 +256,11 @@ loadScripts(document, 'script');</script>
 <div class="block">A converted Slimy Eye applies its appearance to a mob. In game: after loading the 1.20.1
  world, right-click an eyeless cow with a converted dyed Slimy Eye; the cow gets eyes in that
  color.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+<dd><code>player</code> - the player</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -240,6 +269,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">chestContentsMigrateOnLoad</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Eyes stored in a chest convert when the chest loads. In game: open a chest from the 1.20.1
  world holding eyes; their tooltips show their appearance.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -249,6 +282,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Eyes inside a container item, such as a shulker box in a chest, convert when the stack loads.
  In game: place a shulker box from the 1.20.1 world and open it; the eyes inside show their
  appearance.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 </ul>

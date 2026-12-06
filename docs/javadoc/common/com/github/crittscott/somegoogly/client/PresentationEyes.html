@@ -126,10 +126,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="../eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></code></div>
 <div class="col-second even-row-color"><code><a href="#active" class="member-name-link">active</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The behavior currently playing, or <code>null</code> when none is.</div>
+</div>
 <div class="col-first odd-row-color"><code>final net.minecraft.resources.ResourceLocation</code></div>
 <div class="col-second odd-row-color"><code><a href="#entity" class="member-name-link">entity</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">The entity type whose head this is.</div>
+</div>
 <div class="col-first even-row-color"><code>final <a href="GooglyTracker.EyeInfo.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker.EyeInfo</a></code></div>
 <div class="col-second even-row-color"><code><a href="#eye" class="member-name-link">eye</a></code></div>
 <div class="col-last even-row-color">
@@ -137,13 +141,19 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code>final <a href="GooglyTracker.EyeInfo.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker.EyeInfo</a>[][]</code></div>
 <div class="col-second odd-row-color"><code><a href="#eyes" class="member-name-link">eyes</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Pupils by head and eye index; a loose eye has just <a href="#eye"><code>eye</code></a>.</div>
+</div>
 <div class="col-first even-row-color"><code>final <a href="../eye/HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a></code></div>
 <div class="col-second even-row-color"><code><a href="#helper" class="member-name-link">helper</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The head's eye definition and attachment helper.</div>
+</div>
 <div class="col-first odd-row-color"><code>final int[]</code></div>
 <div class="col-second odd-row-color"><code><a href="#parts" class="member-name-link">parts</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">The indices of the model parts that carry eyes.</div>
+</div>
 <div class="col-first even-row-color"><code>final <a href="../eye/state/AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></code></div>
 <div class="col-second even-row-color"><code><a href="#properties" class="member-name-link">properties</a></code></div>
 <div class="col-last even-row-color">
@@ -151,7 +161,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code>final <a href="../eye/state/EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#snapshot" class="member-name-link">snapshot</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">The eye state this head shows.</div>
+</div>
 </div>
 </section>
 </li>
@@ -252,6 +264,7 @@ loadScripts(document, 'script');</script>
 <h3>active</h3>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../eye/behavior/BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a></span>&nbsp;<span class="element-name">active</span></div>
+<div class="block">The behavior currently playing, or <code>null</code> when none is.</div>
 </section>
 </li>
 <li>
@@ -259,6 +272,7 @@ loadScripts(document, 'script');</script>
 <h3>entity</h3>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public final</span>&nbsp;<span class="return-type">net.minecraft.resources.ResourceLocation</span>&nbsp;<span class="element-name">entity</span></div>
+<div class="block">The entity type whose head this is.</div>
 </section>
 </li>
 <li>
@@ -272,6 +286,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="eyes">
 <h3>eyes</h3>
 <div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="GooglyTracker.EyeInfo.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker.EyeInfo</a>[][]</span>&nbsp;<span class="element-name">eyes</span></div>
+<div class="block">Pupils by head and eye index; a loose eye has just <a href="#eye"><code>eye</code></a>.</div>
 </section>
 </li>
 <li>
@@ -279,12 +294,14 @@ loadScripts(document, 'script');</script>
 <h3>helper</h3>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="../eye/HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a></span>&nbsp;<span class="element-name">helper</span></div>
+<div class="block">The head's eye definition and attachment helper.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="parts">
 <h3>parts</h3>
 <div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name">parts</span></div>
+<div class="block">The indices of the model parts that carry eyes.</div>
 </section>
 </li>
 <li>
@@ -299,6 +316,7 @@ loadScripts(document, 'script');</script>
 <h3>snapshot</h3>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="../eye/state/EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a></span>&nbsp;<span class="element-name">snapshot</span></div>
+<div class="block">The eye state this head shows.</div>
 </section>
 </li>
 </ul>
@@ -316,6 +334,13 @@ loadScripts(document, 'script');</script>
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PresentationEyes.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes</a></span>&nbsp;<span class="element-name">create</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;uuid,
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Build the item's current layout; plain heads and unsupported definitions have no simulation.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>uuid</code> - the identity the presentation's seed is derived from</dd>
+<dd><code>stack</code> - the presented item</dd>
+<dt>Returns:</dt>
+<dd>the new presentation, or <code>null</code> when the item has no simulation</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -326,6 +351,15 @@ loadScripts(document, 'script');</script>
  <a href="../eye/state/EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a>&nbsp;snapshot,
  <a href="../eye/HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a>&nbsp;helper)</span></div>
 <div class="block">Build a validated, enabled layout without item or skull eligibility assumptions.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>uuid</code> - the identity the presentation's seed is derived from</dd>
+<dd><code>entity</code> - the mob whose eye layout is shown</dd>
+<dd><code>snapshot</code> - the eye-state snapshot to present</dd>
+<dd><code>helper</code> - the resolved eye placement</dd>
+<dt>Returns:</dt>
+<dd>the new presentation</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -337,6 +371,16 @@ loadScripts(document, 'script');</script>
  <a href="../eye/HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a>&nbsp;helper,
  int[]&nbsp;parts)</span></div>
 <div class="block">Use the block position's seed and the attached-eye gravity convention for a placed head.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>seed</code> - the random seed</dd>
+<dd><code>entity</code> - the id of the entity type</dd>
+<dd><code>snapshot</code> - the eye state snapshot</dd>
+<dd><code>helper</code> - the head's eye helper</dd>
+<dd><code>parts</code> - the parts</dd>
+<dt>Returns:</dt>
+<dd>the placed head</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -344,6 +388,10 @@ loadScripts(document, 'script');</script>
 <h3>markRendered</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">markRendered</span><wbr><span class="parameters">(int&nbsp;currentClientTick)</span></div>
 <div class="block">Stamp this presentation as rendered during the current client tick.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>currentClientTick</code> - the client tick count of this render</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -351,6 +399,12 @@ loadScripts(document, 'script');</script>
 <h3>matches</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">matches</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Whether <code>stack</code> is still the presented item; a different count or stack copy still is.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item now being drawn</dd>
+<dt>Returns:</dt>
+<dd>true if it has the same item and tags as the presented copy</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -358,6 +412,12 @@ loadScripts(document, 'script');</script>
 <h3>supports</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">supports</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Whether this item carries a loose eye or an eligible head-eye snapshot.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item to check</dd>
+<dt>Returns:</dt>
+<dd>true if the item can be drawn as a presentation</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -368,6 +428,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Step once on the presentation clock. Absolute expression age catches up after time offscreen;
  slots are at least the longest expression, so even very short configured intervals cannot
  overlap.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>gameTime</code> - the presentation clock's current tick</dd>
+<dd><code>behaviors</code> - the server's ambient and ongoing behavior settings</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -379,6 +444,12 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.Entity&nbsp;owner)</span></div>
 <div class="block">Step with the world's actual owner motion; render poses supply gravity and the eye-plane
  basis.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>gameTime</code> - the presentation clock's current tick</dd>
+<dd><code>behaviors</code> - the server's ambient and ongoing behavior settings</dd>
+<dd><code>owner</code> - the entity carrying the presentation, or <code>null</code> for none</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -388,6 +459,12 @@ loadScripts(document, 'script');</script>
  long&nbsp;seed,
  int&nbsp;elapsed)</span></div>
 <div class="block">Install or catch up a server-owned hand reaction before its physics tick.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>behavior</code> - the reaction to play</dd>
+<dd><code>seed</code> - the server's seed for this reaction; a new seed restarts it</dd>
+<dd><code>elapsed</code> - ticks the reaction has already played</dd>
+</dl>
 </section>
 </li>
 <li>

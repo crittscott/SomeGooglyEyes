@@ -171,6 +171,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Eye state survives an entity save and load through the loader's own persistent-data store. In
  game: give a mob eyes and an iris tint with <code>/sg admin</code>, save and quit, reopen the
  world, and the mob still shows the same eyes in the same color.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>loader</code> - the loader's name, used in failure messages</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -180,6 +185,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A mob Minecraft converts into another keeps its eye state. In game: give a mooshroom eyes and
  an iris tint with <code>/sg admin</code>, then shear it; the cow it becomes shows the same eyes in
  the same color.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -188,6 +197,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">googlyEyeItemStoresAppearanceOverride</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A Googly Eye stack carries its appearance. In game: harvest an eye from a cow given an iris,
  cornea, and glow with <code>/sg admin</code>; the dropped eye's tooltip lists all three.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -197,6 +210,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Optometrist goes only on shears and is treasure-only. In game: in an anvil, an Optometrist
  book combines with shears but not with a pickaxe, and the enchantment never appears in an
  enchanting table.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -210,6 +227,11 @@ loadScripts(document, 'script');</script>
  player holding shears, an eyed cow killed by the Thorns armor of a player holding shears, an
  eyed cow with no eye definition, or an eyed cow with shears while <code>harvestOnKillPercent
  = 0</code> or <code>googlyEyesEnabled = false</code> or the <code>doMobLoot</code> game rule off.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -220,6 +242,10 @@ loadScripts(document, 'script');</script>
  Peaceful: give a pig and a villager eyes and an iris tint with <code>/sg admin</code>, then strike
  each with <code>/summon lightning_bolt</code>; the zombified piglin and the witch show the same
  eyes in the same color.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -233,6 +259,11 @@ loadScripts(document, 'script');</script>
  iris with <code>/sg admin tint iris 0.2 0.4 0.6</code>, and kill it and an eyed calf with shears
  in survival; each drops one Googly Eye in its own iris color, and each harvest costs the
  shears one durability.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 </ul>

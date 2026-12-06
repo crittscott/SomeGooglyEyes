@@ -160,6 +160,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">enumerate</span><wbr><span class="parameters">(net.minecraft.client.renderer.entity.EntityRenderer&lt;?&gt;&nbsp;renderer,
  net.minecraft.world.entity.LivingEntity&nbsp;living)</span></div>
 <div class="block">Bone names for a GeckoLib mob, or an empty list when GeckoLib is unavailable.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>renderer</code> - the mob's renderer</dd>
+<dd><code>living</code> - the mob being rendered</dd>
+<dt>Returns:</dt>
+<dd>the model's bone names; empty when GeckoLib is absent or enumeration fails</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -168,6 +175,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isLoaded</span>()</div>
 <div class="block">Whether GeckoLib is present. Loader code checks this before registering its GeckoLib
  render-layer listener, whose class names GeckoLib's loader-specific event type.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true if GeckoLib is loaded</dd>
+</dl>
 </section>
 </li>
 </ul>

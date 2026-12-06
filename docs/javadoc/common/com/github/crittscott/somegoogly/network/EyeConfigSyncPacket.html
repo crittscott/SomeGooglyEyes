@@ -123,16 +123,24 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final net.minecraft.resources.ResourceLocation</code></div>
 <div class="col-second even-row-color"><code><a href="#ID" class="member-name-link">ID</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The payload's channel id.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#MAX_PAYLOAD_BYTES" class="member-name-link">MAX_PAYLOAD_BYTES</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Maximum inflated body, bounded before parsing NBT.</div>
+</div>
 <div class="col-first even-row-color"><code>static final net.minecraft.network.codec.StreamCodec<wbr>&lt;net.minecraft.network.RegistryFriendlyByteBuf,<wbr><a href="EyeConfigSyncPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeConfigSyncPacket</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#STREAM_CODEC" class="member-name-link">STREAM_CODEC</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The network codec for this packet.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type<wbr>&lt;<a href="EyeConfigSyncPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeConfigSyncPacket</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#TYPE" class="member-name-link">TYPE</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">The payload type that identifies this packet.</div>
+</div>
 </div>
 </section>
 </li>
@@ -203,6 +211,7 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <section class="detail" id="MAX_PAYLOAD_BYTES">
 <h3>MAX_PAYLOAD_BYTES</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">MAX_PAYLOAD_BYTES</span></div>
+<div class="block">Maximum inflated body, bounded before parsing NBT.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -217,18 +226,21 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <section class="detail" id="ID">
 <h3>ID</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.resources.ResourceLocation</span>&nbsp;<span class="element-name">ID</span></div>
+<div class="block">The payload's channel id.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="TYPE">
 <h3>TYPE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type&lt;<a href="EyeConfigSyncPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeConfigSyncPacket</a>&gt;</span>&nbsp;<span class="element-name">TYPE</span></div>
+<div class="block">The payload type that identifies this packet.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="STREAM_CODEC">
 <h3>STREAM_CODEC</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.network.codec.StreamCodec&lt;net.minecraft.network.RegistryFriendlyByteBuf,<wbr><a href="EyeConfigSyncPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeConfigSyncPacket</a>&gt;</span>&nbsp;<span class="element-name">STREAM_CODEC</span></div>
+<div class="block">The network codec for this packet.</div>
 </section>
 </li>
 </ul>
@@ -245,6 +257,11 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">EyeConfigSyncPacket</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.ResourceLocation,<wbr><a href="../config/EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a>&gt;&nbsp;configs,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.ResourceLocation,<wbr>net.minecraft.nbt.CompoundTag&gt;&nbsp;encoded)</span></div>
 <div class="block"><code>encoded</code> must hold exactly <code>configs</code>, each encoded through <a href="../config/EyeConfigModel.RuntimeConfigSet.html#CODEC"><code>EyeConfigModel.RuntimeConfigSet.CODEC</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>configs</code> - the resolved definitions, by entity type</dd>
+<dd><code>encoded</code> - the same definitions encoded as NBT</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -260,6 +277,10 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <h3>configs</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.ResourceLocation,<wbr><a href="../config/EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a>&gt;</span>&nbsp;<span class="element-name">configs</span>()</div>
 <div class="block">The resolved eye definitions, by entity type; read-only, values included.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the definitions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -268,6 +289,10 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.ResourceLocation,<wbr>net.minecraft.nbt.CompoundTag&gt;</span>&nbsp;<span class="element-name">encoded</span>()</div>
 <div class="block"><code>configs</code> encoded through <a href="../config/EyeConfigModel.RuntimeConfigSet.html#CODEC"><code>EyeConfigModel.RuntimeConfigSet.CODEC</code></a>; read-only. Server-built
  packets only.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the encoded definitions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -278,6 +303,10 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <div class="block">Why clients would refuse this packet, or <code>null</code> if they accept it: the work its
  definitions ask of a client, then its size. Shared by reload and picker export, so an export
  is checked exactly as the reload it triggers will be. Server-built packets only.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the refusal, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>

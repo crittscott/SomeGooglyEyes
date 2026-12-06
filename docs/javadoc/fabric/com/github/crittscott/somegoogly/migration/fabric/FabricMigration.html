@@ -116,13 +116,19 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#BACKUP_SUFFIX" class="member-name-link">BACKUP_SUFFIX</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Suffix of the sibling file keeping a config file's released text.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#RELEASED_KEY" class="member-name-link">RELEASED_KEY</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">The entity-tag key the released mod kept its persistent compound under.</div>
+</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#SET_ASIDE_KEY" class="member-name-link">SET_ASIDE_KEY</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Attachment key for a released non-compound value found under <a href="#RELEASED_KEY"><code>RELEASED_KEY</code></a>.</div>
+</div>
 </div>
 </section>
 </li>
@@ -176,6 +182,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="BACKUP_SUFFIX">
 <h3>BACKUP_SUFFIX</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">BACKUP_SUFFIX</span></div>
+<div class="block">Suffix of the sibling file keeping a config file's released text.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -190,6 +197,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="RELEASED_KEY">
 <h3>RELEASED_KEY</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">RELEASED_KEY</span></div>
+<div class="block">The entity-tag key the released mod kept its persistent compound under.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -204,6 +212,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="SET_ASIDE_KEY">
 <h3>SET_ASIDE_KEY</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">SET_ASIDE_KEY</span></div>
+<div class="block">Attachment key for a released non-compound value found under <a href="#RELEASED_KEY"><code>RELEASED_KEY</code></a>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -228,6 +237,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">migrateEntity</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity,
  net.minecraft.nbt.CompoundTag&nbsp;tag)</span></div>
 <div class="block">Called at the end of <code>Entity.load</code> with the tag the entity was loaded from.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity being loaded</dd>
+<dd><code>tag</code> - the saved tag it was loaded from</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -236,6 +250,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">quoteReleasedHeader</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source)</span></div>
 <div class="block">The released first table has one of these two headers, optionally after comments; other TOML
  is unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - the config file's text</dd>
+<dt>Returns:</dt>
+<dd>the text with that header quoted, or <code>source</code> unchanged</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -246,8 +266,11 @@ loadScripts(document, 'script');</script>
                         throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Back up the released file at <code>path</code> and replace it with its <code>migrated</code> text.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>path</code> - the released config file</dd>
+<dd><code>migrated</code> - the file's migrated text</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - when the backup or the rewrite fails</dd>
 </dl>
 </section>
 </li>

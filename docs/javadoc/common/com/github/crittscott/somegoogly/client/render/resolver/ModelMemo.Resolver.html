@@ -86,6 +86,11 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>K</code> - the K type</dd>
+<dd><code>V</code> - the V type</dd>
+</dl>
+<dl class="notes">
 <dt>All Known Subinterfaces:</dt>
 <dd><code><a href="EyeAttachmentResolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">EyeAttachmentResolver</a></code></dd>
 </dl>
@@ -146,6 +151,13 @@ loadScripts(document, 'script');</script>
 </span><span class="return-type"><a href="ModelMemo.Resolver.html" title="type parameter in ModelMemo.Resolver">V</a></span>&nbsp;<span class="element-name">resolve</span><wbr><span class="parameters">(<a href="ModelMemo.Resolver.html" title="type parameter in ModelMemo.Resolver">K</a>&nbsp;model,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token)</span></div>
 <div class="block">Resolve a token, or return <code>null</code> when it names nothing in the model.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the model instance to search</dd>
+<dd><code>token</code> - the attach token to resolve</dd>
+<dt>Returns:</dt>
+<dd>the resolved value, or <code>null</code> if the token names nothing</dd>
+</dl>
 </section>
 </li>
 </ul>

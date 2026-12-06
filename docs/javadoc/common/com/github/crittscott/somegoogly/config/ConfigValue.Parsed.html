@@ -91,6 +91,10 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>D</code> - the D type</dd>
+</dl>
+<dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><code><a href="ConfigValue.html" title="class in com.github.crittscott.somegoogly.config">ConfigValue</a>&lt;<a href="ConfigValue.html" title="type parameter in ConfigValue">T</a>&gt;</code></dd>
 </dl>
@@ -166,6 +170,10 @@ loadScripts(document, 'script');</script>
 <h3>parsed</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ConfigValue.Parsed.html" title="type parameter in ConfigValue.Parsed">D</a></span>&nbsp;<span class="element-name">parsed</span>()</div>
 <div class="block">The derived view of the current value.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the parser's view of the accepted entries</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -190,6 +198,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="ConfigValue.html#set(T)">set</a></code>&nbsp;in class&nbsp;<code><a href="ConfigValue.html" title="class in com.github.crittscott.somegoogly.config">ConfigValue</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&gt;</code></dd>
+<dt>Parameters:</dt>
+<dd><code>value</code> - the new value, before normalization</dd>
 </dl>
 </section>
 </li>
@@ -198,6 +208,10 @@ loadScripts(document, 'script');</script>
 <h3>valid</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">valid</span>()</div>
 <div class="block">The entry guard.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the predicate each list entry must pass</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -164,6 +164,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Choosing a mob freezes it, and releasing it restores its AI. In game: as a creative operator,
  press <code>K</code> to open the picker and <code>V</code> on a cow; it stops moving. Press <code>V</code>
  again and it wanders as before.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -172,6 +176,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">freezePreservesAlreadyForcedNoAi</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A mob that had no AI before the picker keeps none after release. In game: <code>/summon cow
  ~ ~ ~ {NoAI:1b}</code>, choose it with <code>V</code>, and release it; it still stands still.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -181,6 +189,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Only one player may edit a mob at a time. In game: with two creative operators, one chooses a
  cow with <code>V</code>; the second's <code>V</code> on it is refused with a message, and the cow stays
  frozen until the first releases it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -189,6 +201,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">switchingMobsReleasesThePreviousOne</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Choosing a new mob releases the previous one. In game: choose one cow with <code>V</code>, then
  another; the first starts wandering again while the second is frozen.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -198,6 +214,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A mob left frozen by a crash recovers when it next loads. In game: choose a cow with <code>
  V</code>, run <code>/save-all</code>, then end the server process without a clean stop; after restarting
  and returning, the cow wanders again.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -207,6 +227,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A chosen mob whose chunk reloads mid-edit stays frozen. In game: choose a cow with <code>V</code>,
  fly far enough away that its chunk unloads, and come back; it is still frozen, and releasing
  it with <code>V</code> lets it wander.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 </ul>
