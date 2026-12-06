@@ -192,6 +192,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a></span>&nbsp;<span class="element-name">aimAtNothing</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player)</span></div>
 <div class="block">Aim <code>player</code> straight up with a reach of <code>NOTHING_REACH</code>, so a use is aimed at
  nothing; the returned action restores its aim and reaches.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player to aim</dd>
+<dt>Returns:</dt>
+<dd>an action that restores the player's original pitch</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -200,6 +206,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.server.level.ServerPlayer</span>&nbsp;<span class="element-name">create</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;template,
  boolean&nbsp;creative)</span></div>
 <div class="block">A test player whose permissions come from the server, as for any joined player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>template</code> - the loader's fake player whose level and server the new player uses</dd>
+<dd><code>creative</code> - whether the new player is in creative mode rather than survival</dd>
+<dt>Returns:</dt>
+<dd>the new player</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -209,6 +222,14 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;creative,
  net.minecraft.server.permissions.PermissionSet&nbsp;permissions)</span></div>
 <div class="block">A test player whose own permission checks answer from <code>permissions</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>template</code> - the loader's fake player whose level and connection the new player uses</dd>
+<dd><code>creative</code> - whether the new player is in creative mode rather than survival</dd>
+<dd><code>permissions</code> - the new player's permission level</dd>
+<dt>Returns:</dt>
+<dd>the new player</dd>
+</dl>
 </section>
 </li>
 </ul>

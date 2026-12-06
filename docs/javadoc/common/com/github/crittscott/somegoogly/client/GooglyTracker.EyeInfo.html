@@ -274,7 +274,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">EyeInfo</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Create an eye whose pupil starts at the bottom of the disk.</div>
+</div>
 </div>
 </section>
 </li>
@@ -578,6 +580,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>EyeInfo</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">EyeInfo</span>()</div>
+<div class="block">Create an eye whose pupil starts at the bottom of the disk.</div>
 </section>
 </li>
 </ul>
@@ -618,6 +621,10 @@ loadScripts(document, 'script');</script>
  later through the model-view matrix, so nothing needs removing. A new simulation's first
  capture also rests its pupil on the rim toward gravity, so eyes rebuilt after time
  offscreen come into view already settled.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -649,6 +656,26 @@ loadScripts(document, 'script');</script>
  any, for its influence (spring and overlays), layer the owner's overlays on it, and step
  the physics with the spring folded in as a force. <code>influence</code> is the caller's
  reusable scratch instance.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>influence</code> - scratch influence, reset and filled for this eye this tick</dd>
+<dd><code>active</code> - the behavior playing on the owner, or <code>null</code> for none</dd>
+<dd><code>head</code> - index of the head this eye belongs to</dd>
+<dd><code>eye</code> - index of this eye within its head</dd>
+<dd><code>irisPulse</code> - pupil size multiplier from the creepy pulse (1 for none)</dd>
+<dd><code>squash</code> - vertical scale multiplier from the squints (1 for none)</dd>
+<dd><code>lid</code> - how much of the eye each lid covers (0 for none)</dd>
+<dd><code>irisTint</code> - how far the pupil is blended toward <a href="GooglyTracker.html#ANGER_IRIS_COLOR"><code>GooglyTracker.ANGER_IRIS_COLOR</code></a> (0 for
+     none)</dd>
+<dd><code>rand</code> - randomness source (per-tracker / per-held-eye)</dd>
+<dd><code>headYaw</code> - the living holder's head yaw, or the boat's yaw, this tick</dd>
+<dd><code>headPitch</code> - the holder's pitch this tick (<code>getXRot</code>)</dd>
+<dd><code>motionX</code> - the holder's X position delta this tick</dd>
+<dd><code>motionY</code> - the holder's Y position delta this tick</dd>
+<dd><code>motionZ</code> - the holder's Z position delta this tick</dd>
+<dd><code>agitation</code> - 0 to 1; above 0, a pupil slower than its scaled speed floor gets a
+     random kick</dd>
+</dl>
 </section>
 </li>
 </ul>

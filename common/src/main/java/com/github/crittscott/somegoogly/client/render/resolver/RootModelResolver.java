@@ -32,6 +32,9 @@ import java.util.Map;
  */
 public class RootModelResolver implements EyeAttachmentResolver {
 
+    /** Creates the root model resolver. */
+    public RootModelResolver() {}
+
     @Override
     public boolean handles(EntityModel<?> model) {
         return true;
@@ -88,6 +91,10 @@ public class RootModelResolver implements EyeAttachmentResolver {
 
     /**
      * The part named by a token, using the same search as attachment resolution, or null if absent.
+     *
+     * @param model the entity model to search
+     * @param partToken the token naming the part
+     * @return the named part, or {@code null} when it is absent
      */
     @Nullable
     public static ModelPart part(EntityModel<?> model, String partToken) {

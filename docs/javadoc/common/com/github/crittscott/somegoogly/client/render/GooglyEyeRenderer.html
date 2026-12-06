@@ -118,10 +118,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final net.minecraft.client.renderer.rendertype.RenderType</code></div>
 <div class="col-second even-row-color"><code><a href="#RENDER_TYPE" class="member-name-link">RENDER_TYPE</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The eye texture's ordinary cutout render type.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final net.minecraft.client.renderer.rendertype.RenderType</code></div>
 <div class="col-second odd-row-color"><code><a href="#RENDER_TYPE_EYES" class="member-name-link">RENDER_TYPE_EYES</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">The eye texture's emissive render type, for glowing eyes.</div>
+</div>
 </div>
 </section>
 </li>
@@ -250,12 +254,14 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="RENDER_TYPE">
 <h3>RENDER_TYPE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.client.renderer.rendertype.RenderType</span>&nbsp;<span class="element-name">RENDER_TYPE</span></div>
+<div class="block">The eye texture's ordinary cutout render type.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="RENDER_TYPE_EYES">
 <h3>RENDER_TYPE_EYES</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.client.renderer.rendertype.RenderType</span>&nbsp;<span class="element-name">RENDER_TYPE_EYES</span></div>
+<div class="block">The eye texture's emissive render type, for glowing eyes.</div>
 </section>
 </li>
 </ul>
@@ -274,6 +280,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Capture the eye plane for the next physics tick after composing the eye pose and before
  expression scaling. The pupil's gravity mode selects world-down or GUI screen-down and
  determines whether display scale is removed. Only the first draw after a tick captures.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose stack at the eye's pupil plane</dd>
+<dd><code>eyeInfo</code> - the eye whose gravity is captured</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -298,6 +309,21 @@ loadScripts(document, 'script');</script>
  and the squints squash it, the tints blend its colors, love and the creepy pulse swell the
  pupil, and a sleeping villager's lids are drawn over it last. Leaves the pose stack as it
  found it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose stack at the eye's center in its pupil plane</dd>
+<dd><code>collector</code> - the buffers to draw into</dd>
+<dd><code>packedLight</code> - the packed light to draw with</dd>
+<dd><code>overlay</code> - the packed overlay texture coordinates</dd>
+<dd><code>eyeInfo</code> - the eye's simulated pupil state</dd>
+<dd><code>eyeScale</code> - the eye's configured size</dd>
+<dd><code>depth</code> - the eye's thickness multiplier along its look axis</dd>
+<dd><code>cornea</code> - the configured cornea color</dd>
+<dd><code>iris</code> - the configured iris color</dd>
+<dd><code>irisScale</code> - pupil size relative to the eye</dd>
+<dd><code>glow</code> - whether the eye glows</dd>
+<dd><code>partialTicks</code> - this frame's partial tick</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -317,6 +343,19 @@ loadScripts(document, 'script');</script>
  scaled by <code>irisScale</code> and offset to <code>(irisX, irisY)</code> in the unit disk, and, when
  <code>glow</code> is set, the same two parts again in the emissive render type. Every eye the mod
  draws (mob, picker preview, item) comes through here.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose stack at the eye, scaled to its size</dd>
+<dd><code>collector</code> - the buffers to draw into</dd>
+<dd><code>packedLight</code> - the packed light to draw with</dd>
+<dd><code>overlay</code> - the packed overlay texture coordinates</dd>
+<dd><code>cornea</code> - the cornea color as red, green, blue</dd>
+<dd><code>iris</code> - the iris color as red, green, blue</dd>
+<dd><code>irisScale</code> - pupil size relative to the eye</dd>
+<dd><code>irisX</code> - the pupil's X in the unit disk</dd>
+<dd><code>irisY</code> - the pupil's Y in the unit disk</dd>
+<dd><code>glow</code> - whether to draw the emissive pass too</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -329,6 +368,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Draw the eyes extracted onto <code>state</code> in the hull model's space, which already includes
  vanilla yaw, damage rocking, and bubble rotation. The caller retains the hull pose; ordinary
  boat rendering and water masking stay with vanilla.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>state</code> - the boat render state the eyes were extracted onto</dd>
+<dd><code>pose</code> - the pose stack in the hull model's space</dd>
+<dd><code>buffers</code> - the buffers to draw into</dd>
+<dd><code>light</code> - the packed light to draw with</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -346,6 +392,18 @@ loadScripts(document, 'script');</script>
 <div class="block">Draw head <code>head</code>'s visible eyes at the current pose, which sits in that head's
  attachment space, each simulated by its entry in <code>row</code>, or at rest when <code>row</code> is
  <code>null</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose stack in the head's attachment space</dd>
+<dd><code>collector</code> - the buffers to draw into</dd>
+<dd><code>packedLight</code> - the packed light to draw with</dd>
+<dd><code>overlay</code> - the packed overlay texture coordinates</dd>
+<dd><code>row</code> - the head's simulated pupils by eye index, or <code>null</code> to draw them at rest</dd>
+<dd><code>helper</code> - the resolved eye placement</dd>
+<dd><code>overrides</code> - the per-mob appearance laid over the configured one</dd>
+<dd><code>head</code> - index of the head to draw</dd>
+<dd><code>partialTicks</code> - this frame's partial tick</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -359,6 +417,14 @@ loadScripts(document, 'script');</script>
 <div class="block">Draw a picker draft eye as a static preview (centered iris, no physics) at the current pose,
  which the caller has already moved into the draft's attachment space. Used by both the
  vanilla and the GeckoLib eye layers.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose stack in the draft's attachment space</dd>
+<dd><code>collector</code> - the buffers to draw into</dd>
+<dd><code>packedLight</code> - the packed light to draw with</dd>
+<dd><code>overlay</code> - the packed overlay texture coordinates</dd>
+<dd><code>eye</code> - the draft eye to draw</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -370,6 +436,13 @@ loadScripts(document, 'script');</script>
  int&nbsp;overlay)</span></div>
 <div class="block">Draw the picker's selection gizmo and, when one is being shaped, the live draft eye, at the
  current pose, which the caller has already moved into the active part's attachment space.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose stack in the active part's attachment space</dd>
+<dd><code>collector</code> - the buffers to draw into</dd>
+<dd><code>packedLight</code> - the packed light to draw with</dd>
+<dd><code>overlay</code> - the packed overlay texture coordinates</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -381,6 +454,14 @@ loadScripts(document, 'script');</script>
  int&nbsp;overlay,
  @Nullable <a href="../picker/EyeDraft.html" title="class in com.github.crittscott.somegoogly.client.picker">EyeDraft</a>&nbsp;draft)</span></div>
 <div class="block">Draw the gizmo and a draft supplied by the caller's render state.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose stack, already moved into the active part's attachment space</dd>
+<dd><code>collector</code> - the packed light coordinates</dd>
+<dd><code>packedLight</code> - the packed light coordinates</dd>
+<dd><code>overlay</code> - the packed overlay coordinates</dd>
+<dd><code>draft</code> - the draft eye to draw, or <code>null</code> for none</dd>
+</dl>
 </section>
 </li>
 </ul>

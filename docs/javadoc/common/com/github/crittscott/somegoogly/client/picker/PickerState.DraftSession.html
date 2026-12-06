@@ -108,7 +108,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">DraftSession</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates the draft session.</div>
+</div>
 </div>
 </section>
 </li>
@@ -166,6 +168,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>DraftSession</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">DraftSession</span>()</div>
+<div class="block">Creates the draft session.</div>
 </section>
 </li>
 </ul>
@@ -188,6 +191,10 @@ loadScripts(document, 'script');</script>
 <h3>current</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="PickerState.Draft.html" title="class in com.github.crittscott.somegoogly.client.picker">PickerState.Draft</a></span>&nbsp;<span class="element-name">current</span>()</div>
 <div class="block">The selected draft, or null before selection and after clearing.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the selected draft, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -195,6 +202,10 @@ loadScripts(document, 'script');</script>
 <h3>exports</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.Identifier,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../config/EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&gt;&gt;</span>&nbsp;<span class="element-name">exports</span>()</div>
 <div class="block">Committed nonempty arrangements grouped by entity type and authored age.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the committed configs by entity type, then age selector</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -204,6 +215,14 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;baby,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PickerState.DraftVariant.html" title="class in com.github.crittscott.somegoogly.client.picker">PickerState.DraftVariant</a>&gt;&gt;&nbsp;seed)</span></div>
 <div class="block">Select this species and age, seeding its arrangement only on its first selection.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>type</code> - the entity type</dd>
+<dd><code>baby</code> - whether the baby life stage is authored</dd>
+<dd><code>seed</code> - supplies the starting arrangement on first selection</dd>
+<dt>Returns:</dt>
+<dd>the selected draft</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -42,7 +42,11 @@ public class AdvancedModelBoxResolver extends ReflectedBoxResolver {
         this.api = Handles.load(familyLabel, modelClassName, boxClassName);
     }
 
-    /** Citadel's copy of the toolkit: Alex's Mobs, Ice and Fire. */
+    /**
+     * Citadel's copy of the toolkit: Alex's Mobs, Ice and Fire.
+     *
+     * @return a resolver for Citadel's model classes
+     */
     public static AdvancedModelBoxResolver citadel() {
         return new AdvancedModelBoxResolver(
                 "Citadel",
@@ -50,7 +54,11 @@ public class AdvancedModelBoxResolver extends ReflectedBoxResolver {
                 CITADEL_PACKAGE + "AdvancedModelBox");
     }
 
-    /** Uranus' copy of the toolkit: Ice and Fire Community Edition. */
+    /**
+     * Uranus' copy of the toolkit: Ice and Fire Community Edition.
+     *
+     * @return a resolver for Uranus' model classes
+     */
     public static AdvancedModelBoxResolver uranus() {
         return new AdvancedModelBoxResolver(
                 "Uranus",

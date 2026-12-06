@@ -48,7 +48,9 @@ public final class GooglyEyeRenderer {
     private static final Identifier TEX =
             Identifier.fromNamespaceAndPath(
                     SomeGooglyCommon.MOD_ID, "textures/model/modelgooglyeye.png");
+    /** The eye texture's ordinary cutout render type. */
     public static final RenderType RENDER_TYPE = RenderTypes.entityCutout(TEX);
+    /** The eye texture's emissive render type, for glowing eyes. */
     public static final RenderType RENDER_TYPE_EYES = RenderTypes.eyes(TEX);
 
     // Scratch space reused by captureGravity across every eye, every frame: submission runs on the
@@ -69,6 +71,9 @@ public final class GooglyEyeRenderer {
      * Capture the eye plane for the next physics tick after composing the eye pose and before
      * expression scaling. The pupil's gravity mode selects world-down or GUI screen-down and
      * determines whether display scale is removed. Only the first draw after a tick captures.
+     *
+     * @param pose the pose stack at the eye's pupil plane
+     * @param eyeInfo the eye whose gravity is captured
      */
     public static void captureGravity(PoseStack pose, GooglyTracker.EyeInfo eyeInfo) {
         if (!eyeInfo.poseStale) {
@@ -87,6 +92,19 @@ public final class GooglyEyeRenderer {
      * and the squints squash it, the tints blend its colors, love and the creepy pulse swell the
      * pupil, and a sleeping villager's lids are drawn over it last. Leaves the pose stack as it
      * found it.
+     *
+     * @param pose the pose stack at the eye's center in its pupil plane
+     * @param collector the buffers to draw into
+     * @param packedLight the packed light to draw with
+     * @param overlay the packed overlay texture coordinates
+     * @param eyeInfo the eye's simulated pupil state
+     * @param eyeScale the eye's configured size
+     * @param depth the eye's thickness multiplier along its look axis
+     * @param cornea the configured cornea color
+     * @param iris the configured iris color
+     * @param irisScale pupil size relative to the eye
+     * @param glow whether the eye glows
+     * @param partialTicks this frame's partial tick
      */
     public static void drawAnimatedEye(
             PoseStack pose,
@@ -185,6 +203,17 @@ public final class GooglyEyeRenderer {
      * scaled by {@code irisScale} and offset to {@code (irisX, irisY)} in the unit disk, and, when
      * {@code glow} is set, the same two parts again in the emissive render type. Every eye the mod
      * draws (mob, picker preview, item) comes through here.
+     *
+     * @param pose the pose stack at the eye, scaled to its size
+     * @param collector the buffers to draw into
+     * @param packedLight the packed light to draw with
+     * @param overlay the packed overlay texture coordinates
+     * @param cornea the cornea color as red, green, blue
+     * @param iris the iris color as red, green, blue
+     * @param irisScale pupil size relative to the eye
+     * @param irisX the pupil's X in the unit disk
+     * @param irisY the pupil's Y in the unit disk
+     * @param glow whether to draw the emissive pass too
      */
     public static void drawEye(
             PoseStack pose,
@@ -274,6 +303,11 @@ public final class GooglyEyeRenderer {
      * Draw the eyes extracted onto {@code state} in the hull model's space, which already includes
      * vanilla yaw, damage rocking, and bubble rotation. The caller retains the hull pose; ordinary
      * boat rendering and water masking stay with vanilla.
+     *
+     * @param state the boat render state the eyes were extracted onto
+     * @param pose the pose stack in the hull model's space
+     * @param buffers the buffers to draw into
+     * @param light the packed light to draw with
      */
     // boatEyes returns only configured presentations, with helper and snapshot supplied together.
     @SuppressWarnings("NullAway")
@@ -356,6 +390,16 @@ public final class GooglyEyeRenderer {
      * Draw head {@code head}'s visible eyes at the current pose, which sits in that head's
      * attachment space, each simulated by its entry in {@code row}, or at rest when {@code row} is
      * {@code null}.
+     *
+     * @param pose the pose stack in the head's attachment space
+     * @param collector the buffers to draw into
+     * @param packedLight the packed light to draw with
+     * @param overlay the packed overlay texture coordinates
+     * @param row the head's simulated pupils by eye index, or {@code null} to draw them at rest
+     * @param helper the resolved eye placement
+     * @param overrides the per-mob appearance laid over the configured one
+     * @param head index of the head to draw
+     * @param partialTicks this frame's partial tick
      */
     public static void renderHead(
             PoseStack pose,
@@ -389,6 +433,12 @@ public final class GooglyEyeRenderer {
      * Draw a picker draft eye as a static preview (centered iris, no physics) at the current pose,
      * which the caller has already moved into the draft's attachment space. Used by both the
      * vanilla and the GeckoLib eye layers.
+     *
+     * @param pose the pose stack in the draft's attachment space
+     * @param collector the buffers to draw into
+     * @param packedLight the packed light to draw with
+     * @param overlay the packed overlay texture coordinates
+     * @param eye the draft eye to draw
      */
     public static void renderPreviewEye(
             PoseStack pose,
@@ -418,13 +468,26 @@ public final class GooglyEyeRenderer {
     /**
      * Draw the picker's selection gizmo and, when one is being shaped, the live draft eye, at the
      * current pose, which the caller has already moved into the active part's attachment space.
+     *
+     * @param pose the pose stack in the active part's attachment space
+     * @param collector the buffers to draw into
+     * @param packedLight the packed light to draw with
+     * @param overlay the packed overlay texture coordinates
      */
     public static void renderPreviewPlacement(
             PoseStack pose, SubmitNodeCollector collector, int packedLight, int overlay) {
         renderPreviewPlacement(pose, collector, packedLight, overlay, PickerState.currentEye());
     }
 
-    /** Draw the gizmo and a draft supplied by the caller's render state. */
+    /**
+     * Draw the gizmo and a draft supplied by the caller's render state.
+     *
+     * @param pose the pose stack, already moved into the active part's attachment space
+     * @param collector the packed light coordinates
+     * @param packedLight the packed light coordinates
+     * @param overlay the packed overlay coordinates
+     * @param draft the draft eye to draw, or {@code null} for none
+     */
     public static void renderPreviewPlacement(
             PoseStack pose,
             SubmitNodeCollector collector,

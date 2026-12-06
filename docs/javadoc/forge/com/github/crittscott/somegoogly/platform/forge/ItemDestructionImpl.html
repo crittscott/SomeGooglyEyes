@@ -118,7 +118,9 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#reportConsumed(net.minecraft.world.entity.player.Player,net.minecraft.world.item.ItemStack,net.minecraft.world.InteractionHand)" class="member-name-link">reportConsumed</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.item.ItemStack&nbsp;original,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Posts Forge's item-destroyed event for the used-up stack.</div>
+</div>
 </div>
 </div>
 </div>
@@ -144,6 +146,12 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Forge fires its item-destroyed event from <code>hurtAndBreak</code>, so reporting here would send
  it twice.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player whose tool broke</dd>
+<dd><code>original</code> - a copy of the stack before it broke</dd>
+<dd><code>hand</code> - the hand that held the tool</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -152,6 +160,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">reportConsumed</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.item.ItemStack&nbsp;original,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
+<div class="block">Posts Forge's item-destroyed event for the used-up stack.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player who used up the stack</dd>
+<dd><code>original</code> - a copy of the stack before it was used up</dd>
+<dd><code>hand</code> - the hand that held the stack</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -258,6 +258,13 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">The reaction playing on the loose Googly Eye in <code>holder</code>'s <code>hand</code>, at its current
  age, or none.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>holder</code> - the entity holding the eye</dd>
+<dd><code>hand</code> - the hand holding it</dd>
+<dt>Returns:</dt>
+<dd>a catch-up packet for the playing expression, or <code>null</code> if none is playing</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -276,6 +283,11 @@ loadScripts(document, 'script');</script>
  The affection events (an animal entering love mode, villagers breeding, an iron golem
  offering a flower, an ocelot gaining trust, a pet or horse being tamed) play 'love' if
  enabled; every other event is ignored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity the event is for</dd>
+<dd><code>eventId</code> - the vanilla entity event id</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -285,6 +297,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Promote <code>mob</code> into the per-tick-walked <code>ACTIVE</code> set now that it's known to have
  eyes. A no-op if nobody is currently tracking it (no <code>ServerBehaviorScheduler.MobState</code> to promote) — <a href="#onStartTracking(net.minecraft.world.entity.LivingEntity,net.minecraft.server.level.ServerPlayer)"><code>onStartTracking(net.minecraft.world.entity.LivingEntity, net.minecraft.server.level.ServerPlayer)</code></a> independently checks <a href="../state/EyeState.html#hasEyes(net.minecraft.world.entity.Entity)"><code>EyeState.hasEyes(net.minecraft.world.entity.Entity)</code></a> for that case. Called from
  <a href="../state/EyeState.html" title="class in com.github.crittscott.somegoogly.eye.state"><code>EyeState</code></a> whenever it synchronizes an eyed mob.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mob</code> - the mob that gained eyes</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -294,6 +310,10 @@ loadScripts(document, 'script');</script>
 <div class="block"><code>mob</code> is about to be healed: play 'swirl' (if enabled), rate-limited per mob so regen
  doesn't loop it. Every loader calls this ahead of the heal, on either side, since vanilla
  also asks a mob at full health to heal. A loose Googly Eye the mob holds swirls too.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mob</code> - the mob about to be healed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -303,6 +323,10 @@ loadScripts(document, 'script');</script>
 <div class="block"><code>mob</code> no longer has eyes (<a href="../state/EyeState.html" title="class in com.github.crittscott.somegoogly.eye.state"><code>EyeState</code></a> synchronized an eyeless state). An idle mob
  stops being walked each tick at once; one still playing a behavior leaves when that behavior
  retires.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mob</code> - the mob that lost its eyes</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -310,6 +334,10 @@ loadScripts(document, 'script');</script>
 <h3>onMilked</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onMilked</span><wbr><span class="parameters">(net.minecraft.world.entity.LivingEntity&nbsp;mob)</span></div>
 <div class="block">A player milked <code>mob</code>: play 'grow' (if enabled).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mob</code> - the milked mob</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -318,6 +346,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onPlayerJoined</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;player)</span></div>
 <div class="block"><code>player</code> joined a level (login, respawn, or dimension change): count them as a watcher
  of their own eyes, once however many levels they pass through.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player who joined</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -326,6 +358,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onPlayerLeft</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;player)</span></div>
 <div class="block"><code>player</code> logged out or was replaced by a respawned copy: they no longer watch their own
  eyes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player who left</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -333,6 +369,10 @@ loadScripts(document, 'script');</script>
 <h3>onSheared</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onSheared</span><wbr><span class="parameters">(net.minecraft.world.entity.LivingEntity&nbsp;sheep)</span></div>
 <div class="block"><code>sheep</code> was sheared: play 'grow' (if enabled).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>sheep</code> - the sheared mob</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -343,6 +383,11 @@ loadScripts(document, 'script');</script>
 <div class="block"><code>mob</code> took damage from <code>source</code>, on either side: a loose Googly Eye it holds may
  bulge whatever hurt it, and its own eyes roll the configured chance to play 'grow' when a
  player did.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mob</code> - the mob</dd>
+<dd><code>source</code> - the damage source</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -353,6 +398,11 @@ loadScripts(document, 'script');</script>
 <div class="block">A player started tracking <code>mob</code>. Always creates a <code>STATES</code> entry (needed for the
  <code>trackers</code> count regardless of eye state) and promotes into <code>ACTIVE</code> immediately
  if the mob already has eyes; a mid-life gain while already tracked comes through <a href="#onEyesGained(net.minecraft.world.entity.LivingEntity)"><code>onEyesGained(net.minecraft.world.entity.LivingEntity)</code></a> instead. Also catches the player up if the mob is already mid-effect.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mob</code> - the mob now tracked</dd>
+<dd><code>player</code> - the player tracking it</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -361,6 +411,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onStopTracking</span><wbr><span class="parameters">(net.minecraft.world.entity.LivingEntity&nbsp;mob)</span></div>
 <div class="block">A player stopped tracking <code>mob</code> (including on its death/unload). Drops state when
  unwatched.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mob</code> - the mob no longer tracked</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -368,6 +422,10 @@ loadScripts(document, 'script');</script>
 <h3>onTrade</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onTrade</span><wbr><span class="parameters">(net.minecraft.world.entity.LivingEntity&nbsp;villager)</span></div>
 <div class="block"><code>villager</code> completed a trade with a player: play 'swirl' (if enabled).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>villager</code> - the trading mob</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -391,6 +449,14 @@ loadScripts(document, 'script');</script>
  non-interruptable": dropped (returns <code>false</code>) if the mob is already mid-behavior or
  asleep. Works even for a mob with no tracking state yet (creates one), so the debug command
  can drive any looked-at mob.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mob</code> - the mob to play on</dd>
+<dd><code>behavior</code> - the behavior to start</dd>
+<dd><code>seed</code> - the seed for the behavior's random parameters</dd>
+<dt>Returns:</dt>
+<dd>whether the behavior started</dd>
+</dl>
 </section>
 </li>
 </ul>

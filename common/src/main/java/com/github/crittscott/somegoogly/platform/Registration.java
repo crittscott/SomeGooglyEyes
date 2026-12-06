@@ -21,7 +21,15 @@ public final class Registration {
 
     private Registration() {}
 
-    /** Register a creative tab built from {@code title}, {@code icon}, and {@code displayItems}. */
+    /**
+     * Register a creative tab built from {@code title}, {@code icon}, and {@code displayItems}.
+     *
+     * @param name the tab's registry path in the mod's namespace
+     * @param title the tab's displayed title
+     * @param icon supplies the tab's icon stack
+     * @param displayItems generates the items the tab lists
+     * @return a supplier of the registered tab
+     */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform
@@ -33,7 +41,14 @@ public final class Registration {
         throw new AssertionError();
     }
 
-    /** Register a data component type. */
+    /**
+     * Register a data component type.
+     *
+     * @param <T> the component's value type
+     * @param name the registry name
+     * @param factory the factory that creates the value
+     * @return the data component
+     */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform
@@ -45,6 +60,11 @@ public final class Registration {
     /**
      * Register an item. The factory receives properties already carrying the item's registry id,
      * which {@link Item} requires at construction.
+     *
+     * @param <T> the item type
+     * @param name the item's registry path in the mod's namespace
+     * @param factory creates the item from fresh properties
+     * @return a supplier of the registered item
      */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
@@ -54,7 +74,14 @@ public final class Registration {
         throw new AssertionError();
     }
 
-    /** Register a recipe serializer. */
+    /**
+     * Register a recipe serializer.
+     *
+     * @param <T> the recipe serializer type
+     * @param name the serializer's registry path in the mod's namespace
+     * @param factory creates the serializer
+     * @return a supplier of the registered serializer
+     */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform

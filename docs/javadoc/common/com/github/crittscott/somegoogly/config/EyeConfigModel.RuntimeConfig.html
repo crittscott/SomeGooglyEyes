@@ -110,7 +110,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final com.mojang.serialization.Codec<wbr>&lt;<a href="EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#CODEC" class="member-name-link">CODEC</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Codec for one selected age config.</div>
+</div>
 <div class="col-first odd-row-color"><code>boolean</code></div>
 <div class="col-second odd-row-color"><code><a href="#enabled" class="member-name-link">enabled</a></code></div>
 <div class="col-last odd-row-color">
@@ -134,7 +136,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">RuntimeConfig</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates the runtime config.</div>
+</div>
 </div>
 </section>
 </li>
@@ -182,6 +186,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="CODEC">
 <h3>CODEC</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">com.mojang.serialization.Codec&lt;<a href="EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&gt;</span>&nbsp;<span class="element-name">CODEC</span></div>
+<div class="block">Codec for one selected age config.</div>
 </section>
 </li>
 <li>
@@ -211,6 +216,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>RuntimeConfig</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">RuntimeConfig</span>()</div>
+<div class="block">Creates the runtime config.</div>
 </section>
 </li>
 </ul>
@@ -227,6 +233,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Contract("null -&gt; false")
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isUsable</span><wbr><span class="parameters">(@Nullable <a href="EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config)</span></div>
 <div class="block">Whether a config is present, enabled, and has at least one variant.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>config</code> - the config to check, or <code>null</code></dd>
+<dt>Returns:</dt>
+<dd>whether the config can be used</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -237,6 +249,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Drop heads with no eyes and variants with no heads, canonicalizing each surviving head's
  attach token through <code>canon</code>. Returns <code>null</code> when <code>config</code> is <code>
  null</code> or nothing survives pruning.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>config</code> - the config to prune, or <code>null</code></dd>
+<dd><code>canon</code> - maps each surviving head's attach token to its canonical form</dd>
+<dt>Returns:</dt>
+<dd>the pruned copy, or <code>null</code> if nothing survives</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -87,7 +87,12 @@ public final class Gizmo {
         }
     }
 
-    /** Submit the axis gizmo at the current pose origin. */
+    /**
+     * Submit the axis gizmo at the current pose origin.
+     *
+     * @param poseStack the pose whose origin and axes the gizmo shows
+     * @param collector the buffers to draw the gizmo lines into
+     */
     public static void draw(PoseStack poseStack, SubmitNodeCollector collector) {
         collector.submitCustomGeometry(poseStack, GIZMO_LINES, Gizmo::emit);
     }

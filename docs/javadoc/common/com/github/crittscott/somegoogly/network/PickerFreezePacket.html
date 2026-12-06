@@ -126,7 +126,9 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final net.minecraft.resources.Identifier</code></div>
 <div class="col-second even-row-color"><code><a href="#ID" class="member-name-link">ID</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The payload's channel id.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final net.minecraft.network.codec.StreamCodec<wbr>&lt;net.minecraft.network.RegistryFriendlyByteBuf,<wbr><a href="PickerFreezePacket.html" title="class in com.github.crittscott.somegoogly.network">PickerFreezePacket</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#STREAM_CODEC" class="member-name-link">STREAM_CODEC</a></code></div>
 <div class="col-last odd-row-color">
@@ -134,7 +136,9 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 </div>
 <div class="col-first even-row-color"><code>static final net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type<wbr>&lt;<a href="PickerFreezePacket.html" title="class in com.github.crittscott.somegoogly.network">PickerFreezePacket</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#TYPE" class="member-name-link">TYPE</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The payload type that identifies this packet.</div>
+</div>
 </div>
 </section>
 </li>
@@ -190,6 +194,7 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <section class="detail" id="ID">
 <h3>ID</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.resources.Identifier</span>&nbsp;<span class="element-name">ID</span></div>
+<div class="block">The payload's channel id.</div>
 </section>
 </li>
 <li>
@@ -203,6 +208,7 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <section class="detail" id="TYPE">
 <h3>TYPE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type&lt;<a href="PickerFreezePacket.html" title="class in com.github.crittscott.somegoogly.network">PickerFreezePacket</a>&gt;</span>&nbsp;<span class="element-name">TYPE</span></div>
+<div class="block">The payload type that identifies this packet.</div>
 </section>
 </li>
 </ul>
@@ -218,6 +224,12 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <h3>freeze</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PickerFreezePacket.html" title="class in com.github.crittscott.somegoogly.network">PickerFreezePacket</a></span>&nbsp;<span class="element-name">freeze</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;mobId)</span></div>
 <div class="block">A request to freeze the mob with <code>mobId</code> for the sender's picker.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mobId</code> - the UUID of the mob to freeze</dd>
+<dt>Returns:</dt>
+<dd>the request</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -227,6 +239,11 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
  net.minecraft.server.level.ServerPlayer&nbsp;sender)</span></div>
 <div class="block">Freeze the requested mob for an authorized sender in range, or release the sender's frozen
  mob.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>packet</code> - the received packet</dd>
+<dd><code>sender</code> - the player who sent it</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -244,6 +261,10 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <h3>unfreeze</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PickerFreezePacket.html" title="class in com.github.crittscott.somegoogly.network">PickerFreezePacket</a></span>&nbsp;<span class="element-name">unfreeze</span>()</div>
 <div class="block">A request to release the sender's frozen mob.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the request</dd>
+</dl>
 </section>
 </li>
 </ul>

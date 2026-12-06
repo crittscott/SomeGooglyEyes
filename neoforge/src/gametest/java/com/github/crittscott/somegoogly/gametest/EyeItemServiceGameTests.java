@@ -35,25 +35,54 @@ public final class EyeItemServiceGameTests {
 
     private EyeItemServiceGameTests() {}
 
+    /**
+     * Right-click an eyed, configured mob with Optometrist shears: one eye drops, eyes clear, one
+     * durability.
+     *
+     * @param helper the game-test helper
+     */
     public static void optometristInteractHarvestsEyesForOneDurability(GameTestHelper helper) {
         EyeItemServiceGameTestsLogic.optometristInteractHarvestsEyesForOneDurability(
                 helper, FakePlayerFactory.getMinecraft(helper.getLevel()));
     }
 
+    /**
+     * Every non-qualifying right-click passes to the vanilla interaction and spends nothing.
+     *
+     * @param helper the game-test helper
+     */
     public static void optometristInteractPassesWhenNotApplicable(GameTestHelper helper) {
         EyeItemServiceGameTestsLogic.optometristInteractPassesWhenNotApplicable(
                 helper, FakePlayerFactory.getMinecraft(helper.getLevel()));
     }
 
+    /**
+     * Loot that rolls enchantments by level with treasure allowed, as fishing treasure and End City
+     * chests do, can put Optometrist on shears or a book but on nothing else.
+     *
+     * @param helper the game-test helper
+     */
     public static void optometristRollsOnlyOntoShearsAndBooks(GameTestHelper helper) {
         EyeItemServiceGameTestsLogic.optometristRollsOnlyOntoShearsAndBooks(helper);
     }
 
+    /**
+     * Sneak + shears on air removes your own eyes for one durability, whether or not the shears
+     * carry Optometrist; a non-sneaking use, or a sneaking one aimed at a mob or a block (which a
+     * click on that target that passed also brings here), is left to the vanilla item.
+     *
+     * @param helper the game-test helper
+     */
     public static void selfRemoveWithShearsDropsAnEyeAndCostsDurability(GameTestHelper helper) {
         EyeItemServiceGameTestsLogic.selfRemoveWithShearsDropsAnEyeAndCostsDurability(
                 helper, FakePlayerFactory.getMinecraft(helper.getLevel()));
     }
 
+    /**
+     * Eyes go on or come off another player only where you could hurt them.
+     *
+     * @param helper the game-test helper
+     */
     public static void anotherPlayersEyesFollowThePvpRules(GameTestHelper helper) {
         EyeItemServiceGameTestsLogic.anotherPlayersEyesFollowThePvpRules(helper);
     }
@@ -61,6 +90,8 @@ public final class EyeItemServiceGameTests {
     /**
      * A harvest that breaks shears posts one native destruction event. In game, harvest an eyed cow
      * with Optometrist shears on their final durability. The item breaks as the eye drops.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void harvestBreakingShearsReportsThem(GameTestHelper helper) {
         ServerPlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
@@ -99,6 +130,8 @@ public final class EyeItemServiceGameTests {
      * Using up the last Slimy Eye posts one native destruction event, as a hotbar-refill mod
      * expects. In game, with a mod that refills an emptied hotbar slot, apply your last Slimy Eye
      * to a cow in survival. The slot is refilled.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void usingTheLastSlimyEyeReportsIt(GameTestHelper helper) {
         ServerPlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
@@ -140,6 +173,8 @@ public final class EyeItemServiceGameTests {
      * The armor stand's specific interaction gives precedence to Optometrist. In game, right-click
      * an eyed armor stand with Optometrist shears. Its eyes come off and the stand does not equip
      * the shears.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void optometristActsOnArmorStandBeforeItTakesTheShears(GameTestHelper helper) {
         ServerPlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());

@@ -163,6 +163,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Turn a loaded version like <code>1.20.1</code> into the range <code>[1.20.1,1.21)</code> — inclusive of
  the loaded version, exclusive of the next minor. This is for optional-mod versions; Minecraft
  exports use the exact supported game version. Falls back to an exact match if parsing fails.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>loaded</code> - the loaded version</dd>
+<dt>Returns:</dt>
+<dd>the range declaration, or <code>loaded</code> itself if it does not parse</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -170,6 +176,12 @@ loadScripts(document, 'script');</script>
 <h3>isValid</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isValid</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;range)</span></div>
 <div class="block">Whether a declaration is a well-formed exact version or bracket range.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>range</code> - the declaration to check</dd>
+<dt>Returns:</dt>
+<dd>whether the declaration is well-formed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -179,6 +191,13 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;version)</span></div>
 <div class="block">Whether <code>version</code> satisfies <code>range</code>: an exact version by string equality, or a
  bracketed range by zero-padded component comparison. Blank or malformed input never matches.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>range</code> - the exact version or bracket range declared</dd>
+<dd><code>version</code> - the installed version</dd>
+<dt>Returns:</dt>
+<dd>whether the version satisfies the declaration</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -193,6 +212,13 @@ loadScripts(document, 'script');</script>
  generations resolves to the older neighbor (its model at least existed when the entry was
  authored). Malformed declarations are skipped, matching <a href="#matches(java.lang.String,java.lang.String)"><code>matches(java.lang.String, java.lang.String)</code></a>. Returns one of the
  inputs verbatim, or <code>null</code> when nothing is usable.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>declaredVersions</code> - the version declarations to choose among</dd>
+<dd><code>loadedVersion</code> - the installed version</dd>
+<dt>Returns:</dt>
+<dd>the nearest declaration, or <code>null</code> if none is usable</dd>
+</dl>
 </section>
 </li>
 </ul>

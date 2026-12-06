@@ -106,13 +106,19 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#HULL" class="member-name-link">HULL</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The attachment token for a wooden boat's hull.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#RAFT" class="member-name-link">RAFT</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">The attachment token for a bamboo raft.</div>
+</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;net.minecraft.world.entity.EntityType&lt;? extends net.minecraft.world.entity.vehicle.boat.AbstractBoat&gt;&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#TYPES" class="member-name-link">TYPES</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Every boat and raft entity type that can carry eyes.</div>
+</div>
 </div>
 </section>
 </li>
@@ -148,7 +154,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#supports(net.minecraft.world.entity.Entity)" class="member-name-link">supports</a><wbr>(@Nullable net.minecraft.world.entity.Entity&nbsp;entity)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Registry and wood checks exclude modded entities and loader-added boat variants.</div>
+</div>
 </div>
 </div>
 </div>
@@ -170,6 +178,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="HULL">
 <h3>HULL</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">HULL</span></div>
+<div class="block">The attachment token for a wooden boat's hull.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -184,6 +193,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="RAFT">
 <h3>RAFT</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">RAFT</span></div>
+<div class="block">The attachment token for a bamboo raft.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -198,6 +208,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="TYPES">
 <h3>TYPES</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;net.minecraft.world.entity.EntityType&lt;? extends net.minecraft.world.entity.vehicle.boat.AbstractBoat&gt;&gt;</span>&nbsp;<span class="element-name">TYPES</span></div>
+<div class="block">Every boat and raft entity type that can carry eyes.</div>
 </section>
 </li>
 </ul>
@@ -213,6 +224,12 @@ loadScripts(document, 'script');</script>
 <h3>attachment</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">attachment</span><wbr><span class="parameters">(net.minecraft.world.entity.vehicle.boat.AbstractBoat&nbsp;boat)</span></div>
 <div class="block">Both tokens use the hull model's composed space, not an animated paddle or cargo part.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>boat</code> - the boat</dd>
+<dt>Returns:</dt>
+<dd><a href="#RAFT"><code>RAFT</code></a> for a bamboo raft, otherwise <a href="#HULL"><code>HULL</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -223,6 +240,13 @@ loadScripts(document, 'script');</script>
  @Nullable <a href="../config/EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config)</span></div>
 <div class="block">Whether <code>boat</code> is a supported hull and <code>config</code> has a usable variant with eyes on
  its attachment.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>boat</code> - the boat to check</dd>
+<dd><code>config</code> - the boat type's runtime config, or <code>null</code></dd>
+<dt>Returns:</dt>
+<dd>whether the boat can show eyes</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -232,6 +256,14 @@ loadScripts(document, 'script');</script>
  @Nullable <a href="../config/EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config,
  float&nbsp;roll)</span></div>
 <div class="block">Weighted selection considers only variants containing the matching boat geometry.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>boat</code> - the boat being resolved</dd>
+<dd><code>config</code> - the boat type's runtime config, or <code>null</code></dd>
+<dd><code>roll</code> - the boat's stable roll in 0..1</dd>
+<dt>Returns:</dt>
+<dd>a view of the chosen variant showing only the boat's attachment</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -239,6 +271,13 @@ loadScripts(document, 'script');</script>
 <h3>supports</h3>
 <div class="member-signature"><span class="annotations">@Contract("null -&gt; false")
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">supports</span><wbr><span class="parameters">(@Nullable net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
+<div class="block">Registry and wood checks exclude modded entities and loader-added boat variants.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to check, or <code>null</code></dd>
+<dt>Returns:</dt>
+<dd>whether the entity is a supported vanilla boat</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -40,6 +40,9 @@ public final class ModelPartVocabulary {
     /**
      * The attachable part vocabulary of {@code living}'s current model, from its vanilla-style
      * model parts or else its GeckoLib bones, or {@code null} when neither yields any.
+     *
+     * @param living the entity whose model is read
+     * @return the model's part vocabulary, or {@code null}
      */
     @Nullable
     public static ModelPartVocabulary forEntity(LivingEntity living) {
@@ -65,6 +68,10 @@ public final class ModelPartVocabulary {
      * The model {@code renderer} draws {@code living} with. An age-swapping renderer holds separate
      * adult and baby models and only selects one while rendering, so its current model reflects
      * whichever entity it drew last.
+     *
+     * @param renderer the entity's renderer
+     * @param living the entity being drawn
+     * @return the model the renderer draws the entity's age with
      */
     // Minecraft 1.21.11 deprecates AgeableMobRenderer, yet vanilla's age-swapping renderers still
     // extend it, and its separate adult and baby models are what this lookup must choose between.
@@ -80,6 +87,9 @@ public final class ModelPartVocabulary {
     /**
      * Resolve a type through a throwaway client entity so export-all does not depend on nearby
      * mobs.
+     *
+     * @param id the entity type's registry id
+     * @return the type's part vocabulary, or {@code null} when it has none
      */
     @Nullable
     public static ModelPartVocabulary forType(Identifier id) {
@@ -87,12 +97,21 @@ public final class ModelPartVocabulary {
         return sample == null ? null : forEntity(sample);
     }
 
-    /** The canonical attach token for {@code token}. */
+    /**
+     * The canonical attach token for {@code token}.
+     *
+     * @param token an attach token as typed or stored
+     * @return its canonical form, or {@code token} itself when it has none
+     */
     public String canonicalize(String token) {
         return canonicalizer.apply(token);
     }
 
-    /** The model's attachable part tokens, in selection order. */
+    /**
+     * The model's attachable part tokens, in selection order.
+     *
+     * @return the part tokens
+     */
     public List<String> tokens() {
         return tokens;
     }
@@ -116,7 +135,12 @@ public final class ModelPartVocabulary {
         return match != null ? match : storedToken;
     }
 
-    /** A client entity for inspecting a type's model, or null when no sample can be created. */
+    /**
+     * A client entity for inspecting a type's model, or null when no sample can be created.
+     *
+     * @param id the entity type's registry id
+     * @return a client entity of that type, or {@code null} when none can be created
+     */
     @Nullable
     public static LivingEntity sampleFor(Identifier id) {
         Minecraft minecraft = Minecraft.getInstance();

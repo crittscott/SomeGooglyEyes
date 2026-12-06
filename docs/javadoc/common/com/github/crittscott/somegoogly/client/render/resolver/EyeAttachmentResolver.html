@@ -233,6 +233,12 @@ extends <a href="ModelMemo.Resolver.html" title="interface in com.github.crittsc
 <div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">enumerateParts</span><wbr><span class="parameters">(net.minecraft.client.model.EntityModel&lt;?&gt;&nbsp;model)</span></div>
 <div class="block">List selectable attachment tokens for this model, in a stable order (used by the part
  picker). Default: none (the resolver doesn't support enumeration / picker authoring).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model to enumerate</dd>
+<dt>Returns:</dt>
+<dd>the model's selectable attachment tokens</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -249,6 +255,13 @@ extends <a href="ModelMemo.Resolver.html" title="interface in com.github.crittsc
 
  <p>Default: identity (the resolver's enumeration vocabulary already matches stored tokens,
  e.g. named bones).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model the token belongs to</dd>
+<dd><code>storedToken</code> - the stored attach token</dd>
+<dt>Returns:</dt>
+<dd>the canonical path token, or <code>storedToken</code> if it names no part</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -256,6 +269,12 @@ extends <a href="ModelMemo.Resolver.html" title="interface in com.github.crittsc
 <h3>handles</h3>
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">handles</span><wbr><span class="parameters">(net.minecraft.client.model.EntityModel&lt;?&gt;&nbsp;model)</span></div>
 <div class="block">Whether this resolver knows how to walk the given model's part tree.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model to test</dd>
+<dt>Returns:</dt>
+<dd>whether this resolver can walk the model</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -272,6 +291,12 @@ extends <a href="ModelMemo.Resolver.html" title="interface in com.github.crittsc
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">normalize</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;s)</span></div>
 <div class="block">Normalizes a single token/part-name segment so camelCase field names match snake_case
  child-map keys.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>s</code> - the segment to normalize</dd>
+<dt>Returns:</dt>
+<dd>the segment lowercased with everything but letters and digits removed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -282,6 +307,12 @@ extends <a href="ModelMemo.Resolver.html" title="interface in com.github.crittsc
  (no slash) yields a one-element list; a blank token yields an empty list. Each segment is
  <a href="#normalize(java.lang.String)"><code>normalize(java.lang.String)</code></a>d, so <code>"Body/leftHead"</code> and <code>"body/left_head"</code> produce the same
  list.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>token</code> - the attach token to split</dd>
+<dt>Returns:</dt>
+<dd>the token's normalized, non-empty segments in order</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -294,6 +325,13 @@ extends <a href="ModelMemo.Resolver.html" title="interface in com.github.crittsc
  and a stored <code>"body/head"</code> matches it too while distinguishing two parts both named
  <code>head</code> under different parents. An empty stored token never matches (callers must
  supply a part).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>storedToken</code> - the configured attach token to look for</dd>
+<dd><code>candidatePath</code> - the full slash path of a candidate part</dd>
+<dt>Returns:</dt>
+<dd>whether the candidate path ends with the stored token's segments</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -311,7 +349,10 @@ extends <a href="ModelMemo.Resolver.html" title="interface in com.github.crittsc
 <dt>Specified by:</dt>
 <dd><code><a href="ModelMemo.Resolver.html#resolve(K,java.lang.String)">resolve</a></code>&nbsp;in interface&nbsp;<code><a href="ModelMemo.Resolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">ModelMemo.Resolver</a>&lt;net.minecraft.client.model.EntityModel&lt;?&gt;,<wbr><a href="Attachment.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">Attachment</a>&gt;</code></dd>
 <dt>Parameters:</dt>
+<dd><code>model</code> - the model instance to search</dd>
 <dd><code>partToken</code> - the configured attachment token (a string part name, possibly camelCase)</dd>
+<dt>Returns:</dt>
+<dd>the resolved value, or <code>null</code> if the token names nothing</dd>
 </dl>
 </section>
 </li>
@@ -327,6 +368,8 @@ extends <a href="ModelMemo.Resolver.html" title="interface in com.github.crittsc
  around this call.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>poseStack</code> - the pose stack to move, positioned in the model's base render space</dd>
+<dd><code>model</code> - the entity model being rendered</dd>
 <dd><code>partToken</code> - the configured attachment token (a string part name, possibly camelCase)</dd>
 <dd><code>young</code> - the render state's baby flag, which selects the model's age branch</dd>
 <dt>Returns:</dt>

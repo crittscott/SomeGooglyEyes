@@ -36,6 +36,9 @@ import java.util.function.BiConsumer;
 /**
  * Captures eye and picker data during GeckoLib render-state extraction, then registers submission
  * tasks at the animated attachment bones. Loaded only when GeckoLib is present.
+ *
+ * @param <T> the animatable entity type
+ * @param <R> the entity render state type
  */
 public final class GooglyGeoLayer<
                 T extends Entity & GeoAnimatable, R extends EntityRenderState & GeoRenderState>
@@ -44,6 +47,11 @@ public final class GooglyGeoLayer<
     private static final DataTicket<Frame> FRAME =
             DataTicket.create("somegoogly:eyes", Frame.class);
 
+    /**
+     * Create the layer for {@code renderer}.
+     *
+     * @param renderer the renderer this layer draws on
+     */
     public GooglyGeoLayer(GeoRenderer<T, Void, R> renderer) {
         super(renderer);
     }

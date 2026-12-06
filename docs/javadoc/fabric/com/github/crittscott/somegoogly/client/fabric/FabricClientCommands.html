@@ -139,6 +139,10 @@ loadScripts(document, 'script');</script>
 <h3>register</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">register</span><wbr><span class="parameters">(com.mojang.brigadier.CommandDispatcher&lt;net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource&gt;&nbsp;dispatcher)</span></div>
 <div class="block">Register the client <code>/sg</code> tree and forward its server-owned branches to the server.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dispatcher</code> - the client command dispatcher to register into</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -150,6 +154,10 @@ loadScripts(document, 'script');</script>
  node's children, so when the server already sends <code>/sg</code> the server's node wins the name
  merge and the picker verbs land on a discarded copy. A tree built whole before it is added
  keeps every verb through Brigadier's merge.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>serverTree</code> - the client's copy of the server command tree</dd>
+</dl>
 </section>
 </li>
 </ul>

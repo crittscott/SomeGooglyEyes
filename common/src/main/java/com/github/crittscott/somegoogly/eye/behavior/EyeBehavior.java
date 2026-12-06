@@ -304,24 +304,42 @@ public enum EyeBehavior {
         this.defaultDuration = defaultDuration;
     }
 
-    /** Look up a behavior by id, or {@code null} for an unregistered identifier. */
+    /**
+     * Look up a behavior by id, or {@code null} for an unregistered identifier.
+     *
+     * @param id the behavior's identifier
+     * @return the behavior, or {@code null}
+     */
     @Nullable
     public static EyeBehavior byId(Identifier id) {
         return BY_ID.get(id);
     }
 
-    /** Look up a behavior by {@link #wireId}, or {@code null} for an unassigned number. */
+    /**
+     * Look up a behavior by {@link #wireId}, or {@code null} for an unassigned number.
+     *
+     * @param wireId the behavior's wire number
+     * @return the behavior, or {@code null}
+     */
     @Nullable
     public static EyeBehavior byWireId(int wireId) {
         return BY_WIRE_ID.get(wireId);
     }
 
-    /** The id (e.g. {@code somegoogly:stare}); used as the config key and in behavior settings. */
+    /**
+     * The id (e.g. {@code somegoogly:stare}); used as the config key and in behavior settings.
+     *
+     * @return the behavior's identifier
+     */
     public Identifier id() {
         return id;
     }
 
-    /** Default length in ticks when triggered without an explicit duration (ambient uses this). */
+    /**
+     * Default length in ticks when triggered without an explicit duration (ambient uses this).
+     *
+     * @return the default duration in ticks
+     */
     public int defaultDuration() {
         return defaultDuration;
     }
@@ -331,15 +349,26 @@ public enum EyeBehavior {
      * derived from {@code instance.age}. Called per eye, so per-eye behaviors (blink mask,
      * cross-eye target direction) can vary their output by {@code head}/{@code eye} via {@code
      * instance.helper}.
+     *
+     * @param instance the playing instance
+     * @param head the head index
+     * @param eye the eye index within the head
+     * @param out the influence to fill
      */
     public abstract void influence(BehaviorInstance instance, int head, int eye, EyeInfluence out);
 
-    /** Resolve seeded params (blink mask, color, direction) once when the effect starts. */
+    /**
+     * Resolve seeded params (blink mask, color, direction) once when the effect starts.
+     *
+     * @param instance the instance being started
+     */
     public void onStart(BehaviorInstance instance) {}
 
     /**
      * The stable number the trigger packet names this behavior by, independent of declaration
      * order.
+     *
+     * @return the wire number
      */
     public int wireId() {
         return wireId;

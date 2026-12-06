@@ -43,6 +43,7 @@ import java.util.function.Consumer;
  */
 public class GooglyEyeItemRenderer implements SpecialModelRenderer<AppearanceOverride> {
 
+    /** The id of the googly eye item model type. */
     public static final Identifier ID = SomeGooglyCommon.id("googly_eye");
 
     /** Eye-local down for the camera-relative first-person pose. */
@@ -61,6 +62,9 @@ public class GooglyEyeItemRenderer implements SpecialModelRenderer<AppearanceOve
      * display).
      */
     private static final float MODEL_SCALE = 0.22F;
+
+    /** Creates the googly eye item renderer. */
+    public GooglyEyeItemRenderer() {}
 
     /** The unbaked form named by the item definition; it has no fields. */
     public record Unbaked() implements SpecialModelRenderer.Unbaked {

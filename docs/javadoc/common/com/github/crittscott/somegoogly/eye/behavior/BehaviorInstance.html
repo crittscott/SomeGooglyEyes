@@ -288,6 +288,10 @@ loadScripts(document, 'script');</script>
 <h3>advance</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">advance</span>()</div>
 <div class="block">Count one played tick; returns whether the behavior has now run its full duration.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>true</code> once the behavior has run its full duration</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -298,6 +302,15 @@ loadScripts(document, 'script');</script>
  int&nbsp;duration,
  long&nbsp;seed)</span></div>
 <div class="block">Create the per-play state of <code>behavior</code> and run its <a href="EyeBehavior.html#onStart(com.github.crittscott.somegoogly.eye.behavior.BehaviorInstance)"><code>EyeBehavior.onStart(com.github.crittscott.somegoogly.eye.behavior.BehaviorInstance)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>behavior</code> - the behavior</dd>
+<dd><code>helper</code> - the head's eye helper</dd>
+<dd><code>duration</code> - the number of ticks the behavior runs</dd>
+<dd><code>seed</code> - the random seed</dd>
+<dt>Returns:</dt>
+<dd>the new instance</dd>
+</dl>
 </section>
 </li>
 </ul>

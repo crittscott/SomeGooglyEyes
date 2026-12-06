@@ -15,6 +15,9 @@ public final class ModVersionLookup {
     /**
      * The running Minecraft version for {@code minecraft}, otherwise the version of the loaded mod
      * with that id.
+     *
+     * @param namespace the config namespace
+     * @return the owner's version, or empty if nothing loaded owns the namespace
      */
     public static Optional<String> versionForNamespace(String namespace) {
         if (Identifier.DEFAULT_NAMESPACE.equals(namespace)) {
@@ -23,7 +26,12 @@ public final class ModVersionLookup {
         return modVersion(namespace);
     }
 
-    /** The version of the loaded mod {@code modId}, or empty when it is not loaded. */
+    /**
+     * The version of the loaded mod {@code modId}, or empty when it is not loaded.
+     *
+     * @param modId the mod's id
+     * @return the mod's version, or empty if it is not loaded
+     */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform

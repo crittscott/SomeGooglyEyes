@@ -170,6 +170,10 @@ loadScripts(document, 'script');</script>
  either way and nothing is spent. With <code>pvp=true</code>, put both players on a team with
  <code>friendlyFire false</code> and repeat; nothing happens. With <code>friendlyFire true</code> the
  shears take the eyes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -182,6 +186,11 @@ loadScripts(document, 'script');</script>
  <code>/sg admin tint iris 0.2 0.6 0.9</code>, then right-click it in survival with Optometrist
  shears; its eyes vanish, one Googly Eye with that iris color drops, and the shears lose one
  durability.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -193,6 +202,11 @@ loadScripts(document, 'script');</script>
  game: on an eyed sheep, a stick does nothing and plain shears shear its wool as usual;
  Optometrist shears do nothing to an eyeless cow, nor to an eyed one while <code>
  googlyEyesEnabled = false</code>. No eye drops and the Optometrist shears keep full durability.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -203,6 +217,10 @@ loadScripts(document, 'script');</script>
  or a book but on nothing else. In game: run <code>/loot give @s loot
  minecraft:chests/end_city_treasure</code> many times; no tool, weapon, or armor piece comes with
  Optometrist.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -221,6 +239,11 @@ loadScripts(document, 'script');</script>
  block, or with <code>googlyEyesEnabled = false</code>, your eyes stay on. A protection listener's
  refusal is checked through the loader's hook by <a href="LoaderInteractionGameTestsLogic.html#useHooksHonorResults(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.server.level.ServerPlayer,com.github.crittscott.somegoogly.gametest.LoaderInteractionGameTestsLogic.Use,boolean)"><code>LoaderInteractionGameTestsLogic.useHooksHonorResults(net.minecraft.gametest.framework.GameTestHelper, net.minecraft.server.level.ServerPlayer, com.github.crittscott.somegoogly.gametest.LoaderInteractionGameTestsLogic.Use, boolean)</code></a>. Callback ordering needs a connected
  client; this service test bypasses the loader callback.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 </ul>

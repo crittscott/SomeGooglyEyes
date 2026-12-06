@@ -50,6 +50,8 @@ public final class ServerEyeConfigs {
     /**
      * The immutable installed map. Callers may retain the snapshot across replacements but must not
      * mutate its {@link RuntimeConfigSet} values.
+     *
+     * @return the installed configs, by entity type id
      */
     public static Map<Identifier, RuntimeConfigSet> all() {
         return installed.configs();
@@ -61,18 +63,32 @@ public final class ServerEyeConfigs {
      * life, so a baby that only has an adult config must still be allowed to roll — otherwise it
      * stores {@code hasGooglyEyes=false} and never re-rolls, locking it out of eyes forever even
      * after it grows up. The client swaps in the age-appropriate geometry as the mob ages.
+     *
+     * @param living the entity to check
+     * @return whether a usable config exists for either age
      */
     public static boolean canEverWearEyes(LivingEntity living) {
         Identifier type = BuiltInRegistries.ENTITY_TYPE.getKey(living.getType());
         return RuntimeConfig.isUsable(get(type, false)) || RuntimeConfig.isUsable(get(type, true));
     }
 
-    /** Entity kinds for which the renderer cannot display eyes. */
+    /**
+     * Entity kinds for which the renderer cannot display eyes.
+     *
+     * @param type the entity type id
+     * @return whether the type never shows eyes
+     */
     public static boolean isExcluded(Identifier type) {
         return ENDER_DRAGON.equals(type);
     }
 
-    /** Return the entity's config for the requested age, including the age-independent fallback. */
+    /**
+     * Return the entity's config for the requested age, including the age-independent fallback.
+     *
+     * @param entity the entity type id
+     * @param baby whether the entity is a baby
+     * @return the config for that age, or {@code null} if the entity type has none
+     */
     @Nullable
     public static RuntimeConfig get(Identifier entity, boolean baby) {
         RuntimeConfigSet set = installed.configs().get(entity);
@@ -82,6 +98,11 @@ public final class ServerEyeConfigs {
     /**
      * Resolve the selected variant for the requested age without sharing the client's renderer
      * cache.
+     *
+     * @param entity the entity type id
+     * @param baby whether the entity is a baby
+     * @param variantRoll the entity's random roll used to pick a variant
+     * @return a view of the selected variant
      */
     public static HeadInfo resolve(Identifier entity, boolean baby, float variantRoll) {
         RuntimeConfig config = get(entity, baby);
@@ -91,13 +112,22 @@ public final class ServerEyeConfigs {
     /**
      * Resolve the variant a placed head of {@code entity}'s kind shows ({@link
      * SkullEyeState#variantIndex}).
+     *
+     * @param entity the entity type id the head belongs to
+     * @param variantRoll the head's random roll used to pick a variant
+     * @return a view of the head's variant
      */
     public static HeadInfo resolveHead(Identifier entity, float variantRoll) {
         RuntimeConfig config = get(entity, false);
         return new HeadInfo(config, SkullEyeState.variantIndex(entity, config, variantRoll));
     }
 
-    /** Encode each set through {@link RuntimeConfigSet#CODEC} as NBT. */
+    /**
+     * Encode each set through {@link RuntimeConfigSet#CODEC} as NBT.
+     *
+     * @param configs the configs to encode, by entity type id
+     * @return the encoded configs, by entity type id
+     */
     public static Map<Identifier, CompoundTag> encode(Map<Identifier, RuntimeConfigSet> configs) {
         Map<Identifier, CompoundTag> encoded = new HashMap<>();
         for (Map.Entry<Identifier, RuntimeConfigSet> entry : configs.entrySet()) {
@@ -115,6 +145,9 @@ public final class ServerEyeConfigs {
      * Datapack-reload entry point: install {@code next} only when its encoding differs from the
      * installed set's, so a {@code /reload} for an unrelated datapack leaves the installed
      * snapshot, and therefore every client's copy, alone. Returns whether a swap happened.
+     *
+     * @param next the reloaded configs' sync packet
+     * @return whether the installed set was replaced
      */
     public static boolean replaceIfChanged(EyeConfigSyncPacket next) {
         if (next.encoded().equals(installed.encoded())) {
@@ -129,12 +162,21 @@ public final class ServerEyeConfigs {
         installed = EMPTY;
     }
 
-    /** The installed set as the packet every client receives. */
+    /**
+     * The installed set as the packet every client receives.
+     *
+     * @return the installed sync packet
+     */
     public static EyeConfigSyncPacket packet() {
         return installed;
     }
 
-    /** The sync packet for {@code configs}, serialized once, to check and then install. */
+    /**
+     * The sync packet for {@code configs}, serialized once, to check and then install.
+     *
+     * @param configs the configs to send, by entity type id
+     * @return the sync packet carrying them
+     */
     public static EyeConfigSyncPacket packetFor(Map<Identifier, RuntimeConfigSet> configs) {
         return new EyeConfigSyncPacket(configs, encode(configs));
     }

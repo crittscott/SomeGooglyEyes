@@ -57,6 +57,9 @@ public final class SomeGooglyGameTestsLogic {
      * Eye state survives an entity save and load through the loader's own persistent-data store. In
      * game: give a mob eyes and an iris tint with {@code /sg admin}, save and quit, reopen the
      * world, and the mob still shows the same eyes in the same color.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param loader the loader's name, used in failure messages
      */
     public static void entityPersistentDataSurvivesSaveLoad(GameTestHelper helper, String loader) {
         Cow original = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 2, 2));
@@ -86,6 +89,8 @@ public final class SomeGooglyGameTestsLogic {
      * A mob Minecraft converts into another keeps its eye state. In game: give a mooshroom eyes and
      * an iris tint with {@code /sg admin}, then shear it; the cow it becomes shows the same eyes in
      * the same color.
+     *
+     * @param helper the game-test helper
      */
     public static void conversionKeepsEyeState(GameTestHelper helper) {
         BlockPos spawnPos = new BlockPos(2, 2, 2);
@@ -122,6 +127,8 @@ public final class SomeGooglyGameTestsLogic {
     /**
      * A Googly Eye stack carries its appearance. In game: harvest an eye from a cow given an iris,
      * cornea, and glow with {@code /sg admin}; the dropped eye's tooltip lists all three.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void googlyEyeItemStoresAppearanceOverride(GameTestHelper helper) {
         AppearanceOverride appearance =
@@ -146,6 +153,8 @@ public final class SomeGooglyGameTestsLogic {
      * Optometrist goes only on shears and is treasure-only. In game: in an anvil, an Optometrist
      * book combines with shears but not with a pickaxe, and the enchantment never appears in an
      * enchanting table.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     // Minecraft 1.21.11 deprecates this query, but it reads the enchantment definition's own
     // supported items, which is the rule under test rather than a loader's item-side override.
@@ -175,6 +184,9 @@ public final class SomeGooglyGameTestsLogic {
      * player holding shears, an eyed cow killed by the Thorns armor of a player holding shears, an
      * eyed cow with no eye definition, or an eyed cow with shears while {@code harvestOnKillPercent
      * = 0} or {@code googlyEyesEnabled = false} or the {@code mob_drops} game rule off.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void deathHarvestRejectsNonqualifyingKills(GameTestHelper helper, Player player) {
         Map<Identifier, EyeConfigModel.RuntimeConfigSet> definitions = ServerEyeConfigs.all();
@@ -258,6 +270,9 @@ public final class SomeGooglyGameTestsLogic {
      * iris with {@code /sg admin tint iris 0.2 0.4 0.6}, and kill it and an eyed calf with shears
      * in survival; each drops one Googly Eye in its own iris color, and each harvest costs the
      * shears one durability.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void realShearsKillsHarvestAnEye(GameTestHelper helper, Player player) {
         ItemStack held = player.getMainHandItem().copy();
@@ -324,6 +339,9 @@ public final class SomeGooglyGameTestsLogic {
     /**
      * Load {@code entity} from {@code saved} the way a world load does, logging any problems
      * reading it.
+     *
+     * @param entity the entity to load the data into
+     * @param saved the saved data to load
      */
     static void loadEntity(Entity entity, CompoundTag saved) {
         try (ProblemReporter.ScopedCollector problems =
@@ -333,7 +351,12 @@ public final class SomeGooglyGameTestsLogic {
         }
     }
 
-    /** The data a world save writes for {@code entity}, logging any problems writing it. */
+    /**
+     * The data a world save writes for {@code entity}, logging any problems writing it.
+     *
+     * @param entity the entity to save
+     * @return the entity's saved data
+     */
     static CompoundTag saveEntity(Entity entity) {
         try (ProblemReporter.ScopedCollector problems =
                 new ProblemReporter.ScopedCollector(

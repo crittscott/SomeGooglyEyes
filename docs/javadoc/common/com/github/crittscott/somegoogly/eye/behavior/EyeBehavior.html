@@ -372,6 +372,12 @@ not permitted.)</div>
 <h3>byId</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="EyeBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior</a></span>&nbsp;<span class="element-name">byId</span><wbr><span class="parameters">(net.minecraft.resources.Identifier&nbsp;id)</span></div>
 <div class="block">Look up a behavior by id, or <code>null</code> for an unregistered identifier.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>id</code> - the behavior's identifier</dd>
+<dt>Returns:</dt>
+<dd>the behavior, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -379,6 +385,12 @@ not permitted.)</div>
 <h3>byWireId</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="EyeBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior</a></span>&nbsp;<span class="element-name">byWireId</span><wbr><span class="parameters">(int&nbsp;wireId)</span></div>
 <div class="block">Look up a behavior by <code>wireId</code>, or <code>null</code> for an unassigned number.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>wireId</code> - the behavior's wire number</dd>
+<dt>Returns:</dt>
+<dd>the behavior, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -386,6 +398,10 @@ not permitted.)</div>
 <h3>id</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.resources.Identifier</span>&nbsp;<span class="element-name">id</span>()</div>
 <div class="block">The id (e.g. <code>somegoogly:stare</code>); used as the config key and in behavior settings.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the behavior's identifier</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -393,6 +409,10 @@ not permitted.)</div>
 <h3>defaultDuration</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">defaultDuration</span>()</div>
 <div class="block">Default length in ticks when triggered without an explicit duration (ambient uses this).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the default duration in ticks</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -406,6 +426,13 @@ not permitted.)</div>
  derived from <code>instance.age</code>. Called per eye, so per-eye behaviors (blink mask,
  cross-eye target direction) can vary their output by <code>head</code>/<code>eye</code> via <code>
  instance.helper</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>instance</code> - the playing instance</dd>
+<dd><code>head</code> - the head index</dd>
+<dd><code>eye</code> - the eye index within the head</dd>
+<dd><code>out</code> - the influence to fill</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -413,6 +440,10 @@ not permitted.)</div>
 <h3>onStart</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onStart</span><wbr><span class="parameters">(<a href="BehaviorInstance.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorInstance</a>&nbsp;instance)</span></div>
 <div class="block">Resolve seeded params (blink mask, color, direction) once when the effect starts.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>instance</code> - the instance being started</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -421,6 +452,10 @@ not permitted.)</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">wireId</span>()</div>
 <div class="block">The stable number the trigger packet names this behavior by, independent of declaration
  order.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the wire number</dd>
+</dl>
 </section>
 </li>
 </ul>

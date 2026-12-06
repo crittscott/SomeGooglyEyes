@@ -55,7 +55,12 @@ public final class GeoBones {
         }
     }
 
-    /** Every bone name in {@code model}, depth first. */
+    /**
+     * Every bone name in {@code model}, depth first.
+     *
+     * @param model the baked GeckoLib model
+     * @return the model's nonempty bone names
+     */
     public static List<String> enumerate(BakedGeoModel model) {
         List<String> names = new ArrayList<>();
         for (GeoBone bone : model.topLevelBones()) {
@@ -69,6 +74,10 @@ public final class GeoBones {
      * token} per {@link EyeAttachmentResolver#pathMatches}, or {@code null}. A bare bone name
      * matches like {@link BakedGeoModel#getBone}; a slash path disambiguates same-named bones under
      * different parents, keeping GeckoLib tokens in the same vocabulary as the vanilla resolvers.
+     *
+     * @param model the baked GeckoLib model to search
+     * @param token a bone name or slash-separated bone path
+     * @return the matching bone, or {@code null} when none matches
      */
     @Nullable
     public static GeoBone findBone(BakedGeoModel model, String token) {

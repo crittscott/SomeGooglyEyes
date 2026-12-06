@@ -141,6 +141,13 @@ loadScripts(document, 'script');</script>
  @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;failure)</span></div>
 <div class="block">Log a renderer-integration failure, once per integration, operation, and subject; <code>
  failure</code> is <code>null</code> when no exception lies behind it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>integration</code> - the integrated mod's name</dd>
+<dd><code>operation</code> - what the integration was doing when it failed</dd>
+<dd><code>subject</code> - what it failed on, such as a renderer class name</dd>
+<dd><code>failure</code> - the exception behind the failure, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 </ul>

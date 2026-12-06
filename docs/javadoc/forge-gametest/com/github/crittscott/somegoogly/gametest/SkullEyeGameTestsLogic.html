@@ -231,6 +231,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: give a placed head a one-eye layout and enable blink and cross-eye at the shortest
  interval. Walk away and return during a blink. The head resumes at the current blink phase
  and its unpaired pupil never crosses.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -243,6 +247,13 @@ loadScripts(document, 'script');</script>
  the item, damaging shears, or spawning a drop. No in-game form without a protection mod that
  denies item use while leaving the click event uncanceled; guards that such a denial leaves
  the head, the item, and the shears as they were.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+<dd><code>interact</code> - clicks the given head through the loader's block-use event, with item use
+     denied when its flag is true</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -255,6 +266,11 @@ loadScripts(document, 'script');</script>
  and right-click the skull with it in survival; the skull gains purple googly eyes, a squelch
  plays, and the Slimy Eye is used up. Right-click the same skull with a second Slimy Eye;
  nothing happens and it is kept.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -266,6 +282,11 @@ loadScripts(document, 'script');</script>
  game: right-click a placed dragon head with a Slimy Eye; nothing happens and the Slimy Eye is
  kept. Set <code>googlyEyesEnabled = false</code> and right-click a skeleton skull; nothing happens
  either.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -278,6 +299,11 @@ loadScripts(document, 'script');</script>
  (nothing happens), then with Optometrist shears; the eyes vanish, a purple Googly Eye pops
  out, the shearing sound plays, and the shears lose one durability. Right-clicking again with
  the same shears does nothing.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -290,6 +316,11 @@ loadScripts(document, 'script');</script>
  skull; its tooltip lists googly eyes and the iris color. Place it again; it shows the same
  purple eyes in the same arrangement. Remove the eyes and break it again; the plain dropped
  skull carries no eye component and stacks with ordinary skulls.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -304,6 +335,10 @@ loadScripts(document, 'script');</script>
 
  <p>TODO: this test fails on both loaders for reasons not yet understood, though the behavior
  works in game; its loader wrappers are commented out until the cause is found.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -312,6 +347,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">headEyesSurviveSaveLoad</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A head's eyes survive saving and loading its block entity. In game: give a placed skeleton
  skull purple eyes, leave and rejoin the world; the eyes are still there.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -323,6 +362,10 @@ loadScripts(document, 'script');</script>
  [can_place_on={blocks:"minecraft:skeleton_skull"}]</code> and right-click a skeleton skull's side;
  it gains eyes. Hold one listing <code>minecraft:stone</code> and right-click the top of another
  skull standing on stone; nothing happens.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -333,6 +376,10 @@ loadScripts(document, 'script');</script>
  and Shears on the Statistics screen's Items tab, apply a Slimy Eye to a cow and to a skeleton
  skull, and take the skull's eyes with Optometrist shears; Slimy Eye rises by two and Shears
  by one.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -344,6 +391,10 @@ loadScripts(document, 'script');</script>
  <code>block_entity_data</code> has a <code>somegoogly:data</code> compound with <code>hasGooglyEyes</code>
  true and an extra key, and place it; <code>/data get block</code> shows the eye state without that
  key.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -353,6 +404,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Spectators cannot use eye items on heads or shear themselves. In game: in spectator mode,
  hold a Slimy Eye and right-click a skeleton skull, then sneak and right-click with shears
  while wearing eyes; nothing changes and nothing is used up.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -363,6 +418,10 @@ loadScripts(document, 'script');</script>
  the Heads mod. In game, with Heads installed: give a cow purple eyes with <code>/sg admin
  eyes true</code> and <code>/sg admin tint iris 0.6 0.1 0.8</code>, raise Heads' cow drop rate to 1 in
  its config, and kill the cow; its dropped cow head lists googly eyes and the iris color.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -373,6 +432,10 @@ loadScripts(document, 'script');</script>
  counts. Runs with or without that mod. In game, with Heads installed: sneak with a Googly Eye
  at a placed Heads cow head, then at a wall-mounted one; both report that they can have eyes.
  A Heads squid head can also have eyes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -383,6 +446,11 @@ loadScripts(document, 'script');</script>
 <div class="block">A Heads-mod head takes a Slimy Eye, keeps its eyes when broken and re-placed, and gives them
  up to Optometrist shears, as a vanilla head does. Needs the Heads mod. In game, with Heads
  installed: place a Heads cow head and repeat <a href="#slimyEyeGivesAPlacedHeadEyes(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.world.entity.player.Player)"><code>slimyEyeGivesAPlacedHeadEyes(net.minecraft.gametest.framework.GameTestHelper, net.minecraft.world.entity.player.Player)</code></a>, <a href="#brokenHeadKeepsItsEyes(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.world.entity.player.Player)"><code>brokenHeadKeepsItsEyes(net.minecraft.gametest.framework.GameTestHelper, net.minecraft.world.entity.player.Player)</code></a>, and <a href="#optometristHarvestsAPlacedHead(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.world.entity.player.Player)"><code>optometristHarvestsAPlacedHead(net.minecraft.gametest.framework.GameTestHelper, net.minecraft.world.entity.player.Player)</code></a> on it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -394,6 +462,10 @@ loadScripts(document, 'script');</script>
  variants with eyes only elsewhere (a cow's on its body). Runs with or without that mod. In
  game, with Heads installed: apply Slimy Eyes to several Heads cow heads; every one shows eyes
  on its face.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

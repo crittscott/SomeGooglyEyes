@@ -188,6 +188,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="../PresentationEyes.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes</a></span>&nbsp;<span class="element-name">extract</span><wbr><span class="parameters">(net.minecraft.world.level.block.entity.SkullBlockEntity&nbsp;skull)</span></div>
 <div class="block">The eyes of the placed head <code>skull</code> to draw this frame, or <code>null</code> when it has
  none to show, as its render state is extracted.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>skull</code> - the placed head's block entity</dd>
+<dt>Returns:</dt>
+<dd>the eyes to draw, or <code>null</code> when the head shows none</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -211,6 +217,15 @@ loadScripts(document, 'script');</script>
  the head's <code>yRot</code> and <code>mouthAnimation</code>. The model is posed only when it is drawn,
  after submission, so it is posed here the same way first. The model's head part, a reflective
  read for other mods' heads, is looked up only once there are eyes to draw.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose stack, in the space the model was just submitted in</dd>
+<dd><code>collector</code> - the collector to submit the eyes to</dd>
+<dd><code>packedLight</code> - the head's packed light coordinates</dd>
+<dd><code>model</code> - the head's skull model</dd>
+<dd><code>yRot</code> - the head's Y rotation</dd>
+<dd><code>mouthAnimation</code> - the head's mouth animation</dd>
+</dl>
 </section>
 </li>
 </ul>

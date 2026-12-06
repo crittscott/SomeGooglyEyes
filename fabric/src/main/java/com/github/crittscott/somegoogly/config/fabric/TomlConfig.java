@@ -44,7 +44,13 @@ public final class TomlConfig {
         return changed;
     }
 
-    /** Load the file, adding missing keys before replacing the effective configuration. */
+    /**
+     * Load the file, adding missing keys before replacing the effective configuration.
+     *
+     * @param path the file path
+     * @param settings the settings
+     * @throws java.io.IOException if the file cannot be read or written
+     */
     public static void load(Path path, List<ConfigValue<?>> settings) throws IOException {
         String defaults = render(settings);
         CommentedConfig document = readOrCreate(path, defaults);
@@ -66,7 +72,13 @@ public final class TomlConfig {
         }
     }
 
-    /** Assign {@code raw} to {@code target}, logging when its range clamps the value. */
+    /**
+     * Assign {@code raw} to {@code target}, logging when its range clamps the value.
+     *
+     * @param target the target
+     * @param key the key
+     * @param raw the raw value
+     */
     public static void assign(ConfigValue<Integer> target, String key, int raw) {
         target.set(raw);
         if (target.get() != raw) {
@@ -75,7 +87,13 @@ public final class TomlConfig {
         }
     }
 
-    /** Assign {@code raw} to {@code target}, logging each entry its validator rejects. */
+    /**
+     * Assign {@code raw} to {@code target}, logging each entry its validator rejects.
+     *
+     * @param target the target
+     * @param key the key
+     * @param raw the raw value
+     */
     public static void assign(ConfigValue.Parsed<?> target, String key, List<String> raw) {
         target.set(raw);
         boolean anyValid = false;
@@ -95,7 +113,14 @@ public final class TomlConfig {
         }
     }
 
-    /** The boolean at {@code key}, or {@code fallback} when absent or, logged, of another type. */
+    /**
+     * The boolean at {@code key}, or {@code fallback} when absent or, logged, of another type.
+     *
+     * @param values the parsed values
+     * @param key the key
+     * @param fallback the value to use when the key is absent
+     * @return the boolean value
+     */
     public static boolean bool(Map<String, Object> values, String key, boolean fallback) {
         Object value = values.get(key);
         if (value == null) {
@@ -112,6 +137,12 @@ public final class TomlConfig {
      * Add only absent schema values, retaining existing values, unknown keys, and parsed comments.
      * The original text is retained in a sibling {@code .bak} file before completion reformats the
      * document.
+     *
+     * @param path the file path
+     * @param values the parsed values
+     * @param defaults the default file text
+     * @return {@code true} if missing values were added and the file rewritten
+     * @throws java.io.IOException if the file cannot be rewritten
      */
     public static boolean completeIfMissing(Path path, CommentedConfig values, String defaults)
             throws IOException {
@@ -129,7 +160,14 @@ public final class TomlConfig {
         return true;
     }
 
-    /** The integer at {@code key}, or {@code fallback} when absent or, logged, of another type. */
+    /**
+     * The integer at {@code key}, or {@code fallback} when absent or, logged, of another type.
+     *
+     * @param values the parsed values
+     * @param key the key
+     * @param fallback the value to use when the key is absent
+     * @return the integer
+     */
     public static int integer(Map<String, Object> values, String key, int fallback) {
         Object value = values.get(key);
         if (value == null) {
@@ -160,6 +198,11 @@ public final class TomlConfig {
     /**
      * Parse a whole file before applying any runtime values; a parse failure leaves its text
      * untouched.
+     *
+     * @param path the file path
+     * @param defaults the default file text
+     * @return the parsed document
+     * @throws java.io.IOException if the file cannot be read or created
      */
     public static CommentedConfig readOrCreate(Path path, String defaults) throws IOException {
         Files.createDirectories(path.getParent());
@@ -172,6 +215,10 @@ public final class TomlConfig {
 
     /**
      * Values from exactly the schema's declared table; similarly named keys elsewhere do not apply.
+     *
+     * @param values the parsed values
+     * @param section the section name
+     * @return the values in the section
      */
     // The night-config on this checkout's Fabric classpath deprecates valueMap, but it still
     // returns the table's key-value view, which callers only read.
@@ -187,7 +234,12 @@ public final class TomlConfig {
         return config.valueMap();
     }
 
-    /** Render {@code settings} at their defaults as a commented file, section by section. */
+    /**
+     * Render {@code settings} at their defaults as a commented file, section by section.
+     *
+     * @param settings the settings
+     * @return the file text
+     */
     public static String render(List<ConfigValue<?>> settings) {
         CommentedConfig config = TomlFormat.newConfig(LinkedHashMap::new);
         for (ConfigValue<?> setting : settings) {
@@ -201,6 +253,11 @@ public final class TomlConfig {
     /**
      * The string array at {@code key}, or {@code fallback} when absent or, logged, not an array.
      * Non-string entries are logged and dropped.
+     *
+     * @param values the parsed values
+     * @param key the key
+     * @param fallback the value to use when the key is absent
+     * @return the strings
      */
     public static List<String> strings(
             Map<String, Object> values, String key, List<String> fallback) {

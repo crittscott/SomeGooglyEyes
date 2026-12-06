@@ -176,10 +176,14 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code>static final float</code></div>
 <div class="col-second odd-row-color"><code><a href="#CREEPY_MAX_HZ" class="member-name-link">CREEPY_MAX_HZ</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Fastest creepy-enderman pupil pulse, in cycles per second.</div>
+</div>
 <div class="col-first even-row-color"><code>static final float</code></div>
 <div class="col-second even-row-color"><code><a href="#CREEPY_MAX_PHASE_OFFSET" class="member-name-link">CREEPY_MAX_PHASE_OFFSET</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Upper end of each eye's offset into the creepy pulse, in radians.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final float</code></div>
 <div class="col-second odd-row-color"><code><a href="#CREEPY_MIN_HZ" class="member-name-link">CREEPY_MIN_HZ</a></code></div>
 <div class="col-last odd-row-color">
@@ -456,6 +460,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="CREEPY_MAX_HZ">
 <h3>CREEPY_MAX_HZ</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">CREEPY_MAX_HZ</span></div>
+<div class="block">Fastest creepy-enderman pupil pulse, in cycles per second.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -485,6 +490,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="CREEPY_MAX_PHASE_OFFSET">
 <h3>CREEPY_MAX_PHASE_OFFSET</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">CREEPY_MAX_PHASE_OFFSET</span></div>
+<div class="block">Upper end of each eye's offset into the creepy pulse, in radians.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -605,6 +611,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Build the tracker. <code>angry</code> is the server-reported anger already known for this entity,
  so a tracker built for an angry mob starts red, as one built for a sleeping mob starts
  squinted or lidded; <code>settings</code> says which ongoing behaviors are on.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>parent</code> - the entity whose eyes this tracks</dd>
+<dd><code>helper</code> - the resolved eye placement for the entity's variant</dd>
+<dd><code>angry</code> - whether the server has reported the entity angry</dd>
+<dd><code>settings</code> - the server's switches for the ongoing behaviors</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -620,6 +633,10 @@ loadScripts(document, 'script');</script>
 <h3>markRendered</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">markRendered</span><wbr><span class="parameters">(int&nbsp;currentClientTick)</span></div>
 <div class="block">Stamp this tracker as rendered during <code>currentClientTick</code>, the <a href="ClientEyeRuntime.html#clientTicks()"><code>ClientEyeRuntime.clientTicks()</code></a> value (drives eviction and whether to simulate).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>currentClientTick</code> - the client tick count of this render</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -627,6 +644,12 @@ loadScripts(document, 'script');</script>
 <h3>matches</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">matches</span><wbr><span class="parameters">(<a href="../eye/HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a>&nbsp;helper)</span></div>
 <div class="block">Whether this tracker was built for the same placement variant as <code>helper</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the placement variant the entity resolves to now</dd>
+<dt>Returns:</dt>
+<dd>true if this tracker's head list is the same instance as <code>helper</code>'s</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -635,6 +658,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">update</span><wbr><span class="parameters">(<a href="../eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a>&nbsp;settings)</span></div>
 <div class="block">Advance one client tick: sample the entity's motion and step every eye under the active
  behavior, with the ongoing behaviors <code>settings</code> switches on folded in.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>settings</code> - the server's switches for the ongoing behaviors</dd>
+</dl>
 </section>
 </li>
 </ul>
