@@ -85,7 +85,12 @@ public final class Gizmo {
                 color.b(), 1.0f);
     }
 
-    /** Draw the axis gizmo at the current pose origin. */
+    /**
+     * Draw the axis gizmo at the current pose origin.
+     *
+     * @param poseStack the pose whose origin and axes the gizmo shows
+     * @param buffers the buffers to draw the gizmo lines into
+     */
     public static void draw(PoseStack poseStack, MultiBufferSource buffers) {
         VertexConsumer vc = buffers.getBuffer(GIZMO_LINES);
 

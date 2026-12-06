@@ -54,13 +54,24 @@ public final class EyeConfigLimits {
 
     private EyeConfigLimits() {}
 
-    /** A validation reason with localizable feedback and a language-independent log diagnostic. */
+    /**
+     * A validation reason with localizable feedback and a language-independent log diagnostic.
+     *
+     * @param arguments the arguments
+     * @param key the key
+     * @param diagnostic the diagnostic
+     */
     public record Issue(String key, List<Object> arguments, String diagnostic) {
+        /** Copies {@code arguments} so the issue is immutable. */
         public Issue {
             arguments = List.copyOf(arguments);
         }
 
-        /** The complete translatable message, including nested entity and placement context. */
+        /**
+         * The complete translatable message, including nested entity and placement context.
+         *
+         * @return the localizable message
+         */
         public Component message() {
             Object[] translated =
                     arguments.stream()
@@ -146,7 +157,12 @@ public final class EyeConfigLimits {
                 : issue("age_context", "%s: %s", issue("age_" + age, age), error);
     }
 
-    /** Return a structured validation issue, or {@code null} when one runtime config is safe. */
+    /**
+     * Return a structured validation issue, or {@code null} when one runtime config is safe.
+     *
+     * @param config the runtime config to check
+     * @return the first issue found, or {@code null} if the config is safe
+     */
     @Nullable
     public static Issue validateRuntimeConfig(RuntimeConfig config) {
         return validateRuntimeConfig(config, new Budget());
@@ -243,7 +259,12 @@ public final class EyeConfigLimits {
         return null;
     }
 
-    /** Return a structured validation issue, or {@code null} when the complete sync is safe. */
+    /**
+     * Return a structured validation issue, or {@code null} when the complete sync is safe.
+     *
+     * @param configs the configs to sync, by entity type id
+     * @return the first issue found, or {@code null} if the sync is safe
+     */
     @Nullable
     public static Issue validateSync(Map<ResourceLocation, RuntimeConfigSet> configs) {
         if (configs.size() > MAX_CONFIGS_PER_SYNC) {

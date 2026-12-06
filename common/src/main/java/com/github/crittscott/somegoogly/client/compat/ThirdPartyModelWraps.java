@@ -50,10 +50,18 @@ public final class ThirdPartyModelWraps {
     /**
      * Per-model transforms; {@code adult} is {@code null} where the adult branch renders at
      * identity.
+     *
+     * @param adult the adult
+     * @param baby the baby
      */
     public record Entry(@Nullable Transform adult, Transform baby) {
 
-        /** Apply the branch for the render state's baby flag; holds no reference to any model. */
+        /**
+         * Apply the branch for the render state's baby flag; holds no reference to any model.
+         *
+         * @param young whether to apply the baby transform
+         * @param poseStack the pose stack
+         */
         public void apply(boolean young, PoseStack poseStack) {
             Transform transform = young ? baby : adult;
             if (transform != null) {
@@ -173,6 +181,9 @@ public final class ThirdPartyModelWraps {
      * The whole-model render transform a listed model applies outside its part tree, or {@code
      * null} for every unlisted model. Fixed for the model instance's life; apply it each draw with
      * the render state's age.
+     *
+     * @param model the model
+     * @return the whole model
      */
     @Nullable
     public static Entry wholeModel(EntityModel<?> model) {

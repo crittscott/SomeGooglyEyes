@@ -51,6 +51,8 @@ public final class FramedEyeGameTestsLogic {
      * Only a Googly Eye in a frame gets a moving pupil; a Slimy Eye, an ordinary item, and an empty
      * frame get none. In game: frame a Googly Eye, then replace it with a Slimy Eye, then a
      * diamond, then nothing; only the Googly Eye's pupil moves.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void framedEyeFiltersItems(GameTestHelper helper) {
         helper.assertTrue(
@@ -72,6 +74,8 @@ public final class FramedEyeGameTestsLogic {
      * A framed eye's pupil falls toward the ground however the frame or the item in it is turned.
      * In game: frame a Googly Eye on a wall and right-click it to rotate it through each position;
      * its pupil always settles at the bottom.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void framedEyeFollowsMountedGravity(GameTestHelper helper) {
         PresentationEyes left =
@@ -103,6 +107,8 @@ public final class FramedEyeGameTestsLogic {
      * 1} and {@code ambientMaxTicks = 1} and {@code ambientBehaviorPool = ["somegoogly:blink"]} in
      * {@code somegoogly-server.toml}, then {@code /reload}; a framed Googly Eye blinks back to
      * back, each blink finishing before the next starts.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void framedEyeHandlesShortIntervalsAndTimeJumps(GameTestHelper helper) {
         BehaviorSettings shortSlots = settings(true, 1, List.of(EyeBehavior.BLINK));
@@ -142,6 +148,8 @@ public final class FramedEyeGameTestsLogic {
      * Then set each in turn and {@code /reload}: {@code ambientBehaviors = false}; {@code
      * ambientBehaviorPool = []}; {@code ambientBehaviorPool = ["somegoogly:cross_eye"]}. Each time
      * the eye stops blinking and plays nothing.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void framedEyeHonorsAmbientSettings(GameTestHelper helper) {
         PresentationEyes eye =
@@ -170,6 +178,8 @@ public final class FramedEyeGameTestsLogic {
      * {@code ambientBehaviorPool = ["somegoogly:cross_eye", "somegoogly:blink"]} in {@code
      * somegoogly-server.toml} and {@code /reload}; a framed Googly Eye winks from time to time and
      * never tries to cross.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void framedEyePlaysSingleEyeExpressions(GameTestHelper helper) {
         BehaviorSettings settings =
@@ -199,6 +209,8 @@ public final class FramedEyeGameTestsLogic {
      * point as everyone else. In game: with two players, have one watch a framed Googly Eye while
      * the other approaches from out of render range; when it comes into view, both see the same
      * expression at the same moment.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void framedEyeReconstructsExpressions(GameTestHelper helper) {
         BehaviorSettings settings =
@@ -242,6 +254,8 @@ public final class FramedEyeGameTestsLogic {
      * Each expression ends fully, leaving the eye as it was. In game: set {@code
      * ambientBehaviorPool = ["somegoogly:blink"]} in {@code somegoogly-server.toml} and {@code
      * /reload}; between blinks a framed Googly Eye opens fully to its normal size.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void framedEyeReleasesExpressionOverlays(GameTestHelper helper) {
         BehaviorSettings settings = settings(true, SLOT_TICKS, List.of(EyeBehavior.BLINK));
@@ -269,6 +283,8 @@ public final class FramedEyeGameTestsLogic {
      * Each frame keeps its own expression schedule, even when frames hold identical eyes. In game:
      * fill several neighboring frames with Googly Eyes from one stack; they blink and glance at
      * different times.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void framedEyeUsesIndependentSchedules(GameTestHelper helper) {
         BehaviorSettings settings =
@@ -302,6 +318,8 @@ public final class FramedEyeGameTestsLogic {
      * {@code ambientMinTicks = 1} and {@code ambientMaxTicks = 1} in {@code somegoogly-server.toml}
      * and {@code /reload}, then frame an eyed skeleton skull beside a Googly Eye; the skull's
      * pupils cross and the lone eye stays still.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void framedHeadAllowsPairedExpressions(GameTestHelper helper) {
         withHeadDefinitions(() -> {
@@ -350,6 +368,8 @@ public final class FramedEyeGameTestsLogic {
      * before it. In game: frame an eyed skeleton skull, then swap in an eyed creeper head, an eyed
      * skeleton skull with glowing eyes, a plain skull, and a Googly Eye; each shows only its own
      * eyes, if any.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void framedHeadInvalidatesChangedItems(GameTestHelper helper) {
         withHeadDefinitions(() -> {
@@ -398,6 +418,8 @@ public final class FramedEyeGameTestsLogic {
      * ["somegoogly:blink"]} in {@code somegoogly-server.toml}, have one watch a framed eyed
      * skeleton skull while the other approaches from out of render range; both see each blink
      * together.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void framedHeadReconstructsExpressions(GameTestHelper helper) {
         withHeadDefinitions(() -> {
@@ -440,6 +462,8 @@ public final class FramedEyeGameTestsLogic {
      * A framed eyed head shows its mob's eyes where they sit on the placed head, with its stored
      * appearance, and its pupils fall toward the ground. In game: frame an eyed skeleton skull; it
      * shows its eyes in the same places, colors, and sizes as when placed, and the pupils move.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void framedHeadUsesConfiguredLayout(GameTestHelper helper) {
         withHeadDefinitions(() -> {

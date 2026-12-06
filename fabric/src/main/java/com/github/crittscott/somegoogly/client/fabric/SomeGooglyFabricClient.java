@@ -9,6 +9,9 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 
 /** Fabric client entry point for configuration, networking, rendering, input, HUD, and commands. */
 public final class SomeGooglyFabricClient implements ClientModInitializer {
+    /** Creates the some googly fabric client. */
+    public SomeGooglyFabricClient() {}
+
     @Override
     public void onInitializeClient() {
         FabricClientNetworkTransport.register();

@@ -32,6 +32,8 @@ public final class RegistrationImpl {
 
     /**
      * Attach every deferred register to the mod bus group; called once from the mod constructor.
+     *
+     * @param modBusGroup the mod bus group
      */
     public static void attach(BusGroup modBusGroup) {
         CREATIVE_TABS.register(modBusGroup);
@@ -40,6 +42,15 @@ public final class RegistrationImpl {
         RECIPE_SERIALIZERS.register(modBusGroup);
     }
 
+    /**
+     * Register a creative tab through the mod's deferred register.
+     *
+     * @param name the tab's registry path in the mod's namespace
+     * @param title the tab's displayed title
+     * @param icon supplies the tab's icon stack
+     * @param displayItems generates the items the tab lists
+     * @return a supplier of the registered tab
+     */
     public static Supplier<CreativeModeTab> creativeTab(
             String name,
             Component title,
@@ -55,17 +66,41 @@ public final class RegistrationImpl {
                                 .build());
     }
 
+    /**
+     * Register a data component type.
+     *
+     * @param <T> the component's value type
+     * @param name the registry name
+     * @param factory the factory that creates the value
+     * @return the data component
+     */
     public static <T> Supplier<DataComponentType<T>> dataComponent(
             String name, Supplier<DataComponentType<T>> factory) {
         return DATA_COMPONENTS.register(name, factory);
     }
 
+    /**
+     * Register an item through the mod's deferred register, built from fresh item properties.
+     *
+     * @param <T> the item type
+     * @param name the item's registry path in the mod's namespace
+     * @param factory creates the item from fresh properties
+     * @return a supplier of the registered item
+     */
     public static <T extends Item> Supplier<T> item(
             String name, Function<Item.Properties, T> factory) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, SomeGooglyCommon.id(name));
         return ITEMS.register(name, () -> factory.apply(new Item.Properties().setId(key)));
     }
 
+    /**
+     * Register a recipe serializer through the mod's deferred register.
+     *
+     * @param <T> the recipe serializer type
+     * @param name the serializer's registry path in the mod's namespace
+     * @param factory creates the serializer
+     * @return a supplier of the registered serializer
+     */
     public static <T extends RecipeSerializer<?>> Supplier<T> recipeSerializer(
             String name, Supplier<T> factory) {
         return RECIPE_SERIALIZERS.register(name, factory);

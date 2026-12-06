@@ -32,10 +32,14 @@ import javax.annotation.Nullable;
  */
 public class EyeConfigSyncPacket implements CustomPacketPayload {
 
+    /** Maximum inflated body, bounded before parsing NBT. */
     public static final int MAX_PAYLOAD_BYTES = 900 * 1024;
+    /** The payload's channel id. */
     public static final ResourceLocation ID = SomeGooglyCommon.id("eye_config");
+    /** The payload type that identifies this packet. */
     public static final CustomPacketPayload.Type<EyeConfigSyncPacket> TYPE =
             new CustomPacketPayload.Type<>(ID);
+    /** The network codec for this packet. */
     public static final StreamCodec<RegistryFriendlyByteBuf, EyeConfigSyncPacket> STREAM_CODEC =
             StreamCodec.ofMember(EyeConfigSyncPacket::write, EyeConfigSyncPacket::read);
 
@@ -46,6 +50,9 @@ public class EyeConfigSyncPacket implements CustomPacketPayload {
     /**
      * {@code encoded} must hold exactly {@code configs}, each encoded through {@link
      * RuntimeConfigSet#CODEC}.
+     *
+     * @param configs the resolved definitions, by entity type
+     * @param encoded the same definitions encoded as NBT
      */
     public EyeConfigSyncPacket(
             Map<ResourceLocation, RuntimeConfigSet> configs,
@@ -78,7 +85,11 @@ public class EyeConfigSyncPacket implements CustomPacketPayload {
         }
     }
 
-    /** The resolved eye definitions, by entity type; read-only, values included. */
+    /**
+     * The resolved eye definitions, by entity type; read-only, values included.
+     *
+     * @return the definitions
+     */
     public Map<ResourceLocation, RuntimeConfigSet> configs() {
         return configs;
     }
@@ -86,6 +97,8 @@ public class EyeConfigSyncPacket implements CustomPacketPayload {
     /**
      * {@link #configs} encoded through {@link RuntimeConfigSet#CODEC}; read-only. Server-built
      * packets only.
+     *
+     * @return the encoded definitions
      */
     // Only server-built packets expose encoded data; the receive-only constructor deliberately
     // omits it.
@@ -132,6 +145,8 @@ public class EyeConfigSyncPacket implements CustomPacketPayload {
      * Why clients would refuse this packet, or {@code null} if they accept it: the work its
      * definitions ask of a client, then its size. Shared by reload and picker export, so an export
      * is checked exactly as the reload it triggers will be. Server-built packets only.
+     *
+     * @return the refusal, or {@code null}
      */
     // Reload and export validate server-built packets, whose constructor computes compressed bytes.
     @SuppressWarnings("NullAway")

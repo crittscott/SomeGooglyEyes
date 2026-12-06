@@ -85,12 +85,26 @@ public final class PickerState {
 
     private PickerState() {}
 
-    /** One retained draft with its complete species and life-stage identity. */
+    /**
+     * One retained draft with its complete species and life-stage identity.
+     *
+     * @param variants the variants
+     * @param key the key that identifies the draft
+     */
     public record Draft(DraftKey key, List<DraftVariant> variants) {}
 
-    /** The species and life stage whose placements a draft describes. */
+    /**
+     * The species and life stage whose placements a draft describes.
+     *
+     * @param type the type
+     * @param baby whether the draft is for the baby life stage
+     */
     public record DraftKey(ResourceLocation type, boolean baby) {
-        /** The datapack age selector for this draft. */
+        /**
+         * The datapack age selector for this draft.
+         *
+         * @return the baby or adult age selector
+         */
         public String age() {
             return baby ? AGE_BABY : AGE_ADULT;
         }
@@ -101,19 +115,30 @@ public final class PickerState {
         private final Map<DraftKey, Draft> authored = new LinkedHashMap<>();
         @Nullable private Draft current;
 
+        /** Creates the draft session. */
+        public DraftSession() {}
+
         /** Forget every retained arrangement and the current selection. */
         public void clear() {
             authored.clear();
             current = null;
         }
 
-        /** The selected draft, or null before selection and after clearing. */
+        /**
+         * The selected draft, or null before selection and after clearing.
+         *
+         * @return the selected draft, or {@code null}
+         */
         @Nullable
         public Draft current() {
             return current;
         }
 
-        /** Committed nonempty arrangements grouped by entity type and authored age. */
+        /**
+         * Committed nonempty arrangements grouped by entity type and authored age.
+         *
+         * @return the committed configs by entity type, then age selector
+         */
         public Map<ResourceLocation, Map<String, RuntimeConfig>> exports() {
             Map<ResourceLocation, Map<String, RuntimeConfig>> out = new LinkedHashMap<>();
             for (Draft draft : authored.values()) {
@@ -144,7 +169,14 @@ public final class PickerState {
             return withinHead[flat];
         }
 
-        /** Select this species and age, seeding its arrangement only on its first selection. */
+        /**
+         * Select this species and age, seeding its arrangement only on its first selection.
+         *
+         * @param baby whether the baby life stage is authored
+         * @param type the entity type
+         * @param seed supplies the starting arrangement on first selection
+         * @return the selected draft
+         */
         public Draft select(
                 ResourceLocation type, boolean baby, Supplier<List<DraftVariant>> seed) {
             DraftKey key = new DraftKey(type, baby);
@@ -218,15 +250,28 @@ public final class PickerState {
      * One weighted placement arrangement being authored: its relative weight plus its own eye list.
      */
     public static final class DraftVariant {
+        /** The variant's saved eyes, in flat authoring order. */
         public final List<ListedEye> eyes = new ArrayList<>();
+        /** Relative weight among the draft's variants. */
         public double weight = 1.0;
+
+        /** Creates the draft variant. */
+        public DraftVariant() {}
     }
 
     /** One saved eye plus the part token it attaches to. */
     public static final class ListedEye {
+        /** The saved eye. */
         public EyeDraft eye;
+        /** The part token the eye attaches to. */
         public String part;
 
+        /**
+         * Pair an eye with the part it attaches to.
+         *
+         * @param part the part token the eye attaches to
+         * @param eye the eye's draft
+         */
         public ListedEye(String part, EyeDraft eye) {
             this.part = part;
             this.eye = eye;
@@ -238,7 +283,11 @@ public final class PickerState {
         active = true;
     }
 
-    /** Committed drafts grouped by species and age for age-preserving bulk export. */
+    /**
+     * Committed drafts grouped by species and age for age-preserving bulk export.
+     *
+     * @return the committed configs by entity type, then age selector
+     */
     public static Map<ResourceLocation, Map<String, RuntimeConfig>> authoredConfigs() {
         return DRAFTS.exports();
     }
@@ -259,7 +308,13 @@ public final class PickerState {
         currentPart = null;
     }
 
-    /** The CLI {@code create x y z} op: start a fresh current eye at the given position. */
+    /**
+     * The CLI {@code create x y z} op: start a fresh current eye at the given position.
+     *
+     * @param x the eye's X offset from the attach joint
+     * @param y the eye's Y offset from the attach joint
+     * @param z the eye's Z offset from the attach joint
+     */
     public static void createEye(float x, float y, float z) {
         currentEye = new EyeDraft();
         currentEye.position[0] = x;
@@ -268,20 +323,32 @@ public final class PickerState {
         selectedIndex = NO_SELECTION;
     }
 
-    /** The life stage of the selected draft, or null before any selection. */
+    /**
+     * The life stage of the selected draft, or null before any selection.
+     *
+     * @return the draft's age selector, or {@code null}
+     */
     @Nullable
     public static String currentDraftAge() {
         Draft draft = DRAFTS.current();
         return draft == null ? null : draft.key().age();
     }
 
-    /** The live draft eye, or {@code null} in the empty state. Mutate via the {@code set*} ops. */
+    /**
+     * The live draft eye, or {@code null} in the empty state. Mutate via the {@code set*} ops.
+     *
+     * @return the draft eye, or {@code null}
+     */
     @Nullable
     public static EyeDraft currentEye() {
         return currentEye;
     }
 
-    /** Eyes saved in the current variant. */
+    /**
+     * Eyes saved in the current variant.
+     *
+     * @return the number of saved eyes
+     */
     public static int currentEyeCount() {
         return currentEyes().size();
     }
@@ -289,18 +356,28 @@ public final class PickerState {
     /**
      * Borrowed view of the current variant's eye list. Rendering and feedback callers must not
      * mutate the returned list or its entries.
+     *
+     * @return the current variant's saved eyes
      */
     public static List<ListedEye> currentEyes() {
         return currentVariant().eyes;
     }
 
-    /** The part token used as the placement frame, or {@code null} for {@code none}. */
+    /**
+     * The part token used as the placement frame, or {@code null} for {@code none}.
+     *
+     * @return the current part token, or {@code null}
+     */
     @Nullable
     public static String currentPart() {
         return currentPart;
     }
 
-    /** The variant currently being edited (never null; the list always holds at least one). */
+    /**
+     * The variant currently being edited (never null; the list always holds at least one).
+     *
+     * @return the current variant
+     */
     public static DraftVariant currentVariant() {
         return variants.get(variantIndex);
     }
@@ -308,6 +385,8 @@ public final class PickerState {
     /**
      * Move through the chosen model's part list by a signed offset, wrapping at both ends. Positive
      * values move toward the next part; negative values move toward the previous part.
+     *
+     * @param dir how many parts to move, signed
      */
     public static void cyclePart(int dir) {
         if (parts.isEmpty()) {
@@ -350,6 +429,9 @@ public final class PickerState {
      * The CLI {@code delete <n>} op (1-based): remove an eye from the current variant. Cross
      * targets are flat list indexes, so every later eye's target moves down one and a target on the
      * deleted eye is cleared.
+     *
+     * @param oneBased the eye's 1-based index
+     * @return false if the index is out of range
      */
     public static boolean delete(int oneBased) {
         List<ListedEye> eyes = currentEyes();
@@ -378,6 +460,9 @@ public final class PickerState {
     /**
      * The CLI {@code variant del <n>} op (1-based). Refuses to remove the last variant (there is
      * always at least one). Returns false if out of range or it would empty the list.
+     *
+     * @param oneBased the variant's 1-based index
+     * @return true if the variant was removed
      */
     public static boolean deleteVariant(int oneBased) {
         int idx = oneBased - 1;
@@ -396,6 +481,9 @@ public final class PickerState {
      * The CLI {@code dupe <n>} op (1-based): copy a saved eye into a fresh unsaved draft — like
      * {@code select}, but nothing is selected, so the next {@code save} appends instead of
      * overwriting. Adopts the source eye's part; replaces any existing unsaved draft.
+     *
+     * @param oneBased the saved eye's 1-based index
+     * @return false if the index is out of range
      */
     public static boolean dupe(int oneBased) {
         if (!copyToDraft(oneBased)) {
@@ -423,17 +511,30 @@ public final class PickerState {
         send(PickerFreezePacket.freeze(clientEntity.getUUID()));
     }
 
-    /** Whether the picker is on (preview layers, HUD, and keybinds all key off this). */
+    /**
+     * Whether the picker is on (preview layers, HUD, and keybinds all key off this).
+     *
+     * @return true while the picker is on
+     */
     public static boolean isActive() {
         return active;
     }
 
-    /** Whether the picker is active and {@code entity} is the mob it currently targets. */
+    /**
+     * Whether the picker is active and {@code entity} is the mob it currently targets.
+     *
+     * @param entity the entity being rendered
+     * @return true if the picker is on and targets that entity
+     */
     public static boolean isActiveTarget(LivingEntity entity) {
         return active && entity == target.get();
     }
 
-    /** Choose the entity under the crosshair and return localized status feedback. */
+    /**
+     * Choose the entity under the crosshair and return localized status feedback.
+     *
+     * @return feedback naming the chosen mob, or why none was chosen
+     */
     public static Component lockOn() {
         Minecraft mc = Minecraft.getInstance();
         Entity looked = mc.crosshairPickEntity;
@@ -481,6 +582,8 @@ public final class PickerState {
     /**
      * The CLI {@code variant new} op: append a fresh empty variant and switch to it. Returns its
      * 1-based index.
+     *
+     * @return the new variant's 1-based index
      */
     public static int newVariant() {
         variants.add(new DraftVariant());
@@ -489,7 +592,11 @@ public final class PickerState {
         return variantIndex + 1;
     }
 
-    /** Index into {@link #parts()} of the current placement-frame part. */
+    /**
+     * Index into {@link #parts()} of the current placement-frame part.
+     *
+     * @return the current part's 0-based index
+     */
     public static int partIndex() {
         return partIndex;
     }
@@ -497,6 +604,8 @@ public final class PickerState {
     /**
      * Borrowed view of the chosen mob's selectable part tokens in enumeration order. Callers must
      * not mutate the returned backing list.
+     *
+     * @return the chosen mob's part tokens
      */
     public static List<String> parts() {
         return parts;
@@ -527,6 +636,8 @@ public final class PickerState {
      * Save the current eye: overwrite the selected slot in place, or append a new one if none is
      * selected. Returns false if there is no part to attach to. After an append the new eye becomes
      * selected, so an immediate re-save updates it rather than duplicating it.
+     *
+     * @return true if the eye was saved
      */
     public static boolean save() {
         if (currentPart == null || currentEye == null) {
@@ -587,6 +698,9 @@ public final class PickerState {
     /**
      * The CLI {@code select <n>} op (1-based): load a saved eye from the current variant for
      * adjustment.
+     *
+     * @param oneBased the saved eye's 1-based index
+     * @return false if the index is out of range
      */
     public static boolean select(int oneBased) {
         if (!copyToDraft(oneBased)) {
@@ -599,6 +713,8 @@ public final class PickerState {
     /**
      * The saved eyes a preview draws: those with a part, except the selected one, shown live as the
      * draft.
+     *
+     * @return the saved eyes the preview draws
      */
     public static List<ListedEye> previewEyes() {
         List<ListedEye> eyes = currentEyes();
@@ -612,7 +728,11 @@ public final class PickerState {
         return preview;
     }
 
-    /** Index of the saved eye being edited, or {@link #NO_SELECTION}. */
+    /**
+     * Index of the saved eye being edited, or {@link #NO_SELECTION}.
+     *
+     * @return the selected eye's 0-based index
+     */
     public static int selectedIndex() {
         return selectedIndex;
     }
@@ -620,6 +740,9 @@ public final class PickerState {
     /**
      * The CLI {@code variant <n>} op (1-based): switch to a variant for editing; false if out of
      * range.
+     *
+     * @param oneBased the variant's 1-based index
+     * @return true if the variant was selected
      */
     public static boolean selectVariant(int oneBased) {
         int idx = oneBased - 1;
@@ -638,7 +761,13 @@ public final class PickerState {
         }
     }
 
-    /** Set the current draft eye's configured cornea RGB channels. */
+    /**
+     * Set the current draft eye's configured cornea RGB channels.
+     *
+     * @param b the blue channel
+     * @param g the green channel
+     * @param r the red channel
+     */
     // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setCorneaColor(float r, float g, float b) {
@@ -650,6 +779,9 @@ public final class PickerState {
      * the eye at 1-based list index {@code oneBased} ({@code <= 0} clears it). The target must be a
      * <i>different</i> eye that shares the current part — cross-eye is same-head only. Returns
      * false if out of range, the edited eye itself, or on a different part.
+     *
+     * @param oneBased the target eye's 1-based index, or {@code <= 0} to clear
+     * @return true if the target was set or cleared
      */
     public static boolean setCrossTarget(int oneBased) {
         if (currentEye == null) {
@@ -671,35 +803,57 @@ public final class PickerState {
         return true;
     }
 
-    /** Thickness multiplier along the look axis (1 = standard). */
+    /**
+     * Thickness multiplier along the look axis (1 = standard).
+     *
+     * @param v the new depth multiplier
+     */
     // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setDepth(float v) {
         currentEye.depth = v;
     }
 
-    /** Set the current draft eye's overall scale. */
+    /**
+     * Set the current draft eye's overall scale.
+     *
+     * @param v the new eye scale
+     */
     // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setEyeScale(float v) {
         currentEye.eyeScale = v;
     }
 
-    /** Set whether the current draft eye renders full-bright. */
+    /**
+     * Set whether the current draft eye renders full-bright.
+     *
+     * @param v true to make the eye glow
+     */
     // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setGlow(boolean v) {
         currentEye.glows = v;
     }
 
-    /** Set the current draft eye's configured iris RGB channels. */
+    /**
+     * Set the current draft eye's configured iris RGB channels.
+     *
+     * @param b the blue channel
+     * @param r the red channel
+     * @param g the green channel
+     */
     // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setIrisColor(float r, float g, float b) {
         currentEye.irisColors = new float[] {r, g, b};
     }
 
-    /** Set the current draft eye's iris scale. */
+    /**
+     * Set the current draft eye's iris scale.
+     *
+     * @param v the new pupil size relative to the eye
+     */
     // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setIrisScale(float v) {
@@ -710,6 +864,9 @@ public final class PickerState {
      * The CLI {@code part <name>} op; false if no such part. The typed token is suffix-matched
      * against the enumerated path tokens, so a bare leaf (e.g. {@code head}) selects {@code
      * root/body/head}; the selected {@code currentPart} is the full canonical path it matched.
+     *
+     * @param token the typed part name or path suffix
+     * @return true if a part matched
      */
     public static boolean setPartByName(String token) {
         for (int i = 0; i < parts.size(); i++) {
@@ -722,7 +879,12 @@ public final class PickerState {
         return false;
     }
 
-    /** The CLI {@code part <number>} op (1-based); false if out of range. */
+    /**
+     * The CLI {@code part <number>} op (1-based); false if out of range.
+     *
+     * @param oneBased the part's 1-based index
+     * @return true if the part was selected
+     */
     public static boolean setPartByNumber(int oneBased) {
         int idx = oneBased - 1;
         if (idx < 0 || idx >= parts.size()) {
@@ -736,6 +898,10 @@ public final class PickerState {
     /**
      * The CLI {@code move x y z} op: set absolute position; an empty value leaves that axis
      * unchanged.
+     *
+     * @param x the new X offset from the attach joint
+     * @param y the new Y offset from the attach joint
+     * @param z the new Z offset from the attach joint
      */
     // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
@@ -745,7 +911,12 @@ public final class PickerState {
         z.ifPresent(v -> currentEye.position[2] = v);
     }
 
-    /** The CLI {@code rot inclination azimuth} op; an empty value leaves that angle unchanged. */
+    /**
+     * The CLI {@code rot inclination azimuth} op; an empty value leaves that angle unchanged.
+     *
+     * @param inclination the angle from the part's +Y axis, in degrees
+     * @param azimuth the angle from the part's +X axis, in degrees
+     */
     // Shaping commands call requireDraft before this operation.
     @SuppressWarnings("NullAway")
     public static void setRotation(Optional<Float> inclination, Optional<Float> azimuth) {
@@ -753,7 +924,11 @@ public final class PickerState {
         azimuth.ifPresent(v -> currentEye.azimuth = v);
     }
 
-    /** The CLI {@code variant weight <w>} op: set the current variant's relative weight. */
+    /**
+     * The CLI {@code variant weight <w>} op: set the current variant's relative weight.
+     *
+     * @param w the new relative weight
+     */
     public static void setVariantWeight(double w) {
         currentVariant().weight = w;
     }
@@ -772,13 +947,19 @@ public final class PickerState {
 
     /**
      * The mob currently being edited, or {@code null} when none is chosen or it has been unloaded.
+     *
+     * @return the targeted mob, or {@code null}
      */
     @Nullable
     public static LivingEntity target() {
         return target.get();
     }
 
-    /** The selected draft's entity type, or {@code null} before any mob has been chosen. */
+    /**
+     * The selected draft's entity type, or {@code null} before any mob has been chosen.
+     *
+     * @return the draft's entity type, or {@code null}
+     */
     @Nullable
     public static ResourceLocation targetType() {
         Draft draft = DRAFTS.current();
@@ -787,12 +968,18 @@ public final class PickerState {
 
     /**
      * Build the runtime config for the mob being edited, grouped by part into heads (for export).
+     *
+     * @return the runtime config built from the current variants
      */
     public static RuntimeConfig toConfig() {
         return DraftSession.toConfig(variants);
     }
 
-    /** Eyes saved across all variants (the export guard). */
+    /**
+     * Eyes saved across all variants (the export guard).
+     *
+     * @return the total number of saved eyes
+     */
     public static int totalEyeCount() {
         int n = 0;
         for (DraftVariant v : variants) {
@@ -812,12 +999,20 @@ public final class PickerState {
         target = new WeakReference<>(null);
     }
 
-    /** How many placement-variant drafts the current editing session holds. */
+    /**
+     * How many placement-variant drafts the current editing session holds.
+     *
+     * @return the number of variants
+     */
     public static int variantCount() {
         return variants.size();
     }
 
-    /** Index into {@link #variants()} of the variant being edited. */
+    /**
+     * Index into {@link #variants()} of the variant being edited.
+     *
+     * @return the current variant's 0-based index
+     */
     public static int variantIndex() {
         return variantIndex;
     }
@@ -825,6 +1020,8 @@ public final class PickerState {
     /**
      * Borrowed view of the variants being authored for the chosen mob. Callers must not mutate the
      * list or its elements; use the variant operations instead.
+     *
+     * @return the chosen mob's draft variants
      */
     public static List<DraftVariant> variants() {
         return variants;

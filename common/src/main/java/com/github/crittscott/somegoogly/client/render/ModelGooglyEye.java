@@ -79,9 +79,15 @@ public final class ModelGooglyEye {
         }
     }
 
+    /** Creates the model googly eye. */
+    public ModelGooglyEye() {}
+
     /**
      * Add the corners of the box enclosing the whole eye, lids included, transformed by {@code
      * pose}, for vanilla's item extents.
+     *
+     * @param pose the transform applied to the corners
+     * @param output receives the transformed corners
      */
     public static void addExtents(Matrix4f pose, Set<Vector3f> output) {
         float r = LID_RADIUS * MODEL_UNIT;
@@ -123,6 +129,10 @@ public final class ModelGooglyEye {
      * linearly onto the full travel circle so the iris edge just kisses the cornea rim at {@code
      * |norm| = 1}. The renderer applies the {@code pupilSize} (irisScale) on the pose, so the
      * offset is expressed in the iris's own pre-scale units (hence the {@code / pupilSize}).
+     *
+     * @param normX the pupil's X in the unit disk
+     * @param normY the pupil's Y in the unit disk
+     * @param pupilSize the iris scale the renderer will apply
      */
     public void moveIris(float normX, float normY, float pupilSize) {
         if (pupilSize <= 0F) {
@@ -140,7 +150,18 @@ public final class ModelGooglyEye {
         irisOffsetY = -normY * preScale;
     }
 
-    /** Draw the cornea cylinder in the given color. */
+    /**
+     * Draw the cornea cylinder in the given color.
+     *
+     * @param blue the blue channel
+     * @param green the green channel
+     * @param packedLight the packed light to draw with
+     * @param buffer the vertex buffer to draw into
+     * @param packedOverlay the packed overlay texture coordinates
+     * @param poseStack the pose stack at the eye
+     * @param alpha the alpha channel
+     * @param red the red channel
+     */
     public void renderCornea(
             PoseStack poseStack,
             VertexConsumer buffer,
@@ -436,7 +457,18 @@ public final class ModelGooglyEye {
                 alpha);
     }
 
-    /** Draw the iris cylinder in the given color, offset by the current pupil position. */
+    /**
+     * Draw the iris cylinder in the given color, offset by the current pupil position.
+     *
+     * @param packedOverlay the packed overlay texture coordinates
+     * @param poseStack the pose stack at the eye
+     * @param alpha the alpha channel
+     * @param red the red channel
+     * @param blue the blue channel
+     * @param green the green channel
+     * @param packedLight the packed light to draw with
+     * @param buffer the vertex buffer to draw into
+     */
     public void renderIris(
             PoseStack poseStack,
             VertexConsumer buffer,
@@ -469,6 +501,16 @@ public final class ModelGooglyEye {
      * wider than the cornea beyond a horizontal edge, as deep as the whole eye, so it caps the
      * cornea from the front and side; its front face sits ahead of the iris, which shows only
      * between the two edges. Neither has a back face, which would face only the head.
+     *
+     * @param poseStack the pose stack at the eye
+     * @param buffer the vertex buffer to draw into
+     * @param packedLight the packed light to draw with
+     * @param packedOverlay the packed overlay texture coordinates
+     * @param red the red channel
+     * @param green the green channel
+     * @param blue the blue channel
+     * @param alpha the alpha channel
+     * @param coverage the fraction of the eye's height each lid covers, at most half
      */
     public void renderLids(
             PoseStack poseStack,

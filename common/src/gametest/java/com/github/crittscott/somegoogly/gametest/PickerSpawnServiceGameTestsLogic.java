@@ -41,7 +41,13 @@ public final class PickerSpawnServiceGameTestsLogic {
 
     private PickerSpawnServiceGameTestsLogic() {}
 
-    /** Build a three-member command-spawn chain from the loader's finalize-spawn listener. */
+    /**
+     * Build a three-member command-spawn chain from the loader's finalize-spawn listener.
+     *
+     * @param root the root
+     * @param members the members
+     * @param helper the game-test helper
+     */
     public static void addCommandRiders(GameTestHelper helper, Entity root, List<Entity> members) {
         members.add(root);
         Entity vehicle = root;
@@ -60,6 +66,9 @@ public final class PickerSpawnServiceGameTestsLogic {
      * An accepted distant spawn does not require immediate UUID lookup visibility. In game: stand
      * over air and run {@code /sg spawnall minecraft}; mobs and their platforms continue beyond the
      * nearby chunk area instead of every remaining type being discarded at the first distant cell.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void bulkSpawnContinuesBeyondNearbyChunks(
             GameTestHelper helper, ServerPlayer player) {
@@ -122,6 +131,11 @@ public final class PickerSpawnServiceGameTestsLogic {
      * Drive bulk spawning with riders supplied by a loader listener. In game: spawn a mob whose
      * finalization adds riders; the whole chain survives, or a later insertion refusal removes
      * earlier additions and leaves the display cell unchanged.
+     *
+     * @param helper the game-test helper
+     * @param player the player
+     * @param members the members
+     * @param refuseLast whether the last member is refused as a rider
      */
     public static void bulkSpawnRiderInsertion(
             GameTestHelper helper, ServerPlayer player, List<Entity> members, boolean refuseLast) {
@@ -219,6 +233,9 @@ public final class PickerSpawnServiceGameTestsLogic {
      * Extended entity targeting stops at blocks. In game: stand behind a wall from an eyed cow and
      * aim at it with an eye item or an admin command; neither inspection nor editing selects it
      * through the wall.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void entityTargetingStopsAtWalls(GameTestHelper helper, ServerPlayer player) {
         var originalPosition = player.position();
@@ -252,6 +269,9 @@ public final class PickerSpawnServiceGameTestsLogic {
      * A native finalization or insertion refusal leaves planned floors, water basins, and roofs
      * untouched. The loader wrapper installs the refusing listener. No in-game form without a mod
      * that refuses spawns; guards that a refused spawn leaves terrain and head data as they were.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void refusedBulkSpawnLeavesTerrain(GameTestHelper helper, ServerPlayer player) {
         var originalPosition = player.position();
@@ -314,6 +334,8 @@ public final class PickerSpawnServiceGameTestsLogic {
      * {@code /sg spawn minecraft:ender} and see no ender dragon offered; add {@code
      * "minecraft:cow"} to {@code spawnExcludedEntities}, then {@code /sg spawn minecraft:cow}
      * reports the cow as excluded and it is no longer suggested.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void spawnCommandsRefuseDragonPlayersAndExcludedTypes(GameTestHelper helper) {
         List<String> original = ServerConfig.SPAWN_EXCLUDED_ENTITIES.get();
@@ -344,6 +366,8 @@ public final class PickerSpawnServiceGameTestsLogic {
      * turns it. In game: as a creative operator, {@code /sg spawn minecraft:zombie} at a block; the
      * zombie appears frozen, facing you, with the equipment and variants a {@code /summon} zombie
      * gets, and it is still there after the world is saved and reopened.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void commandSpawnFinalizesBeforeApplyingPickerState(GameTestHelper helper) {
         TrackingCow cow = new TrackingCow(helper.getLevel());

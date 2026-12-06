@@ -15,6 +15,7 @@ public interface Attachment {
      * Move {@code poseStack} into the part's current (this-frame, post-animation) space. The caller
      * owns the surrounding {@code pushPose()}/{@code popPose()}.
      *
+     * @param poseStack the pose stack to transform, positioned in the model's base render space
      * @return {@code false} if a transform could not be applied (a reflected model family whose
      *     handles failed); the caller should skip drawing.
      */

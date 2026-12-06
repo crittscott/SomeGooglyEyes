@@ -29,12 +29,20 @@ import net.minecraft.client.renderer.entity.state.SheepRenderState;
  *
  * <p>The GeckoLib counterpart is {@code GooglyGeoLayer}, which makes the same split from GeckoLib's
  * per-bone callback.
+ *
+ * @param <S> the living entity render state type
+ * @param <M> the entity model type
  */
 public class LayerGooglyEyes<S extends LivingEntityRenderState, M extends EntityModel<? super S>>
         extends RenderLayer<S, M> {
     /** Thickness of the adult sheep's wool beyond its body, in blocks (1.75 model pixels). */
     private static final float SHEEP_WOOL_DEPTH = 1.75F / 16.0F;
 
+    /**
+     * Create the eye layer for a living renderer.
+     *
+     * @param renderer the renderer the layer draws for
+     */
     public LayerGooglyEyes(RenderLayerParent<S, M> renderer) {
         super(renderer);
     }

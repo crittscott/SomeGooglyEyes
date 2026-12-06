@@ -10,6 +10,8 @@ import java.util.function.UnaryOperator;
  * One configuration setting: everything each loader needs to declare it in its config file, plus
  * the mutable, validated runtime view of the value that file holds. {@link Flag}, {@link Ranged},
  * and {@link Parsed} are the kinds a loader's file distinguishes.
+ *
+ * @param <T> the type of the setting's value
  */
 public abstract class ConfigValue<T> {
 
@@ -34,17 +36,33 @@ public abstract class ConfigValue<T> {
         this.value = this.defaultValue;
     }
 
-    /** Create a boolean value; no normalization is applied. */
+    /**
+     * Create a boolean value; no normalization is applied.
+     *
+     * @param defaultValue the factory default
+     * @param comment the file comment, one line per comment line
+     * @param section the table the key lives in
+     * @param key the setting's key within its section
+     * @return the new setting
+     */
     public static Flag bool(String section, String key, boolean defaultValue, String comment) {
         return new Flag(section, key, defaultValue, comment);
     }
 
-    /** The file comment, one line per comment line. */
+    /**
+     * The file comment, one line per comment line.
+     *
+     * @return the setting's file comment
+     */
     public String comment() {
         return comment;
     }
 
-    /** The (already normalized) factory default. */
+    /**
+     * The (already normalized) factory default.
+     *
+     * @return the default value
+     */
     public T defaultValue() {
         return defaultValue;
     }
@@ -61,7 +79,11 @@ public abstract class ConfigValue<T> {
         };
     }
 
-    /** The current normalized value. */
+    /**
+     * The current normalized value.
+     *
+     * @return the setting's value
+     */
     public T get() {
         return value;
     }
@@ -69,13 +91,25 @@ public abstract class ConfigValue<T> {
     /**
      * Create an integer value whose default and every subsequently assigned value are clamped to
      * {@code [min, max]}.
+     *
+     * @param section the table the key lives in
+     * @param key the setting's key within its section
+     * @param defaultValue the factory default
+     * @param min the smallest allowed value
+     * @param max the largest allowed value
+     * @param comment the file comment, one line per comment line
+     * @return the new setting
      */
     public static Ranged integer(
             String section, String key, int defaultValue, int min, int max, String comment) {
         return new Ranged(section, key, defaultValue, min, max, comment);
     }
 
-    /** The key within {@link #section}. */
+    /**
+     * The key within {@link #section}.
+     *
+     * @return the setting's key
+     */
     public String key() {
         return key;
     }
@@ -86,6 +120,15 @@ public abstract class ConfigValue<T> {
      * accepted entries, rebuilt on every assignment and reset, for lists read far more often than
      * set. Rejected entries are omitted; reporting them is the job of whichever config reader
      * supplied the raw list.
+     *
+     * @param <D> the type of the list's derived view
+     * @param section the table the key lives in
+     * @param key the setting's key within its section
+     * @param defaultValue the factory default
+     * @param valid the guard each entry must pass
+     * @param parser builds the derived view from the accepted entries
+     * @param comment the file comment, one line per comment line
+     * @return the new setting
      */
     public static <D> Parsed<D> parsedStrings(
             String section,
@@ -102,12 +145,20 @@ public abstract class ConfigValue<T> {
         value = defaultValue;
     }
 
-    /** The name of the table this setting's key lives in. */
+    /**
+     * The name of the table this setting's key lives in.
+     *
+     * @return the section name
+     */
     public String section() {
         return section;
     }
 
-    /** Assign a value after applying the normalization established by the factory method. */
+    /**
+     * Assign a value after applying the normalization established by the factory method.
+     *
+     * @param value the new value, before normalization
+     */
     public void set(T value) {
         this.value = normalize.apply(value);
     }
@@ -120,7 +171,11 @@ public abstract class ConfigValue<T> {
         }
     }
 
-    /** A string-list setting with a derived view; see {@link #parsedStrings}. */
+    /**
+     * A string-list setting with a derived view; see {@link #parsedStrings}.
+     *
+     * @param <D> the type of the list's derived view
+     */
     public static final class Parsed<D> extends ConfigValue<List<String>> {
 
         private final Function<List<String>, D> parser;
@@ -140,7 +195,11 @@ public abstract class ConfigValue<T> {
             this.valid = valid;
         }
 
-        /** The derived view of the current value. */
+        /**
+         * The derived view of the current value.
+         *
+         * @return the parser's view of the accepted entries
+         */
         public D parsed() {
             return parsed;
         }
@@ -165,7 +224,11 @@ public abstract class ConfigValue<T> {
             parsed = parser.apply(get());
         }
 
-        /** The entry guard. */
+        /**
+         * The entry guard.
+         *
+         * @return the predicate each list entry must pass
+         */
         public Predicate<String> valid() {
             return valid;
         }
@@ -189,10 +252,20 @@ public abstract class ConfigValue<T> {
             this.min = min;
         }
 
+        /**
+         * The upper bound, inclusive.
+         *
+         * @return the largest allowed value
+         */
         public int max() {
             return max;
         }
 
+        /**
+         * The lower bound, inclusive.
+         *
+         * @return the smallest allowed value
+         */
         public int min() {
             return min;
         }

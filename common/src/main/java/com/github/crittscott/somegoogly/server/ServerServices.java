@@ -71,6 +71,8 @@ public final class ServerServices {
      * clients last received. Runs once after each datapack reload and each server-config apply, on
      * the server thread. New definitions restart client eye motion, because trackers are built from
      * them; new settings don't.
+     *
+     * @param server the server whose players receive the changes
      */
     public static void broadcastEyeSyncIfChanged(MinecraftServer server) {
         if (sentEyeConfigs != ServerEyeConfigs.all()) {
@@ -87,6 +89,9 @@ public final class ServerServices {
     /**
      * Minecraft is replacing {@code source} with {@code target} (a mob conversion): carry the eye
      * state and any picker freeze across. Every loader conversion hook calls this.
+     *
+     * @param source the entity being replaced
+     * @param target the entity replacing it
      */
     public static void onConverted(LivingEntity source, LivingEntity target) {
         EyeState.copy(source, target);
@@ -99,6 +104,8 @@ public final class ServerServices {
      * dimension change) gets their own snapshot and becomes a watcher of their own eyes: their
      * client has just built a fresh local player, and a player is never their own tracker, so the
      * start-tracking path covers neither.
+     *
+     * @param living the living entity that was loaded
      */
     public static void onLivingEntityLoaded(LivingEntity living) {
         if (!EyeState.isInitialized(living)) {
@@ -117,6 +124,10 @@ public final class ServerServices {
      * Minecraft replaced {@code original} with {@code replacement} on respawn ({@code alive} false)
      * or on leaving the End ({@code alive} true). Eyes applied to a player carry over only when
      * alive; either way the original stops watching its own eyes.
+     *
+     * @param original the player being replaced
+     * @param replacement the player replacing it
+     * @param alive whether the player left the End alive rather than respawning
      */
     public static void onPlayerCloned(
             ServerPlayer original, ServerPlayer replacement, boolean alive) {
@@ -129,6 +140,8 @@ public final class ServerServices {
     /**
      * Release all per-player state when a server player leaves; a leaving player's frozen mob is
      * always released, since their client can no longer do it.
+     *
+     * @param player the player who left
      */
     public static void onPlayerLeft(ServerPlayer player) {
         PickerFreezeService.unfreeze(player.level().getServer(), player.getUUID());
@@ -162,7 +175,11 @@ public final class ServerServices {
         }
     }
 
-    /** Clear every server-lifetime service before the server instance is discarded. */
+    /**
+     * Clear every server-lifetime service before the server instance is discarded.
+     *
+     * @param server the stopping server
+     */
     public static void onServerStopping(MinecraftServer server) {
         ServerBehaviorScheduler.clear();
         PickerFreezeService.onServerStopping(server);
@@ -176,6 +193,9 @@ public final class ServerServices {
     /**
      * Send the entity's full eye snapshot before registering the new watcher with behavior
      * scheduling, whose registration may immediately send a mid-behavior catch-up packet.
+     *
+     * @param entity the entity now being tracked
+     * @param player the player who started tracking it
      */
     public static void onStartTracking(Entity entity, ServerPlayer player) {
         if (entity instanceof LivingEntity living) {
@@ -186,7 +206,11 @@ public final class ServerServices {
         }
     }
 
-    /** A player stopped tracking {@code entity}; only living entities are scheduled. */
+    /**
+     * A player stopped tracking {@code entity}; only living entities are scheduled.
+     *
+     * @param entity the entity no longer tracked by that player
+     */
     public static void onStopTracking(Entity entity) {
         if (entity instanceof LivingEntity living) {
             ServerBehaviorScheduler.onStopTracking(living);
@@ -198,7 +222,11 @@ public final class ServerServices {
                 ServerConfig.GOOGLY_EYES_ENABLED.get(), BehaviorSettings.fromConfig());
     }
 
-    /** Send a joining player the current resolved eye definitions and settings. */
+    /**
+     * Send a joining player the current resolved eye definitions and settings.
+     *
+     * @param player the joining player
+     */
     public static void syncJoiningPlayer(ServerPlayer player) {
         EyeSettingsPacket settings = settingsPacket();
         if (sentEyeConfigs == null) {

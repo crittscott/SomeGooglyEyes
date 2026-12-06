@@ -31,29 +31,65 @@ public final class EyeItemServiceGameTests {
 
     private EyeItemServiceGameTests() {}
 
+    /**
+     * Right-click an eyed, configured mob with Optometrist shears: one eye drops, eyes clear, one
+     * durability.
+     *
+     * @param helper the game-test helper
+     */
     public static void optometristInteractHarvestsEyesForOneDurability(GameTestHelper helper) {
         EyeItemServiceGameTestsLogic.optometristInteractHarvestsEyesForOneDurability(
                 helper, SomeGooglyGameTests.survivalPlayer(helper));
     }
 
+    /**
+     * Every non-qualifying right-click passes to the vanilla interaction and spends nothing.
+     *
+     * @param helper the game-test helper
+     */
     public static void optometristInteractPassesWhenNotApplicable(GameTestHelper helper) {
         EyeItemServiceGameTestsLogic.optometristInteractPassesWhenNotApplicable(
                 helper, SomeGooglyGameTests.survivalPlayer(helper));
     }
 
+    /**
+     * Loot that rolls enchantments by level with treasure allowed, as fishing treasure and End City
+     * chests do, can put Optometrist on shears or a book but on nothing else.
+     *
+     * @param helper the game-test helper
+     */
     public static void optometristRollsOnlyOntoShearsAndBooks(GameTestHelper helper) {
         EyeItemServiceGameTestsLogic.optometristRollsOnlyOntoShearsAndBooks(helper);
     }
 
+    /**
+     * Sneak + shears on air removes your own eyes for one durability, whether or not the shears
+     * carry Optometrist; a non-sneaking use, or a sneaking one aimed at a mob or a block (which a
+     * click on that target that passed also brings here), is left to the vanilla item.
+     *
+     * @param helper the game-test helper
+     */
     public static void selfRemoveWithShearsDropsAnEyeAndCostsDurability(GameTestHelper helper) {
         EyeItemServiceGameTestsLogic.selfRemoveWithShearsDropsAnEyeAndCostsDurability(
                 helper, SomeGooglyGameTests.survivalPlayer(helper));
     }
 
+    /**
+     * Eyes go on or come off another player only where you could hurt them.
+     *
+     * @param helper the game-test helper
+     */
     public static void anotherPlayersEyesFollowThePvpRules(GameTestHelper helper) {
         EyeItemServiceGameTestsLogic.anotherPlayersEyesFollowThePvpRules(helper);
     }
 
+    /**
+     * Shears that break on a harvest are reported as destroyed. In game: with a mod that refills a
+     * broken tool from your inventory, harvest an eyed cow with Optometrist shears on their last
+     * durability; the mod refills your hand as it would after vanilla shearing.
+     *
+     * @param helper the GameTest helper for the test structure
+     */
     public static void harvestBreakingShearsReportsThem(GameTestHelper helper) {
         ServerPlayer player = SomeGooglyGameTests.survivalPlayer(helper);
         // Creative skips durability.
@@ -89,6 +125,8 @@ public final class EyeItemServiceGameTests {
      * Using up the last Slimy Eye posts one native destruction event, as a hotbar-refill mod
      * expects. In game, with a mod that refills an emptied hotbar slot, apply your last Slimy Eye
      * to a cow in survival. The slot is refilled.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void usingTheLastSlimyEyeReportsIt(GameTestHelper helper) {
         ServerPlayer player = SomeGooglyGameTests.survivalPlayer(helper);
@@ -126,6 +164,13 @@ public final class EyeItemServiceGameTests {
 
     // Forge 1.21.8 has no FakePlayer; GameTestHelper's mock is the server player these tests can
     // create, so this helper, though marked for removal, is retained for this fixed version.
+    /**
+     * Optometrist shears act on an armor stand's eyes before the stand can take them into its hand.
+     * In game: give an armor stand with arms eyes using a Slimy Eye, and right-click it with
+     * Optometrist shears; its eyes come off and the shears stay in your hand.
+     *
+     * @param helper the GameTest helper for the test structure
+     */
     @SuppressWarnings("removal")
     public static void optometristActsOnArmorStandBeforeItTakesTheShears(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();

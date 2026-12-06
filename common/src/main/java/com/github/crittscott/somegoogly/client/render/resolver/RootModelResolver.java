@@ -32,6 +32,9 @@ import javax.annotation.Nullable;
  */
 public class RootModelResolver implements EyeAttachmentResolver {
 
+    /** Creates the root model resolver. */
+    public RootModelResolver() {}
+
     @Override
     public boolean handles(EntityModel<?> model) {
         return true;

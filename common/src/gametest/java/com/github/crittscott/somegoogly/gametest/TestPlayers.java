@@ -27,6 +27,9 @@ final class TestPlayers {
     /**
      * Aim {@code player} straight up with a reach of {@link #NOTHING_REACH}, so a use is aimed at
      * nothing; the returned action restores its aim and reaches.
+     *
+     * @param player the player to aim
+     * @return an action that restores the player's original pitch
      */
     static Runnable aimAtNothing(Player player) {
         AttributeInstance block =
@@ -50,6 +53,14 @@ final class TestPlayers {
         };
     }
 
+    /**
+     * Creates a distinct player in the template's level that shares its connection.
+     *
+     * @param template the loader's fake player whose level and connection the new player uses
+     * @param creative whether the new player is in creative mode rather than survival
+     * @param permission the new player's permission level
+     * @return the new player
+     */
     static ServerPlayer create(ServerPlayer template, boolean creative, int permission) {
         ServerPlayer player =
                 new ServerPlayer(

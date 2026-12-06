@@ -23,6 +23,12 @@ import net.minecraft.world.InteractionHand;
  * <p>The client retains the latest report for a known entity or hand independently of its render
  * simulation and derives its current age from elapsed simulation time, including when the
  * simulation is rebuilt.
+ *
+ * @param entityId the entity id
+ * @param target the target
+ * @param behavior the behavior
+ * @param seed the random seed
+ * @param elapsed the elapsed
  */
 public record EyeBehaviorTriggerPacket(
         int entityId, Target target, EyeBehavior behavior, long seed, int elapsed)
@@ -63,8 +69,11 @@ public record EyeBehaviorTriggerPacket(
      * its hands.
      */
     public enum Target {
+        /** The entity's applied eyes. */
         ENTITY(0),
+        /** The eye held in the main hand. */
         MAIN_HAND(1),
+        /** The eye held in the offhand. */
         OFF_HAND(2);
 
         /**
@@ -89,11 +98,21 @@ public record EyeBehaviorTriggerPacket(
             throw new DecoderException("Unknown eye behavior target");
         }
 
+        /**
+         * The target for an eye held in {@code hand}.
+         *
+         * @param hand the holding hand
+         * @return that hand's target
+         */
         public static Target forHand(InteractionHand hand) {
             return hand == InteractionHand.MAIN_HAND ? MAIN_HAND : OFF_HAND;
         }
 
-        /** The hand of a hand target. */
+        /**
+         * The hand of a hand target.
+         *
+         * @return the hand
+         */
         public InteractionHand hand() {
             return this == MAIN_HAND ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
         }

@@ -10,6 +10,11 @@ public final class BehaviorDeterminismGameTests {
 
     private BehaviorDeterminismGameTests() {}
 
+    /**
+     * Every behavior animates identically from the same seed.
+     *
+     * @param helper the game-test helper
+     */
     public static void everyBehaviorIsSeedDeterministicOverItsRun(GameTestHelper helper) {
         BehaviorDeterminismGameTestsLogic.everyBehaviorIsSeedDeterministicOverItsRun(helper);
     }

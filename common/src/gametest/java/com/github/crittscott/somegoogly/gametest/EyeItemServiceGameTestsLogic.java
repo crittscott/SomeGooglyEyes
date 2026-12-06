@@ -67,6 +67,8 @@ public final class EyeItemServiceGameTestsLogic {
      * either way and nothing is spent. With {@code pvp=true}, put both players on a team with
      * {@code friendlyFire false} and repeat; nothing happens. With {@code friendlyFire true} the
      * shears take the eyes.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void anotherPlayersEyesFollowThePvpRules(GameTestHelper helper) {
         MinecraftServer server = helper.getLevel().getServer();
@@ -174,6 +176,9 @@ public final class EyeItemServiceGameTestsLogic {
      * {@code /sg admin tint iris 0.2 0.6 0.9}, then right-click it in survival with Optometrist
      * shears; its eyes vanish, one Googly Eye with that iris color drops, and the shears lose one
      * durability.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void optometristInteractHarvestsEyesForOneDurability(
             GameTestHelper helper, Player player) {
@@ -217,6 +222,9 @@ public final class EyeItemServiceGameTestsLogic {
      * game: on an eyed sheep, a stick does nothing and plain shears shear its wool as usual;
      * Optometrist shears do nothing to an eyeless cow, nor to an eyed one while {@code
      * googlyEyesEnabled = false}. No eye drops and the Optometrist shears keep full durability.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void optometristInteractPassesWhenNotApplicable(
             GameTestHelper helper, Player player) {
@@ -282,6 +290,8 @@ public final class EyeItemServiceGameTestsLogic {
      * or a book but on nothing else. In game: run {@code /loot give @s loot
      * minecraft:chests/end_city_treasure} many times; no tool, weapon, or armor piece comes with
      * Optometrist.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void optometristRollsOnlyOntoShearsAndBooks(GameTestHelper helper) {
         int level = 5; // within optometrist.json's min_cost..max_cost, so only the item decides
@@ -338,6 +348,9 @@ public final class EyeItemServiceGameTestsLogic {
      * in-game form without a protection mod; it guards that a loader's denial of item use leaves
      * eyes, drops, durability, and health unchanged. Callback ordering needs a connected client;
      * this service test bypasses the loader callback.
+     *
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void selfRemoveWithShearsDropsAnEyeAndCostsDurability(
             GameTestHelper helper, Player player) {
