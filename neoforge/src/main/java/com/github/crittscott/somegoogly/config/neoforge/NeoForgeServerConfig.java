@@ -31,6 +31,8 @@ public final class NeoForgeServerConfig {
     /**
      * Register the SYNCED config spec and copy its values into {@link ServerConfig} on load and
      * reload.
+     * @param modContainer the mod container
+     * @param modBus the mod event bus
      */
     public static void register(IEventBus modBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.SYNCED, SPEC, ServerConfig.FILE_NAME);

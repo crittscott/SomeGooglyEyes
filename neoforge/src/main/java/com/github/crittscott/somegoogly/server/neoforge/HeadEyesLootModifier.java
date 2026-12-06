@@ -6,8 +6,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-
 import net.minecraft.core.Holder;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -16,7 +16,6 @@ import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
-
 import java.util.Optional;
 
 /**
@@ -28,6 +27,7 @@ import java.util.Optional;
  */
 public final class HeadEyesLootModifier extends LootModifier {
 
+    /** The codec that reads and writes this modifier. */
     public static final MapCodec<HeadEyesLootModifier> CODEC =
             RecordCodecBuilder.mapCodec(
                     instance -> codecStart(instance).apply(instance, HeadEyesLootModifier::new));
@@ -36,11 +36,20 @@ public final class HeadEyesLootModifier extends LootModifier {
                     NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS,
                     SomeGooglyCommon.MOD_ID);
 
+    /**
+     * Creates the modifier.
+     *
+     * @param condition the loot condition, if any
+     * @param priority the modifier's ordering priority
+     */
     public HeadEyesLootModifier(Optional<Holder<LootItemCondition>> condition, int priority) {
         super(condition, priority);
     }
 
-    /** Register the modifier's codec on the mod bus; called once from the mod constructor. */
+    /**
+     * Register the modifier's codec on the mod bus; called once from the mod constructor.
+     * @param modBus the mod event bus
+     */
     public static void register(IEventBus modBus) {
         SERIALIZERS.register("head_eyes", () -> CODEC);
         SERIALIZERS.register(modBus);

@@ -70,6 +70,12 @@ public final class PickerExportService {
     /**
      * Validate and perform one export. Returns localized feedback for the requesting player; the
      * caller ({@code PickerExportPacket}) has already authorized the sender.
+     * @param typeId the entity type being exported
+     * @param age the age name, adult or baby
+     * @param playerId the requesting player's UUID
+     * @param server the server to export on
+     * @param configNbt the edited definition, encoded as NBT
+     * @return feedback for the requesting player
      */
     // A validated nonempty authored age survives overlay, so this export always has a file.
     @SuppressWarnings("NullAway")

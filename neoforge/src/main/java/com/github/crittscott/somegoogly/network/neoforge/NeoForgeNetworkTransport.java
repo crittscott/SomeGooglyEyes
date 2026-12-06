@@ -16,6 +16,7 @@ public final class NeoForgeNetworkTransport {
     /**
      * Register the payloads when the mod bus fires its payload event; called once from the mod
      * constructor.
+     * @param modBus the mod event bus
      */
     public static void register(IEventBus modBus) {
         modBus.addListener(NeoForgeNetworkTransport::registerPayloads);

@@ -25,7 +25,10 @@ public final class ClientNetworkHandler {
 
     private ClientNetworkHandler() {}
 
-    /** Record a server-reported anger change; an unknown entity is ignored. */
+    /**
+     * Record a server-reported anger change; an unknown entity is ignored.
+     * @param packet the entity id and its new anger flag
+     */
     public static void handleAnger(EyeAngerPacket packet) {
         LivingEntity living = living(packet.entityId());
         if (living != null) {
@@ -36,6 +39,7 @@ public final class ClientNetworkHandler {
     /**
      * Retain a behavior for a known entity or one of its hands, including one that has not rendered
      * yet.
+     * @param packet the entity, target, behavior, seed and elapsed ticks to apply
      */
     public static void handleBehavior(EyeBehaviorTriggerPacket packet) {
         LivingEntity living = living(packet.entityId());
@@ -54,7 +58,10 @@ public final class ClientNetworkHandler {
         }
     }
 
-    /** Replace the client's eye definitions and drop every tracker built from the old set. */
+    /**
+     * Replace the client's eye definitions and drop every tracker built from the old set.
+     * @param packet the server's full set of eye configs
+     */
     public static void handleEyeConfigSync(EyeConfigSyncPacket packet) {
         ClientEyeConfigs.replaceAll(packet.configs());
         ClientEyeRuntime.clear();
@@ -62,6 +69,7 @@ public final class ClientNetworkHandler {
 
     /**
      * Take the server's master switch and behavior settings; trackers read them afresh each tick.
+     * @param packet the master switch and behavior settings
      */
     public static void handleEyeSettings(EyeSettingsPacket packet) {
         ClientEyeConfigs.applySettings(packet.googlyEyesEnabled(), packet.behaviors());
@@ -69,6 +77,7 @@ public final class ClientNetworkHandler {
 
     /**
      * Apply snapshots only to living entities and supported vanilla boats; unknown ids are ignored.
+     * @param packet the entity id and its eye-state snapshot
      */
     public static void handleEyeState(EyeStatePacket packet) {
         ClientLevel level = Minecraft.getInstance().level;

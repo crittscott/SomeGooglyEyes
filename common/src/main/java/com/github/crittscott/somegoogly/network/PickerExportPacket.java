@@ -35,6 +35,7 @@ import java.util.UUID;
  */
 public class PickerExportPacket implements CustomPacketPayload {
 
+    /** The payload's channel id. */
     public static final Identifier ID = SomeGooglyCommon.id("picker_export");
 
     /** Wire bound on the age string; comfortably above the longest age name. */
@@ -43,6 +44,7 @@ public class PickerExportPacket implements CustomPacketPayload {
     /** Vanilla's cap on a serverbound custom payload's encoded data. */
     public static final int MAX_SERVERBOUND_BYTES = 32767;
 
+    /** The payload type that identifies this packet. */
     public static final CustomPacketPayload.Type<PickerExportPacket> TYPE =
             new CustomPacketPayload.Type<>(ID);
 
@@ -69,6 +71,13 @@ public class PickerExportPacket implements CustomPacketPayload {
     private final CompoundTag configNbt;
     private final Identifier typeId;
 
+    /**
+     * A request to export {@code configNbt} as the {@code age} definition of {@code typeId}.
+     *
+     * @param typeId the entity type being exported
+     * @param age the age name, adult or baby
+     * @param configNbt the edited definition, encoded as NBT
+     */
     public PickerExportPacket(Identifier typeId, String age, CompoundTag configNbt) {
         this.typeId = typeId;
         this.age = age;
@@ -83,7 +92,10 @@ public class PickerExportPacket implements CustomPacketPayload {
         return age;
     }
 
-    /** Whether this packet's encoded data fits under {@link #MAX_SERVERBOUND_BYTES}. */
+    /**
+     * Whether this packet's encoded data fits under {@link #MAX_SERVERBOUND_BYTES}.
+     * @return whether the packet fits
+     */
     public boolean fitsServerbound() {
         ByteBuf buffer = Unpooled.buffer();
         try {
@@ -94,7 +106,11 @@ public class PickerExportPacket implements CustomPacketPayload {
         }
     }
 
-    /** Export the packet's definition for an authorized sender and report the result to them. */
+    /**
+     * Export the packet's definition for an authorized sender and report the result to them.
+     * @param packet the received packet
+     * @param sender the player who sent it
+     */
     public static void handle(PickerExportPacket packet, ServerPlayer sender) {
         if (!PickerGate.authorized(sender)) {
             return;

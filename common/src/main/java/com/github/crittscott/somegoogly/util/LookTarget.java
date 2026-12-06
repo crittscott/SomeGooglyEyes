@@ -30,6 +30,8 @@ public final class LookTarget {
      * range and no pickable entity within its entity interaction range, the ranges vanilla's own
      * crosshair target uses. Both sides answer the same way, so a use the client predicts on air is
      * the use the server performs.
+     * @param player the player whose aim to test
+     * @return whether no block or pickable entity is within reach under the crosshair
      */
     public static boolean aimsAtNothing(Player player) {
         return player.pick(player.blockInteractionRange(), 1.0F, false).getType()
@@ -67,6 +69,9 @@ public final class LookTarget {
     /**
      * The pickable, non-spectator living entity under {@code player}'s crosshair within {@code
      * reach} blocks, or {@code null}.
+     * @param reach the maximum distance, in blocks
+     * @param player the player whose crosshair to test
+     * @return the living entity under the crosshair, or {@code null} if none
      */
     @Nullable
     public static LivingEntity livingInCrosshair(Player player, double reach) {

@@ -9,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 
+
 import java.util.List;
 
 /**
@@ -22,12 +23,17 @@ import java.util.List;
  */
 public final class PickerInput {
 
+    /** The key mapping category that lists the picker keys. */
     public static final KeyMapping.Category CATEGORY =
             new KeyMapping.Category(SomeGooglyCommon.id("picker"));
 
+    /** Choose the mob in view, or release the chosen one. */
     public static final KeyMapping LOCK = key("lock", InputConstants.KEY_V);
+    /** Select the chosen mob's next model part. */
     public static final KeyMapping PART_NEXT = key("part_next", InputConstants.KEY_RBRACKET);
+    /** Select the chosen mob's previous model part. */
     public static final KeyMapping PART_PREV = key("part_prev", InputConstants.KEY_LBRACKET);
+    /** Turn the picker on or off. */
     public static final KeyMapping TOGGLE = key("toggle", InputConstants.KEY_K);
 
     /**

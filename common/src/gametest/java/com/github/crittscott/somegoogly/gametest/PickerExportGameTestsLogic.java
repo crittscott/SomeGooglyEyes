@@ -83,6 +83,7 @@ public final class PickerExportGameTestsLogic {
      * configs, so it's the field checked by name here; that no field is dropped at all is guarded
      * by the value round-trip in {@code SerializationGameTests}. In game: run {@code /sg exportall}
      * and open any exported JSON; every eye lists {@code "crossTarget"}, including {@code -1}.
+     * @param helper the GameTest helper for the test structure
      */
     public static void canonicalJsonWritesDefaultValuedFields(GameTestHelper helper) {
         HeadConfig head = new HeadConfig("head");
@@ -134,6 +135,7 @@ public final class PickerExportGameTestsLogic {
      * cow, edit and save an eye, then do the same to a baby cow and a sheep. Choose each again;
      * each keeps its own placement, and export-all writes the cow's adult and baby arrangements
      * separately.
+     * @param helper the GameTest helper for the test structure
      */
     public static void draftsRetainSpeciesAndAge(GameTestHelper helper) {
         PickerState.DraftSession session = new PickerState.DraftSession();
@@ -233,6 +235,7 @@ public final class PickerExportGameTestsLogic {
      * species needs no prior definition. In game: author both ages, export-all, and inspect both
      * entries; repeat for a previously unconfigured species. An existing entry with {@code "age":
      * "any"} and {@code "enabled": false} remains in the exported file.
+     * @param helper the GameTest helper for the test structure
      */
     public static void exportOverlayCombinesDraftAges(GameTestHelper helper) {
         RuntimeConfigSet base = new RuntimeConfigSet();
@@ -282,6 +285,7 @@ public final class PickerExportGameTestsLogic {
      * adult, baby, and age-independent entries, edit only the adult, then use export and
      * export-all. Both written files retain the baby's placement and the fallback, including a
      * disabled fallback.
+     * @param helper the GameTest helper for the test structure
      */
     public static void exportOverlayPreservesOtherAges(GameTestHelper helper) {
         RuntimeConfigSet base = new RuntimeConfigSet();
@@ -326,6 +330,7 @@ public final class PickerExportGameTestsLogic {
      * The client's pre-send size check. In game: author a mob with a very large number of eyes in
      * the picker and run {@code /sg export}; the client answers "too large to send" instead of the
      * server disconnecting you, while an ordinary config exports normally.
+     * @param helper the GameTest helper for the test structure
      */
     public static void exportPacketRefusesOversizedConfig(GameTestHelper helper) {
         Identifier cow = Identifier.fromNamespaceAndPath("minecraft", "cow");
@@ -348,6 +353,7 @@ public final class PickerExportGameTestsLogic {
      * A well-formed config that simply carries no eyes is refused by the usable-eyes check. In
      * game: choose a mob in the picker, delete every eye with {@code /sg delete}, and run {@code
      * /sg export}; the export is refused because there are no eyes to draw.
+     * @param helper the GameTest helper for the test structure
      */
     public static void exportRejectsConfigWithNoUsableEyes(GameTestHelper helper) {
         Tag empty =
@@ -375,6 +381,7 @@ public final class PickerExportGameTestsLogic {
     /**
      * An empty compound is missing required fields, so it never reaches the usable-eyes check. No
      * in-game form with an unmodified client; guards the server against a forged export packet.
+     * @param helper the GameTest helper for the test structure
      */
     public static void exportRejectsEmptyPayloadAsMalformed(GameTestHelper helper) {
         Component result =
@@ -397,6 +404,7 @@ public final class PickerExportGameTestsLogic {
     /**
      * Export refuses the ender dragon. No in-game form with an unmodified client, which cannot
      * choose the dragon in the picker; guards the server against a forged export packet.
+     * @param helper the GameTest helper for the test structure
      */
     public static void exportRejectsEnderDragon(GameTestHelper helper) {
         Component result =
@@ -420,6 +428,7 @@ public final class PickerExportGameTestsLogic {
      * rather than something DFU swallows into a default, and the service refuses the payload as
      * malformed. No in-game form with an unmodified client; guards the server against a forged
      * export packet.
+     * @param helper the GameTest helper for the test structure
      */
     public static void exportRejectsGarbageTypedField(GameTestHelper helper) {
         CompoundTag garbage = new CompoundTag();
@@ -445,6 +454,7 @@ public final class PickerExportGameTestsLogic {
     /**
      * Export refuses an entity type the server does not know. No in-game form with an unmodified
      * client, which exports only mobs that exist; guards the server against a forged export packet.
+     * @param helper the GameTest helper for the test structure
      */
     public static void exportRejectsUnknownEntityType(GameTestHelper helper) {
         Identifier type = Identifier.fromNamespaceAndPath("somegoogly", "not_a_real_mob");
@@ -466,6 +476,7 @@ public final class PickerExportGameTestsLogic {
      * Export refuses geometry outside the validator's limits, such as a non-finite position. No
      * in-game form, since picker commands accept only finite numbers; guards the server against a
      * forged export packet.
+     * @param helper the GameTest helper for the test structure
      */
     public static void exportRejectsUnsafeNumericConfig(GameTestHelper helper) {
         HeadConfig head = new HeadConfig("head");
@@ -530,6 +541,7 @@ public final class PickerExportGameTestsLogic {
      * is written. In game: this needs a datapack whose definitions already total 4,096 eyes; then
      * one more exported eye reports the unsafe payload in chat, and no file appears in the world's
      * {@code somegoogly-picker} pack.
+     * @param helper the GameTest helper for the test structure
      */
     public static void exportRejectsWhatTheSyncCouldNotCarry(GameTestHelper helper) {
         HeadConfig head = new HeadConfig("head");

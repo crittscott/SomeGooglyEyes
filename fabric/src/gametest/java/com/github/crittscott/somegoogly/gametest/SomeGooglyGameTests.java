@@ -23,11 +23,24 @@ public final class SomeGooglyGameTests {
 
     private static final String TEMPLATE = "somegoogly:empty";
 
+    /** Creates the general game tests. */
+    public SomeGooglyGameTests() {}
+
+    /**
+     * Checks that a command spawn finalizes before applying picker state.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(structure = TEMPLATE, maxTicks = 20)
     public void commandSpawnFinalizesBeforeApplyingPickerState(GameTestHelper helper) {
         PickerSpawnServiceGameTestsLogic.commandSpawnFinalizesBeforeApplyingPickerState(helper);
     }
 
+    /**
+     * Checks that spawn commands refuse the dragon, players, and excluded types.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(structure = TEMPLATE, maxTicks = 20)
     public void spawnCommandsRefuseDragonPlayersAndExcludedTypes(GameTestHelper helper) {
         PickerSpawnServiceGameTestsLogic.spawnCommandsRefuseDragonPlayersAndExcludedTypes(helper);
@@ -36,39 +49,72 @@ public final class SomeGooglyGameTests {
     /**
      * Exercises Fabric's persistent-data attachment save/load rather than only the shared in-memory
      * boundary. In game: see {@link SomeGooglyGameTestsLogic#entityPersistentDataSurvivesSaveLoad}.
+     * @param helper the GameTest helper
      */
     @GameTest(structure = TEMPLATE, maxTicks = 20)
     public void fabricEntityPersistentDataSurvivesSaveLoad(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.entityPersistentDataSurvivesSaveLoad(helper, "Fabric");
     }
 
+    /**
+     * Checks that conversion keeps eye state.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(structure = TEMPLATE, maxTicks = 20)
     public void conversionKeepsEyeState(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.conversionKeepsEyeState(helper);
     }
 
+    /**
+     * Checks that the Googly Eye item stores appearance override.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(structure = TEMPLATE, maxTicks = 20)
     public void googlyEyeItemStoresAppearanceOverride(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.googlyEyeItemStoresAppearanceOverride(helper);
     }
 
+    /**
+     * Checks that Optometrist accepts only shears.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(structure = TEMPLATE, maxTicks = 20)
     public void optometristAcceptsOnlyShears(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.optometristAcceptsOnlyShears(helper);
     }
 
+    /**
+     * Checks that death harvesting rejects nonqualifying kills.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(structure = TEMPLATE, maxTicks = 20)
     public void deathHarvestRejectsNonqualifyingKills(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.deathHarvestRejectsNonqualifyingKills(
                 helper, FakePlayer.get(helper.getLevel()));
     }
 
+    /**
+     * Checks that kills with real shears harvest an eye.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(structure = TEMPLATE, maxTicks = 40)
     public void realShearsKillsHarvestAnEye(GameTestHelper helper) {
         SomeGooglyGameTestsLogic.realShearsKillsHarvestAnEye(
                 helper, FakePlayer.get(helper.getLevel()));
     }
 
+    /**
+     * A client without the mod reads the refusal in English. In game: join a Fabric server that has
+     * this mod from a client that doesn't; the disconnect screen shows a sentence rather than a
+     * translation key.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(structure = TEMPLATE, maxTicks = 40)
     public void requiredClientRefusalCarriesItsText(GameTestHelper helper) {
         TranslatableContents refusal =
@@ -80,7 +126,10 @@ public final class SomeGooglyGameTests {
         helper.succeed();
     }
 
-    /** Fabric's copy event; see the shared test for the End-exit and death steps. */
+    /**
+     * Fabric's copy event; see the shared test for the End-exit and death steps.
+     * @param helper the GameTest helper
+     */
     @GameTest(structure = TEMPLATE, maxTicks = 40)
     public void nativePlayerCopiesKeepEyesOnlyWhileAlive(GameTestHelper helper) {
         LoaderInteractionGameTestsLogic.playerCopiesKeepEyesOnlyWhileAlive(
@@ -95,6 +144,7 @@ public final class SomeGooglyGameTests {
     /**
      * Fabric's registered use callbacks; see the shared test for the in-game steps.
      * Protection-listener ordering is checked by hand, so no refusal is exercised here.
+     * @param helper the GameTest helper
      */
     @GameTest(structure = TEMPLATE, maxTicks = 40)
     public void nativeUseHooksHonorResults(GameTestHelper helper) {

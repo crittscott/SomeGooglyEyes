@@ -27,6 +27,8 @@ public final class NeoForgeClientConfig {
     /**
      * Register the CLIENT config spec and copy its values into {@code ClientConfig} on load and
      * reload.
+     * @param modContainer the mod container
+     * @param modBus the mod event bus
      */
     public static void register(IEventBus modBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.CLIENT, SPEC, ClientConfig.FILE_NAME);

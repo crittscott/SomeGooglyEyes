@@ -64,6 +64,9 @@ public class EyeConfigReloadListener extends SimpleJsonResourceReloadListener<Js
      * Construct the file path for {@code typeId}'s eye definition. Does not check filesystem
      * containment; callers accepting a client-authored identifier must first require membership in
      * the entity registry.
+     * @param packRoot the datapack's root directory
+     * @param typeId the entity type id
+     * @return the path of the entity type's eye file within the pack
      */
     public static Path eyeFile(Path packRoot, Identifier typeId) {
         Identifier file = EYE_FILES.idToFile(typeId);

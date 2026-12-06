@@ -21,10 +21,22 @@ import java.util.Map;
  */
 public final class ModelMemo<K, V> {
 
-    /** Computes the value for a (model, token) pair. Called only on a miss. */
+    /** Creates the model memo. */
+    public ModelMemo() {}
+
+    /**
+     * Computes the value for a (model, token) pair. Called only on a miss.
+     * @param <V> the resolved value type
+     * @param <K> the model key type
+     */
     @FunctionalInterface
     public interface Resolver<K, V> {
-        /** Resolve a token, or return {@code null} when it names nothing in the model. */
+        /**
+         * Resolve a token, or return {@code null} when it names nothing in the model.
+         * @param token the attach token to resolve
+         * @param model the model instance to search
+         * @return the resolved value, or {@code null} if the token names nothing
+         */
         @Nullable V resolve(K model, String token);
     }
 
@@ -40,6 +52,10 @@ public final class ModelMemo<K, V> {
      *
      * <p>Pass the resolver as an object rather than a bound method reference: a capturing lambda
      * would allocate on every call, and this is on the per-frame render path.
+     * @param token the attach token to resolve
+     * @param model the model instance to look in
+     * @param resolver computes the value on a miss
+     * @return the cached or newly resolved value, or {@code null} if the token names nothing
      */
     @Nullable
     public V get(K model, String token, Resolver<K, V> resolver) {

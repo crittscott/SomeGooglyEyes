@@ -375,7 +375,11 @@ public final class GooglyServerCommands {
         return Component.translatable(value ? "somegoogly.value.true" : "somegoogly.value.false");
     }
 
-    /** Register the server-owned world-mutation branches of {@code /sg}. */
+    /**
+     * Register the server-owned world-mutation branches of {@code /sg}.
+     * @param buildContext the registry context for registry-backed arguments
+     * @param dispatcher the server command dispatcher to register into
+     */
     public static void register(
             CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
         dispatcher.register(

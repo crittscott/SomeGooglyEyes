@@ -21,6 +21,11 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 @Mod(SomeGooglyCommon.MOD_ID)
 public final class SomeGooglyForge {
 
+    /**
+     * Creates a some googly forge.
+     *
+     * @param context the mod loading context
+     */
     public SomeGooglyForge(FMLJavaModLoadingContext context) {
         // Eye configs are loaded from datapacks on the server (EyeConfigReloadListener) and synced
         // to clients (EyeConfigSyncPacket); nothing to load at construction time.

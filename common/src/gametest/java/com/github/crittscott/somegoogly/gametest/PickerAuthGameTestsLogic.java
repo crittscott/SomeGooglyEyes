@@ -30,6 +30,8 @@ public final class PickerAuthGameTestsLogic {
      * A sender gets at most one picker request per tick, and clearing its record resets the limit.
      * No in-game form, since a player at the keyboard cannot send two picker requests in one tick;
      * guards the server against custom-payload spam from a modified client.
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void pickerRequestsThrottlePerTick(GameTestHelper helper, ServerPlayer player) {
         PickerGate.onPlayerLeft(player.getUUID());
@@ -57,6 +59,7 @@ public final class PickerAuthGameTestsLogic {
      * refused. In game, on a disposable world with {@code allowSpawnAll = true}: as a creative
      * operator, run {@code /sg spawnall minecraft} twice within 10 seconds; the second is refused.
      * After the cooldown it runs again.
+     * @param helper the GameTest helper for the test structure
      */
     public static void spawnAllHasAServerWideCooldown(GameTestHelper helper) {
         MinecraftServer server = helper.getLevel().getServer();
@@ -85,6 +88,8 @@ public final class PickerAuthGameTestsLogic {
      * as an operator in survival, run {@code /sg spawn minecraft:cow}; a red message names the
      * requirement and no cow appears. Switch to creative and tab completion offers {@code /sg
      * spawn} without rejoining.
+     * @param helper the GameTest helper for the test structure
+     * @param player the loader's fake player that performs the test's actions
      */
     public static void pickerCommandsFailForSurvivalOperators(
             GameTestHelper helper, ServerPlayer player) {
