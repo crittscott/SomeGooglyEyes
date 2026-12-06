@@ -144,13 +144,19 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#EYE_OVERRIDES" class="member-name-link">EYE_OVERRIDES</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">NBT key of the appearance-override compound.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#HAS_EYES" class="member-name-link">HAS_EYES</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">NBT key of the has-eyes flag.</div>
+</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#VARIANT_ROLL" class="member-name-link">VARIANT_ROLL</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">NBT key of the placement-variant roll.</div>
+</div>
 </div>
 </section>
 </li>
@@ -296,6 +302,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="EYE_OVERRIDES">
 <h3>EYE_OVERRIDES</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">EYE_OVERRIDES</span></div>
+<div class="block">NBT key of the appearance-override compound.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -310,6 +317,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="HAS_EYES">
 <h3>HAS_EYES</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">HAS_EYES</span></div>
+<div class="block">NBT key of the has-eyes flag.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -324,6 +332,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="VARIANT_ROLL">
 <h3>VARIANT_ROLL</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">VARIANT_ROLL</span></div>
+<div class="block">NBT key of the placement-variant roll.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -348,6 +357,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">applySnapshot</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity,
  <a href="EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a>&nbsp;snapshot)</span></div>
 <div class="block">Install a synchronized snapshot on the client without broadcasting it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity the snapshot belongs to</dd>
+<dd><code>snapshot</code> - the received state</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -355,6 +369,10 @@ loadScripts(document, 'script');</script>
 <h3>clearTints</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clearTints</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
 <div class="block">Drop both tint overrides so the mob's eyes fall back to their config colors; broadcasts.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to update</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -369,6 +387,11 @@ loadScripts(document, 'script');</script>
  source that never had a chance at eyes (eyeless, no appearance, and a type with no usable
  definition, such as a tadpole growing into a frog) has no decision worth carrying, so the
  target keeps its own spawn roll.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - the entity being replaced</dd>
+<dd><code>target</code> - its replacement</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -376,6 +399,10 @@ loadScripts(document, 'script');</script>
 <h3>disableAndClearProperties</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">disableAndClearProperties</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
 <div class="block">Disable eyes and clear their entity-wide appearance with one synchronization.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to update</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -384,6 +411,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">enableWithProperties</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity,
  <a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a>&nbsp;properties)</span></div>
 <div class="block">Apply a portable appearance, reroll placement, and enable eyes with one synchronization.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to update</dd>
+<dd><code>properties</code> - the appearance to apply</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -395,6 +427,12 @@ loadScripts(document, 'script');</script>
  eyeless mob stores none. Maps onto the current age config's weighted variants. Defaults to 0
  (the first variant) when unset. A stored value outside 0..1 (an edited save) reads clamped
  into range, and a non-finite one as 0.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to read</dd>
+<dt>Returns:</dt>
+<dd>the roll, 0..1</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -402,6 +440,12 @@ loadScripts(document, 'script');</script>
 <h3>hasEyes</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasEyes</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
 <div class="block">Whether the entity currently has eyes; <code>false</code> when the flag has never been set.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to check</dd>
+<dt>Returns:</dt>
+<dd>whether it has eyes</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -415,6 +459,12 @@ loadScripts(document, 'script');</script>
  in the save. Broadcasts to current trackers only when eyes turned on, since an eyeless entity
  already matches every client's default; later trackers get the state from the start-tracking
  sync.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to initialize</dd>
+<dd><code>hasEyes</code> - whether it gets eyes</dd>
+<dd><code>variantRoll</code> - its placement roll, stored only when it gets eyes</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -425,6 +475,12 @@ loadScripts(document, 'script');</script>
  eyes and no appearance overrides. The start-tracking and spawn-time syncs skip the packet in
  this case; a mid-life mutation always sends, because the client may then hold a snapshot that
  has to be transitioned back to the default.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to check</dd>
+<dt>Returns:</dt>
+<dd>whether it holds the default state</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -432,6 +488,12 @@ loadScripts(document, 'script');</script>
 <h3>isInitialized</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isInitialized</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
 <div class="block">Whether the server has made this entity's one-time natural-eye decision.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to check</dd>
+<dt>Returns:</dt>
+<dd>whether the decision is stored</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -440,6 +502,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a></span>&nbsp;<span class="element-name">readProperties</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
 <div class="block">Read the mob's appearance override as <a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state"><code>AppearanceOverride</code></a> (<a href="AppearanceOverride.html#EMPTY"><code>AppearanceOverride.EMPTY</code></a> when none). The override compound is the same <a href="AppearanceOverride.html#toNbt()"><code>AppearanceOverride.toNbt()</code></a> schema an eye item carries, so item↔mob transfer is a straight
  property copy.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to read</dd>
+<dt>Returns:</dt>
+<dd>its appearance override</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -449,6 +517,11 @@ loadScripts(document, 'script');</script>
  net.minecraft.server.level.ServerPlayer&nbsp;player)</span></div>
 <div class="block">Send one newly tracking player the entity's snapshot, unless it equals the client default
  (<a href="#isDefaultState(net.minecraft.world.entity.Entity)"><code>isDefaultState(net.minecraft.world.entity.Entity)</code></a>).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the tracked entity</dd>
+<dd><code>player</code> - the player now tracking it</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -457,6 +530,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setCorneaTint</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity,
  <a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a>&nbsp;color)</span></div>
 <div class="block">Override the cornea color for every one of the mob's eyes; broadcasts.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to update</dd>
+<dd><code>color</code> - the cornea color</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -466,6 +544,11 @@ loadScripts(document, 'script');</script>
  @Nullable
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;glow)</span></div>
 <div class="block"><code>null</code> clears the override (eyes fall back to per-eye config glow).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to update</dd>
+<dd><code>glow</code> - the glow override, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -475,6 +558,11 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;hasEyes)</span></div>
 <div class="block">Flip the on/off flag and broadcast, leaving the appearance overrides and any stored variant
  roll untouched; turning eyes on for an entity that never had a roll draws one.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to update</dd>
+<dd><code>hasEyes</code> - whether it has eyes</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -483,6 +571,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setIrisTint</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity,
  <a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a>&nbsp;color)</span></div>
 <div class="block">Override the iris color for every one of the mob's eyes; broadcasts.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to update</dd>
+<dd><code>color</code> - the iris color</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -492,6 +585,11 @@ loadScripts(document, 'script');</script>
  <a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state">AppearanceOverride</a>&nbsp;properties)</span></div>
 <div class="block">Replace the mob's whole appearance override (used by the slimy eye and harvest). Writes the
  <a href="AppearanceOverride.html" title="class in com.github.crittscott.somegoogly.eye.state"><code>AppearanceOverride</code></a> as the <code>somegoogly:eyeOverrides</code> compound and broadcasts.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to update</dd>
+<dd><code>properties</code> - the new appearance override</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -499,6 +597,12 @@ loadScripts(document, 'script');</script>
 <h3>snapshot</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a></span>&nbsp;<span class="element-name">snapshot</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
 <div class="block">Read all synchronized fields as one coherent value.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to read</dd>
+<dt>Returns:</dt>
+<dd>its snapshot</dd>
+</dl>
 </section>
 </li>
 </ul>

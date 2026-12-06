@@ -116,19 +116,27 @@ loadScripts(document, 'script');</script>
  net.minecraft.network.chat.Component&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;icon,
  net.minecraft.world.item.CreativeModeTab.DisplayItemsGenerator&nbsp;displayItems)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Register a creative tab built from <code>title</code>, <code>icon</code>, and <code>displayItems</code>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a><wbr>&lt;net.minecraft.core.component.DataComponentType&lt;T&gt;&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#dataComponent(java.lang.String,java.util.function.Supplier)" class="member-name-link">dataComponent</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;net.minecraft.core.component.DataComponentType&lt;T&gt;&gt;&nbsp;factory)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Register a data component type.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends net.minecraft.world.item.Item&gt;<br><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a><wbr>&lt;T&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#item(java.lang.String,java.util.function.Function)" class="member-name-link">item</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;net.minecraft.world.item.Item.Properties,<wbr>T&gt;&nbsp;factory)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Register an item in the mod's namespace on the deferred register.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends net.minecraft.world.item.crafting.RecipeSerializer&lt;?&gt;&gt;<br><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a><wbr>&lt;T&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#recipeSerializer(java.lang.String,java.util.function.Supplier)" class="member-name-link">recipeSerializer</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;T&gt;&nbsp;factory)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Register a recipe serializer.</div>
+</div>
 </div>
 </div>
 </div>
@@ -151,6 +159,10 @@ loadScripts(document, 'script');</script>
 <h3>attach</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">attach</span><wbr><span class="parameters">(net.neoforged.bus.api.IEventBus&nbsp;modBus)</span></div>
 <div class="block">Attach every deferred register to the mod bus; called once from the mod constructor.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>modBus</code> - the mod event bus</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -160,6 +172,16 @@ loadScripts(document, 'script');</script>
  net.minecraft.network.chat.Component&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;icon,
  net.minecraft.world.item.CreativeModeTab.DisplayItemsGenerator&nbsp;displayItems)</span></div>
+<div class="block">Register a creative tab built from <code>title</code>, <code>icon</code>, and <code>displayItems</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>name</code> - the tab's registry path in the mod's namespace</dd>
+<dd><code>title</code> - the tab's displayed title</dd>
+<dd><code>icon</code> - supplies the tab's icon stack</dd>
+<dd><code>displayItems</code> - generates the items the tab lists</dd>
+<dt>Returns:</dt>
+<dd>a supplier of the registered tab</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -168,6 +190,16 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>
 <span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;net.minecraft.core.component.DataComponentType&lt;T&gt;&gt;</span>&nbsp;<span class="element-name">dataComponent</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;net.minecraft.core.component.DataComponentType&lt;T&gt;&gt;&nbsp;factory)</span></div>
+<div class="block">Register a data component type.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the T type</dd>
+<dt>Parameters:</dt>
+<dd><code>name</code> - the registry name</dd>
+<dd><code>factory</code> - the factory that creates the value</dd>
+<dt>Returns:</dt>
+<dd>the data component</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -176,6 +208,16 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T extends net.minecraft.world.item.Item&gt;</span>
 <span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;T&gt;</span>&nbsp;<span class="element-name">item</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;net.minecraft.world.item.Item.Properties,<wbr>T&gt;&nbsp;factory)</span></div>
+<div class="block">Register an item in the mod's namespace on the deferred register.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the item type</dd>
+<dt>Parameters:</dt>
+<dd><code>name</code> - the item's registry path in the mod's namespace</dd>
+<dd><code>factory</code> - creates the item from fresh properties</dd>
+<dt>Returns:</dt>
+<dd>a supplier of the registered item</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -184,6 +226,16 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters-long">&lt;T extends net.minecraft.world.item.crafting.RecipeSerializer&lt;?&gt;&gt;</span>
 <span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;T&gt;</span>&nbsp;<span class="element-name">recipeSerializer</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;T&gt;&nbsp;factory)</span></div>
+<div class="block">Register a recipe serializer.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the serializer class</dd>
+<dt>Parameters:</dt>
+<dd><code>name</code> - the serializer's registry path in the mod's namespace</dd>
+<dd><code>factory</code> - creates the serializer</dd>
+<dt>Returns:</dt>
+<dd>a supplier of the registered serializer</dd>
+</dl>
 </section>
 </li>
 </ul>

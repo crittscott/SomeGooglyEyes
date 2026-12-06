@@ -195,6 +195,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">exactVersionMatchesOnlyItself</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">An exact version matches only itself. In game: entries <code>"1.21"</code> (blue) and <code>
  "1.21.4"</code> (red); zombies spawn with red irises.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -204,6 +208,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A malformed range or blank version never matches. In game: entries <code>"[1.21"</code> (blue) and
  <code>"1.21.4"</code> (red); the server log reports the invalid range and zombies spawn with red
  irises.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -213,6 +221,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Square brackets include a bound and parentheses exclude it. In game: entries <code>
  "[1.21,1.21.4)"</code> (blue) and <code>"1.21.4"</code> (red) give red irises; change the first to
  <code>"[1.21,1.21.4]"</code> and both match, so the first, blue, wins.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -222,6 +234,10 @@ loadScripts(document, 'script');</script>
 <div class="block">With every range below the installed version, the newest generation is used. In game: entries
  <code>"[1.19,1.20)"</code> (blue) and <code>"[1.20,1.21)"</code> (red); zombies spawn with red irises
  and the server log notes that the configs use another version's entry.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -231,6 +247,10 @@ loadScripts(document, 'script');</script>
 <div class="block">With every range above the installed version, the oldest generation is used. In game: entries
  <code>"[1.22,1.23)"</code> (red) and <code>"[1.23,1.24)"</code> (blue); zombies spawn with red irises
  and the server log notes that the configs use another version's entry.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -239,6 +259,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">nearestGapResolvesToOlderNeighbor</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A version in a gap between ranges uses the older neighbor. In game: entries <code>
  "[1.20,1.21)"</code> (red) and <code>"[1.22,1.23)"</code> (blue); zombies spawn with red irises.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -247,6 +271,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">nearestHandlesExactAndMalformedDeclarations</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">The fallback treats exact versions as point ranges and skips malformed ones. In game: entries
  <code>"[1.20"</code> (blue) and <code>"1.20.1"</code> (red); zombies spawn with red irises.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -256,6 +284,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A shorter version pads with zeros, so <code>1.20</code> equals <code>1.20.0</code>. In game: entries
  <code>"[1.20,1.21)"</code> (blue) and <code>"[1.21.4.0,1.22)"</code> (red); zombies spawn with red
  irises.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -265,6 +297,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Exports declare another mod's definitions for that mod's current minor release. In game: with
  an optional mod installed (say version 4.12.4), run <code>/sg exportall</code>; that mod's files
  under <code>somegoogly-export</code> declare <code>"version": "[4.12.4,4.13)"</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -274,6 +310,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A segment of any length compares as a number, so a date-stamped build sorts after an older
  one. No in-game form with stock mods; guards version ordering for mods with date-stamped
  versions.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -283,6 +323,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A loader name in a version says nothing about its age, so <code>1.0.0-forge</code> is <code>
  1.0.0</code>. No in-game form with stock mods; guards version ordering for mods with
  loader-suffixed versions.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 </ul>

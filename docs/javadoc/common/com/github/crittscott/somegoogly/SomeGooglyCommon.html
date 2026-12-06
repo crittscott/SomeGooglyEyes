@@ -107,13 +107,19 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final org.slf4j.Logger</code></div>
 <div class="col-second even-row-color"><code><a href="#LOGGER" class="member-name-link">LOGGER</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The mod's logger.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#MOD_ID" class="member-name-link">MOD_ID</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">The mod's id and resource namespace.</div>
+</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#MOD_NAME" class="member-name-link">MOD_NAME</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The mod's display name.</div>
+</div>
 </div>
 </section>
 </li>
@@ -154,6 +160,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="MOD_ID">
 <h3>MOD_ID</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">MOD_ID</span></div>
+<div class="block">The mod's id and resource namespace.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -168,6 +175,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="MOD_NAME">
 <h3>MOD_NAME</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">MOD_NAME</span></div>
+<div class="block">The mod's display name.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -182,6 +190,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="LOGGER">
 <h3>LOGGER</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">org.slf4j.Logger</span>&nbsp;<span class="element-name">LOGGER</span></div>
+<div class="block">The mod's logger.</div>
 </section>
 </li>
 </ul>
@@ -197,6 +206,12 @@ loadScripts(document, 'script');</script>
 <h3>id</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.resources.ResourceLocation</span>&nbsp;<span class="element-name">id</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
 <div class="block">An internal resource identifier in this mod's namespace.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>path</code> - the identifier's path</dd>
+<dt>Returns:</dt>
+<dd>the identifier <code>somegoogly:path</code></dd>
+</dl>
 </section>
 </li>
 </ul>

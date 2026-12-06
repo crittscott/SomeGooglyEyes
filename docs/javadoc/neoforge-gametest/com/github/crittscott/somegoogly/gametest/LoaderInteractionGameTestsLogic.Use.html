@@ -117,7 +117,9 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.Entity&nbsp;target,
  net.minecraft.world.phys.BlockHitResult&nbsp;hit,
  boolean&nbsp;refused)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Fires the use hook as the given player.</div>
+</div>
 </div>
 </div>
 </div>
@@ -141,6 +143,16 @@ loadScripts(document, 'script');</script>
  @Nullable
  net.minecraft.world.phys.BlockHitResult&nbsp;hit,
  boolean&nbsp;refused)</span></div>
+<div class="block">Fires the use hook as the given player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player who clicks</dd>
+<dd><code>target</code> - the clicked entity, or <code>null</code> for a block or self use</dd>
+<dd><code>hit</code> - the clicked block, or <code>null</code> when no block is clicked</dd>
+<dd><code>refused</code> - whether a protection handler refuses the click before the mod sees it</dd>
+<dt>Returns:</dt>
+<dd>the hook's interaction result</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -185,6 +185,11 @@ loadScripts(document, 'script');</script>
  data/minecraft/eyes/cow.json</code> entry has <code>"enabled": false</code> (refused, item kept); an
  eyeless cow with <code>googlyEyesEnabled = false</code> (refused, item kept); and an eyeless cow
  with it <code>true</code> (the cow gains red-iris eyes and one Slimy Eye is used).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -196,6 +201,11 @@ loadScripts(document, 'script');</script>
  In game: right-click a cow with red-iris eyes using a blue-iris Slimy Eye; the item is kept
  and the cow's eyes stay red and in place. Right-click an eyed horse with a Slimy Eye in hand;
  you mount it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -206,6 +216,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Each application draws a fresh placement. In game: take a pig's eyes off with Optometrist
  shears and put them back with a Slimy Eye, over and over; usually the eyes land on its head,
  but now and then on its rear.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -220,6 +235,10 @@ loadScripts(document, 'script');</script>
  data/minecraft/eyes/cow.json</code> has only an <code>"adult"</code> entry, run <code>/reload</code>, set
  <code>entityOverrides = ["minecraft:cow,100"]</code>, and use a cow spawn egg on an adult cow; the
  calf has no eyes, and once it grows up it does.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -233,6 +252,10 @@ loadScripts(document, 'script');</script>
  spawn cows; none has eyes, and they still have none after <code>googlyEyesEnabled</code> is turned
  back on, while newly spawned cows do. Then set <code>entityOverrides = ["minecraft:cow,0"]</code>
  and rejoin the world; the eyed cows keep their eyes in the same places.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -243,6 +266,11 @@ loadScripts(document, 'script');</script>
 <div class="block">A creative slimy-eye application succeeds and gains the target eyes, but spends no eye from
  the stack. In game: in creative, right-click an eyeless cow with a Slimy Eye; the cow gains
  eyes and the stack count does not change.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -256,6 +284,11 @@ loadScripts(document, 'script');</script>
  right-click the air and nothing happens; sneak and right-click a mob that already has eyes,
  or a block, and nothing happens either; sneak and right-click the air, and you have eyes
  (visible in third person) and the Slimy Eye is used.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>player</code> - the loader's fake player that performs the test's actions</dd>
+</dl>
 </section>
 </li>
 </ul>

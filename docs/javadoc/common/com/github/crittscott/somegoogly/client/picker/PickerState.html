@@ -480,6 +480,10 @@ loadScripts(document, 'script');</script>
 <h3>authoredConfigs</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.ResourceLocation,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../config/EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&gt;&gt;</span>&nbsp;<span class="element-name">authoredConfigs</span>()</div>
 <div class="block">Committed drafts grouped by species and age for age-preserving bulk export.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the committed configs by entity type, then age selector</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -506,6 +510,12 @@ loadScripts(document, 'script');</script>
  float&nbsp;y,
  float&nbsp;z)</span></div>
 <div class="block">The CLI <code>create x y z</code> op: start a fresh current eye at the given position.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>x</code> - the eye's X offset from the attach joint</dd>
+<dd><code>y</code> - the eye's Y offset from the attach joint</dd>
+<dd><code>z</code> - the eye's Z offset from the attach joint</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -514,6 +524,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">currentDraftAge</span>()</div>
 <div class="block">The life stage of the selected draft, or null before any selection.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the draft's age selector, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -522,6 +536,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeDraft.html" title="class in com.github.crittscott.somegoogly.client.picker">EyeDraft</a></span>&nbsp;<span class="element-name">currentEye</span>()</div>
 <div class="block">The live draft eye, or <code>null</code> in the empty state. Mutate via the <code>set*</code> ops.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the draft eye, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -529,6 +547,10 @@ loadScripts(document, 'script');</script>
 <h3>currentEyeCount</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">currentEyeCount</span>()</div>
 <div class="block">Eyes saved in the current variant.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the number of saved eyes</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -537,6 +559,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PickerState.ListedEye.html" title="class in com.github.crittscott.somegoogly.client.picker">PickerState.ListedEye</a>&gt;</span>&nbsp;<span class="element-name">currentEyes</span>()</div>
 <div class="block">Borrowed view of the current variant's eye list. Rendering and feedback callers must not
  mutate the returned list or its entries.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the current variant's saved eyes</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -545,6 +571,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">currentPart</span>()</div>
 <div class="block">The part token used as the placement frame, or <code>null</code> for <code>none</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the current part token, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -552,6 +582,10 @@ loadScripts(document, 'script');</script>
 <h3>currentVariant</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PickerState.DraftVariant.html" title="class in com.github.crittscott.somegoogly.client.picker">PickerState.DraftVariant</a></span>&nbsp;<span class="element-name">currentVariant</span>()</div>
 <div class="block">The variant currently being edited (never null; the list always holds at least one).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the current variant</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -560,6 +594,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">cyclePart</span><wbr><span class="parameters">(int&nbsp;dir)</span></div>
 <div class="block">Move through the chosen model's part list by a signed offset, wrapping at both ends. Positive
  values move toward the next part; negative values move toward the previous part.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dir</code> - how many parts to move, signed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -576,6 +614,12 @@ loadScripts(document, 'script');</script>
 <div class="block">The CLI <code>delete &lt;n&gt;</code> op (1-based): remove an eye from the current variant. Cross
  targets are flat list indexes, so every later eye's target moves down one and a target on the
  deleted eye is cleared.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>oneBased</code> - the eye's 1-based index</dd>
+<dt>Returns:</dt>
+<dd>false if the index is out of range</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -584,6 +628,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">deleteVariant</span><wbr><span class="parameters">(int&nbsp;oneBased)</span></div>
 <div class="block">The CLI <code>variant del &lt;n&gt;</code> op (1-based). Refuses to remove the last variant (there is
  always at least one). Returns false if out of range or it would empty the list.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>oneBased</code> - the variant's 1-based index</dd>
+<dt>Returns:</dt>
+<dd>true if the variant was removed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -593,6 +643,12 @@ loadScripts(document, 'script');</script>
 <div class="block">The CLI <code>dupe &lt;n&gt;</code> op (1-based): copy a saved eye into a fresh unsaved draft — like
  <code>select</code>, but nothing is selected, so the next <code>save</code> appends instead of
  overwriting. Adopts the source eye's part; replaces any existing unsaved draft.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>oneBased</code> - the saved eye's 1-based index</dd>
+<dt>Returns:</dt>
+<dd>false if the index is out of range</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -600,6 +656,10 @@ loadScripts(document, 'script');</script>
 <h3>isActive</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isActive</span>()</div>
 <div class="block">Whether the picker is on (preview layers, HUD, and keybinds all key off this).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true while the picker is on</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -607,6 +667,12 @@ loadScripts(document, 'script');</script>
 <h3>isActiveTarget</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isActiveTarget</span><wbr><span class="parameters">(net.minecraft.world.entity.LivingEntity&nbsp;entity)</span></div>
 <div class="block">Whether the picker is active and <code>entity</code> is the mob it currently targets.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity being rendered</dd>
+<dt>Returns:</dt>
+<dd>true if the picker is on and targets that entity</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -614,6 +680,10 @@ loadScripts(document, 'script');</script>
 <h3>lockOn</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.network.chat.Component</span>&nbsp;<span class="element-name">lockOn</span>()</div>
 <div class="block">Choose the entity under the crosshair and return localized status feedback.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>feedback naming the chosen mob, or why none was chosen</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -622,6 +692,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">newVariant</span>()</div>
 <div class="block">The CLI <code>variant new</code> op: append a fresh empty variant and switch to it. Returns its
  1-based index.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the new variant's 1-based index</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -629,6 +703,10 @@ loadScripts(document, 'script');</script>
 <h3>partIndex</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">partIndex</span>()</div>
 <div class="block">Index into <a href="#parts()"><code>parts()</code></a> of the current placement-frame part.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the current part's 0-based index</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -637,6 +715,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">parts</span>()</div>
 <div class="block">Borrowed view of the chosen mob's selectable part tokens in enumeration order. Callers must
  not mutate the returned backing list.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the chosen mob's part tokens</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -658,6 +740,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Save the current eye: overwrite the selected slot in place, or append a new one if none is
  selected. Returns false if there is no part to attach to. After an append the new eye becomes
  selected, so an immediate re-save updates it rather than duplicating it.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true if the eye was saved</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -666,6 +752,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">select</span><wbr><span class="parameters">(int&nbsp;oneBased)</span></div>
 <div class="block">The CLI <code>select &lt;n&gt;</code> op (1-based): load a saved eye from the current variant for
  adjustment.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>oneBased</code> - the saved eye's 1-based index</dd>
+<dt>Returns:</dt>
+<dd>false if the index is out of range</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -674,6 +766,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PickerState.ListedEye.html" title="class in com.github.crittscott.somegoogly.client.picker">PickerState.ListedEye</a>&gt;</span>&nbsp;<span class="element-name">previewEyes</span>()</div>
 <div class="block">The saved eyes a preview draws: those with a part, except the selected one, shown live as the
  draft.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the saved eyes the preview draws</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -681,6 +777,10 @@ loadScripts(document, 'script');</script>
 <h3>selectedIndex</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">selectedIndex</span>()</div>
 <div class="block">Index of the saved eye being edited, or <a href="#NO_SELECTION"><code>NO_SELECTION</code></a>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the selected eye's 0-based index</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -689,6 +789,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">selectVariant</span><wbr><span class="parameters">(int&nbsp;oneBased)</span></div>
 <div class="block">The CLI <code>variant &lt;n&gt;</code> op (1-based): switch to a variant for editing; false if out of
  range.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>oneBased</code> - the variant's 1-based index</dd>
+<dt>Returns:</dt>
+<dd>true if the variant was selected</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -698,6 +804,12 @@ loadScripts(document, 'script');</script>
  float&nbsp;g,
  float&nbsp;b)</span></div>
 <div class="block">Set the current draft eye's configured cornea RGB channels.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>r</code> - the red channel</dd>
+<dd><code>g</code> - the green channel</dd>
+<dd><code>b</code> - the blue channel</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -708,6 +820,12 @@ loadScripts(document, 'script');</script>
  the eye at 1-based list index <code>oneBased</code> (<code>&lt;= 0</code> clears it). The target must be a
  <i>different</i> eye that shares the current part — cross-eye is same-head only. Returns
  false if out of range, the edited eye itself, or on a different part.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>oneBased</code> - the target eye's 1-based index, or <code>&lt;= 0</code> to clear</dd>
+<dt>Returns:</dt>
+<dd>true if the target was set or cleared</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -715,6 +833,10 @@ loadScripts(document, 'script');</script>
 <h3>setDepth</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setDepth</span><wbr><span class="parameters">(float&nbsp;v)</span></div>
 <div class="block">Thickness multiplier along the look axis (1 = standard).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>v</code> - the new depth multiplier</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -722,6 +844,10 @@ loadScripts(document, 'script');</script>
 <h3>setEyeScale</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setEyeScale</span><wbr><span class="parameters">(float&nbsp;v)</span></div>
 <div class="block">Set the current draft eye's overall scale.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>v</code> - the new eye scale</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -729,6 +855,10 @@ loadScripts(document, 'script');</script>
 <h3>setGlow</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setGlow</span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
 <div class="block">Set whether the current draft eye renders full-bright.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>v</code> - true to make the eye glow</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -738,6 +868,12 @@ loadScripts(document, 'script');</script>
  float&nbsp;g,
  float&nbsp;b)</span></div>
 <div class="block">Set the current draft eye's configured iris RGB channels.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>r</code> - the red channel</dd>
+<dd><code>g</code> - the green channel</dd>
+<dd><code>b</code> - the blue channel</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -745,6 +881,10 @@ loadScripts(document, 'script');</script>
 <h3>setIrisScale</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setIrisScale</span><wbr><span class="parameters">(float&nbsp;v)</span></div>
 <div class="block">Set the current draft eye's iris scale.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>v</code> - the new pupil size relative to the eye</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -754,6 +894,12 @@ loadScripts(document, 'script');</script>
 <div class="block">The CLI <code>part &lt;name&gt;</code> op; false if no such part. The typed token is suffix-matched
  against the enumerated path tokens, so a bare leaf (e.g. <code>head</code>) selects <code>
  root/body/head</code>; the selected <code>currentPart</code> is the full canonical path it matched.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>token</code> - the typed part name or path suffix</dd>
+<dt>Returns:</dt>
+<dd>true if a part matched</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -761,6 +907,12 @@ loadScripts(document, 'script');</script>
 <h3>setPartByNumber</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">setPartByNumber</span><wbr><span class="parameters">(int&nbsp;oneBased)</span></div>
 <div class="block">The CLI <code>part &lt;number&gt;</code> op (1-based); false if out of range.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>oneBased</code> - the part's 1-based index</dd>
+<dt>Returns:</dt>
+<dd>true if the part was selected</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -771,6 +923,12 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&gt;&nbsp;z)</span></div>
 <div class="block">The CLI <code>move x y z</code> op: set absolute position; an empty value leaves that axis
  unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>x</code> - the new X offset from the attach joint</dd>
+<dd><code>y</code> - the new Y offset from the attach joint</dd>
+<dd><code>z</code> - the new Z offset from the attach joint</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -779,6 +937,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setRotation</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&gt;&nbsp;inclination,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&gt;&nbsp;azimuth)</span></div>
 <div class="block">The CLI <code>rot inclination azimuth</code> op; an empty value leaves that angle unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>inclination</code> - the angle from the part's +Y axis, in degrees</dd>
+<dd><code>azimuth</code> - the angle from the part's +X axis, in degrees</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -786,6 +949,10 @@ loadScripts(document, 'script');</script>
 <h3>setVariantWeight</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setVariantWeight</span><wbr><span class="parameters">(double&nbsp;w)</span></div>
 <div class="block">The CLI <code>variant weight &lt;w&gt;</code> op: set the current variant's relative weight.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>w</code> - the new relative weight</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -794,6 +961,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.entity.LivingEntity</span>&nbsp;<span class="element-name">target</span>()</div>
 <div class="block">The mob currently being edited, or <code>null</code> when none is chosen or it has been unloaded.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the targeted mob, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -802,6 +973,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.resources.ResourceLocation</span>&nbsp;<span class="element-name">targetType</span>()</div>
 <div class="block">The selected draft's entity type, or <code>null</code> before any mob has been chosen.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the draft's entity type, or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -809,6 +984,10 @@ loadScripts(document, 'script');</script>
 <h3>toConfig</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../config/EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a></span>&nbsp;<span class="element-name">toConfig</span>()</div>
 <div class="block">Build the runtime config for the mob being edited, grouped by part into heads (for export).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the runtime config built from the current variants</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -816,6 +995,10 @@ loadScripts(document, 'script');</script>
 <h3>totalEyeCount</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">totalEyeCount</span>()</div>
 <div class="block">Eyes saved across all variants (the export guard).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the total number of saved eyes</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -830,6 +1013,10 @@ loadScripts(document, 'script');</script>
 <h3>variantCount</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">variantCount</span>()</div>
 <div class="block">How many placement-variant drafts the current editing session holds.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the number of variants</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -837,6 +1024,10 @@ loadScripts(document, 'script');</script>
 <h3>variantIndex</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">variantIndex</span>()</div>
 <div class="block">Index into <a href="#variants()"><code>variants()</code></a> of the variant being edited.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the current variant's 0-based index</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -845,6 +1036,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PickerState.DraftVariant.html" title="class in com.github.crittscott.somegoogly.client.picker">PickerState.DraftVariant</a>&gt;</span>&nbsp;<span class="element-name">variants</span>()</div>
 <div class="block">Borrowed view of the variants being authored for the chosen mob. Callers must not mutate the
  list or its elements; use the variant operations instead.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the chosen mob's draft variants</dd>
+</dl>
 </section>
 </li>
 </ul>

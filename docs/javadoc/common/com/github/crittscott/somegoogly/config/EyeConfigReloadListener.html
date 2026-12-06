@@ -249,6 +249,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Construct the file path for <code>typeId</code>'s eye definition. Does not check filesystem
  containment; callers accepting a client-authored identifier must first require membership in
  the entity registry.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>packRoot</code> - the datapack's root directory</dd>
+<dd><code>typeId</code> - the entity type id</dd>
+<dt>Returns:</dt>
+<dd>the path of the entity type's eye file within the pack</dd>
+</dl>
 </section>
 </li>
 <li>

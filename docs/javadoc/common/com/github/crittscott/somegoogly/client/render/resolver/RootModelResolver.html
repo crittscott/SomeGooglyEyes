@@ -132,7 +132,9 @@ implements <a href="EyeAttachmentResolver.html" title="interface in com.github.c
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">RootModelResolver</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates the root model resolver.</div>
+</div>
 </div>
 </section>
 </li>
@@ -198,6 +200,7 @@ implements <a href="EyeAttachmentResolver.html" title="interface in com.github.c
 <section class="detail" id="&lt;init&gt;()">
 <h3>RootModelResolver</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">RootModelResolver</span>()</div>
+<div class="block">Creates the root model resolver.</div>
 </section>
 </li>
 </ul>
@@ -217,6 +220,10 @@ implements <a href="EyeAttachmentResolver.html" title="interface in com.github.c
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="EyeAttachmentResolver.html#handles(net.minecraft.client.model.EntityModel)">handles</a></code>&nbsp;in interface&nbsp;<code><a href="EyeAttachmentResolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">EyeAttachmentResolver</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model to test</dd>
+<dt>Returns:</dt>
+<dd>whether this resolver can walk the model</dd>
 </dl>
 </section>
 </li>
@@ -230,6 +237,10 @@ implements <a href="EyeAttachmentResolver.html" title="interface in com.github.c
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="EyeAttachmentResolver.html#enumerateParts(net.minecraft.client.model.EntityModel)">enumerateParts</a></code>&nbsp;in interface&nbsp;<code><a href="EyeAttachmentResolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">EyeAttachmentResolver</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model to enumerate</dd>
+<dt>Returns:</dt>
+<dd>the model's selectable attachment tokens</dd>
 </dl>
 </section>
 </li>
@@ -251,6 +262,11 @@ implements <a href="EyeAttachmentResolver.html" title="interface in com.github.c
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="EyeAttachmentResolver.html#canonicalToken(net.minecraft.client.model.EntityModel,java.lang.String)">canonicalToken</a></code>&nbsp;in interface&nbsp;<code><a href="EyeAttachmentResolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">EyeAttachmentResolver</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>model</code> - the entity model the token belongs to</dd>
+<dd><code>storedToken</code> - the stored attach token</dd>
+<dt>Returns:</dt>
+<dd>the canonical path token, or <code>storedToken</code> if it names no part</dd>
 </dl>
 </section>
 </li>
@@ -273,7 +289,10 @@ implements <a href="EyeAttachmentResolver.html" title="interface in com.github.c
 <dt>Specified by:</dt>
 <dd><code><a href="ModelMemo.Resolver.html#resolve(K,java.lang.String)">resolve</a></code>&nbsp;in interface&nbsp;<code><a href="ModelMemo.Resolver.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">ModelMemo.Resolver</a>&lt;net.minecraft.client.model.EntityModel&lt;?&gt;,<wbr><a href="Attachment.html" title="interface in com.github.crittscott.somegoogly.client.render.resolver">Attachment</a>&gt;</code></dd>
 <dt>Parameters:</dt>
+<dd><code>model</code> - the model instance to search</dd>
 <dd><code>partToken</code> - the configured attachment token (a string part name, possibly camelCase)</dd>
+<dt>Returns:</dt>
+<dd>the resolved value, or <code>null</code> if the token names nothing</dd>
 </dl>
 </section>
 </li>
