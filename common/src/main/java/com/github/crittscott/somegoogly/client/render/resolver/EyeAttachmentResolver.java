@@ -39,6 +39,9 @@ public interface EyeAttachmentResolver extends ModelMemo.Resolver<Object, Attach
     /**
      * List selectable attachment tokens for this model, in a stable order (used by the part
      * picker). Default: none (the resolver doesn't support enumeration / picker authoring).
+     *
+     * @param model the entity model to enumerate
+     * @return the model's selectable attachment tokens
      */
     default List<String> enumerateParts(Object model) {
         return List.of();
@@ -54,12 +57,21 @@ public interface EyeAttachmentResolver extends ModelMemo.Resolver<Object, Attach
      *
      * <p>Default: identity (the resolver's enumeration vocabulary already matches stored tokens,
      * e.g. named bones).
+     *
+     * @param model the entity model the token belongs to
+     * @param storedToken the stored attach token
+     * @return the canonical path token, or {@code storedToken} if it names no part
      */
     default String canonicalToken(Object model, String storedToken) {
         return storedToken;
     }
 
-    /** Whether this resolver knows how to walk the given model's part tree. */
+    /**
+     * Whether this resolver knows how to walk the given model's part tree.
+     *
+     * @param model the entity model to test
+     * @return whether this resolver can walk the model
+     */
     boolean handles(Object model);
 
     /**
@@ -71,6 +83,9 @@ public interface EyeAttachmentResolver extends ModelMemo.Resolver<Object, Attach
     /**
      * Normalizes a single token/part-name segment so camelCase field names match snake_case
      * child-map keys.
+     *
+     * @param s the segment to normalize
+     * @return the segment lowercased with everything but letters and digits removed
      */
     static String normalize(String s) {
         return NON_ALPHANUMERIC.matcher(s.toLowerCase(Locale.ROOT)).replaceAll("");
@@ -81,6 +96,9 @@ public interface EyeAttachmentResolver extends ModelMemo.Resolver<Object, Attach
      * (no slash) yields a one-element list; a blank token yields an empty list. Each segment is
      * {@link #normalize}d, so {@code "Body/leftHead"} and {@code "body/left_head"} produce the same
      * list.
+     *
+     * @param token the attach token to split
+     * @return the token's normalized, non-empty segments in order
      */
     static List<String> segments(String token) {
         List<String> out = new ArrayList<>();
@@ -99,6 +117,10 @@ public interface EyeAttachmentResolver extends ModelMemo.Resolver<Object, Attach
      * and a stored {@code "body/head"} matches it too while distinguishing two parts both named
      * {@code head} under different parents. An empty stored token never matches (callers must
      * supply a part).
+     *
+     * @param storedToken the configured attach token to look for
+     * @param candidatePath the full slash path of a candidate part
+     * @return whether the candidate path ends with the stored token's segments
      */
     public static boolean pathMatches(String storedToken, String candidatePath) {
         List<String> want = segments(storedToken);
@@ -138,6 +160,8 @@ public interface EyeAttachmentResolver extends ModelMemo.Resolver<Object, Attach
      * ThirdPartyModelWraps}). The caller is responsible for {@code pushPose()}/{@code popPose()}
      * around this call.
      *
+     * @param poseStack the pose stack to move, positioned in the model's base render space
+     * @param model the entity model being rendered
      * @param partToken the configured attachment token (a string part name, possibly camelCase)
      * @param young the render state's baby flag, which selects the model's age branch
      * @return {@code true} if the part was found and the pose moved; {@code false} otherwise

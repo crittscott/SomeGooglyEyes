@@ -106,6 +106,7 @@ public final class SkullEyeState {
     /** The Heads mod's namespace. */
     public static final String HEADS_NAMESPACE = "heads";
 
+    /** Layout id of the Twilight Forest hydra trophy. */
     public static final Identifier HYDRA_TROPHY_LAYOUT =
             Identifier.fromNamespaceAndPath(TWILIGHT_NAMESPACE, "hydra_trophy");
     private static final Map<SkullBlock.Type, EntityType<?>> MOBS =
@@ -122,16 +123,26 @@ public final class SkullEyeState {
     /** The head block entity's side of the eye-state compound, added by a Mixin. */
     public interface Holder {
 
-        /** The compound, or {@code null} if the head has none; read it, don't write it. */
+        /**
+         * The compound, or {@code null} if the head has none; read it, don't write it.
+         *
+         * @return the compound, or {@code null}
+         */
         @Nullable CompoundTag somegoogly$find();
 
-        /** The live compound, created when absent; written in place. */
+        /**
+         * The live compound, created when absent; written in place.
+         *
+         * @return the compound
+         */
         CompoundTag somegoogly$get();
 
         /**
          * Put the compound into the update tag {@code tag} whenever the head has one, eyes or not.
          * The client skips an empty update tag, so a plain head that just lost its eyes would
          * otherwise send nothing and keep them.
+         *
+         * @param tag the block entity's update tag
          */
         default void somegoogly$syncEyes(CompoundTag tag) {
             CompoundTag data = somegoogly$find();
@@ -144,6 +155,10 @@ public final class SkullEyeState {
     /**
      * Whether a head of {@code entity}'s kind can have eyes under that mob's adult {@code config}:
      * it is usable and has a weighted variant with eyes the head shows.
+     *
+     * @param entity the id of the head's mob kind, or {@code null}
+     * @param config that mob's adult config, or {@code null}
+     * @return {@code true} if a head of that kind can have eyes
      */
     public static boolean canHaveEyes(@Nullable Identifier entity, @Nullable RuntimeConfig config) {
         if (entity == null || !RuntimeConfig.isUsable(config)) {
@@ -161,6 +176,9 @@ public final class SkullEyeState {
      * Breaking an eyed head copies its eye state onto the head items among {@code drops}, the loot
      * rolled in {@code context}, where placing one restores it. Other drops, such as a skull
      * candle's candles, are left alone. Every loader runs each finished loot roll through here.
+     *
+     * @param drops the rolled drops, updated in place
+     * @param context the loot context holding the broken head
      */
     public static void copyEyesOntoHeadLoot(List<ItemStack> drops, LootContext context) {
         BlockEntity head = context.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
@@ -178,6 +196,9 @@ public final class SkullEyeState {
     /**
      * The placed head's eye-state compound, or {@code null} if it has none; read it, don't write
      * it.
+     *
+     * @param skull the placed head, or {@code null}
+     * @return the compound, or {@code null}
      */
     @Nullable
     public static CompoundTag data(@Nullable BlockEntity skull) {
@@ -188,6 +209,9 @@ public final class SkullEyeState {
      * The eye-state validated copy of a head's stored eye-state compound, or {@code null} if
      * absent. Only the state keys are kept: a block entity tag can come from a creative client's
      * item, and whatever is kept here is saved and sent to everyone near the head.
+     *
+     * @param tag the block entity tag being loaded
+     * @return the filtered compound, or {@code null}
      */
     @Nullable
     public static CompoundTag loadedData(@Nullable CompoundTag tag) {
@@ -202,6 +226,9 @@ public final class SkullEyeState {
     /**
      * The mob whose eye definition the head {@code block} uses, or {@code null} for any other
      * block.
+     *
+     * @param block the block to look up
+     * @return the mob's id, or {@code null}
      */
     @Nullable
     public static Identifier entityFor(Block block) {
@@ -217,6 +244,9 @@ public final class SkullEyeState {
     /**
      * The mob whose eye definition the head item {@code stack} uses, or {@code null} for any other
      * item.
+     *
+     * @param stack the item to look up
+     * @return the mob's id, or {@code null}
      */
     @Nullable
     public static Identifier entityFor(ItemStack stack) {
@@ -226,6 +256,9 @@ public final class SkullEyeState {
     /**
      * The mob whose eye definition the Heads mod's head block {@code blockId} (floor or wall) uses,
      * or {@code null} for any other block id.
+     *
+     * @param blockId the block's registry id
+     * @return the mob the block stands for, or {@code null} when there is none
      */
     @Nullable
     public static Identifier entityFor(Identifier blockId) {
@@ -236,7 +269,12 @@ public final class SkullEyeState {
         return type == null ? null : EntityType.getKey(type);
     }
 
-    /** Whether this block belongs to the optional Heads mod. */
+    /**
+     * Whether this block belongs to the optional Heads mod.
+     *
+     * @param block the block to look up
+     * @return {@code true} if the block comes from the Heads mod
+     */
     public static boolean isHeadsMod(Block block) {
         return BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(HEADS_NAMESPACE);
     }
@@ -270,7 +308,12 @@ public final class SkullEyeState {
         };
     }
 
-    /** Whether the placed head has eyes; cheap enough to ask every frame. */
+    /**
+     * Whether the placed head has eyes; cheap enough to ask every frame.
+     *
+     * @param skull the placed head, or {@code null}
+     * @return whether it has eyes
+     */
     public static boolean hasEyes(BlockEntity skull) {
         CompoundTag data = data(skull);
         return data != null && data.getBooleanOr(EyeState.HAS_EYES, false);
@@ -280,6 +323,10 @@ public final class SkullEyeState {
      * The indexes of {@code helper}'s heads, from {@code entity}'s definition, that a head of that
      * mob shows, in order: those attached to the part the head reproduces, by default the model's
      * head part (an attachment token whose last segment is {@value EyeConfigModel#PART_HEAD}).
+     *
+     * @param entity the entity to update
+     * @param helper the game-test helper
+     * @return the indices of the head parts that show eyes
      */
     public static int[] headParts(Identifier entity, HeadInfo helper) {
         int[] parts = new int[helper.getHeadCount()];
@@ -384,12 +431,22 @@ public final class SkullEyeState {
                 : token.equals(partToken);
     }
 
-    /** Whether this item carries an enabled head-eye component. */
+    /**
+     * Whether this item carries an enabled head-eye component.
+     *
+     * @param stack the item to read
+     * @return whether it carries eyes
+     */
     public static boolean itemHasEyes(ItemStack stack) {
         return itemSnapshot(stack) != null;
     }
 
-    /** The eye state a head item carries, or {@code null} when it carries none or no eyes. */
+    /**
+     * The eye state a head item carries, or {@code null} when it carries none or no eyes.
+     *
+     * @param stack the item to read
+     * @return the snapshot, or {@code null}
+     */
     @Nullable
     public static Snapshot itemSnapshot(ItemStack stack) {
         Snapshot snapshot = stack.get(ModContent.HEAD_EYES.get());
@@ -399,6 +456,9 @@ public final class SkullEyeState {
     /**
      * Replace the placed head's eye state and send it to every client in range through a block
      * update; server side only.
+     *
+     * @param skull the placed head
+     * @param snapshot the new eye state
      */
     // Mutation callers supply a loaded head; its level owns the block update.
     @SuppressWarnings("NullAway")
@@ -419,7 +479,12 @@ public final class SkullEyeState {
         return false;
     }
 
-    /** The placed head's eye state; {@link Snapshot#NONE} when it has never had any. */
+    /**
+     * The placed head's eye state; {@link Snapshot#NONE} when it has never had any.
+     *
+     * @param skull the placed head, or {@code null}
+     * @return its snapshot
+     */
     public static Snapshot snapshot(@Nullable BlockEntity skull) {
         CompoundTag data = data(skull);
         return data == null ? Snapshot.NONE : Snapshot.read(data);
@@ -428,6 +493,9 @@ public final class SkullEyeState {
     /**
      * Store {@code snapshot} on the head item {@code stack}, where placing it hands it to the block
      * entity.
+     *
+     * @param stack the head item
+     * @param snapshot the eye state to store
      */
     public static void stampItem(ItemStack stack, Snapshot snapshot) {
         stack.set(ModContent.HEAD_EYES.get(), snapshot);
@@ -438,6 +506,11 @@ public final class SkullEyeState {
      * variantRoll} shows: the roll chooses among the variants with eyes on the part the head
      * reproduces, so a mob's variant with eyes only elsewhere (a cow's on its body) never leaves a
      * head blank.
+     *
+     * @param entity the entity to update
+     * @param config the runtime config, or {@code null}
+     * @param variantRoll the entity's random roll used to pick a variant
+     * @return the index of the variant being edited
      */
     public static int variantIndex(
             Identifier entity, @Nullable RuntimeConfig config, float variantRoll) {

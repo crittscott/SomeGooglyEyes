@@ -163,9 +163,18 @@ public final class SkullEyeRenderer {
     /** An item render state's link to the stack it was last filled from, added by a Mixin. */
     public interface ItemHolder {
 
-        /** The stack, or {@code null} when the state is clear. */
+        /**
+         * The stack, or {@code null} when the state is clear.
+         *
+         * @return the stack, or {@code null} when the state is clear
+         */
         @Nullable ItemStack somegoogly$item();
 
+        /**
+         * Store the stack, or clear the state with {@code null}.
+         *
+         * @param stack the stack to store, or {@code null} to clear
+         */
         void somegoogly$setItem(@Nullable ItemStack stack);
     }
 
@@ -175,17 +184,35 @@ public final class SkullEyeRenderer {
      */
     public interface PlacedHolder {
 
-        /** The eyes to draw, or {@code null} when the head shows none. */
+        /**
+         * The eyes to draw, or {@code null} when the head shows none.
+         *
+         * @return the eyes, or {@code null} when the head shows none
+         */
         @Nullable PresentationEyes somegoogly$eyes();
 
+        /**
+         * The partial tick at which the eyes were chosen.
+         *
+         * @return the partial tick
+         */
         float somegoogly$partialTick();
 
+        /**
+         * Set the eyes to draw and the partial tick at which they were chosen.
+         *
+         * @param eyes the eyes to draw, or {@code null} for none
+         * @param partialTick the partial tick at which the eyes were chosen
+         */
         void somegoogly$setEyes(@Nullable PresentationEyes eyes, float partialTick);
     }
 
     /**
      * The eyes of the placed head {@code skull} to draw this frame, or {@code null} when it has
      * none to show, as its render state is extracted.
+     *
+     * @param skull the placed head's block entity
+     * @return the eyes to draw, or {@code null} when the head shows none
      */
     @Nullable
     public static PresentationEyes extract(BlockEntity skull) {
@@ -346,6 +373,12 @@ public final class SkullEyeRenderer {
      * pose} in the space {@code model} was just submitted in, the head's {@code packedLight}, and
      * its extracted model state. The model is posed only when it is drawn, after submission, so it
      * is posed here the same way first.
+     *
+     * @param pose the pose stack in the model's submission space
+     * @param collector the collector that receives the submission
+     * @param packedLight the packed light coordinates to draw with
+     * @param model the skull model being drawn
+     * @param modelState the extracted state of the skull model
      */
     public static void render(
             PoseStack pose,
@@ -356,6 +389,14 @@ public final class SkullEyeRenderer {
         renderHead(pose, collector, packedLight, null, model, modelState);
     }
 
+    /**
+     * Submit the eyes on a trophy's head model part.
+     *
+     * @param pose the pose
+     * @param collector the buffers to draw into
+     * @param packedLight the packed light to draw with
+     * @param head the eyes chosen for the placed head being submitted, or {@code null}
+     */
     public static void renderTrophy(
             PoseStack pose, SubmitNodeCollector collector, int packedLight, ModelPart head) {
         renderHead(pose, collector, packedLight, head, null, null);

@@ -187,6 +187,10 @@ scheduling, whose registration may immediately send a mid-behavior catch-up pack
 clients last received. Runs once after each datapack reload and each server-config apply, on
 the server thread. New definitions restart client eye motion, because trackers are built from
 them; new settings don't.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>server</code> - the server whose players receive the changes</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -198,6 +202,11 @@ them; new settings don't.</div>
  net.minecraft.world.entity.LivingEntity&nbsp;target)</span></div>
 <div class="block">Minecraft is replacing <code>source</code> with <code>target</code> (a mob conversion): carry the eye
 state and any picker freeze across. Every loader conversion hook calls this.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - the entity being replaced</dd>
+<dd><code>target</code> - the entity replacing it</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -211,6 +220,10 @@ picker freeze marker after that state is available. A player joining a level (lo
 dimension change) gets their own snapshot and becomes a watcher of their own eyes: their
 client has just built a fresh local player, and a player is never their own tracker, so the
 start-tracking path covers neither.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>living</code> - the living entity that was loaded</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -224,6 +237,12 @@ start-tracking path covers neither.</div>
 <div class="block">Minecraft replaced <code>original</code> with <code>replacement</code> on respawn (<code>alive</code> false)
 or on leaving the End (<code>alive</code> true). Eyes applied to a player carry over only when
 alive; either way the original stops watching its own eyes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>original</code> - the player being replaced</dd>
+<dd><code>replacement</code> - the player replacing it</dd>
+<dd><code>alive</code> - whether the player left the End alive rather than respawning</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -233,6 +252,10 @@ alive; either way the original stops watching its own eyes.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onPlayerLeft</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;player)</span></div>
 <div class="block">Release all per-player picker and behavior state when a server player leaves.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player who left</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -252,6 +275,10 @@ change.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onServerStopping</span><wbr><span class="parameters">(net.minecraft.server.MinecraftServer&nbsp;server)</span></div>
 <div class="block">Clear every server-lifetime service before the server instance is discarded.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>server</code> - the stopping server</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -263,6 +290,11 @@ change.</div>
  net.minecraft.server.level.ServerPlayer&nbsp;player)</span></div>
 <div class="block">Send the entity's full eye snapshot before registering the new watcher with behavior
 scheduling, whose registration may immediately send a mid-behavior catch-up packet.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity now being tracked</dd>
+<dd><code>player</code> - the player who started tracking it</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -272,6 +304,10 @@ scheduling, whose registration may immediately send a mid-behavior catch-up pack
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onStopTracking</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
 <div class="block">A player stopped tracking <code>entity</code>; only living entities are scheduled.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity no longer tracked by that player</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -281,6 +317,10 @@ scheduling, whose registration may immediately send a mid-behavior catch-up pack
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">syncJoiningPlayer</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;player)</span></div>
 <div class="block">Send a joining player the current resolved eye definitions and settings.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the joining player</dd>
+</dl>
 </div>
 </section>
 </li>

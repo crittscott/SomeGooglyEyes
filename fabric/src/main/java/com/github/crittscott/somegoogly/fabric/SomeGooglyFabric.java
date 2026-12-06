@@ -28,4 +28,7 @@ public final class SomeGooglyFabric implements ModInitializer {
 
         SomeGooglyCommon.LOGGER.info("{} initialized on Fabric", SomeGooglyCommon.MOD_NAME);
     }
+
+    /** Creates the Fabric entry point. */
+    public SomeGooglyFabric() {}
 }

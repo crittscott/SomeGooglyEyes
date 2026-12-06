@@ -16,6 +16,9 @@ import net.minecraft.resources.Identifier;
  * the state is mutated mid-life (so changes from shears, a Slimy Eye, or {@code /sg admin} appear
  * immediately on every tracking client). Both paths follow the entity's own spawn on the same
  * connection, so the client always knows the entity id.
+ *
+ * @param entityId the entity id
+ * @param snapshot the eye state snapshot
  */
 public record EyeStatePacket(int entityId, EyeState.Snapshot snapshot)
         implements CustomPacketPayload {

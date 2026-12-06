@@ -238,6 +238,10 @@ configs for it and <code>/sg spawnall</code> skips it.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.Identifier, <a href="EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a>&gt;</span>&nbsp;<span class="element-name">all</span>()</div>
 <div class="block">The immutable installed map. Callers may retain the snapshot across replacements but must not
 mutate its <a href="EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config"><code>EyeConfigModel.RuntimeConfigSet</code></a> values.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the installed configs, by entity type id</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -251,6 +255,12 @@ at-spawn roll (<a href="../server/ServerServices.html#onLivingEntityLoaded(net.m
 life, so a baby that only has an adult config must still be allowed to roll — otherwise it
 stores <code>hasGooglyEyes=false</code> and never re-rolls, locking it out of eyes forever even
 after it grows up. The client swaps in the age-appropriate geometry as the mob ages.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>living</code> - the entity to check</dd>
+<dt>Returns:</dt>
+<dd>whether a usable config exists for either age</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -260,6 +270,12 @@ after it grows up. The client swaps in the age-appropriate geometry as the mob a
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isExcluded</span><wbr><span class="parameters">(net.minecraft.resources.Identifier&nbsp;type)</span></div>
 <div class="block">Entity kinds for which the renderer cannot display eyes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>type</code> - the entity type id</dd>
+<dt>Returns:</dt>
+<dd>whether the type never shows eyes</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -270,6 +286,13 @@ after it grows up. The client swaps in the age-appropriate geometry as the mob a
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a></span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(net.minecraft.resources.Identifier&nbsp;entity,
  boolean&nbsp;baby)</span></div>
 <div class="block">Return the entity's config for the requested age, including the age-independent fallback.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity type id</dd>
+<dd><code>baby</code> - whether the entity is a baby</dd>
+<dt>Returns:</dt>
+<dd>the config for that age, or <code>null</code> if the entity type has none</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -282,6 +305,14 @@ after it grows up. The client swaps in the age-appropriate geometry as the mob a
  float&nbsp;variantRoll)</span></div>
 <div class="block">Resolve the selected variant for the requested age without sharing the client's renderer
 cache.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity type id</dd>
+<dd><code>baby</code> - whether the entity is a baby</dd>
+<dd><code>variantRoll</code> - the entity's random roll used to pick a variant</dd>
+<dt>Returns:</dt>
+<dd>a view of the selected variant</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -292,6 +323,13 @@ cache.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../eye/HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a></span>&nbsp;<span class="element-name">resolveHead</span><wbr><span class="parameters">(net.minecraft.resources.Identifier&nbsp;entity,
  float&nbsp;variantRoll)</span></div>
 <div class="block">Resolve the variant a placed head of <code>entity</code>'s kind shows (<a href="../eye/state/SkullEyeState.html#variantIndex(net.minecraft.resources.Identifier,com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig,float)"><code>SkullEyeState.variantIndex(Identifier, EyeConfigModel.RuntimeConfig, float)</code></a>).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity type id the head belongs to</dd>
+<dd><code>variantRoll</code> - the head's random roll used to pick a variant</dd>
+<dt>Returns:</dt>
+<dd>a view of the head's variant</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -301,6 +339,12 @@ cache.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.Identifier, net.minecraft.nbt.CompoundTag&gt;</span>&nbsp;<span class="element-name">encode</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.Identifier, <a href="EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a>&gt;&nbsp;configs)</span></div>
 <div class="block">Encode each set through <a href="EyeConfigModel.RuntimeConfigSet.html#CODEC"><code>EyeConfigModel.RuntimeConfigSet.CODEC</code></a> as NBT.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>configs</code> - the configs to encode, by entity type id</dd>
+<dt>Returns:</dt>
+<dd>the encoded configs, by entity type id</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -312,6 +356,12 @@ cache.</div>
 <div class="block">Datapack-reload entry point: install <code>next</code> only when its encoding differs from the
 installed set's, so a <code>/reload</code> for an unrelated datapack leaves the installed
 snapshot, and therefore every client's copy, alone. Returns whether a swap happened.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>next</code> - the reloaded configs' sync packet</dd>
+<dt>Returns:</dt>
+<dd>whether the installed set was replaced</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -330,6 +380,10 @@ snapshot, and therefore every client's copy, alone. Returns whether a swap happe
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../network/EyeConfigSyncPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeConfigSyncPacket</a></span>&nbsp;<span class="element-name">packet</span>()</div>
 <div class="block">The installed set as the packet every client receives.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the installed sync packet</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -339,6 +393,12 @@ snapshot, and therefore every client's copy, alone. Returns whether a swap happe
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../network/EyeConfigSyncPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeConfigSyncPacket</a></span>&nbsp;<span class="element-name">packetFor</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.Identifier, <a href="EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a>&gt;&nbsp;configs)</span></div>
 <div class="block">The sync packet for <code>configs</code>, serialized once, to check and then install.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>configs</code> - the configs to send, by entity type id</dd>
+<dt>Returns:</dt>
+<dd>the sync packet carrying them</dd>
+</dl>
 </div>
 </section>
 </li>

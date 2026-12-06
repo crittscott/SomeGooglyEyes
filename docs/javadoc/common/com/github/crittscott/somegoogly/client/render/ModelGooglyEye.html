@@ -255,6 +255,11 @@ meets the cornea rim and the pupil has no room left to travel.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;org.joml.Vector3fc&gt;&nbsp;output)</span></div>
 <div class="block">Add the corners of the box enclosing the whole eye, lids included, transformed by <code>
 pose</code>, for vanilla's item extents.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the transform applied to the corners</dd>
+<dd><code>output</code> - receives the transformed corners</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -271,6 +276,17 @@ pose</code>, for vanilla's item extents.</div>
  float&nbsp;blue,
  float&nbsp;alpha)</span></div>
 <div class="block">Draw the cornea cylinder in the given color.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the blue channel</dd>
+<dd><code>buffer</code> - the vertex buffer to draw into</dd>
+<dd><code>packedLight</code> - the packed light to draw with</dd>
+<dd><code>packedOverlay</code> - the packed overlay texture coordinates</dd>
+<dd><code>red</code> - the red channel</dd>
+<dd><code>green</code> - the green channel</dd>
+<dd><code>blue</code> - the blue channel</dd>
+<dd><code>alpha</code> - the alpha channel</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -294,6 +310,20 @@ normY)</code> in [-1,1], mapped linearly onto the full travel circle so the iris
 the cornea rim at <code>|norm| = 1</code>. The caller applies the <code>pupilSize</code> (irisScale) on
 the pose, so the offset is expressed in the iris's own pre-scale units (hence the <code>/
 pupilSize</code>).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose to draw with</dd>
+<dd><code>buffer</code> - the vertex consumer to write to</dd>
+<dd><code>packedLight</code> - the packed light coordinates</dd>
+<dd><code>packedOverlay</code> - the packed overlay coordinates</dd>
+<dd><code>red</code> - the red component, 0 to 1</dd>
+<dd><code>green</code> - the green component, 0 to 1</dd>
+<dd><code>blue</code> - the blue component, 0 to 1</dd>
+<dd><code>alpha</code> - the opacity, 0 to 1</dd>
+<dd><code>normX</code> - the pupil's horizontal position in the unit disk, -1 to 1</dd>
+<dd><code>normY</code> - the pupil's vertical position in the unit disk, -1 to 1</dd>
+<dd><code>pupilSize</code> - the pupil size (irisScale) the caller applied to the pose</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -315,6 +345,18 @@ height (0 none, at most half), in the given color. Each lid is the part of a dis
 wider than the cornea beyond a horizontal edge, as deep as the whole eye, so it caps the
 cornea from the front and side; its front face sits ahead of the iris, which shows only
 between the two edges. Neither has a back face, which would face only the head.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose stack at the eye</dd>
+<dd><code>buffer</code> - the vertex buffer to draw into</dd>
+<dd><code>packedLight</code> - the packed light to draw with</dd>
+<dd><code>packedOverlay</code> - the packed overlay texture coordinates</dd>
+<dd><code>red</code> - the red channel</dd>
+<dd><code>green</code> - the green channel</dd>
+<dd><code>blue</code> - the blue channel</dd>
+<dd><code>alpha</code> - the alpha channel</dd>
+<dd><code>coverage</code> - the fraction of the eye's height each lid covers, at most half</dd>
+</dl>
 </div>
 </section>
 </li>

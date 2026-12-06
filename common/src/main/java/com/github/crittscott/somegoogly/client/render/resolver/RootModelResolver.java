@@ -100,6 +100,10 @@ public class RootModelResolver implements EyeAttachmentResolver {
 
     /**
      * The part named by a token, using the same search as attachment resolution, or null if absent.
+     *
+     * @param model the entity model being rendered
+     * @param partToken the configured attachment token (a string part name, possibly camelCase)
+     * @return the matching model part, or {@code null} when none is found
      */
     @Nullable
     public static ModelPart part(EntityModel<?> model, String partToken) {
@@ -132,4 +136,7 @@ public class RootModelResolver implements EyeAttachmentResolver {
         chain.removeLast();
         return false;
     }
+
+    /** Creates the root model resolver. */
+    public RootModelResolver() {}
 }

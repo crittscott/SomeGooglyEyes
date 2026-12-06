@@ -166,6 +166,11 @@ while it is busy keeps the current reaction.</div>
 here it is 100, and each hand's eye reacts on its own. In game: with <code>growOnHitPercent
 = 100</code>, hold a Googly Eye in each hand and take fall damage; both eyes bulge and settle back,
 in first person, in F5, and as another player sees them.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -179,6 +184,11 @@ in first person, in F5, and as another player sees them.</div>
 and healing start nothing. In game: set <code>growOnHitPercent = 0</code> and <code>swirlOnHeal =
 false</code> in <code>somegoogly-server.toml</code>, hold a Googly Eye, take damage and eat a golden
 apple; the eye only idles.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -192,6 +202,11 @@ apple; the eye only idles.</div>
 simulation per hand that stack copies keep. In game: hold a Googly Eye and stand still for up
 to 40 seconds, switching between first person and F5; it blinks, stares, or glances on the
 same pupil in both views.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -204,6 +219,11 @@ same pupil in both views.</div>
 <div class="block">Putting the eye away retires its simulation and any received reaction; equipping it again
 starts afresh. In game: hold a Googly Eye while it bulges from a hit, switch to another item
 and back; it is at rest.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -217,6 +237,11 @@ and back; it is at rest.</div>
 while it is busy keeps the current reaction. In game: hold a Googly Eye, get hurt, and eat a
 golden apple; the eye swirls once, and further regeneration within ten seconds starts no
 second swirl.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -228,6 +253,11 @@ second swirl.</div>
  net.minecraft.server.level.ServerPlayer&nbsp;template)</span></div>
 <div class="block">A lone eye's blink closes it, and cross-eye, which needs a partner eye, is never chosen. In
 game: hold a Googly Eye and watch it idle; it winks shut now and then but never crosses.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+<dd><code>template</code> - the loader's fake player that test players are created from</dd>
+</dl>
 </div>
 </section>
 </li>

@@ -141,6 +141,10 @@ assertions touch the framework.</div>
 <div class="block">A variant weight must be finite and nonnegative. In-game, a datapack eye definition with
 <code>"weight": -5</code> is ignored on <code>/reload</code>, with an "invalid weight" error in the
 log.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -152,6 +156,10 @@ log.</div>
 <div class="block"><code>crossTarget</code> must name a different eye in the same head, or be <code>EyePlacement.NO_CROSS_TARGET</code>. In game, a datapack eye definition whose only eye has <code>
 "crossTarget": 0</code> is ignored on <code>/reload</code>, with a "cross-eye target" error in the log;
 with a second eye in that head, it loads.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -164,6 +172,10 @@ with a second eye in that head, it loads.</div>
 definition with <code>"position": [100.0, 0.0, 0.0]</code>, <code>"eyeScale": 64.0</code>, or <code>
 "azimuth": 9000.0</code> is ignored on <code>/reload</code>, with an error naming the out-of-range field
 in the log.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -176,6 +188,10 @@ in the log.</div>
 eye definition with more than <code>EyeConfigLimits.MAX_EYES_PER_HEAD</code> eyes in one head (or
 too many variants, heads, or eyes per variant) is ignored on <code>/reload</code>, with a count
 error in the log.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>

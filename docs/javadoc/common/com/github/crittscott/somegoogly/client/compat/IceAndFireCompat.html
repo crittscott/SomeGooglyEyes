@@ -158,6 +158,8 @@ the lookup failed.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">install</span><wbr><span class="parameters">(net.minecraft.client.renderer.entity.EntityRenderer&lt;?,<wbr>?&gt;&nbsp;renderer)</span></div>
 <div class="block">Give an Ice and Fire CE legacy mob renderer the eye feature; any other renderer is ignored.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>renderer</code> - the mob's renderer</dd>
 <dt>Returns:</dt>
 <dd>whether the feature was added</dd>
 </dl>
@@ -170,6 +172,10 @@ the lookup failed.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAvailable</span>()</div>
 <div class="block">Whether Ice and Fire CE's legacy renderer API was found and bound.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>true</code> if the legacy renderer API is bound</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -182,6 +188,13 @@ the lookup failed.</div>
 <div class="block">The Uranus model <code>renderer</code> draws <code>living</code> with, or <code>null</code> when it is not
 an Ice and Fire CE legacy mob renderer or the cockatrice's, its model is not loaded yet, or
 the lookup failed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>renderer</code> - the mob's renderer</dd>
+<dd><code>living</code> - the mob being rendered</dd>
+<dt>Returns:</dt>
+<dd>the legacy model, or <code>null</code> when none is available</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -196,6 +209,13 @@ the lookup failed.</div>
 <div class="block">Draw eyes for an Ice and Fire CE renderer that submits its model itself. Called right after
 that submission, while <code>poseStack</code> still holds the model pose and the shared model is
 posed for this entity.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>renderer</code> - the mob's renderer</dd>
+<dd><code>state</code> - the render state to read</dd>
+<dd><code>poseStack</code> - the pose stack</dd>
+<dd><code>collector</code> - the buffers to draw into</dd>
+</dl>
 </div>
 </section>
 </li>

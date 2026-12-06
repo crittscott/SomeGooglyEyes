@@ -76,7 +76,7 @@ loadScripts(document, 'script');</script>
 <main role="main">
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<h1 title="Record Class NetworkProtocol.Clientbound" class="title">Record Class NetworkProtocol.Clientbound&lt;<span id="type-param-T">T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload</span>&gt;</h1>
+<h1 title="Record Class NetworkProtocol.Clientbound" class="title">Record Class NetworkProtocol.Clientbound&lt;T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload&gt;</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
 <div class="inheritance"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">java.lang.Record</a>
@@ -84,6 +84,14 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="type-param-T"><code>T</code> - the payload type</span></dd>
+<dt>Record Components:</dt>
+<dd><code><span id="param-type">type</span></code> - the type</dd>
+<dd><code><span id="param-codec">codec</span></code> - the codec</dd>
+<dd><code><span id="param-handler">handler</span></code> - the handler</dd>
+</dl>
 <dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><code><a href="NetworkProtocol.html" title="class in com.github.crittscott.somegoogly.network">NetworkProtocol</a></code></dd>
@@ -128,7 +136,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.network.codec.StreamCodec<wbr>&lt;net.minecraft.network.RegistryFriendlyByteBuf, <a href="#type-param-T" title="type parameter in NetworkProtocol.Clientbound">T</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#codec()" class="member-name-link">codec</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>codec</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-codec"><code>codec</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -138,7 +146,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a><wbr>&lt;<a href="#type-param-T" title="type parameter in NetworkProtocol.Clientbound">T</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handler()" class="member-name-link">handler</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>handler</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-handler"><code>handler</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
@@ -153,7 +161,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type<wbr>&lt;<a href="#type-param-T" title="type parameter in NetworkProtocol.Clientbound">T</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>type</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-type"><code>type</code></a> record component.</div>
 </div>
 </div>
 </div>
@@ -182,9 +190,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates an instance of a <code>Clientbound</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>type</code> - the value for the <code>type</code> record component</dd>
-<dd><code>codec</code> - the value for the <code>codec</code> record component</dd>
-<dd><code>handler</code> - the value for the <code>handler</code> record component</dd>
+<dd><code>type</code> - the value for the <a href="#param-type"><code>type</code></a> record component</dd>
+<dd><code>codec</code> - the value for the <a href="#param-codec"><code>codec</code></a> record component</dd>
+<dd><code>handler</code> - the value for the <a href="#param-handler"><code>handler</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -249,10 +257,10 @@ loadScripts(document, 'script');</script>
 <h3>type</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type&lt;<a href="#type-param-T" title="type parameter in NetworkProtocol.Clientbound">T</a>&gt;</span>&nbsp;<span class="element-name">type</span>()</div>
-<div class="block">Returns the value of the <code>type</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-type"><code>type</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>type</code> record component</dd>
+<dd>the value of the <a href="#param-type"><code>type</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -262,10 +270,10 @@ loadScripts(document, 'script');</script>
 <h3>codec</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.network.codec.StreamCodec&lt;net.minecraft.network.RegistryFriendlyByteBuf, <a href="#type-param-T" title="type parameter in NetworkProtocol.Clientbound">T</a>&gt;</span>&nbsp;<span class="element-name">codec</span>()</div>
-<div class="block">Returns the value of the <code>codec</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-codec"><code>codec</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>codec</code> record component</dd>
+<dd>the value of the <a href="#param-codec"><code>codec</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -275,10 +283,10 @@ loadScripts(document, 'script');</script>
 <h3>handler</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="#type-param-T" title="type parameter in NetworkProtocol.Clientbound">T</a>&gt;</span>&nbsp;<span class="element-name">handler</span>()</div>
-<div class="block">Returns the value of the <code>handler</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-handler"><code>handler</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>handler</code> record component</dd>
+<dd>the value of the <a href="#param-handler"><code>handler</code></a> record component</dd>
 </dl>
 </div>
 </section>

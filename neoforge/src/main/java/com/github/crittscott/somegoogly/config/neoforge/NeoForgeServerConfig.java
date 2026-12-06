@@ -31,6 +31,9 @@ public final class NeoForgeServerConfig {
     /**
      * Register the SERVER config spec and copy its values into {@link ServerConfig} on load and
      * reload.
+     *
+     * @param modBus the mod event bus
+     * @param modContainer the mod container
      */
     public static void register(IEventBus modBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.SERVER, SPEC, ServerConfig.FILE_NAME);

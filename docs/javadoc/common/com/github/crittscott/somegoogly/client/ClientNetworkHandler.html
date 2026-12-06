@@ -145,6 +145,10 @@ yet.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">handleAnger</span><wbr><span class="parameters">(<a href="../network/EyeAngerPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeAngerPacket</a>&nbsp;packet)</span></div>
 <div class="block">Record a server-reported anger change; an unknown entity is ignored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>packet</code> - the entity id and its new anger flag</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -155,6 +159,10 @@ yet.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">handleBehavior</span><wbr><span class="parameters">(<a href="../network/EyeBehaviorTriggerPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeBehaviorTriggerPacket</a>&nbsp;packet)</span></div>
 <div class="block">Retain a behavior for a known entity or one of its hands, including one that has not rendered
 yet.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>packet</code> - the entity, target, behavior, seed and elapsed ticks to apply</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -164,6 +172,10 @@ yet.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">handleEyeConfigSync</span><wbr><span class="parameters">(<a href="../network/EyeConfigSyncPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeConfigSyncPacket</a>&nbsp;packet)</span></div>
 <div class="block">Replace the client's eye definitions and drop every tracker built from the old set.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>packet</code> - the server's full set of eye configs</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -173,6 +185,10 @@ yet.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">handleEyeSettings</span><wbr><span class="parameters">(<a href="../network/EyeSettingsPacket.html" title="class in com.github.crittscott.somegoogly.network">EyeSettingsPacket</a>&nbsp;packet)</span></div>
 <div class="block">Take the server's master switch and behavior settings; trackers read them afresh each tick.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>packet</code> - the master switch and behavior settings</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -182,6 +198,10 @@ yet.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">handleEyeState</span><wbr><span class="parameters">(<a href="../network/EyeStatePacket.html" title="class in com.github.crittscott.somegoogly.network">EyeStatePacket</a>&nbsp;packet)</span></div>
 <div class="block">Apply snapshots only to living entities and supported vanilla boats; unknown ids are ignored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>packet</code> - the entity id and its eye-state snapshot</dd>
+</dl>
 </div>
 </section>
 </li>

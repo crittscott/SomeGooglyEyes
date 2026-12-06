@@ -174,7 +174,11 @@ public final class NeoForgeServerEvents {
         ServerBehaviorScheduler.onTrade(event.getAbstractVillager());
     }
 
-    /** Subscribe the server listeners to the game bus; called once from the mod constructor. */
+    /**
+     * Subscribe the server listeners to the game bus; called once from the mod constructor.
+     *
+     * @param gameBus the game event bus
+     */
     public static void register(IEventBus gameBus) {
         gameBus.addListener(NeoForgeServerEvents::onRegisterCommands);
         gameBus.addListener(

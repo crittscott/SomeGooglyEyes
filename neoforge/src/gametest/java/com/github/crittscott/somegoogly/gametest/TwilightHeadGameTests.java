@@ -52,6 +52,8 @@ public final class TwilightHeadGameTests {
      * In game, give a skeleton skull eyes, right-click it with a red candle, and break it. The
      * skull with a candle and the dropped vanilla skull should show the same eyes, and the dropped
      * candle's tooltip lists no googly eyes.
+     *
+     * @param helper the game-test helper
      */
     public static void playerConversionKeepsEyes(GameTestHelper helper) {
         requireTwilightForest(helper);
@@ -72,6 +74,8 @@ public final class TwilightHeadGameTests {
     /**
      * In game, point a dispenser with a red candle at an eyed wall-mounted skeleton skull and power
      * it. The replacement skull candle should keep the eyes.
+     *
+     * @param helper the game-test helper
      */
     public static void dispenserConversionKeepsEyes(GameTestHelper helper) {
         requireTwilightForest(helper);
@@ -98,6 +102,8 @@ public final class TwilightHeadGameTests {
     /**
      * In game, apply a Slimy Eye to a Lich trophy, break and replace the trophy, then shear it with
      * Optometrist shears. A second client should see the same eyes until they are sheared.
+     *
+     * @param helper the game-test helper
      */
     public static void lichTrophyTakesKeepsAndGivesUpEyes(GameTestHelper helper) {
         requireTwilightForest(helper);
@@ -144,6 +150,8 @@ public final class TwilightHeadGameTests {
      * {@code block_entity_data} has a {@code somegoogly:data} compound with {@code hasGooglyEyes}
      * true and an extra key, and place it; {@code /data get block} shows the eye state without that
      * key.
+     *
+     * @param helper the game-test helper
      */
     public static void trophyKeepsOnlyItsEyeState(GameTestHelper helper) {
         requireTwilightForest(helper);

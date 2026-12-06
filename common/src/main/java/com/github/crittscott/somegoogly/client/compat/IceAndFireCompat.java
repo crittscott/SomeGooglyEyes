@@ -106,6 +106,7 @@ public final class IceAndFireCompat {
     /**
      * Give an Ice and Fire CE legacy mob renderer the eye feature; any other renderer is ignored.
      *
+     * @param renderer the mob's renderer
      * @return whether the feature was added
      */
     // Successful handle loading binds the whole legacy-renderer API; available() gates this access.
@@ -157,7 +158,11 @@ public final class IceAndFireCompat {
         return null;
     }
 
-    /** Whether Ice and Fire CE's legacy renderer API was found and bound. */
+    /**
+     * Whether Ice and Fire CE's legacy renderer API was found and bound.
+     *
+     * @return {@code true} if the legacy renderer API is bound
+     */
     public static boolean isAvailable() {
         return HANDLES.available();
     }
@@ -166,6 +171,10 @@ public final class IceAndFireCompat {
      * The Uranus model {@code renderer} draws {@code living} with, or {@code null} when it is not
      * an Ice and Fire CE legacy mob renderer or the cockatrice's, its model is not loaded yet, or
      * the lookup failed.
+     *
+     * @param renderer the mob's renderer
+     * @param living the mob being rendered
+     * @return the legacy model, or {@code null} when none is available
      */
     // Successful handle loading binds the whole legacy-renderer API, and a found cockatrice class
     // comes with both of its model fields; available() and the class check gate these accesses.
@@ -220,6 +229,11 @@ public final class IceAndFireCompat {
      * Draw eyes for an Ice and Fire CE renderer that submits its model itself. Called right after
      * that submission, while {@code poseStack} still holds the model pose and the shared model is
      * posed for this entity.
+     *
+     * @param renderer the mob's renderer
+     * @param state the render state to read
+     * @param poseStack the pose stack
+     * @param collector the buffers to draw into
      */
     // Successful handle loading binds the whole legacy-renderer API; available() gates this access.
     @SuppressWarnings("NullAway")

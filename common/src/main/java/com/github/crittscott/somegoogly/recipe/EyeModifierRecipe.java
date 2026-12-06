@@ -29,11 +29,15 @@ import org.jspecify.annotations.Nullable;
  */
 public class EyeModifierRecipe extends CustomRecipe {
 
+    /** The single shared recipe instance. */
     public static final EyeModifierRecipe INSTANCE = new EyeModifierRecipe();
+    /** The codec that reads and writes the recipe as a map. */
     public static final MapCodec<EyeModifierRecipe> MAP_CODEC = MapCodec.unit(INSTANCE);
+    /** The codec that sends the recipe over the network. */
     public static final StreamCodec<RegistryFriendlyByteBuf, EyeModifierRecipe> STREAM_CODEC =
             StreamCodec.unit(INSTANCE);
 
+    /** Creates the eye modifier recipe. */
     public EyeModifierRecipe() {}
 
     /** The eye and its validated modified appearance found in a grid. */

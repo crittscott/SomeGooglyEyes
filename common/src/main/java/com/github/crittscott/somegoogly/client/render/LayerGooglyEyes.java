@@ -34,12 +34,20 @@ import net.minecraft.client.renderer.entity.state.SheepRenderState;
  * <p>The GeckoLib counterpart is {@code GooglyGeoLayer}, which makes the same split from GeckoLib's
  * per-bone callback. {@code IceAndFireCompat} draws through {@link #submitEyes} from Ice and Fire
  * CE's own renderer features.
+ *
+ * @param <S> the living entity render state type
+ * @param <M> the entity model type
  */
 public class LayerGooglyEyes<S extends LivingEntityRenderState, M extends EntityModel<? super S>>
         extends RenderLayer<S, M> {
     /** Thickness of the adult sheep's wool beyond its body, in blocks (1.75 model pixels). */
     private static final float SHEEP_WOOL_DEPTH = 1.75F / 16.0F;
 
+    /**
+     * Create the eye layer for a living renderer.
+     *
+     * @param renderer the renderer the layer draws for
+     */
     public LayerGooglyEyes(RenderLayerParent<S, M> renderer) {
         super(renderer);
     }
@@ -168,6 +176,12 @@ public class LayerGooglyEyes<S extends LivingEntityRenderState, M extends Entity
      * picker's target. {@code poseStack} holds the model's base render pose and the model's parts
      * are already posed for this entity. Renderers outside the vanilla layer system call this too.
      *
+     * @param poseStack the pose stack
+     * @param collector the buffers to draw into
+     * @param packedLight the packed light to draw with
+     * @param overlay the packed overlay texture coordinates
+     * @param data the decision to store
+     * @param model the entity model being rendered
      * @param young the entity's baby flag, which selects the model's age branch
      * @param bodyInset how far body-attached eyes move in from where they were authored
      */

@@ -144,6 +144,16 @@ entry points run on the server thread.</div>
  net.minecraft.nbt.CompoundTag&nbsp;configNbt)</span></div>
 <div class="block">Validate and perform one export. Returns localized feedback for the requesting player; the
 caller (<code>PickerExportPacket</code>) has already authorized the sender.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>server</code> - the server to export on</dd>
+<dd><code>playerId</code> - the requesting player's UUID</dd>
+<dd><code>typeId</code> - the entity type being exported</dd>
+<dd><code>age</code> - the age name, adult or baby</dd>
+<dd><code>configNbt</code> - the edited definition, encoded as NBT</dd>
+<dt>Returns:</dt>
+<dd>feedback for the requesting player</dd>
+</dl>
 </div>
 </section>
 </li>

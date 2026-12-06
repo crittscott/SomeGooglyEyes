@@ -125,7 +125,9 @@ resource reload replaces.
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">ModelMemo</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates the model memo.</div>
+</div>
 </div>
 </section>
 </li>
@@ -174,6 +176,7 @@ resource reload replaces.
 <h3>ModelMemo</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ModelMemo</span>()</div>
+<div class="block">Creates the model memo.</div>
 </div>
 </section>
 </li>
@@ -205,6 +208,14 @@ resource reload replaces.
 
 <p>Pass the resolver as an object rather than a bound method reference: a capturing lambda
 would allocate on every call, and this is on the per-frame render path.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the model instance to look in</dd>
+<dd><code>token</code> - the attach token to resolve</dd>
+<dd><code>resolver</code> - computes the value on a miss</dd>
+<dt>Returns:</dt>
+<dd>the cached or newly resolved value, or <code>null</code> if the token names nothing</dd>
+</dl>
 </div>
 </section>
 </li>

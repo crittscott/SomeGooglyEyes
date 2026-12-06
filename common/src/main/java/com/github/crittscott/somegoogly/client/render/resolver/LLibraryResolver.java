@@ -125,4 +125,7 @@ public class LLibraryResolver extends ReflectedBoxResolver {
             throws ReflectiveOperationException {
         HANDLES.translateRotate().invoke(part, poseStack);
     }
+
+    /** Creates the LLibrary resolver. */
+    public LLibraryResolver() {}
 }

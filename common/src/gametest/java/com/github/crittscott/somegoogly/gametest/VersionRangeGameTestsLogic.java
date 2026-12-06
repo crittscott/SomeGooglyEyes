@@ -27,6 +27,8 @@ public final class VersionRangeGameTestsLogic {
     /**
      * An exact version matches only itself. In game: entries {@code "1.21"} (blue) and {@code
      * "1.21.8"} (red); zombies spawn with red irises.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void exactVersionMatchesOnlyItself(GameTestHelper helper) {
         helper.assertTrue(
@@ -42,6 +44,8 @@ public final class VersionRangeGameTestsLogic {
      * A malformed range or blank version never matches. In game: entries {@code "[1.21"} (blue) and
      * {@code "1.21.8"} (red); the server log reports the invalid range and zombies spawn with red
      * irises.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void malformedRangeDoesNotMatch(GameTestHelper helper) {
         helper.assertTrue(
@@ -63,6 +67,8 @@ public final class VersionRangeGameTestsLogic {
      * Square brackets include a bound and parentheses exclude it. In game: entries {@code
      * "[1.21,1.21.8)"} (blue) and {@code "1.21.8"} (red) give red irises; change the first to
      * {@code "[1.21,1.21.8]"} and both match, so the first, blue, wins.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void rangeBoundsRespectInclusivity(GameTestHelper helper) {
         // [lower,upper): lower inclusive, upper exclusive.
@@ -93,6 +99,8 @@ public final class VersionRangeGameTestsLogic {
      * With every range below the installed version, the newest generation is used. In game: entries
      * {@code "[1.19,1.20)"} (blue) and {@code "[1.20,1.21)"} (red); zombies spawn with red irises
      * and the server log notes that the configs use another version's entry.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void nearestPicksNewestOlderGeneration(GameTestHelper helper) {
         // Installed version newer than every range: the stale-datapack case.
@@ -109,6 +117,8 @@ public final class VersionRangeGameTestsLogic {
      * With every range above the installed version, the oldest generation is used. In game: entries
      * {@code "[1.22,1.23)"} (red) and {@code "[1.23,1.24)"} (blue); zombies spawn with red irises
      * and the server log notes that the configs use another version's entry.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void nearestPicksOldestNewerGenerationOnDowngrade(GameTestHelper helper) {
         // Installed version older than every range: the mod-downgrade case.
@@ -124,6 +134,8 @@ public final class VersionRangeGameTestsLogic {
     /**
      * A version in a gap between ranges uses the older neighbor. In game: entries {@code
      * "[1.20,1.21)"} (red) and {@code "[1.22,1.23)"} (blue); zombies spawn with red irises.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void nearestGapResolvesToOlderNeighbor(GameTestHelper helper) {
         // Version ordering has no distance metric, so a gap resolves by ordering: older neighbor
@@ -140,6 +152,8 @@ public final class VersionRangeGameTestsLogic {
     /**
      * The fallback treats exact versions as point ranges and skips malformed ones. In game: entries
      * {@code "[1.20"} (blue) and {@code "1.20.1"} (red); zombies spawn with red irises.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void nearestHandlesExactAndMalformedDeclarations(GameTestHelper helper) {
         // Exact versions are point ranges; malformed declarations are skipped, as in matches().
@@ -159,6 +173,8 @@ public final class VersionRangeGameTestsLogic {
      * A shorter version pads with zeros, so {@code 1.20} equals {@code 1.20.0}. In game: entries
      * {@code "[1.20,1.21)"} (blue) and {@code "[1.21.8.0,1.22)"} (red); zombies spawn with red
      * irises.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void shorterVersionPadsWithZero(GameTestHelper helper) {
         // 1.20 and 1.20.0 compare equal (missing trailing tokens pad to zero).
@@ -175,6 +191,8 @@ public final class VersionRangeGameTestsLogic {
      * Exports declare another mod's definitions for that mod's current minor release. In game: with
      * an optional mod installed (say version 4.12.4), run {@code /sg exportall}; that mod's files
      * under {@code somegoogly-export} declare {@code "version": "[4.12.4,4.13)"}.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void optionalModVersionRangeSynthesis(GameTestHelper helper) {
         helper.assertTrue(
@@ -191,6 +209,8 @@ public final class VersionRangeGameTestsLogic {
      * A segment of any length compares as a number, so a date-stamped build sorts after an older
      * one. No in-game form with stock mods; guards version ordering for mods with date-stamped
      * versions.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void longSegmentsCompareAsNumbers(GameTestHelper helper) {
         String range = "[1.0.202601010000,1.0.202701010000)";
@@ -210,6 +230,8 @@ public final class VersionRangeGameTestsLogic {
      * A loader name in a version says nothing about its age, so {@code 1.0.0-forge} is {@code
      * 1.0.0}. No in-game form with stock mods; guards version ordering for mods with
      * loader-suffixed versions.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void loaderNamesDoNotChangeAVersion(GameTestHelper helper) {
         helper.assertTrue(

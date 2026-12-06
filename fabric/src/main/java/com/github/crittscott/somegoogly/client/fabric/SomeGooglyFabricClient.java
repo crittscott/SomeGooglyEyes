@@ -18,4 +18,7 @@ public final class SomeGooglyFabricClient implements ClientModInitializer {
         FabricClientEvents.register();
         ClientLifecycle.logStartup();
     }
+
+    /** Creates the Fabric client entry point. */
+    public SomeGooglyFabricClient() {}
 }

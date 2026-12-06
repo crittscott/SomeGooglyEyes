@@ -195,6 +195,10 @@ resolved rendering view.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.resources.Identifier, <a href="EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a>&gt;</span>&nbsp;<span class="element-name">all</span>()</div>
 <div class="block">The immutable synced map, by entity. Callers may retain the snapshot across replacements but
 must not mutate its <a href="EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config"><code>EyeConfigModel.RuntimeConfigSet</code></a> values.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the synced configs, by entity type id</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -205,6 +209,11 @@ must not mutate its <a href="EyeConfigModel.RuntimeConfigSet.html" title="class 
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">applySettings</span><wbr><span class="parameters">(boolean&nbsp;googlyEyesEnabled,
  <a href="../eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a>&nbsp;behaviors)</span></div>
 <div class="block">Take the server's <code>googlyEyesEnabled</code> master switch and behavior settings.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>googlyEyesEnabled</code> - the server's master switch</dd>
+<dd><code>behaviors</code> - the server's behavior settings</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -214,6 +223,10 @@ must not mutate its <a href="EyeConfigModel.RuntimeConfigSet.html" title="class 
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../eye/behavior/BehaviorSettings.html" title="class in com.github.crittscott.somegoogly.eye.behavior">BehaviorSettings</a></span>&nbsp;<span class="element-name">behaviors</span>()</div>
 <div class="block">The server's behavior settings, as of the last sync.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the synced behavior settings</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -233,6 +246,10 @@ must not mutate its <a href="EyeConfigModel.RuntimeConfigSet.html" title="class 
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">eyesVisible</span>()</div>
 <div class="block">Whether eyes may show on this client at all: the server's master switch and the player's own
 setting.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether eyes may show at all</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -243,6 +260,12 @@ setting.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">eyesVisible</span><wbr><span class="parameters">(net.minecraft.resources.Identifier&nbsp;entity)</span></div>
 <div class="block">Whether eyes may show on this client on <code>entity</code>'s kind: <a href="#eyesVisible()"><code>eyesVisible()</code></a> and not
 disabled for it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity type id</dd>
+<dt>Returns:</dt>
+<dd>whether eyes may show on that kind</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -252,6 +275,10 @@ disabled for it.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">googlyEyesEnabled</span>()</div>
 <div class="block">The server's current <code>googlyEyesEnabled</code> master switch, as of the last sync.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether the server enables googly eyes</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -262,6 +289,13 @@ disabled for it.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a></span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(net.minecraft.resources.Identifier&nbsp;entity,
  boolean&nbsp;baby)</span></div>
 <div class="block">Return the entity's config for the requested age, including the age-independent fallback.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity type id</dd>
+<dd><code>baby</code> - whether the entity is a baby</dd>
+<dt>Returns:</dt>
+<dd>the config for that age, or <code>null</code> if the entity type has none</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -273,6 +307,14 @@ disabled for it.</div>
  boolean&nbsp;baby,
  float&nbsp;variantRoll)</span></div>
 <div class="block">Resolve and cache the selected variant for the requested age, for client rendering.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity type id</dd>
+<dd><code>baby</code> - whether the entity is a baby</dd>
+<dd><code>variantRoll</code> - the entity's random roll used to pick a variant</dd>
+<dt>Returns:</dt>
+<dd>the cached view of the selected variant</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -283,6 +325,13 @@ disabled for it.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../eye/HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a></span>&nbsp;<span class="element-name">resolveHead</span><wbr><span class="parameters">(net.minecraft.resources.Identifier&nbsp;entity,
  float&nbsp;variantRoll)</span></div>
 <div class="block">Resolve and cache the variant a placed head of <code>entity</code>'s kind shows (<a href="../eye/state/SkullEyeState.html#variantIndex(net.minecraft.resources.Identifier,com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig,float)"><code>SkullEyeState.variantIndex(Identifier, EyeConfigModel.RuntimeConfig, float)</code></a>), for client rendering.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity type id the head belongs to</dd>
+<dd><code>variantRoll</code> - the head's random roll used to pick a variant</dd>
+<dt>Returns:</dt>
+<dd>the cached view of the head's variant</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -294,6 +343,10 @@ disabled for it.</div>
 <div class="block">Install an immutable top-level snapshot from server synchronization and invalidate every
 resolved rendering view. The supplied model values become store-owned and must not be mutated
 afterward.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>next</code> - the server's configs, by entity type id</dd>
+</dl>
 </div>
 </section>
 </li>

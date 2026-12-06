@@ -65,13 +65,27 @@ public final class NetworkProtocol {
 
     private NetworkProtocol() {}
 
-    /** A payload the server sends. */
+    /**
+     * A payload the server sends.
+     *
+     * @param <T> the payload type
+     * @param type the type
+     * @param codec the codec
+     * @param handler the handler
+     */
     public record Clientbound<T extends CustomPacketPayload>(
             CustomPacketPayload.Type<T> type,
             StreamCodec<RegistryFriendlyByteBuf, T> codec,
             Consumer<T> handler) {}
 
-    /** A payload a client sends. */
+    /**
+     * A payload a client sends.
+     *
+     * @param <T> the payload type
+     * @param type the type
+     * @param codec the codec
+     * @param handler the handler
+     */
     public record Serverbound<T extends CustomPacketPayload>(
             CustomPacketPayload.Type<T> type,
             StreamCodec<RegistryFriendlyByteBuf, T> codec,
