@@ -141,6 +141,12 @@ mobs.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="ModelPartVocabulary.html" title="class in com.github.crittscott.somegoogly.client.picker">ModelPartVocabulary</a></span>&nbsp;<span class="element-name">forEntity</span><wbr><span class="parameters">(net.minecraft.world.entity.LivingEntity&nbsp;living)</span></div>
 <div class="block">The attachable part vocabulary of <code>living</code>'s current model, from its vanilla-style
 model parts or else its GeckoLib bones, or <code>null</code> when neither yields any.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>living</code> - the entity whose model is read</dd>
+<dt>Returns:</dt>
+<dd>the model's part vocabulary, or <code>null</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -151,6 +157,12 @@ model parts or else its GeckoLib bones, or <code>null</code> when neither yields
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="ModelPartVocabulary.html" title="class in com.github.crittscott.somegoogly.client.picker">ModelPartVocabulary</a></span>&nbsp;<span class="element-name">forType</span><wbr><span class="parameters">(net.minecraft.resources.Identifier&nbsp;id)</span></div>
 <div class="block">Resolve a type through a throwaway client entity so export-all does not depend on nearby
 mobs.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>id</code> - the entity type's registry id</dd>
+<dt>Returns:</dt>
+<dd>the type's part vocabulary, or <code>null</code> when it has none</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -160,6 +172,12 @@ mobs.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">canonicalize</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token)</span></div>
 <div class="block">The canonical attach token for <code>token</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>token</code> - an attach token as typed or stored</dd>
+<dt>Returns:</dt>
+<dd>its canonical form, or <code>token</code> itself when it has none</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -169,6 +187,10 @@ mobs.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">tokens</span>()</div>
 <div class="block">The model's attachable part tokens, in selection order.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the part tokens</dd>
+</dl>
 </div>
 </section>
 </li>

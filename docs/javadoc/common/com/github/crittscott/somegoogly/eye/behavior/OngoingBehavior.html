@@ -336,6 +336,12 @@ not permitted.)</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="OngoingBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior">OngoingBehavior</a></span>&nbsp;<span class="element-name">byId</span><wbr><span class="parameters">(net.minecraft.resources.Identifier&nbsp;id)</span></div>
 <div class="block">Look up a behavior by id, or <code>null</code> for an unregistered identifier.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>id</code> - the behavior's identifier</dd>
+<dt>Returns:</dt>
+<dd>the behavior, or <code>null</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -345,6 +351,10 @@ not permitted.)</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.resources.Identifier</span>&nbsp;<span class="element-name">id</span>()</div>
 <div class="block">The id (e.g. <code>somegoogly:sleep_squint</code>); used on the wire.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the behavior's identifier</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -356,6 +366,12 @@ not permitted.)</div>
 <div class="block">How strongly this behavior applies to <code>entity</code> right now, from 0 (not at all) to 1,
 read from state vanilla syncs to every viewer. Most are on or off; the swell rattle grows
 with the swell.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity wearing the eyes</dd>
+<dt>Returns:</dt>
+<dd>the strength, from 0 to 1</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -368,6 +384,12 @@ with the swell.</div>
 golem, zombified piglin, enderman, wolf, bee, ...) with anger time left, or a piglin with
 someone to be angry at. Always <code>false</code> for any behavior but <a href="#ANGER"><code>ANGER</code></a>, or while
 its switch is off.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to check</dd>
+<dt>Returns:</dt>
+<dd>whether this is the enabled anger behavior and <code>entity</code> is angry</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -377,6 +399,10 @@ its switch is off.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../config/ConfigValue.html" title="class in com.github.crittscott.somegoogly.config">ConfigValue</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name">setting</span>()</div>
 <div class="block">The server switch that enables this behavior.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the config switch</dd>
+</dl>
 </div>
 </section>
 </li>

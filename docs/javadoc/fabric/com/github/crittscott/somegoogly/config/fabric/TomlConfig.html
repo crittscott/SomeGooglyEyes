@@ -191,8 +191,11 @@ untouched.</div>
                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Load the file, adding missing keys before replacing the effective configuration.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>path</code> - the file path</dd>
+<dd><code>settings</code> - the settings</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if the file cannot be read or written</dd>
 </dl>
 </div>
 </section>
@@ -205,6 +208,12 @@ untouched.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  int&nbsp;raw)</span></div>
 <div class="block">Assign <code>raw</code> to <code>target</code>, logging when its range clamps the value.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>target</code> - the target</dd>
+<dd><code>key</code> - the key</dd>
+<dd><code>raw</code> - the raw value</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -216,6 +225,12 @@ untouched.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;raw)</span></div>
 <div class="block">Assign <code>raw</code> to <code>target</code>, logging each entry its validator rejects.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>target</code> - the target</dd>
+<dd><code>key</code> - the key</dd>
+<dd><code>raw</code> - the raw value</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -227,6 +242,14 @@ untouched.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  boolean&nbsp;fallback)</span></div>
 <div class="block">The boolean at <code>key</code>, or <code>fallback</code> when absent or, logged, of another type.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>values</code> - the parsed values</dd>
+<dd><code>key</code> - the key</dd>
+<dd><code>fallback</code> - the value to use when the key is absent</dd>
+<dt>Returns:</dt>
+<dd>the boolean value</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -242,8 +265,14 @@ untouched.</div>
 The original text is retained in a sibling <code>.bak</code> file before completion reformats the
 document.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>path</code> - the file path</dd>
+<dd><code>values</code> - the parsed values</dd>
+<dd><code>defaults</code> - the default file text</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if missing values were added and the file rewritten</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if the file cannot be rewritten</dd>
 </dl>
 </div>
 </section>
@@ -256,6 +285,14 @@ document.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  int&nbsp;fallback)</span></div>
 <div class="block">The integer at <code>key</code>, or <code>fallback</code> when absent or, logged, of another type.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>values</code> - the parsed values</dd>
+<dd><code>key</code> - the key</dd>
+<dd><code>fallback</code> - the value to use when the key is absent</dd>
+<dt>Returns:</dt>
+<dd>the integer</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -269,8 +306,13 @@ document.</div>
 <div class="block">Parse a whole file before applying any runtime values; a parse failure leaves its text
 untouched.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>path</code> - the file path</dd>
+<dd><code>defaults</code> - the default file text</dd>
+<dt>Returns:</dt>
+<dd>the parsed document</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if the file cannot be read or created</dd>
 </dl>
 </div>
 </section>
@@ -282,6 +324,13 @@ untouched.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name">section</span><wbr><span class="parameters">(com.electronwill.nightconfig.core.UnmodifiableConfig&nbsp;values,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;section)</span></div>
 <div class="block">Values from exactly the schema's declared table; similarly named keys elsewhere do not apply.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>values</code> - the parsed values</dd>
+<dd><code>section</code> - the section name</dd>
+<dt>Returns:</dt>
+<dd>the values in the section</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -291,6 +340,12 @@ untouched.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">render</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.github.crittscott.somegoogly.config.ConfigValue&lt;?&gt;&gt;&nbsp;settings)</span></div>
 <div class="block">Render <code>settings</code> at their defaults as a commented file, section by section.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>settings</code> - the settings</dd>
+<dt>Returns:</dt>
+<dd>the file text</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -303,6 +358,14 @@ untouched.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;fallback)</span></div>
 <div class="block">The string array at <code>key</code>, or <code>fallback</code> when absent or, logged, not an array.
 Non-string entries are logged and dropped.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>values</code> - the parsed values</dd>
+<dd><code>key</code> - the key</dd>
+<dd><code>fallback</code> - the value to use when the key is absent</dd>
+<dt>Returns:</dt>
+<dd>the strings</dd>
+</dl>
 </div>
 </section>
 </li>

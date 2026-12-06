@@ -292,6 +292,13 @@ only elsewhere never leaves a head blank.</div>
  @Nullable <a href="../../config/EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config)</span></div>
 <div class="block">Whether a head of <code>entity</code>'s kind can have eyes under that mob's adult <code>config</code>:
 it is usable and has a weighted variant with eyes on its head part.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the id of the head's mob kind, or <code>null</code></dd>
+<dd><code>config</code> - that mob's adult config, or <code>null</code></dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if a head of that kind can have eyes</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -302,6 +309,12 @@ it is usable and has a weighted variant with eyes on its head part.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable net.minecraft.nbt.CompoundTag</span>&nbsp;<span class="element-name">data</span><wbr><span class="parameters">(net.minecraft.world.level.block.entity.SkullBlockEntity&nbsp;skull)</span></div>
 <div class="block">The placed head's eye-state compound, or <code>null</code> if it has none; read it, don't write
 it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>skull</code> - the placed head, or <code>null</code></dd>
+<dt>Returns:</dt>
+<dd>the compound, or <code>null</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -313,6 +326,12 @@ it.</div>
 <div class="block">The eye-state validated copy of a head's stored eye-state compound, or <code>null</code> if
 absent. Only the state keys are kept: a block entity tag can come from a creative client's
 item, and whatever is kept here is saved and sent to everyone near the head.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>tag</code> - the block entity tag being loaded</dd>
+<dt>Returns:</dt>
+<dd>the filtered compound, or <code>null</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -323,6 +342,12 @@ item, and whatever is kept here is saved and sent to everyone near the head.</di
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable net.minecraft.resources.Identifier</span>&nbsp;<span class="element-name">entityFor</span><wbr><span class="parameters">(net.minecraft.world.level.block.Block&nbsp;block)</span></div>
 <div class="block">The mob whose eye definition the head <code>block</code> uses, or <code>null</code> for any other
 block.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>block</code> - the block to look up</dd>
+<dt>Returns:</dt>
+<dd>the mob's id, or <code>null</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -333,6 +358,12 @@ block.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable net.minecraft.resources.Identifier</span>&nbsp;<span class="element-name">entityFor</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">The mob whose eye definition the head item <code>stack</code> uses, or <code>null</code> for any other
 item.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item to look up</dd>
+<dt>Returns:</dt>
+<dd>the mob's id, or <code>null</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -342,6 +373,12 @@ item.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasEyes</span><wbr><span class="parameters">(net.minecraft.world.level.block.entity.SkullBlockEntity&nbsp;skull)</span></div>
 <div class="block">Whether the placed head has eyes; cheap enough to ask every frame.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>skull</code> - the placed head, or <code>null</code></dd>
+<dt>Returns:</dt>
+<dd>whether it has eyes</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -354,6 +391,11 @@ item.</div>
 <div class="block">Breaking an eyed head copies its eye state onto the head items among <code>drops</code>, the loot
 rolled in <code>context</code>, where placing one restores it. Other drops are left alone. Every
 loader runs each finished loot roll through here.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>drops</code> - the rolled drops, updated in place</dd>
+<dd><code>context</code> - the loot context holding the broken head</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -364,6 +406,12 @@ loader runs each finished loot roll through here.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name">headParts</span><wbr><span class="parameters">(<a href="../HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a>&nbsp;helper)</span></div>
 <div class="block">The indexes of <code>helper</code>'s heads that a head shows, in order: those attached to the
 model's head part (an attachment token whose last segment is <a href="../../config/EyeConfigModel.html#PART_HEAD">"head"</a>).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the head's eye helper</dd>
+<dt>Returns:</dt>
+<dd>the head parts</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -373,6 +421,12 @@ model's head part (an attachment token whose last segment is <a href="../../conf
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">itemHasEyes</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Whether this item carries an enabled head-eye component.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item to read</dd>
+<dt>Returns:</dt>
+<dd>whether it carries eyes</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -382,6 +436,12 @@ model's head part (an attachment token whose last segment is <a href="../../conf
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a></span>&nbsp;<span class="element-name">itemSnapshot</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">The eye state a head item carries, or <code>null</code> when it carries none or no eyes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item to read</dd>
+<dt>Returns:</dt>
+<dd>the snapshot, or <code>null</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -393,6 +453,11 @@ model's head part (an attachment token whose last segment is <a href="../../conf
  <a href="EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a>&nbsp;snapshot)</span></div>
 <div class="block">Replace the placed head's eye state and send it to every client in range through a block
 update; server side only.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>skull</code> - the placed head</dd>
+<dd><code>snapshot</code> - the new eye state</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -402,6 +467,12 @@ update; server side only.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a></span>&nbsp;<span class="element-name">snapshot</span><wbr><span class="parameters">(net.minecraft.world.level.block.entity.SkullBlockEntity&nbsp;skull)</span></div>
 <div class="block">The placed head's eye state; <a href="EyeState.Snapshot.html#NONE"><code>EyeState.Snapshot.NONE</code></a> when it has never had any.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>skull</code> - the placed head, or <code>null</code></dd>
+<dt>Returns:</dt>
+<dd>its snapshot</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -413,6 +484,11 @@ update; server side only.</div>
  <a href="EyeState.Snapshot.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeState.Snapshot</a>&nbsp;snapshot)</span></div>
 <div class="block">Store <code>snapshot</code> on the head item <code>stack</code>, where placing it hands it to the block
 entity.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the head item</dd>
+<dd><code>snapshot</code> - the eye state to store</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -425,6 +501,13 @@ entity.</div>
 <div class="block">The index of the variant of a mob's adult <code>config</code> that a head with <code>variantRoll</code>
 shows: the roll chooses among the variants with eyes on the head part, so a variant with eyes
 only elsewhere never leaves a head blank.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>config</code> - the mob's adult config, or <code>null</code></dd>
+<dd><code>variantRoll</code> - the head's placement roll</dd>
+<dt>Returns:</dt>
+<dd>the chosen variant index</dd>
+</dl>
 </div>
 </section>
 </li>

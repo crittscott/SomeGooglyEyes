@@ -126,7 +126,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code>static final com.mojang.serialization.Codec<wbr>&lt;<a href="EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#CODEC" class="member-name-link">CODEC</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Codec for the synchronized per-entity config set; each age slot is optional.</div>
+</div>
 </div>
 </section>
 </li>
@@ -139,7 +141,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">RuntimeConfigSet</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates the runtime config set.</div>
+</div>
 </div>
 </section>
 </li>
@@ -187,6 +191,7 @@ when the requested age has none of its own; <code>null</code> when neither exist
 <h3>CODEC</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">com.mojang.serialization.Codec&lt;<a href="EyeConfigModel.RuntimeConfigSet.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfigSet</a>&gt;</span>&nbsp;<span class="element-name">CODEC</span></div>
+<div class="block">Codec for the synchronized per-entity config set; each age slot is optional.</div>
 </div>
 </section>
 </li>
@@ -230,6 +235,7 @@ when the requested age has none of its own; <code>null</code> when neither exist
 <h3>RuntimeConfigSet</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">RuntimeConfigSet</span>()</div>
+<div class="block">Creates the runtime config set.</div>
 </div>
 </section>
 </li>
@@ -248,6 +254,12 @@ when the requested age has none of its own; <code>null</code> when neither exist
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a></span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(boolean&nbsp;isBaby)</span></div>
 <div class="block">The runtime config for this age, falling back to the age-independent <code>any</code> config
 when the requested age has none of its own; <code>null</code> when neither exists.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>isBaby</code> - whether to select the baby config rather than the adult one</dd>
+<dt>Returns:</dt>
+<dd>the config for that age, or <code>null</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -257,6 +269,10 @@ when the requested age has none of its own; <code>null</code> when neither exist
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasAnyConfig</span>()</div>
 <div class="block">Whether any of the three age slots is populated.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether the set defines at least one age config</dd>
+</dl>
 </div>
 </section>
 </li>

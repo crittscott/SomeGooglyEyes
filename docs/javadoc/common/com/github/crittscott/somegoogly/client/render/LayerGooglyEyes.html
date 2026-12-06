@@ -70,7 +70,7 @@ loadScripts(document, 'script');</script>
 <main role="main">
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<h1 title="Class LayerGooglyEyes" class="title">Class LayerGooglyEyes&lt;<span id="type-param-S">S extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState</span>, <span id="type-param-M">M extends net.minecraft.client.model.EntityModel&lt;? super S&gt;</span>&gt;</h1>
+<h1 title="Class LayerGooglyEyes" class="title">Class LayerGooglyEyes&lt;S extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState, M extends net.minecraft.client.model.EntityModel&lt;? super S&gt;&gt;</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
 <div class="inheritance">net.minecraft.client.renderer.entity.layers.RenderLayer&lt;S,<wbr>M&gt;
@@ -78,6 +78,11 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="type-param-S"><code>S</code> - the living entity render state type</span></dd>
+<dd><span id="type-param-M"><code>M</code> - the entity model type</span></dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">LayerGooglyEyes&lt;S extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState, M extends net.minecraft.client.model.EntityModel&lt;? super S&gt;&gt;</span>
@@ -109,7 +114,9 @@ per-bone callback.</div>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.client.renderer.entity.RenderLayerParent)" class="member-name-link">LayerGooglyEyes</a><wbr>(net.minecraft.client.renderer.entity.RenderLayerParent&lt;<a href="#type-param-S" title="type parameter in LayerGooglyEyes">S</a>,<wbr><a href="#type-param-M" title="type parameter in LayerGooglyEyes">M</a>&gt;&nbsp;renderer)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Create the eye layer for a living renderer.</div>
+</div>
 </div>
 </section>
 </li>
@@ -157,6 +164,11 @@ per-bone callback.</div>
 <h3>LayerGooglyEyes</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">LayerGooglyEyes</span><wbr><span class="parameters">(net.minecraft.client.renderer.entity.RenderLayerParent&lt;<a href="#type-param-S" title="type parameter in LayerGooglyEyes">S</a>,<wbr><a href="#type-param-M" title="type parameter in LayerGooglyEyes">M</a>&gt;&nbsp;renderer)</span></div>
+<div class="block">Create the eye layer for a living renderer.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>renderer</code> - the renderer the layer draws for</dd>
+</dl>
 </div>
 </section>
 </li>

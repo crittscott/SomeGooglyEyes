@@ -99,25 +99,48 @@ actual assertions.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#canEverWearEyesSpansBothAgeBuckets(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">canEverWearEyesSpansBothAgeBuckets</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block"><code>ServerEyeConfigs.canEverWearEyes(LivingEntity)</code> consults
+<b>both</b> age buckets, so the at-spawn roll is offered to a mob that only has a config for
+the life stage it is not currently in — otherwise it would store <code>hasGooglyEyes=false</code>
+for life and never gain eyes on aging.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#naturalDecisionRespectsMasterToggleAndIsOneShot(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">naturalDecisionRespectsMasterToggleAndIsOneShot</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The natural-eye decision in <code>ServerServices.onLivingEntityLoaded(LivingEntity)</code>: <code>
+googlyEyesEnabled</code> suppresses the roll but the entity is still marked initialized, and a
+later load never revisits an entity that already has a decision and a variant roll.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#slimyEyeAppliesOnlyToEligibleTargets(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">slimyEyeAppliesOnlyToEligibleTargets</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">A Slimy Eye applies only to an eligible, eyeless mob, and only while the mod is enabled.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#slimyEyeCreativeApplicationDoesNotConsume(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">slimyEyeCreativeApplicationDoesNotConsume</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">A creative slimy-eye application succeeds and gains the target eyes, but spends no eye from
+the stack.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#slimyEyeRefusesAnAlreadyEyedTarget(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">slimyEyeRefusesAnAlreadyEyedTarget</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">An already-eyed mob refuses a Slimy Eye, keeps its look, and gets the click for its own use.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#slimyEyeRerollsThePlacementVariant(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">slimyEyeRerollsThePlacementVariant</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Each application draws a fresh placement.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#slimyEyeSelfApplyRequiresSneak(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">slimyEyeSelfApplyRequiresSneak</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block"><code>SlimyEyeItem.use(Level, Player, InteractionHand)</code>: only a sneaking use aimed at
+nothing applies the eye to the player; a plain right-click passes, and so does a sneaking one
+aimed at a mob or a block, which vanilla also routes here when the click on that target
+passes.</div>
+</div>
 </div>
 </div>
 </div>
@@ -140,6 +163,11 @@ actual assertions.</div>
 <h3>slimyEyeAppliesOnlyToEligibleTargets</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">slimyEyeAppliesOnlyToEligibleTargets</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">A Slimy Eye applies only to an eligible, eyeless mob, and only while the mod is enabled.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -148,6 +176,11 @@ actual assertions.</div>
 <h3>slimyEyeRefusesAnAlreadyEyedTarget</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">slimyEyeRefusesAnAlreadyEyedTarget</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">An already-eyed mob refuses a Slimy Eye, keeps its look, and gets the click for its own use.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -156,6 +189,11 @@ actual assertions.</div>
 <h3>slimyEyeRerollsThePlacementVariant</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">slimyEyeRerollsThePlacementVariant</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">Each application draws a fresh placement.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -164,6 +202,14 @@ actual assertions.</div>
 <h3>canEverWearEyesSpansBothAgeBuckets</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">canEverWearEyesSpansBothAgeBuckets</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block"><code>ServerEyeConfigs.canEverWearEyes(LivingEntity)</code> consults
+<b>both</b> age buckets, so the at-spawn roll is offered to a mob that only has a config for
+the life stage it is not currently in — otherwise it would store <code>hasGooglyEyes=false</code>
+for life and never gain eyes on aging.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -172,6 +218,13 @@ actual assertions.</div>
 <h3>naturalDecisionRespectsMasterToggleAndIsOneShot</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">naturalDecisionRespectsMasterToggleAndIsOneShot</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">The natural-eye decision in <code>ServerServices.onLivingEntityLoaded(LivingEntity)</code>: <code>
+googlyEyesEnabled</code> suppresses the roll but the entity is still marked initialized, and a
+later load never revisits an entity that already has a decision and a variant roll.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -180,6 +233,12 @@ actual assertions.</div>
 <h3>slimyEyeCreativeApplicationDoesNotConsume</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">slimyEyeCreativeApplicationDoesNotConsume</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block">A creative slimy-eye application succeeds and gains the target eyes, but spends no eye from
+the stack.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -188,6 +247,14 @@ actual assertions.</div>
 <h3>slimyEyeSelfApplyRequiresSneak</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">slimyEyeSelfApplyRequiresSneak</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
+<div class="block"><code>SlimyEyeItem.use(Level, Player, InteractionHand)</code>: only a sneaking use aimed at
+nothing applies the eye to the player; a plain right-click passes, and so does a sneaking one
+aimed at a mob or a block, which vanilla also routes here when the click on that target
+passes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </div>
 </section>
 </li>

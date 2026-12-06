@@ -167,6 +167,12 @@ state.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="../PresentationEyes.html" title="class in com.github.crittscott.somegoogly.client">PresentationEyes</a></span>&nbsp;<span class="element-name">extract</span><wbr><span class="parameters">(net.minecraft.world.level.block.entity.SkullBlockEntity&nbsp;skull)</span></div>
 <div class="block">The eyes of the placed head <code>skull</code> to draw this frame, or <code>null</code> when it has
 none to show, as its render state is extracted.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>skull</code> - the placed head's block entity</dd>
+<dt>Returns:</dt>
+<dd>the eyes to draw, or <code>null</code> when the head shows none</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -183,6 +189,14 @@ none to show, as its render state is extracted.</div>
 pose</code> in the model's submission space, its <code>packedLight</code>, and its extracted model
 state. The model is posed only when it is drawn, after submission, so it is posed here the
 same way first.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pose</code> - the pose stack in the model's submission space</dd>
+<dd><code>collector</code> - the collector that receives the submission</dd>
+<dd><code>packedLight</code> - the packed light coordinates to draw with</dd>
+<dd><code>model</code> - the skull model being drawn</dd>
+<dd><code>modelState</code> - the extracted state of the skull model</dd>
+</dl>
 </div>
 </section>
 </li>

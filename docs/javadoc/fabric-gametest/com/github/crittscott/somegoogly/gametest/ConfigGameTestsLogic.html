@@ -202,6 +202,10 @@ globalPercent</code>. In game: set <code>globalPercent = 2</code> and <code>enti
 every zombie has eyes, about half of the cows do, and only the occasional modded mob. Add
 malformed entries such as <code>"minecraft:cow,100,"</code>; they are rejected without changing
 the valid overrides.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -214,6 +218,10 @@ the valid overrides.</div>
 checks names only; the loader-specific scenarios exercise native file correction. In game:
 open a world saved by the 1.21.11 release whose server config sets <code>globalPercent =
 17</code>; that value remains after the file gains newly introduced keys.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -229,6 +237,10 @@ crashes the server on its first tick when spawned without a dragon color. In gam
 world, the generated <code>serverconfig/somegoogly-server.toml</code> has <code>allowSpawnAll =
 false</code>, <code>spawnExcludedMods = ["minecolonies", "create"]</code> and <code>
 spawnExcludedEntities = ["iceandfire:dragon_egg"]</code>, and <code>/sg spawnall</code> refuses to run.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -241,6 +253,10 @@ spawnExcludedEntities = ["iceandfire:dragon_egg"]</code>, and <code>/sg spawnall
 set <code>globalPercent = 100</code>, spawn one of each mob that has a file under <code>
 data/minecraft/eyes</code>, and every one of them has eyes; the server log reports no invalid or
 unsafe eye config.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -254,6 +270,10 @@ datapack with <code>data/minecraft/eyes/zombie.json</code> holding an adult entr
 "[1.20,1.21)"</code> with blue irises and adult and baby entries for the running version with red
 irises, run <code>/reload</code>, and set <code>entityOverrides = ["minecraft:zombie,100"]</code>;
 adult and baby zombies spawn with red irises.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -266,6 +286,10 @@ adult and baby zombies spawn with red irises.</div>
 entry wins. In game: set <code>globalPercent = 2</code> and <code>entityOverrides =
 ["*:*_horse,50", "minecraft:*,10"]</code>, then spawn mobs from eggs: about half of the skeleton
 horses have eyes, about one zombie in ten, and only the occasional modded mob.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -277,6 +301,10 @@ horses have eyes, about one zombie in ten, and only the occasional modded mob.</
 <div class="block">No datapack, from any namespace, may install an eye config for the ender dragon. In game: add
 a datapack with <code>data/minecraft/eyes/ender_dragon.json</code> and run <code>/reload</code>; the
 server log reports the dragon file refused.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -289,6 +317,10 @@ server log reports the dragon file refused.</div>
 on every loader. In game: set <code>ambientBehaviorPool = ["not a behavior"]</code> in the server
 config and restart; eyed mobs still blink, cross their eyes, side-eye, and stare, and on
 Fabric the log says the key has no valid entries.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -302,6 +334,10 @@ entry. In game: add a datapack whose <code>zombie.json</code> has a valid adult 
 running version beside an entry with no <code>"version"</code> field, and run <code>/reload</code>; the
 log names the file as invalid, the summary counts it as failed to parse, and new zombies
 spawn without eyes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -316,6 +352,10 @@ version, whose <code>creeper.json</code> is <code>{ "entries": 5 }</code>, and w
 skeleton.json</code> has an <code>"elder"</code> entry beside a valid adult one; <code>/reload</code> logs
 the problems and completes, and zombies and skeletons still get eyes, the zombies from the
 first entry.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -327,6 +367,10 @@ first entry.</div>
 <div class="block">An entry with no range covering the loaded version degrades to its nearest generation, not to
 nothing. In game: add a datapack whose <code>zombie.json</code> has a single entry for <code>
 "[1.16,1.17)"</code>, run <code>/reload</code>, and zombies still spawn with those eyes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -339,6 +383,10 @@ nothing. In game: add a datapack whose <code>zombie.json</code> has a single ent
 the installed set. In game: near some eyed mobs, run <code>/reload</code> with no datapack
 changes; their pupils keep moving without resetting. Change an eye definition and <code>
 /reload</code> again, and every eye resets to the new definition.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
