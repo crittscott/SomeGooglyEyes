@@ -32,6 +32,9 @@ import java.util.WeakHashMap;
  */
 public class ChildMapResolver extends ModelPartTreeResolver {
 
+    /** Creates a ChildMapResolver. */
+    public ChildMapResolver() {}
+
     // Roots resolved per model instance (models are singletons per renderer; render thread only).
     private static final Map<EntityModel<?>, List<NamedRoot>> CACHE = new WeakHashMap<>();
 

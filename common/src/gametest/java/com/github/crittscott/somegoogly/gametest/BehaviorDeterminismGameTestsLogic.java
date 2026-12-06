@@ -78,6 +78,8 @@ public final class BehaviorDeterminismGameTestsLogic {
      * one eyed mob, run {@code /sg admin behavior <id>} for each of {@code blink}, {@code
      * cross_eye}, {@code side_eye}, {@code stare}, {@code grow}, {@code swirl}, and {@code
      * color_change}; both screens show the same animation, direction, and color.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void everyBehaviorIsSeedDeterministicOverItsRun(GameTestHelper helper) {
         HeadInfo headInfo = helperFor(helper);

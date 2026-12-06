@@ -47,6 +47,8 @@ public final class HandItemEyeGameTestsLogic {
      * somegoogly-server.toml} and {@code /reload}, hold a Googly Eye, and switch to both
      * third-person views with F5; as you look up and down the pupil stays toward the ground. Switch
      * the eye away and back; its pupil is already down rather than dropping from the center.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void handEyesFollowWorldGravityAcrossViews(GameTestHelper helper) {
         var localToWorld = new Matrix3f().rotationZ((float) (Math.PI / 2D)).scale(4F);
@@ -86,6 +88,8 @@ public final class HandItemEyeGameTestsLogic {
      * reappears far away does not jolt it. In game: set {@code ambientBehaviors = false} in {@code
      * somegoogly-server.toml} and {@code /reload}, hold a Googly Eye, press F5, and start and stop
      * walking or jump; the pupil lags each change of speed and settles when you stop.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void handEyesReactToHolderMotion(GameTestHelper helper) {
         TestEyeRuntime.HandCache cache = new TestEyeRuntime.HandCache();
@@ -131,6 +135,8 @@ public final class HandItemEyeGameTestsLogic {
      * none. In game: in third person, hold a stack of Googly Eyes, drop one, and watch the pupil
      * keep moving; swap to a glowing eye, then a plain skull, then a diamond; only the eyes show
      * pupils, each with its own look.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void handEyesReplaceContentsAndHonorGates(GameTestHelper helper) {
         TestEyeRuntime.HandCache cache = new TestEyeRuntime.HandCache();
@@ -170,6 +176,8 @@ public final class HandItemEyeGameTestsLogic {
      * A holder that unloads drops both hands' eye state, unseen hands expire, and resource or world
      * resets clear it all. No visible in-game form, since a fresh pupil starts at rest where the
      * old one settled; guards that removed and unseen holders leave no state behind.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void handEyesRetireUnloadedAndHiddenHolders(GameTestHelper helper) {
         TestEyeRuntime.HandCache cache = new TestEyeRuntime.HandCache();
@@ -205,6 +213,8 @@ public final class HandItemEyeGameTestsLogic {
      * world gravity. In game: with {@code ambientBehaviorPool = ["somegoogly:blink"]} in {@code
      * somegoogly-server.toml}, hold Googly Eyes in both hands beside another player who holds one,
      * and press F5; all three eyes blink at different times.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void handEyesSeparateHoldersAndHands(GameTestHelper helper) {
         TestEyeRuntime.HandCache cache = new TestEyeRuntime.HandCache();
@@ -232,6 +242,8 @@ public final class HandItemEyeGameTestsLogic {
      * 1} and {@code ambientMaxTicks = 1} in {@code somegoogly-server.toml}, hold a Googly Eye in F5
      * and press Esc; the held eye stops mid-blink while the same eye in your inventory keeps
      * blinking.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void handEyesUseWorldClockAndPause(GameTestHelper helper) {
         TestEyeRuntime.HandCache cache = new TestEyeRuntime.HandCache();
@@ -271,6 +283,8 @@ public final class HandItemEyeGameTestsLogic {
      * ambientBehaviorPool = ["somegoogly:cross_eye"]} and {@code ambientMinTicks = 1} and {@code
      * ambientMaxTicks = 1} in {@code somegoogly-server.toml}, {@code /reload}, then hold an eyed
      * skeleton skull and press F5; its pupils cross toward each other.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void handHeadUsesConfiguredLayout(GameTestHelper helper) {
         var definitions = ClientEyeConfigs.all();

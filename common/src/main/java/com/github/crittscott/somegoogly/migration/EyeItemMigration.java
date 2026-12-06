@@ -21,11 +21,16 @@ import net.minecraft.world.item.component.CustomData;
  */
 public final class EyeItemMigration {
 
+    /** The custom-data key under which the released 1.20.1 build stored the appearance. */
     public static final String RELEASED_KEY = "EyeProperties";
 
     private EyeItemMigration() {}
 
-    /** Called from the eye items' {@code verifyComponentsAfterLoad}. */
+    /**
+     * Called from the eye items' {@code verifyComponentsAfterLoad}.
+     *
+     * @param stack the item stack
+     */
     public static void migrate(ItemStack stack) {
         CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
         if (customData == null || !customData.contains(RELEASED_KEY)) {

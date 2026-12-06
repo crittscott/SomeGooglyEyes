@@ -9,6 +9,9 @@ import net.minecraft.resources.ResourceLocation;
 public final class FabricEyeConfigReloadListener extends EyeConfigReloadListener
         implements IdentifiableResourceReloadListener {
 
+    /** Creates a FabricEyeConfigReloadListener. */
+    public FabricEyeConfigReloadListener() {}
+
     @Override
     public ResourceLocation getFabricId() {
         return ID;

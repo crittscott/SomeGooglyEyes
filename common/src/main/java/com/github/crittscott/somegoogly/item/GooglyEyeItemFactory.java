@@ -15,6 +15,12 @@ public final class GooglyEyeItemFactory {
 
     private GooglyEyeItemFactory() {}
 
+    /**
+     * Creates the loader's googly eye item, with its custom item renderer attached.
+     *
+     * @param properties the item properties
+     * @return the new item
+     */
     // Architectury replaces this stub body with the loader implementation.
     @SuppressWarnings("DoNotCallSuggester")
     @ExpectPlatform

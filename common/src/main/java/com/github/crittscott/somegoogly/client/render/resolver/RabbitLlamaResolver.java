@@ -29,6 +29,9 @@ import java.util.function.Consumer;
  */
 public class RabbitLlamaResolver extends ModelPartTreeResolver {
 
+    /** Creates a RabbitLlamaResolver. */
+    public RabbitLlamaResolver() {}
+
     @Override
     public boolean handles(EntityModel<?> model) {
         return model instanceof RabbitModel || model instanceof LlamaModel;

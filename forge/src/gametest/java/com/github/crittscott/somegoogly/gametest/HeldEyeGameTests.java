@@ -17,36 +17,66 @@ public final class HeldEyeGameTests {
 
     private HeldEyeGameTests() {}
 
+    /**
+     * A held eye bulges when its holder takes non-player damage, visibly to other viewers too.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE)
     public static void heldEyeBulgesWhenHurt(GameTestHelper helper) {
         HeldEyeGameTestsLogic.heldEyeBulgesWhenHurt(
                 helper, SomeGooglyGameTests.survivalPlayer(helper));
     }
 
+    /**
+     * A held eye skips hit growth and heal swirl while the server switches them off.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE)
     public static void heldEyeHonorsServerSettings(GameTestHelper helper) {
         HeldEyeGameTestsLogic.heldEyeHonorsServerSettings(
                 helper, SomeGooglyGameTests.survivalPlayer(helper));
     }
 
+    /**
+     * A held eye keeps a stable ambient blink on the same pupil.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE)
     public static void heldEyePlaysIdleBehaviors(GameTestHelper helper) {
         HeldEyeGameTestsLogic.heldEyePlaysIdleBehaviors(
                 helper, SomeGooglyGameTests.survivalPlayer(helper));
     }
 
+    /**
+     * Putting a held eye away retires its hand simulation and received reaction.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE)
     public static void heldEyeResetsWhenPutAway(GameTestHelper helper) {
         HeldEyeGameTestsLogic.heldEyeResetsWhenPutAway(
                 helper, SomeGooglyGameTests.survivalPlayer(helper));
     }
 
+    /**
+     * A held eye swirls when its holder heals, but not again within the heal cooldown.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 400, batch = "somegoogly_held_heal")
     public static void heldEyeSwirlsWhenHealed(GameTestHelper helper) {
         HeldEyeGameTestsLogic.heldEyeSwirlsWhenHealed(
                 helper, SomeGooglyGameTests.survivalPlayer(helper));
     }
 
+    /**
+     * A single held eye blinks closed and never selects the paired cross-eye expression.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE)
     public static void heldEyeWinksAlone(GameTestHelper helper) {
         HeldEyeGameTestsLogic.heldEyeWinksAlone(helper, SomeGooglyGameTests.survivalPlayer(helper));

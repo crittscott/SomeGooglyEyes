@@ -27,6 +27,14 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
  */
 public class SlimyEyeRecipe extends ShapelessRecipe {
 
+    /**
+     * Creates a slimy eye recipe.
+     *
+     * @param group the recipe group
+     * @param category the crafting book category
+     * @param result the result stack
+     * @param ingredients the ingredients
+     */
     public SlimyEyeRecipe(
             String group,
             CraftingBookCategory category,
@@ -58,6 +66,9 @@ public class SlimyEyeRecipe extends ShapelessRecipe {
      * form stay exactly a shapeless recipe.
      */
     public static class Serializer implements RecipeSerializer<SlimyEyeRecipe> {
+
+        /** Creates a Serializer. */
+        public Serializer() {}
 
         private static final MapCodec<SlimyEyeRecipe> CODEC =
                 RecipeSerializer.SHAPELESS_RECIPE

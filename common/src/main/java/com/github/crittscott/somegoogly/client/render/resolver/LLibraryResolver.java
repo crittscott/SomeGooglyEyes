@@ -28,6 +28,9 @@ import javax.annotation.Nullable;
  */
 public class LLibraryResolver extends ReflectedBoxResolver {
 
+    /** Creates a LLibraryResolver. */
+    public LLibraryResolver() {}
+
     private static final String BASIC_MODEL_BASE =
             "com.ilexiconn.llibrary.client.model.tools.BasicModelBase";
     private static final String BASIC_MODEL_RENDERER =

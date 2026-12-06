@@ -68,13 +68,25 @@ public final class BehaviorInstance {
         this.rand = RandomSource.create(seed);
     }
 
-    /** Count one played tick; returns whether the behavior has now run its full duration. */
+    /**
+     * Count one played tick; returns whether the behavior has now run its full duration.
+     *
+     * @return {@code true} once the behavior has run its full duration
+     */
     public boolean advance() {
         age++;
         return age >= duration;
     }
 
-    /** Create the per-play state of {@code behavior} and run its {@link EyeBehavior#onStart}. */
+    /**
+     * Create the per-play state of {@code behavior} and run its {@link EyeBehavior#onStart}.
+     *
+     * @param behavior the behavior
+     * @param helper the head's eye helper
+     * @param duration the number of ticks the behavior runs
+     * @param seed the random seed
+     * @return the new instance
+     */
     public static BehaviorInstance start(
             EyeBehavior behavior, @Nullable HeadInfo helper, int duration, long seed) {
         BehaviorInstance instance = new BehaviorInstance(behavior, helper, duration, seed);

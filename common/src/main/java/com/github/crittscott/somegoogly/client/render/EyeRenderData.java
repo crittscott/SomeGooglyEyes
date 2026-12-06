@@ -22,6 +22,11 @@ import javax.annotation.Nullable;
  *
  * <p>{@link #extract} is the single "should this mob show eyes, and with what geometry" gate,
  * shared by the vanilla {@link LayerGooglyEyes} and the GeckoLib {@code GooglyGeoLayer}.
+ *
+ * @param pickerTarget whether the draw is for the picker's target mob
+ * @param helper the head's eye helper
+ * @param tracker the tracker
+ * @param partialTick the partial tick
  */
 public record EyeRenderData(
         boolean pickerTarget,
@@ -35,6 +40,10 @@ public record EyeRenderData(
     /**
      * Take this frame's decision for {@code living}; marks its tracker rendered when eyes will
      * draw.
+     *
+     * @param living the mob being rendered
+     * @param partialTick this frame's partial tick
+     * @return what to draw for the mob this frame, or {@link #NONE}
      */
     public static EyeRenderData extract(LivingEntity living, float partialTick) {
         if (PickerState.isActiveTarget(living)) {

@@ -41,6 +41,8 @@ import javax.annotation.Nullable;
  * the layer is typed on any entity and draws nothing on one that isn't living.
  *
  * <p>Only loaded when GeckoLib is present (referenced via {@code GeckoCompat}).
+ *
+ * @param <T> the T type
  */
 public class GooglyGeoLayer<T extends Entity & GeoAnimatable> extends GeoRenderLayer<T> {
 
@@ -73,6 +75,11 @@ public class GooglyGeoLayer<T extends Entity & GeoAnimatable> extends GeoRenderL
         @Nullable GeoBone gizmoBone;
     }
 
+    /**
+     * Create the eye layer for a GeckoLib renderer.
+     *
+     * @param renderer the renderer the layer draws for
+     */
     public GooglyGeoLayer(GeoRenderer<T> renderer) {
         super(renderer);
         this.vanillaPartSpace = SpellbooksCompat.isHybridRenderer(renderer.getClass().getName());

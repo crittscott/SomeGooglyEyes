@@ -17,7 +17,9 @@ import javax.annotation.Nullable;
 /** Vanilla boat eligibility and hull/raft attachment selection, shared by both sides. */
 public final class BoatEyeLayout {
 
+    /** The attachment token for a wooden boat's hull. */
     public static final String HULL = "hull";
+    /** The attachment token for a bamboo raft. */
     public static final String RAFT = "raft";
     private static final Set<Boat.Type> TYPES =
             Set.of(
@@ -33,7 +35,12 @@ public final class BoatEyeLayout {
 
     private BoatEyeLayout() {}
 
-    /** Both tokens use the hull model's composed space, not an animated paddle or cargo part. */
+    /**
+     * Both tokens use the hull model's composed space, not an animated paddle or cargo part.
+     *
+     * @param boat the boat
+     * @return {@link #RAFT} for a bamboo raft, otherwise {@link #HULL}
+     */
     public static String attachment(Boat boat) {
         return boat.getVariant() == Boat.Type.BAMBOO ? RAFT : HULL;
     }
@@ -41,6 +48,10 @@ public final class BoatEyeLayout {
     /**
      * Whether {@code boat} is a supported hull and {@code config} has a usable variant with eyes on
      * its attachment.
+     *
+     * @param boat the boat to check
+     * @param config the boat type's runtime config, or {@code null}
+     * @return whether the boat can show eyes
      */
     @Contract("_, null -> false")
     public static boolean isEligible(Boat boat, @Nullable RuntimeConfig config) {
@@ -57,6 +68,11 @@ public final class BoatEyeLayout {
 
     /**
      * Weighted selection considers only variants with a usable attachment for this boat's geometry.
+     *
+     * @param boat the boat being resolved
+     * @param config the boat type's runtime config, or {@code null}
+     * @param roll the boat's stable roll in 0..1
+     * @return a view of the chosen variant showing only the boat's attachment
      */
     public static HeadInfo resolve(Boat boat, @Nullable RuntimeConfig config, float roll) {
         String token = attachment(boat);
@@ -66,7 +82,12 @@ public final class BoatEyeLayout {
                 token);
     }
 
-    /** Registry and wood checks exclude modded entities and loader-added boat variants. */
+    /**
+     * Registry and wood checks exclude modded entities and loader-added boat variants.
+     *
+     * @param entity the entity to check, or {@code null}
+     * @return whether the entity is a supported vanilla boat
+     */
     @Contract("null -> false")
     public static boolean supports(@Nullable Entity entity) {
         return entity instanceof Boat boat

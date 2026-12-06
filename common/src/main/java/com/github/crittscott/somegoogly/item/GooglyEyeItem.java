@@ -29,6 +29,11 @@ import java.util.List;
  */
 public class GooglyEyeItem extends Item {
 
+    /**
+     * Creates the googly eye item.
+     *
+     * @param properties the item properties
+     */
     public GooglyEyeItem(Properties properties) {
         super(properties);
     }
@@ -45,7 +50,13 @@ public class GooglyEyeItem extends Item {
         EyeItemProperties.appendTooltip(stack, tooltip);
     }
 
-    /** A new eye-item stack carrying {@code properties}. */
+    /**
+     * A new eye-item stack carrying {@code properties}.
+     *
+     * @param properties the appearance to store
+     * @param count the stack size
+     * @return the new stack
+     */
     public static ItemStack create(AppearanceOverride properties, int count) {
         ItemStack stack = new ItemStack(ModContent.GOOGLY_EYE.get(), count);
         EyeItemProperties.set(stack, properties);

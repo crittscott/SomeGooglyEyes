@@ -29,13 +29,21 @@ import java.nio.file.StandardCopyOption;
  */
 public final class FabricMigration {
 
+    /** Suffix of the sibling file keeping a config file's released text. */
     public static final String BACKUP_SUFFIX = ".0.8.2.bak";
+    /** The entity-tag key the released mod kept its persistent compound under. */
     public static final String RELEASED_KEY = "somegoogly:persistentData";
+    /** Attachment key for a released non-compound value found under {@link #RELEASED_KEY}. */
     public static final String SET_ASIDE_KEY = "somegoogly:unrecognizedReleasedData";
 
     private FabricMigration() {}
 
-    /** Called at the end of {@code Entity.load} with the tag the entity was loaded from. */
+    /**
+     * Called at the end of {@code Entity.load} with the tag the entity was loaded from.
+     *
+     * @param entity the entity being loaded
+     * @param tag the saved tag it was loaded from
+     */
     public static void migrateEntity(Entity entity, CompoundTag tag) {
         Tag released = tag.get(RELEASED_KEY);
         if (released == null) {
@@ -57,6 +65,9 @@ public final class FabricMigration {
     /**
      * The released first table has one of these two headers, optionally after comments; other TOML
      * is unchanged.
+     *
+     * @param source the config file's text
+     * @return the text with that header quoted, or {@code source} unchanged
      */
     public static String quoteReleasedHeader(String source) {
         int start = source.length() - source.stripLeading().length();
@@ -83,7 +94,13 @@ public final class FabricMigration {
         return source;
     }
 
-    /** Back up the released file at {@code path} and replace it with its {@code migrated} text. */
+    /**
+     * Back up the released file at {@code path} and replace it with its {@code migrated} text.
+     *
+     * @param path the released config file
+     * @param migrated the file's migrated text
+     * @throws IOException when the backup or the rewrite fails
+     */
     public static void replaceFile(Path path, String migrated) throws IOException {
         Path backup = path.resolveSibling(path.getFileName() + BACKUP_SUFFIX);
         Files.copy(path, backup, StandardCopyOption.REPLACE_EXISTING);

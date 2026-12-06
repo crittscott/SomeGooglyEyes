@@ -21,6 +21,15 @@ public final class RegistrationImpl {
 
     private RegistrationImpl() {}
 
+    /**
+     * Register a creative tab directly into the vanilla registry.
+     *
+     * @param name the tab's registry path in the mod's namespace
+     * @param title the tab's displayed title
+     * @param icon supplies the tab's icon stack
+     * @param displayItems generates the items the tab lists
+     * @return a supplier of the registered tab
+     */
     public static Supplier<CreativeModeTab> creativeTab(
             String name,
             Component title,
@@ -38,6 +47,14 @@ public final class RegistrationImpl {
         return () -> value;
     }
 
+    /**
+     * Register a data component type.
+     *
+     * @param <T> the T type
+     * @param name the registry name
+     * @param factory the factory that creates the value
+     * @return the data component
+     */
     public static <T> Supplier<DataComponentType<T>> dataComponent(
             String name, Supplier<DataComponentType<T>> factory) {
         DataComponentType<T> value =
@@ -48,12 +65,28 @@ public final class RegistrationImpl {
         return () -> value;
     }
 
+    /**
+     * Register an item.
+     *
+     * @param <T> the item class
+     * @param name the item's registry path in the mod's namespace
+     * @param factory creates the item from fresh properties
+     * @return a supplier of the registered item
+     */
     public static <T extends Item> Supplier<T> item(String name, Supplier<T> factory) {
         T value =
                 Registry.register(BuiltInRegistries.ITEM, SomeGooglyCommon.id(name), factory.get());
         return () -> value;
     }
 
+    /**
+     * Register a recipe serializer directly into the vanilla registry.
+     *
+     * @param <T> the serializer class
+     * @param name the serializer's registry path in the mod's namespace
+     * @param factory creates the serializer
+     * @return a supplier of the registered serializer
+     */
     public static <T extends RecipeSerializer<?>> Supplier<T> recipeSerializer(
             String name, Supplier<T> factory) {
         T value =

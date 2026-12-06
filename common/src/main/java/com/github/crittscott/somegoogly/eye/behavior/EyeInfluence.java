@@ -34,6 +34,7 @@ public final class EyeInfluence {
      */
     public float anchorX;
 
+    /** The vertical anchor offset applied to the eyes. */
     public float anchorY;
 
     /**
@@ -60,6 +61,7 @@ public final class EyeInfluence {
     /** How far to blend the cornea toward {@link #corneaTint} (0..1). */
     public float tintAmount;
 
+    /** Creates an eye influence. */
     public EyeInfluence() {
         reset();
     }

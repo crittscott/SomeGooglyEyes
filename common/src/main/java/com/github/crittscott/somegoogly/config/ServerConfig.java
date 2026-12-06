@@ -28,17 +28,28 @@ import javax.annotation.Nullable;
  * spawnall} grid ({@link #ALLOW_SPAWN_ALL}, enforced by the server command).
  */
 public class ServerConfig {
+    /** Creates a ServerConfig. */
+    public ServerConfig() {}
+
+    /** Largest allowed percentage setting. */
     public static final int PERCENT_MAX = 100;
+    /** Smallest allowed percentage setting. */
     public static final int PERCENT_MIN = 0;
+    /** Largest allowed tick-count setting: one game day. */
     public static final int TICKS_MAX = SharedConstants.TICKS_PER_GAME_DAY;
+    /** Smallest allowed tick-count setting. */
     public static final int TICKS_MIN = 1;
 
+    /** The server config file's name. */
     // TOML file and section names, shared by every loader's server config. The section names are
     // those the released 0.8.2 files use, so a world's existing file keeps its values when Forge or
     // NeoForge corrects it.
     public static final String FILE_NAME = SomeGooglyCommon.MOD_ID + "-server.toml";
+    /** The section for the master switch and the eye and harvest chances. */
     public static final String SECTION_SERVER = "Server Settings";
+    /** The section for eye behavior switches and timings. */
     public static final String SECTION_BEHAVIORS = "Behaviors";
+    /** The section for the picker's authoring commands. */
     public static final String SECTION_PICKER = "Picker";
 
     // Precedes the settings, whose initializers fill it.
@@ -459,6 +470,9 @@ public class ServerConfig {
     /**
      * The configured eye chance (0–100) for the given entity: an exact override if one matches,
      * else the first matching wildcard override, else {@link #GLOBAL_PERCENT}.
+     *
+     * @param entityType the entity type's id
+     * @return the eye chance in percent
      */
     // parse installs a literal for exact entries and a compiled pattern for wildcard entries.
     @SuppressWarnings("NullAway")
@@ -477,7 +491,13 @@ public class ServerConfig {
         return firstWildcard != null ? firstWildcard.percent : GLOBAL_PERCENT.get();
     }
 
-    /** Roll one configured percentage, including the never/always endpoints. */
+    /**
+     * Roll one configured percentage, including the never/always endpoints.
+     *
+     * @param random the random source to roll with
+     * @param percent the chance, 0 to 100
+     * @return whether the roll succeeded
+     */
     public static boolean roll(RandomSource random, int percent) {
         return random.nextInt(PERCENT_MAX) < percent;
     }
@@ -487,6 +507,9 @@ public class ServerConfig {
      * is listed in {@link #SPAWN_EXCLUDED_ENTITIES}, or its namespace in {@link
      * #SPAWN_EXCLUDED_MODS}. Purely an authoring-command filter — it has no bearing on eye
      * eligibility or natural spawning.
+     *
+     * @param entityType the entity type's id
+     * @return whether the spawn commands skip the type
      */
     public static boolean isSpawnExcluded(ResourceLocation entityType) {
         return SPAWN_EXCLUDED_MODS.parsed().contains(entityType.getNamespace())
@@ -498,7 +521,11 @@ public class ServerConfig {
         SETTINGS.forEach(ConfigValue::reset);
     }
 
-    /** Every setting, in the order and sections of the server config file. */
+    /**
+     * Every setting, in the order and sections of the server config file.
+     *
+     * @return an unmodifiable view of the server settings
+     */
     public static List<ConfigValue<?>> settings() {
         return Collections.unmodifiableList(SETTINGS);
     }
@@ -507,6 +534,9 @@ public class ServerConfig {
      * Whether a config string parses as a {@link ResourceLocation}; the entry guard for {@link
      * #AMBIENT_BEHAVIOR_POOL}, {@link #SPAWN_EXCLUDED_ENTITIES}, and the client's {@code
      * disabledEntities}.
+     *
+     * @param value the config string to check
+     * @return whether the string is a valid entry
      */
     public static boolean validateResourceLocation(String value) {
         return ResourceLocation.tryParse(value) != null;
@@ -516,6 +546,9 @@ public class ServerConfig {
      * Whether a config string is a bare resource-location namespace; the entry guard for {@link
      * #SPAWN_EXCLUDED_MODS}, the client's {@code disabledMods}, and the {@code /sg spawnall}
      * filter.
+     *
+     * @param value the config string to check
+     * @return whether the string is a valid entry
      */
     public static boolean validateNamespace(String value) {
         // ResourceLocation.isValidNamespace is not confirmed public in this version; a namespace is
@@ -526,6 +559,9 @@ public class ServerConfig {
     /**
      * Whether a config string is a well-formed override line ({@link #parse}); the entry guard for
      * {@link #ENTITY_OVERRIDES}.
+     *
+     * @param value the config string to check
+     * @return whether the string is a valid entry
      */
     public static boolean validateOverride(String value) {
         return parse(value) != null;

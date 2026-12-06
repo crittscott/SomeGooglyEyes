@@ -26,6 +26,13 @@ import java.util.List;
 @Mod(SomeGooglyCommon.MOD_ID)
 public final class SomeGooglyNeoForge {
 
+    /**
+     * Creates a some googly neo forge.
+     *
+     * @param modBus the mod event bus
+     * @param modContainer the mod container
+     * @param dist the physical side
+     */
     public SomeGooglyNeoForge(IEventBus modBus, ModContainer modContainer, Dist dist) {
         ModContent.init();
         RegistrationImpl.attach(modBus);

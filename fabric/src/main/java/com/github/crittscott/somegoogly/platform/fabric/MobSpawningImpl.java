@@ -9,6 +9,14 @@ public final class MobSpawningImpl {
 
     private MobSpawningImpl() {}
 
+    /**
+     * Calls {@link Mob#finalizeSpawn} directly, since Fabric has no event that could cancel it.
+     *
+     * @param mob the mob to finalize
+     * @param level the level the mob is spawning into
+     * @param reason the spawn type passed to finalization
+     * @return always true
+     */
     public static boolean finalizeSpawn(Mob mob, ServerLevel level, MobSpawnType reason) {
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()), reason, null);
         return true;

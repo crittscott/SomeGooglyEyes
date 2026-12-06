@@ -19,11 +19,21 @@ public final class VariantSelectionGameTests {
 
     private VariantSelectionGameTests() {}
 
+    /**
+     * A stored roll picks the variant whose share of the cumulative weight contains it.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public static void cumulativeWeightBoundariesPickExpectedVariant(GameTestHelper helper) {
         VariantSelectionGameTestsLogic.cumulativeWeightBoundariesPickExpectedVariant(helper);
     }
 
+    /**
+     * A missing, empty, or zero-weight definition picks the first variant.
+     *
+     * @param helper the game-test helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public static void degenerateConfigsFallToFirstVariant(GameTestHelper helper) {
         VariantSelectionGameTestsLogic.degenerateConfigsFallToFirstVariant(helper);

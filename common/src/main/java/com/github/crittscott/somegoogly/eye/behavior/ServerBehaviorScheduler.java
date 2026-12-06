@@ -125,6 +125,10 @@ public final class ServerBehaviorScheduler {
     /**
      * The reaction playing on the loose Googly Eye in {@code holder}'s {@code hand}, at its current
      * age, or none.
+     *
+     * @param holder the entity holding the eye
+     * @param hand the hand holding it
+     * @return a catch-up packet for the playing expression, or {@code null} if none is playing
      */
     @Nullable
     public static EyeBehaviorTriggerPacket handBehavior(LivingEntity holder, InteractionHand hand) {
@@ -165,6 +169,9 @@ public final class ServerBehaviorScheduler {
      * The affection events (an animal entering love mode, villagers breeding, an iron golem
      * offering a flower, an ocelot gaining trust, a pet or horse being tamed) play 'love' if
      * enabled; every other event is ignored.
+     *
+     * @param entity the entity the event is for
+     * @param eventId the vanilla entity event id
      */
     public static void onEntityEvent(Entity entity, byte eventId) {
         if (!(entity instanceof LivingEntity mob)) {
@@ -190,6 +197,8 @@ public final class ServerBehaviorScheduler {
      * eyes. A no-op if nobody is currently tracking it (no {@link MobState} to promote) — {@link
      * #onStartTracking} independently checks {@link EyeState#hasEyes} for that case. Called from
      * {@link EyeState} whenever it synchronizes an eyed mob.
+     *
+     * @param mob the mob that gained eyes
      */
     public static void onEyesGained(LivingEntity mob) {
         MobState state = STATES.get(mob);
@@ -223,6 +232,8 @@ public final class ServerBehaviorScheduler {
      * {@code mob} is about to be healed: play 'swirl' (if enabled), rate-limited per mob so regen
      * doesn't loop it. Every loader calls this ahead of the heal, on either side, since vanilla
      * also asks a mob at full health to heal. A loose Googly Eye the mob holds swirls too.
+     *
+     * @param mob the mob about to be healed
      */
     public static void onHealed(LivingEntity mob) {
         if (mob.level().isClientSide() || mob.getHealth() >= mob.getMaxHealth()) {
@@ -248,6 +259,8 @@ public final class ServerBehaviorScheduler {
      * {@code mob} no longer has eyes ({@link EyeState} synchronized an eyeless state). An idle mob
      * stops being walked each tick at once; one still playing a behavior leaves when that behavior
      * retires.
+     *
+     * @param mob the mob that lost its eyes
      */
     public static void onEyesLost(LivingEntity mob) {
         MobState state = STATES.get(mob);
@@ -259,7 +272,11 @@ public final class ServerBehaviorScheduler {
         }
     }
 
-    /** A player milked {@code mob}: play 'grow' (if enabled). */
+    /**
+     * A player milked {@code mob}: play 'grow' (if enabled).
+     *
+     * @param mob the milked mob
+     */
     public static void onMilked(LivingEntity mob) {
         if (ServerConfig.GROW_ON_MILK.get()) {
             react(mob, EyeBehavior.GROW);
@@ -269,6 +286,8 @@ public final class ServerBehaviorScheduler {
     /**
      * {@code player} joined a level (login, respawn, or dimension change): count them as a watcher
      * of their own eyes, once however many levels they pass through.
+     *
+     * @param player the player who joined
      */
     public static void onPlayerJoined(ServerPlayer player) {
         MobState state = stateFor(player);
@@ -285,6 +304,8 @@ public final class ServerBehaviorScheduler {
     /**
      * {@code player} logged out or was replaced by a respawned copy: they no longer watch their own
      * eyes.
+     *
+     * @param player the player who left
      */
     public static void onPlayerLeft(ServerPlayer player) {
         MobState state = STATES.get(player);
@@ -294,7 +315,11 @@ public final class ServerBehaviorScheduler {
         }
     }
 
-    /** {@code sheep} was sheared: play 'grow' (if enabled). */
+    /**
+     * {@code sheep} was sheared: play 'grow' (if enabled).
+     *
+     * @param sheep the sheared mob
+     */
     public static void onSheared(LivingEntity sheep) {
         if (ServerConfig.GROW_ON_SHEAR.get()) {
             react(sheep, EyeBehavior.GROW);
@@ -305,6 +330,9 @@ public final class ServerBehaviorScheduler {
      * {@code mob} took damage from {@code source}, on either side: a loose Googly Eye it holds may
      * bulge whatever hurt it, and its own eyes roll the configured chance to play 'grow' when a
      * player did.
+     *
+     * @param mob the mob
+     * @param source the damage source
      */
     public static void onHurt(LivingEntity mob, DamageSource source) {
         if (mob.level().isClientSide()) {
@@ -322,6 +350,9 @@ public final class ServerBehaviorScheduler {
      * {@code trackers} count regardless of eye state) and promotes into {@link #ACTIVE} immediately
      * if the mob already has eyes; a mid-life gain while already tracked comes through {@link
      * #onEyesGained} instead. Also catches the player up if the mob is already mid-effect.
+     *
+     * @param mob the mob now tracked
+     * @param player the player tracking it
      */
     public static void onStartTracking(LivingEntity mob, ServerPlayer player) {
         MobState state = stateFor(mob);
@@ -359,6 +390,8 @@ public final class ServerBehaviorScheduler {
     /**
      * A player stopped tracking {@code mob} (including on its death/unload). Drops state when
      * unwatched.
+     *
+     * @param mob the mob no longer tracked
      */
     public static void onStopTracking(LivingEntity mob) {
         MobState state = STATES.get(mob);
@@ -375,7 +408,11 @@ public final class ServerBehaviorScheduler {
         }
     }
 
-    /** {@code villager} completed a trade with a player: play 'swirl' (if enabled). */
+    /**
+     * {@code villager} completed a trade with a player: play 'swirl' (if enabled).
+     *
+     * @param villager the trading mob
+     */
     public static void onTrade(LivingEntity villager) {
         if (ServerConfig.SWIRL_ON_TRADE.get()) {
             react(villager, EyeBehavior.SWIRL);
@@ -594,6 +631,11 @@ public final class ServerBehaviorScheduler {
      * non-interruptable": dropped (returns {@code false}) if the mob is already mid-behavior or
      * asleep. Works even for a mob with no tracking state yet (creates one), so the debug command
      * can drive any looked-at mob.
+     *
+     * @param mob the mob to play on
+     * @param behavior the behavior to start
+     * @param seed the seed for the behavior's random parameters
+     * @return whether the behavior started
      */
     public static boolean trigger(LivingEntity mob, EyeBehavior behavior, long seed) {
         return start(mob, stateFor(mob), behavior, seed);

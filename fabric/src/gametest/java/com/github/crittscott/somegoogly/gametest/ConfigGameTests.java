@@ -24,6 +24,9 @@ import java.util.Map;
  */
 public final class ConfigGameTests implements FabricGameTest {
 
+    /** Creates a ConfigGameTests. */
+    public ConfigGameTests() {}
+
     private static final String TEMPLATE = "somegoogly:empty";
 
     /** Disposable config files whose cleanup failures are suppressed behind any test failure. */
@@ -45,61 +48,121 @@ public final class ConfigGameTests implements FabricGameTest {
         }
     }
 
+    /**
+     * Checks that {@code percentFor} resolves an exact entry before a wildcard.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void percentForResolvesExactBeforeWildcard(GameTestHelper helper) {
         ConfigGameTestsLogic.percentForResolvesExactBeforeWildcard(helper);
     }
 
+    /**
+     * Checks that config sections match released files.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void configSectionsMatchReleasedFiles(GameTestHelper helper) {
         ConfigGameTestsLogic.configSectionsMatchReleasedFiles(helper);
     }
 
+    /**
+     * Checks that spawn-all defaults to off.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void spawnAllDefaultsOff(GameTestHelper helper) {
         ConfigGameTestsLogic.spawnAllDefaultsOff(helper);
     }
 
+    /**
+     * Checks that every shipped Minecraft definition loads.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void everyShippedMinecraftDefinitionLoads(GameTestHelper helper) {
         ConfigGameTestsLogic.everyShippedMinecraftDefinitionLoads(helper);
     }
 
+    /**
+     * Checks that the exact Minecraft generation is selected.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void exactMinecraftGenerationIsSelected(GameTestHelper helper) {
         ConfigGameTestsLogic.exactMinecraftGenerationIsSelected(helper);
     }
 
+    /**
+     * Checks that {@code percentFor} resolves wildcards in list order.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void percentForResolvesWildcardsInListOrder(GameTestHelper helper) {
         ConfigGameTestsLogic.percentForResolvesWildcardsInListOrder(helper);
     }
 
+    /**
+     * Checks that reload hard-excludes the ender dragon.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void reloadHardExcludesEnderDragon(GameTestHelper helper) {
         ConfigGameTestsLogic.reloadHardExcludesEnderDragon(helper);
     }
 
+    /**
+     * Checks that a list setting with no valid entry uses its default.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void listSettingWithNoValidEntryUsesDefault(GameTestHelper helper) {
         ConfigGameTestsLogic.listSettingWithNoValidEntryUsesDefault(helper);
     }
 
+    /**
+     * Checks that reload rejects a file with a malformed entry.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void reloadRejectsFileWithMalformedEntry(GameTestHelper helper) {
         ConfigGameTestsLogic.reloadRejectsFileWithMalformedEntry(helper);
     }
 
+    /**
+     * Checks that reload tolerates bad files and duplicates.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void reloadToleratesBadFilesAndDuplicates(GameTestHelper helper) {
         ConfigGameTestsLogic.reloadToleratesBadFilesAndDuplicates(helper);
     }
 
+    /**
+     * Checks that reload falls back to the nearest generation.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void reloadFallsBackToNearestGeneration(GameTestHelper helper) {
         ConfigGameTestsLogic.reloadFallsBackToNearestGeneration(helper);
     }
 
+    /**
+     * Checks that reload replaces configs only on content change.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void reloadReplacesConfigsOnlyOnContentChange(GameTestHelper helper) {
         ConfigGameTestsLogic.reloadReplacesConfigsOnlyOnContentChange(helper);
@@ -110,6 +173,8 @@ public final class ConfigGameTests implements FabricGameTest {
      * overwriting it. In game: open a new world and {@code serverconfig/somegoogly-server.toml}
      * appears with every key at its default; set {@code globalPercent = 17}, run {@code /reload},
      * and the file still says 17.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void serverTomlRoundTrips(GameTestHelper helper) {
@@ -170,6 +235,8 @@ public final class ConfigGameTests implements FabricGameTest {
      * file is left alone. In game: on Fabric, open a world made with 0.8.2 whose {@code
      * somegoogly-server.toml} sets {@code globalPercent = 17}; after loading it with this version
      * the file still says 17 and has gained the new keys, such as {@code squintOnSleep = true}.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void releasedServerTomlKeepsItsValues(GameTestHelper helper) {
@@ -253,6 +320,8 @@ public final class ConfigGameTests implements FabricGameTest {
      * write {@code spawnExcludedMods = ['minecolonies', 'create']} and {@code globalPercent = 5.0}
      * into {@code serverconfig/somegoogly-server.toml}, run {@code /reload}, and check the log
      * warns about {@code globalPercent} while both mods stay excluded.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void serverTomlReadsLiteralStringsAndRejectsWrongTypes(GameTestHelper helper) {
@@ -292,6 +361,8 @@ public final class ConfigGameTests implements FabricGameTest {
      * game: quote globalPercent's key and set it to 1_0, add a comment and an unknown key, then
      * reload. The value becomes 10 and the authored content remains. A syntax error is logged
      * without rewriting the file.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public static void tomlCompletionPreservesAuthoredContent(GameTestHelper helper) {

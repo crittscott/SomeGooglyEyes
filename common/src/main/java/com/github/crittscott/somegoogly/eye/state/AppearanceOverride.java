@@ -38,6 +38,10 @@ import javax.annotation.Nullable;
  *
  * <p>Behaviors (stare, blink, swirl, …) are transient triggered effects, not appearance; they have
  * no presence here (see {@link EyeBehavior}).
+ *
+ * @param cornea the cornea
+ * @param iris the iris
+ * @param glow the glow
  */
 public record AppearanceOverride(
         Optional<EyeColor> cornea, Optional<EyeColor> iris, Optional<Boolean> glow) {
@@ -75,6 +79,9 @@ public record AppearanceOverride(
     /**
      * Decode an override, returning {@link #EMPTY} when {@code tag} is {@code null} or cannot be
      * decoded by {@link #CODEC}.
+     *
+     * @param tag the stored tag, or {@code null}
+     * @return the decoded override
      */
     public static AppearanceOverride fromNbt(@Nullable Tag tag) {
         return tag == null ? EMPTY : CODEC.parse(NbtOps.INSTANCE, tag).result().orElse(EMPTY);
@@ -83,27 +90,48 @@ public record AppearanceOverride(
     /**
      * Whether no field is set, so this override contributes nothing on {@link
      * EyeAppearance#overlay}.
+     *
+     * @return whether every field is unset
      */
     public boolean isEmpty() {
         return cornea.isEmpty() && iris.isEmpty() && glow.isEmpty();
     }
 
-    /** Encode this override as a compound. */
+    /**
+     * Encode this override as a compound.
+     *
+     * @return a compound holding the set fields
+     */
     public CompoundTag toNbt() {
         return (CompoundTag) CODEC.encodeStart(NbtOps.INSTANCE, this).getOrThrow();
     }
 
-    /** {@code null} clears the field. */
+    /**
+     * {@code null} clears the field.
+     *
+     * @param color the new cornea color, or {@code null}
+     * @return the updated override
+     */
     public AppearanceOverride withCorneaColor(@Nullable EyeColor color) {
         return new AppearanceOverride(Optional.ofNullable(color), iris, glow);
     }
 
-    /** {@code null} clears the field. */
+    /**
+     * {@code null} clears the field.
+     *
+     * @param value the new glow flag, or {@code null}
+     * @return the updated override
+     */
     public AppearanceOverride withGlow(@Nullable Boolean value) {
         return new AppearanceOverride(cornea, iris, Optional.ofNullable(value));
     }
 
-    /** {@code null} clears the field. */
+    /**
+     * {@code null} clears the field.
+     *
+     * @param color the new iris color, or {@code null}
+     * @return the updated override
+     */
     public AppearanceOverride withIrisColor(@Nullable EyeColor color) {
         return new AppearanceOverride(cornea, Optional.ofNullable(color), glow);
     }

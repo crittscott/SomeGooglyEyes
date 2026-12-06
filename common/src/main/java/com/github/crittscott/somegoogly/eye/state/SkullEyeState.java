@@ -179,16 +179,26 @@ public final class SkullEyeState {
     /** The head block entity's side of the eye-state compound, added by a Mixin. */
     public interface Holder {
 
-        /** The compound, or {@code null} if the head has none; read it, don't write it. */
+        /**
+         * The compound, or {@code null} if the head has none; read it, don't write it.
+         *
+         * @return the compound, or {@code null}
+         */
         @Nullable
         CompoundTag somegoogly$find();
 
-        /** The live compound, created when absent; written in place. */
+        /**
+         * The live compound, created when absent; written in place.
+         *
+         * @return the compound
+         */
         CompoundTag somegoogly$get();
 
         /**
          * Save the compound into {@code tag} while the head has eyes; a head without them saves
          * nothing.
+         *
+         * @param tag the block entity's save tag
          */
         default void somegoogly$saveEyes(CompoundTag tag) {
             CompoundTag data = somegoogly$find();
@@ -201,6 +211,8 @@ public final class SkullEyeState {
          * Put the compound into the update tag {@code tag} whenever the head has one, eyes or not.
          * The client skips an empty update tag, so a plain head that just lost its eyes would
          * otherwise send nothing and keep them.
+         *
+         * @param tag the block entity's update tag
          */
         default void somegoogly$syncEyes(CompoundTag tag) {
             CompoundTag data = somegoogly$find();
@@ -213,6 +225,10 @@ public final class SkullEyeState {
     /**
      * Whether a head of {@code entity}'s kind can have eyes under that mob's adult {@code config}:
      * it is usable and has a weighted variant with eyes the head shows.
+     *
+     * @param entity the mob's id
+     * @param config the mob's adult config, or {@code null}
+     * @return whether such a head can have eyes
      */
     public static boolean canHaveEyes(ResourceLocation entity, @Nullable RuntimeConfig config) {
         if (!RuntimeConfig.isUsable(config)) {
@@ -229,6 +245,9 @@ public final class SkullEyeState {
     /**
      * The placed head's eye-state compound, or {@code null} if it has none; read it, don't write
      * it.
+     *
+     * @param skull the placed head, or {@code null}
+     * @return the compound, or {@code null}
      */
     @Nullable
     public static CompoundTag data(@Nullable BlockEntity skull) {
@@ -239,6 +258,9 @@ public final class SkullEyeState {
      * The eye-state compound of a head loading from {@code tag}, or {@code null} if it holds none.
      * Only the state keys are kept: a block entity tag can come from a creative client's item, and
      * whatever is kept here is saved and sent to everyone near the head.
+     *
+     * @param tag the block entity tag being loaded
+     * @return the filtered compound, or {@code null}
      */
     @Nullable
     public static CompoundTag loadedData(CompoundTag tag) {
@@ -253,6 +275,9 @@ public final class SkullEyeState {
     /**
      * The mob whose eye definition the head {@code block} uses, or {@code null} for any other
      * block.
+     *
+     * @param block the block to look up
+     * @return the mob's id, or {@code null}
      */
     @Nullable
     public static ResourceLocation entityFor(Block block) {
@@ -262,6 +287,9 @@ public final class SkullEyeState {
     /**
      * The mob whose eye definition the head item {@code stack} uses, or {@code null} for any other
      * item.
+     *
+     * @param stack the item to look up
+     * @return the mob's id, or {@code null}
      */
     @Nullable
     public static ResourceLocation entityFor(ItemStack stack) {
@@ -271,6 +299,9 @@ public final class SkullEyeState {
     /**
      * The mob whose eye definition a supported modded head block {@code blockId} (floor or wall)
      * uses, or {@code null} for any other block id.
+     *
+     * @param blockId the block's registry id
+     * @return the mob's (or layout's) id, or {@code null}
      */
     @Nullable
     public static ResourceLocation entityFor(ResourceLocation blockId) {
@@ -313,7 +344,12 @@ public final class SkullEyeState {
         };
     }
 
-    /** Whether the placed head has eyes; cheap enough to ask every frame. */
+    /**
+     * Whether the placed head has eyes; cheap enough to ask every frame.
+     *
+     * @param skull the placed head, or {@code null}
+     * @return whether it has eyes
+     */
     @Contract("null -> false")
     public static boolean hasEyes(@Nullable BlockEntity skull) {
         CompoundTag data = data(skull);
@@ -336,6 +372,9 @@ public final class SkullEyeState {
      * rolled in {@code context}, where placing one restores it. Other drops, such as a skull
      * candle's candles, are left alone. The Forge and NeoForge head-loot modifiers run each
      * finished loot roll through here.
+     *
+     * @param drops the rolled drops, updated in place
+     * @param context the loot context holding the broken head
      */
     public static void copyEyesOntoHeadLoot(List<ItemStack> drops, LootContext context) {
         BlockEntity head = context.getParamOrNull(LootContextParams.BLOCK_ENTITY);
@@ -354,6 +393,8 @@ public final class SkullEyeState {
      * The loot function that copies a placed head's eye state onto a dropped item, as the {@link
      * ModContent#HEAD_EYES} component the block entity reports. {@link #copyEyesOntoHeadLoot}
      * applies it to head items; Fabric's head loot tables apply it to their whole pools.
+     *
+     * @return the loot function builder
      */
     public static LootItemFunction.Builder headLootCopy() {
         return CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
@@ -364,6 +405,10 @@ public final class SkullEyeState {
      * The indexes of {@code helper}'s heads, from {@code entity}'s definition, that a head of that
      * mob shows, in order: those attached to the part the head reproduces, by default the model's
      * head part (an attachment token whose last segment is {@value EyeConfigModel#PART_HEAD}).
+     *
+     * @param entity the id of the entity type
+     * @param helper the head's eye helper
+     * @return the head parts
      */
     public static int[] headParts(ResourceLocation entity, HeadInfo helper) {
         int[] parts = new int[helper.getHeadCount()];
@@ -466,13 +511,23 @@ public final class SkullEyeState {
                 : token.equals(partToken);
     }
 
-    /** Whether a head item's eye state has eyes; safe on any item. */
+    /**
+     * Whether a head item's eye state has eyes; safe on any item.
+     *
+     * @param stack the item to read
+     * @return whether it carries eyes
+     */
     public static boolean itemHasEyes(ItemStack stack) {
         Snapshot snapshot = stack.get(ModContent.HEAD_EYES.get());
         return snapshot != null && snapshot.hasEyes();
     }
 
-    /** The eye state a head item carries, or {@code null} when it carries none or no eyes. */
+    /**
+     * The eye state a head item carries, or {@code null} when it carries none or no eyes.
+     *
+     * @param stack the item to read
+     * @return the snapshot, or {@code null}
+     */
     @Nullable
     public static Snapshot itemSnapshot(ItemStack stack) {
         Snapshot snapshot = stack.get(ModContent.HEAD_EYES.get());
@@ -482,6 +537,9 @@ public final class SkullEyeState {
     /**
      * Replace the placed head's eye state and send it to every client in range through a block
      * update; server side only.
+     *
+     * @param skull the placed head
+     * @param snapshot the new eye state
      */
     // Mutation callers supply a loaded head; its level owns the block update.
     @SuppressWarnings("NullAway")
@@ -492,7 +550,12 @@ public final class SkullEyeState {
         skull.getLevel().sendBlockUpdated(skull.getBlockPos(), state, state, Block.UPDATE_CLIENTS);
     }
 
-    /** How a head of {@code entity}'s kind relates to that mob's eye layout. */
+    /**
+     * How a head of {@code entity}'s kind relates to that mob's eye layout.
+     *
+     * @param entity the mob's id
+     * @return the head shape, or the default
+     */
     public static HeadShape shape(ResourceLocation entity) {
         return HEAD_SHAPES.getOrDefault(entity, HeadShape.DEFAULT);
     }
@@ -507,7 +570,12 @@ public final class SkullEyeState {
         return false;
     }
 
-    /** The placed head's eye state; {@link Snapshot#NONE} when it has never had any. */
+    /**
+     * The placed head's eye state; {@link Snapshot#NONE} when it has never had any.
+     *
+     * @param skull the placed head, or {@code null}
+     * @return its snapshot
+     */
     public static Snapshot snapshot(@Nullable BlockEntity skull) {
         CompoundTag data = data(skull);
         return data == null ? Snapshot.NONE : Snapshot.read(data);
@@ -516,6 +584,9 @@ public final class SkullEyeState {
     /**
      * Store {@code snapshot} on the head item {@code stack}, where placing it hands it to the block
      * entity.
+     *
+     * @param stack the head item
+     * @param snapshot the eye state to store
      */
     public static void stampItem(ItemStack stack, Snapshot snapshot) {
         stack.set(ModContent.HEAD_EYES.get(), snapshot);
@@ -526,6 +597,11 @@ public final class SkullEyeState {
      * variantRoll} shows: the roll chooses among the variants with eyes on the part the head
      * reproduces, so a mob's variant with eyes only elsewhere (a cow's on its body) never leaves a
      * head blank.
+     *
+     * @param entity the mob's id
+     * @param config the mob's adult config, or {@code null}
+     * @param variantRoll the head's placement roll
+     * @return the chosen variant index
      */
     public static int variantIndex(
             ResourceLocation entity, @Nullable RuntimeConfig config, float variantRoll) {

@@ -30,6 +30,10 @@ public final class EyeItemProperties {
     /**
      * The Slimy Eye {@code ItemColor} body shared by all three loaders: the stored iris color for
      * the iris layer as opaque ARGB, {@code -1} (no tint) for every other layer.
+     *
+     * @param stack the Slimy Eye stack
+     * @param tintIndex the model layer's tint index
+     * @return the ARGB tint, or {@code -1}
      */
     public static int slimyEyeTint(ItemStack stack, int tintIndex) {
         return tintIndex == SLIMY_EYE_IRIS_TINT_INDEX
@@ -40,6 +44,9 @@ public final class EyeItemProperties {
     /**
      * The tooltip lines of a mob head item that carries googly eyes, appended in place: a marker
      * line, then the eyes' appearance. A head without eyes gets none.
+     *
+     * @param stack the head item
+     * @param tooltip the tooltip lines to append to
      */
     public static void appendHeadTooltip(ItemStack stack, List<Component> tooltip) {
         EyeState.Snapshot eyes = SkullEyeState.itemSnapshot(stack);
@@ -51,7 +58,12 @@ public final class EyeItemProperties {
         }
     }
 
-    /** The tooltip lines describing {@code stack}'s appearance, appended in place. */
+    /**
+     * The tooltip lines describing {@code stack}'s appearance, appended in place.
+     *
+     * @param stack the eye item
+     * @param tooltip the tooltip lines to append to
+     */
     public static void appendTooltip(ItemStack stack, List<Component> tooltip) {
         appendTooltip(get(stack), tooltip);
     }
@@ -79,12 +91,22 @@ public final class EyeItemProperties {
                                         .withStyle(ChatFormatting.GRAY)));
     }
 
-    /** The stack's appearance override, or {@link AppearanceOverride#EMPTY} when it has none. */
+    /**
+     * The stack's appearance override, or {@link AppearanceOverride#EMPTY} when it has none.
+     *
+     * @param stack the eye item
+     * @return its appearance override
+     */
     public static AppearanceOverride get(ItemStack stack) {
         return stack.getOrDefault(ModContent.EYE_PROPERTIES.get(), AppearanceOverride.EMPTY);
     }
 
-    /** Store {@code properties} on the stack; an empty override removes the component. */
+    /**
+     * Store {@code properties} on the stack; an empty override removes the component.
+     *
+     * @param stack the eye item
+     * @param properties the appearance to store
+     */
     public static void set(ItemStack stack, AppearanceOverride properties) {
         if (properties.isEmpty()) {
             stack.remove(ModContent.EYE_PROPERTIES.get());

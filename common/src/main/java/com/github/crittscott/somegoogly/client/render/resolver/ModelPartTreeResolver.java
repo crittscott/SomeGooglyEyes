@@ -60,10 +60,20 @@ abstract class ModelPartTreeResolver implements EyeAttachmentResolver {
     /**
      * The subtrees to walk for this model, in a stable order. Only called when {@link #handles} is
      * true.
+     *
+     * @param model the entity model to walk
+     * @return the model's named root parts
      */
     protected abstract List<NamedRoot> roots(EntityModel<?> model);
 
-    /** Name a part group with {@code base}, then successive numeric suffixes in iteration order. */
+    /**
+     * Name a part group with {@code base}, then successive numeric suffixes in iteration order.
+     *
+     * @param roots the list the named roots are appended to
+     * @param base the name of the first part; later parts append 1, 2, ...
+     * @param parts the parts to name
+     * @param preTransform the transform applied before each part's chain, or {@code null} for none
+     */
     protected static void index(
             List<NamedRoot> roots,
             String base,

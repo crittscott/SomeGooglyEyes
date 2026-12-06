@@ -13,6 +13,12 @@ public final class GooglyEyeItemFactoryImpl {
 
     private GooglyEyeItemFactoryImpl() {}
 
+    /**
+     * Creates a plain googly eye item; its renderer is registered separately at client init.
+     *
+     * @param properties the item properties
+     * @return the new item
+     */
     public static GooglyEyeItem create(Item.Properties properties) {
         return new GooglyEyeItem(properties);
     }

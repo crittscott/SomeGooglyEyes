@@ -68,6 +68,8 @@ public final class ClientRenderLayers {
      * Duplicate-safe through the weak {@code INSTALLED} set. Client-hidden entities still get the
      * layer; the per-frame render gate hides them, so a config change applies without a renderer
      * rebuild.
+     *
+     * @param renderer the entity renderer to give the eye layer
      */
     @SuppressWarnings("rawtypes")
     public static void install(EntityRenderer<?> renderer) {

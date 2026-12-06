@@ -37,6 +37,7 @@ import java.util.function.Supplier;
  */
 public final class ModContent {
 
+    /** The data component that stores an eye item's appearance. */
     // The registered fields are in registration order, not alphabetical: Fabric registers each one
     // as it initializes, the data components before the items whose stacks carry them, and the
     // creative tab reads the items.
@@ -59,10 +60,12 @@ public final class ModContent {
                                     .networkSynchronized(EyeState.Snapshot.STREAM_CODEC)
                                     .build());
 
+    /** The Googly Eye, the crafting ingredient that carries an eye's appearance. */
     public static final Supplier<GooglyEyeItem> GOOGLY_EYE =
             Registration.item(
                     "googly_eye", () -> GooglyEyeItemFactory.create(new Item.Properties()));
 
+    /** The Slimy Eye, the applicator crafted from a Googly Eye. */
     public static final Supplier<SlimyEyeItem> SLIMY_EYE =
             Registration.item("slimy_eye", () -> new SlimyEyeItem(new Item.Properties()));
 
@@ -82,15 +85,18 @@ public final class ModContent {
                         output.accept(optometristBook(params.holders()));
                     });
 
+    /** The serializer for the eye-modifier recipe. */
     public static final Supplier<SimpleCraftingRecipeSerializer<EyeModifierRecipe>>
             EYE_MODIFIER_RECIPE =
                     Registration.recipeSerializer(
                             "eye_modifier",
                             () -> new SimpleCraftingRecipeSerializer<>(EyeModifierRecipe::new));
 
+    /** The serializer for the Slimy Eye recipe. */
     public static final Supplier<SlimyEyeRecipe.Serializer> SLIMY_EYE_RECIPE =
             Registration.recipeSerializer("slimy_eye", SlimyEyeRecipe.Serializer::new);
 
+    /** The shears-only Optometrist enchantment. */
     public static final ResourceKey<Enchantment> OPTOMETRIST =
             ResourceKey.create(Registries.ENCHANTMENT, SomeGooglyCommon.id("optometrist"));
 

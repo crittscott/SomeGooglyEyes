@@ -32,6 +32,9 @@ import java.util.List;
  */
 public class AgeableListResolver extends ModelPartTreeResolver {
 
+    /** Creates a AgeableListResolver. */
+    public AgeableListResolver() {}
+
     @Override
     public boolean handles(EntityModel<?> model) {
         return model instanceof AgeableListModel;

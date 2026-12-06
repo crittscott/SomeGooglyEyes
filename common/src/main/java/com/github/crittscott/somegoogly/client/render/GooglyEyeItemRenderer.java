@@ -58,6 +58,7 @@ public class GooglyEyeItemRenderer extends BlockEntityWithoutLevelRenderer {
      */
     private static final float MODEL_SCALE = 0.22F;
 
+    /** Create the renderer for the googly eye item. */
     public GooglyEyeItemRenderer() {
         super(
                 Minecraft.getInstance().getBlockEntityRenderDispatcher(),

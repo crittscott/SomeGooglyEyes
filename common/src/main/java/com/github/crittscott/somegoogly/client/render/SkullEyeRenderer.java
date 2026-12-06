@@ -302,13 +302,25 @@ public final class SkullEyeRenderer {
     /**
      * Draw the current placed head's or head item's eyes, if it has any to show, with {@code pose}
      * in the space {@code model} was just drawn in and the head's {@code packedLight}.
+     *
+     * @param pose the pose stack in the head model's space
+     * @param bufferSource the buffers to draw into
+     * @param packedLight the head's packed light
+     * @param model the head model just drawn
      */
     public static void render(
             PoseStack pose, MultiBufferSource bufferSource, int packedLight, SkullModelBase model) {
         render(pose, bufferSource, packedLight, model, null);
     }
 
-    /** Draw a trophy's eyes on its {@code head} part, in Twilight Forest's model space. */
+    /**
+     * Draw a trophy's eyes on its {@code head} part, in Twilight Forest's model space.
+     *
+     * @param pose the pose stack
+     * @param bufferSource the buffer source
+     * @param packedLight the packed light coordinates
+     * @param head the head
+     */
     public static void renderTrophy(
             PoseStack pose, MultiBufferSource bufferSource, int packedLight, ModelPart head) {
         render(pose, bufferSource, packedLight, null, head);

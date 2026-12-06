@@ -178,7 +178,11 @@ public final class ForgeServerEvents {
         ServerBehaviorScheduler.onTrade(event.getAbstractVillager());
     }
 
-    /** Subscribe the server listeners to the game bus; called once from the mod constructor. */
+    /**
+     * Subscribe the server listeners to the game bus; called once from the mod constructor.
+     *
+     * @param gameBus the Forge game event bus
+     */
     public static void register(IEventBus gameBus) {
         gameBus.addListener(ForgeServerEvents::onRegisterCommands);
         gameBus.addListener(EventPriority.LOWEST, ForgeServerEvents::onEntityInteract);

@@ -31,6 +31,9 @@ import java.util.List;
  */
 public class HierarchicalResolver extends ModelPartTreeResolver {
 
+    /** Creates a HierarchicalResolver. */
+    public HierarchicalResolver() {}
+
     @Override
     public boolean handles(EntityModel<?> model) {
         return model instanceof HierarchicalModel;

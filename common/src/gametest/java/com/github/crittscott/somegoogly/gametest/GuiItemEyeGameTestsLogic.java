@@ -40,6 +40,8 @@ public final class GuiItemEyeGameTestsLogic {
      * {@code ambientMinTicks = 1} and {@code ambientMaxTicks = 1} in {@code
      * somegoogly-server.toml}, open your inventory with a Googly Eye in it and press Esc to pause;
      * the icon keeps blinking while mobs behind the menu stand still.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void guiEyesAdvanceWithoutWorldTicks(GameTestHelper helper) {
         TestEyeRuntime.GuiCache cache = new TestEyeRuntime.GuiCache();
@@ -76,6 +78,8 @@ public final class GuiItemEyeGameTestsLogic {
      * the eye's pupil moves. Set {@code disableGooglyEyes = true} in {@code
      * somegoogly-client.toml}; the icon is drawn plain. Set it back; the pupil moves again,
      * starting from rest.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void guiEyesHonorEligibilityAndSwitch(GameTestHelper helper) {
         TestEyeRuntime.GuiCache cache = new TestEyeRuntime.GuiCache();
@@ -100,6 +104,8 @@ public final class GuiItemEyeGameTestsLogic {
      * pupil falls toward screen-down. In game: with a stack of Googly Eyes in a slot, right-click
      * to pick up half and put it back; the slot's pupil keeps moving smoothly instead of jumping
      * back to rest.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void guiEyesKeepPresentationIdentity(GameTestHelper helper) {
         TestEyeRuntime.GuiCache cache = new TestEyeRuntime.GuiCache();
@@ -120,6 +126,8 @@ public final class GuiItemEyeGameTestsLogic {
      * A changed appearance gives a slot's eye a new simulation with the new look. In game: put a
      * Googly Eye in a slot, then replace it with a dyed or glowing one; the icon shows the new
      * color or glow at once.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void guiEyesReplaceChangedContents(GameTestHelper helper) {
         TestEyeRuntime.GuiCache cache = new TestEyeRuntime.GuiCache();
@@ -137,6 +145,8 @@ public final class GuiItemEyeGameTestsLogic {
      * view expire. No visible in-game form, since a fresh pupil starts at rest where the old one
      * settled; guards that closed chests, changed screens, and creative entries scrolled out of
      * view leave no state behind.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void guiEyesRetireClosedAndHiddenViews(GameTestHelper helper) {
         TestEyeRuntime.GuiCache cache = new TestEyeRuntime.GuiCache();
@@ -168,6 +178,8 @@ public final class GuiItemEyeGameTestsLogic {
      * Each slot and the carried stack animate on their own. In game: fill several slots with Googly
      * Eyes and pick up another stack with the cursor; the slots blink at different times, and the
      * carried eye keeps its own pupil and expressions as you drag it across the occupied slots.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void guiEyesSeparateSlotsAndCursor(GameTestHelper helper) {
         TestEyeRuntime.GuiCache cache = new TestEyeRuntime.GuiCache();
@@ -203,6 +215,8 @@ public final class GuiItemEyeGameTestsLogic {
      * ["somegoogly:blink", "somegoogly:cross_eye"]} in {@code somegoogly-server.toml}, put eyed
      * skeleton skulls in your inventory and a chest and frame another; the icons show both eyes at
      * normal icon size, blink and cross, and do so at different times from the framed skull.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void guiHeadUsesConfiguredLayout(GameTestHelper helper) {
         var definitions = ClientEyeConfigs.all();
@@ -258,6 +272,8 @@ public final class GuiItemEyeGameTestsLogic {
      * drawn; closing an inner scope restores the enclosing one. In game: put eyed heads and Googly
      * Eyes in inventory slots, the hotbar, and item frames; each animates on its own and a head
      * drawn inside another item's slot keeps its eyes.
+     *
+     * @param helper the GameTest helper for the test structure
      */
     public static void nestedDrawContextsRestoreOuterSelection(GameTestHelper helper) {
         Object view = new Object();
