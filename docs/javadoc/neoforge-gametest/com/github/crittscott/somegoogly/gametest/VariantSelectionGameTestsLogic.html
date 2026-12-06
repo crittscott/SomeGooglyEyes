@@ -128,6 +128,10 @@ boundary cases are the load-bearing part (a drift here desyncs viewers).</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">cumulativeWeightBoundariesPickExpectedVariant</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A stored roll picks the variant whose share of the cumulative weight contains it. No in-game
 form; guards that every client places a mob's eyes in the same arrangement the server chose.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -138,6 +142,10 @@ form; guards that every client places a mob's eyes in the same arrangement the s
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">degenerateConfigsFallToFirstVariant</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A missing, empty, or zero-weight definition picks the first variant. No in-game form; guards
 that such a definition never breaks the pick.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </div>
 </section>
 </li>

@@ -126,6 +126,12 @@ with that id.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">versionForNamespace</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;namespace)</span></div>
 <div class="block">The running Minecraft version for <code>minecraft</code>, otherwise the version of the loaded mod
 with that id.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>namespace</code> - the config namespace</dd>
+<dt>Returns:</dt>
+<dd>the owner's version, or empty if nothing loaded owns the namespace</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -135,6 +141,12 @@ with that id.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">modVersion</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;modId)</span></div>
 <div class="block">The version of the loaded mod <code>modId</code>, or empty when it is not loaded.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>modId</code> - the mod's id</dd>
+<dt>Returns:</dt>
+<dd>the mod's version, or empty if it is not loaded</dd>
+</dl>
 </div>
 </section>
 </li>

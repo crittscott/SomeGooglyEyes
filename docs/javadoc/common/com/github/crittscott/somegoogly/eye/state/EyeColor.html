@@ -99,6 +99,12 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-r">r</span></code> - the r</dd>
+<dd><code><span id="param-g">g</span></code> - the g</dd>
+<dd><code><span id="param-b">b</span></code> - the b</dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">EyeColor</span>(float&nbsp;r, float&nbsp;g, float&nbsp;b)
@@ -167,7 +173,7 @@ channel outside 0..1 on decode, so every decoded color is in range.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#b()" class="member-name-link">b</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>b</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-b"><code>b</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -182,7 +188,7 @@ channel outside 0..1 on decode, so every decoded color is in range.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#g()" class="member-name-link">g</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>g</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-g"><code>g</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
@@ -202,7 +208,7 @@ channel outside 0..1 on decode, so every decoded color is in range.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#r()" class="member-name-link">r</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>r</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-r"><code>r</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float[]</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toArray()" class="member-name-link">toArray</a>()</code></div>
@@ -297,9 +303,9 @@ own.</div>
 <div class="block">Creates an instance of a <code>EyeColor</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>r</code> - the value for the <code>r</code> record component</dd>
-<dd><code>g</code> - the value for the <code>g</code> record component</dd>
-<dd><code>b</code> - the value for the <code>b</code> record component</dd>
+<dd><code>r</code> - the value for the <a href="#param-r"><code>r</code></a> record component</dd>
+<dd><code>g</code> - the value for the <a href="#param-g"><code>g</code></a> record component</dd>
+<dd><code>b</code> - the value for the <a href="#param-b"><code>b</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -318,6 +324,12 @@ own.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a></span>&nbsp;<span class="element-name">of</span><wbr><span class="parameters">(float[]&nbsp;rgb)</span></div>
 <div class="block">A color from a three-element <code>[r, g, b]</code> array.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>rgb</code> - the channels, each 0..1</dd>
+<dt>Returns:</dt>
+<dd>the color</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -327,6 +339,12 @@ own.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeColor.html" title="class in com.github.crittscott.somegoogly.eye.state">EyeColor</a></span>&nbsp;<span class="element-name">fromRgb24</span><wbr><span class="parameters">(int&nbsp;rgb)</span></div>
 <div class="block">A color from a packed <code>0xRRGGBB</code> integer.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>rgb</code> - the packed color</dd>
+<dt>Returns:</dt>
+<dd>the color</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -336,6 +354,10 @@ own.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isValid</span>()</div>
 <div class="block">Whether every channel is within <code>[0, 1]</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether the color is in range</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -345,6 +367,10 @@ own.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float[]</span>&nbsp;<span class="element-name">toArray</span>()</div>
 <div class="block">The renderer/model APIs take a <code>float[3]</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new <code>[r, g, b]</code> array</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -354,6 +380,10 @@ own.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">toRgb24</span>()</div>
 <div class="block">Pack to <code>0xRRGGBB</code> for hex display (tooltips); alpha byte is left zero.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the packed color</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -363,6 +393,10 @@ own.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">toOpaqueArgb32</span>()</div>
 <div class="block">Pack to opaque <code>0xFFRRGGBB</code> for APIs that multiply the alpha channel.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the packed color</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -373,6 +407,10 @@ own.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toHex</span>()</div>
 <div class="block"><code>RRGGBB</code> — six uppercase hex digits, no leading <code>#</code>; display templates add their
 own.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the hex string</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -428,10 +466,10 @@ own.</div>
 <h3>r</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">r</span>()</div>
-<div class="block">Returns the value of the <code>r</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-r"><code>r</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>r</code> record component</dd>
+<dd>the value of the <a href="#param-r"><code>r</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -441,10 +479,10 @@ own.</div>
 <h3>g</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">g</span>()</div>
-<div class="block">Returns the value of the <code>g</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-g"><code>g</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>g</code> record component</dd>
+<dd>the value of the <a href="#param-g"><code>g</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -454,10 +492,10 @@ own.</div>
 <h3>b</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">b</span>()</div>
-<div class="block">Returns the value of the <code>b</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-b"><code>b</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>b</code> record component</dd>
+<dd>the value of the <a href="#param-b"><code>b</code></a> record component</dd>
 </dl>
 </div>
 </section>

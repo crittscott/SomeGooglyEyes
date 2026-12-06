@@ -74,12 +74,16 @@ loadScripts(document, 'script');</script>
 <main role="main">
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<h1 title="Class ConfigValue" class="title">Class ConfigValue&lt;<span id="type-param-T">T</span>&gt;</h1>
+<h1 title="Class ConfigValue" class="title">Class ConfigValue&lt;T&gt;</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
 <div class="inheritance">com.github.crittscott.somegoogly.config.ConfigValue&lt;T&gt;</div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="type-param-T"><code>T</code> - the type of the setting's value</span></dd>
+</dl>
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
 <dd><code><a href="ConfigValue.Flag.html" title="class in com.github.crittscott.somegoogly.config">ConfigValue.Flag</a>, <a href="ConfigValue.Parsed.html" title="class in com.github.crittscott.somegoogly.config">ConfigValue.Parsed</a>, <a href="ConfigValue.Ranged.html" title="class in com.github.crittscott.somegoogly.config">ConfigValue.Ranged</a></code></dd>
@@ -226,6 +230,15 @@ set.</div>
  boolean&nbsp;defaultValue,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;comment)</span></div>
 <div class="block">Create a boolean value; no normalization is applied.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>section</code> - the table the key lives in</dd>
+<dd><code>key</code> - the setting's key within its section</dd>
+<dd><code>defaultValue</code> - the factory default</dd>
+<dd><code>comment</code> - the file comment, one line per comment line</dd>
+<dt>Returns:</dt>
+<dd>the new setting</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -235,6 +248,10 @@ set.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">comment</span>()</div>
 <div class="block">The file comment, one line per comment line.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the setting's file comment</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -244,6 +261,10 @@ set.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in ConfigValue">T</a></span>&nbsp;<span class="element-name">defaultValue</span>()</div>
 <div class="block">The (already normalized) factory default.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the default value</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -253,6 +274,10 @@ set.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in ConfigValue">T</a></span>&nbsp;<span class="element-name">get</span>()</div>
 <div class="block">The current normalized value.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the setting's value</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -268,6 +293,17 @@ set.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;comment)</span></div>
 <div class="block">Create an integer value whose default and every subsequently assigned value are clamped to
 <code>[min, max]</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>section</code> - the table the key lives in</dd>
+<dd><code>key</code> - the setting's key within its section</dd>
+<dd><code>defaultValue</code> - the factory default</dd>
+<dd><code>min</code> - the smallest allowed value</dd>
+<dd><code>max</code> - the largest allowed value</dd>
+<dd><code>comment</code> - the file comment, one line per comment line</dd>
+<dt>Returns:</dt>
+<dd>the new setting</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -277,6 +313,10 @@ set.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">key</span>()</div>
 <div class="block">The key within <code>section</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the setting's key</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -295,6 +335,19 @@ set.</div>
 accepted entries, rebuilt on every assignment and reset, for lists read far more often than
 set. Rejected entries are omitted; reporting them is the job of whichever config reader
 supplied the raw list.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="parsedStrings(java.lang.String,java.lang.String,java.util.List,java.util.function.Predicate,java.util.function.Function,java.lang.String)-type-param-D"><code>D</code> - the type of the list's derived view</span></dd>
+<dt>Parameters:</dt>
+<dd><code>section</code> - the table the key lives in</dd>
+<dd><code>key</code> - the setting's key within its section</dd>
+<dd><code>defaultValue</code> - the factory default</dd>
+<dd><code>valid</code> - the guard each entry must pass</dd>
+<dd><code>parser</code> - builds the derived view from the accepted entries</dd>
+<dd><code>comment</code> - the file comment, one line per comment line</dd>
+<dt>Returns:</dt>
+<dd>the new setting</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -313,6 +366,10 @@ supplied the raw list.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">section</span>()</div>
 <div class="block">The name of the table this setting's key lives in.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the section name</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -322,6 +379,10 @@ supplied the raw list.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">set</span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in ConfigValue">T</a>&nbsp;value)</span></div>
 <div class="block">Assign a value after applying the normalization established by the factory method.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - the new value, before normalization</dd>
+</dl>
 </div>
 </section>
 </li>
