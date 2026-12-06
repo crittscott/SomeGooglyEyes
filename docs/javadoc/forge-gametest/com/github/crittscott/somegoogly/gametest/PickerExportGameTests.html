@@ -180,6 +180,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">canonicalJsonWritesDefaultValuedFields</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">The written form pins values that equal their defaults rather than eliding them, so a file's
  meaning can't drift with the code.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -187,6 +191,10 @@ loadScripts(document, 'script');</script>
 <h3>draftsRetainSpeciesAndAge</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">draftsRetainSpeciesAndAge</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Drafts retain independent edits for each species and life stage.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -195,6 +203,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">exportOverlayCombinesDraftAges</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Export-all can replace both ages and preserve an empty disabled bucket; a newly configured
  species needs no prior definition.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -202,6 +214,10 @@ loadScripts(document, 'script');</script>
 <h3>exportOverlayPreservesOtherAges</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">exportOverlayPreservesOtherAges</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Both export paths preserve untouched life stages.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -209,6 +225,10 @@ loadScripts(document, 'script');</script>
 <h3>exportPacketRefusesOversizedConfig</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">exportPacketRefusesOversizedConfig</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">The client's pre-send size check.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -216,6 +236,10 @@ loadScripts(document, 'script');</script>
 <h3>exportRejectsConfigWithNoUsableEyes</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">exportRejectsConfigWithNoUsableEyes</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A well-formed config that simply carries no eyes is refused by the usable-eyes check.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -223,6 +247,10 @@ loadScripts(document, 'script');</script>
 <h3>exportRejectsEmptyPayloadAsMalformed</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">exportRejectsEmptyPayloadAsMalformed</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">An empty compound is missing required fields, so it never reaches the usable-eyes check.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -230,6 +258,10 @@ loadScripts(document, 'script');</script>
 <h3>exportRejectsEnderDragon</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">exportRejectsEnderDragon</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Export refuses the ender dragon.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -239,6 +271,10 @@ loadScripts(document, 'script');</script>
 <div class="block"><code>RuntimeConfig.CODEC</code>'s fields are required, so a wrong-typed field is a decode failure
  rather than something DFU swallows into a default, and the service refuses the payload as
  malformed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -246,6 +282,10 @@ loadScripts(document, 'script');</script>
 <h3>exportRejectsUnknownEntityType</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">exportRejectsUnknownEntityType</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Export refuses an entity type the server does not know.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -254,6 +294,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">exportRejectsWhatTheSyncCouldNotCarry</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">An export that would push the whole definition set over the sync limits is refused before it
  is written.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -261,6 +305,10 @@ loadScripts(document, 'script');</script>
 <h3>exportRejectsUnsafeNumericConfig</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">exportRejectsUnsafeNumericConfig</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Export refuses geometry outside the validator's limits, such as a non-finite position.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 </ul>

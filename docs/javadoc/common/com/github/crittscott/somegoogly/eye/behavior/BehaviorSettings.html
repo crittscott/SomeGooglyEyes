@@ -308,6 +308,14 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EyeBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior">EyeBehavior</a>&gt;&nbsp;pool,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="OngoingBehavior.html" title="enum class in com.github.crittscott.somegoogly.eye.behavior">OngoingBehavior</a>&gt;&nbsp;ongoing)</span></div>
 <div class="block">Copies the pool and ongoing set into unmodifiable collections.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>ambient</code> - <code>ambientBehaviors</code></dd>
+<dd><code>minTicks</code> - <code>ambientMinTicks</code></dd>
+<dd><code>maxTicks</code> - <code>ambientMaxTicks</code>; may be below <code>minTicks</code>, as the server allows</dd>
+<dd><code>pool</code> - the <code>ambientBehaviorPool</code> behaviors the server recognizes</dd>
+<dd><code>ongoing</code> - the ongoing behaviors whose switches are on</dd>
+</dl>
 </section>
 </li>
 </ul>

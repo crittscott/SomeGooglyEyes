@@ -251,6 +251,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">affectionEventsPlayLove</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">The vanilla affection events play love, through the server's entity-event broadcast, and only
  while <code>loveOnAffection</code> is on; other entity events play nothing.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -260,6 +264,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A skeleton drawing its bow squints the eye on its off-hand side and keeps the other open,
  still plays behaviors while it does, and opens the eye again once it lets go; a left-handed
  skeleton squints the other eye.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -269,6 +277,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A player drawing a bow closes the eye opposite the arm holding it for as long as the draw is
  held, and opens it again on release: the left eye for a bow in a right-handed player's main
  hand, the right eye for a bow in the off hand or a left-handed player's main hand.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -276,6 +288,10 @@ loadScripts(document, 'script');</script>
 <h3>angerFollowsEntityLifetime</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">angerFollowsEntityLifetime</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Server-reported anger survives renderer resets but ends with the entity or client level.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -285,6 +301,10 @@ loadScripts(document, 'script');</script>
 <div class="block">An attacking mob's pupils ease to red, stay red under a behavior, and ease back when it
  stops; the server's anger report does the same, and a tracker built for a mob already
  reported angry starts red.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -293,6 +313,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">creepyEndermanPulses</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A creepy enderman's pupils swell and shrink around their size, keep pulsing under a behavior,
  and settle when it calms down.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -300,6 +324,10 @@ loadScripts(document, 'script');</script>
 <h3>eyelessTrackedMobIgnoresGameEvents</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">eyelessTrackedMobIgnoresGameEvents</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A tracked mob with no eyes is not an event target: heal and trade triggers no-op.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -307,6 +335,10 @@ loadScripts(document, 'script');</script>
 <h3>completedTradeSwirlsEyes</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">completedTradeSwirlsEyes</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A completed trade swirls the villager's eyes through the loader's trade hook.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -315,6 +347,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">gameEventTriggersRespectConfig</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block"><code>swirlOnHeal</code>, <code>swirlOnTrade</code>, and <code>growOnHitPercent</code> gate their respective
  triggers.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -322,6 +358,10 @@ loadScripts(document, 'script');</script>
 <h3>healAtFullHealthPlaysNoSwirl</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">healAtFullHealthPlaysNoSwirl</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A heal that restores nothing plays no swirl and doesn't spend the cooldown.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -330,6 +370,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">healSwirlIsRateLimited</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A heal swirl is rate-limited per mob: a second heal inside the cooldown is dropped even while
  the mob is idle.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -338,6 +382,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">milkingPlaysGrow</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Milking a cow, mooshroom, or goat with a bucket plays grow, and only while <code>growOnMilk</code>
  is on.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -346,6 +394,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">oneBehaviorAtATimeUntilItElapses</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">"One at a time, non-interruptable": a trigger is dropped while another behavior plays,
  allowed once it elapses.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -354,6 +406,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">rammingGoatSquints</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A goat lowering its head to ram squints, still plays behaviors while it does, and opens its
  eyes again once the ram ends and its head comes back up.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -362,6 +418,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">serverOnlyAngerIsShared</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">The server counts a provoked neutral mob or a piglin with someone to be angry at as angry,
  and nothing as angry while <code>angryEyes</code> is off.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -369,6 +429,10 @@ loadScripts(document, 'script');</script>
 <h3>shearingPlaysGrow</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">shearingPlaysGrow</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Shearing a sheep plays grow, and only while <code>growOnShear</code> is on.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -377,6 +441,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sleepingMobPlaysNoBehaviors</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A sleeping mob plays nothing: the admin trigger, heal, trade, affection, and ambient rolls
  are all dropped until it wakes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -386,6 +454,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A sleeping villager's eyelids close to a slit over its full-size eyes, stay closed until it
  wakes, and open back out of sight; a tracker built for an already-sleeping villager starts
  with them closed, and no behavior starts on the client while it sleeps.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -394,6 +466,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">swellingCreeperRattles</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A swelling creeper's pupils keep rattling around its eyes, and settle again once it shrinks
  back; at rest they hang still.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -402,6 +478,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">switchedOffOngoingBehaviorsStayNeutral</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Each ongoing behavior stays neutral while its server switch is off, and a sleeping mob still
  plays no expression with its squint off.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -410,6 +490,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">receivedExpressionsOutliveRenderTrackers</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A received expression survives first-render delay and render-cache replacement and expires
  while offscreen.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -418,6 +502,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">disabledEyesSuspendAutomaticBehaviors</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Disabling the master switch suspends automatic reactions and ambient work but keeps tracked
  mobs ready to resume.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -425,6 +513,10 @@ loadScripts(document, 'script');</script>
 <h3>playerHitBulgesEyes</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">playerHitBulgesEyes</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A player's real hit bulges the eyes of a mob or of another player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

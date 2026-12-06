@@ -171,6 +171,10 @@ loadScripts(document, 'script');</script>
 <h3>exactVersionMatchesOnlyItself</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">exactVersionMatchesOnlyItself</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">An exact version matches only itself.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -178,6 +182,10 @@ loadScripts(document, 'script');</script>
 <h3>malformedRangeDoesNotMatch</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">malformedRangeDoesNotMatch</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A malformed range or blank version never matches.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -185,6 +193,10 @@ loadScripts(document, 'script');</script>
 <h3>rangeBoundsRespectInclusivity</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">rangeBoundsRespectInclusivity</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Square brackets include a bound and parentheses exclude it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -192,6 +204,10 @@ loadScripts(document, 'script');</script>
 <h3>nearestPicksNewestOlderGeneration</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">nearestPicksNewestOlderGeneration</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">With every range below the installed version, the newest generation is used.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -199,6 +215,10 @@ loadScripts(document, 'script');</script>
 <h3>nearestPicksOldestNewerGenerationOnDowngrade</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">nearestPicksOldestNewerGenerationOnDowngrade</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">With every range above the installed version, the oldest generation is used.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -206,6 +226,10 @@ loadScripts(document, 'script');</script>
 <h3>nearestGapResolvesToOlderNeighbor</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">nearestGapResolvesToOlderNeighbor</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A version in a gap between ranges uses the older neighbor.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -213,6 +237,10 @@ loadScripts(document, 'script');</script>
 <h3>nearestHandlesExactAndMalformedDeclarations</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">nearestHandlesExactAndMalformedDeclarations</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">The fallback treats exact versions as point ranges and skips malformed ones.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -220,6 +248,10 @@ loadScripts(document, 'script');</script>
 <h3>shorterVersionPadsWithZero</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">shorterVersionPadsWithZero</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A shorter version pads with zeros, so <code>1.20</code> equals <code>1.20.0</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -228,6 +260,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">longSegmentsCompareAsNumbers</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A segment of any length compares as a number, so a date-stamped build sorts after an older
  one.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -236,6 +272,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">loaderNamesDoNotChangeAVersion</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A loader name in a version says nothing about its age, so <code>1.0.0-forge</code> is <code>
  1.0.0</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -243,6 +283,10 @@ loadScripts(document, 'script');</script>
 <h3>optionalModVersionRangeSynthesis</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">optionalModVersionRangeSynthesis</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Exports declare another mod's definitions for that mod's current minor release.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game-test helper</dd>
+</dl>
 </section>
 </li>
 </ul>
