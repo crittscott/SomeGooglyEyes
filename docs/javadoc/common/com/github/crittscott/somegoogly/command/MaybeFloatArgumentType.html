@@ -112,7 +112,9 @@ implements com.mojang.brigadier.arguments.ArgumentType&lt;<a href="https://docs.
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">MaybeFloatArgumentType</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates the maybe float argument type.</div>
+</div>
 </div>
 </section>
 </li>
@@ -188,6 +190,7 @@ implements com.mojang.brigadier.arguments.ArgumentType&lt;<a href="https://docs.
 <section class="detail" id="&lt;init&gt;()">
 <h3>MaybeFloatArgumentType</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">MaybeFloatArgumentType</span>()</div>
+<div class="block">Creates the maybe float argument type.</div>
 </section>
 </li>
 </ul>
@@ -203,6 +206,12 @@ implements com.mojang.brigadier.arguments.ArgumentType&lt;<a href="https://docs.
 <h3>angle</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">angle</span><wbr><span class="parameters">(double&nbsp;value)</span></div>
 <div class="block"><code>value</code> whole, as this argument parses it whatever the computer's language: for angles.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - the number to format</dd>
+<dt>Returns:</dt>
+<dd>the number rounded to a whole number</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -211,6 +220,12 @@ implements com.mojang.brigadier.arguments.ArgumentType&lt;<a href="https://docs.
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">compact</span><wbr><span class="parameters">(double&nbsp;value)</span></div>
 <div class="block"><code>value</code> to two places, as this argument parses it: for scales, weights, and tight
  displays.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - the number to format</dd>
+<dt>Returns:</dt>
+<dd>the number with two decimal places</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -218,6 +233,12 @@ implements com.mojang.brigadier.arguments.ArgumentType&lt;<a href="https://docs.
 <h3>position</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">position</span><wbr><span class="parameters">(double&nbsp;value)</span></div>
 <div class="block"><code>value</code> to three places, as this argument parses it: for positions.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - the number to format</dd>
+<dt>Returns:</dt>
+<dd>the number with three decimal places</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -226,6 +247,13 @@ implements com.mojang.brigadier.arguments.ArgumentType&lt;<a href="https://docs.
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&gt;</span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(com.mojang.brigadier.context.CommandContext&lt;?&gt;&nbsp;ctx,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Read the parsed argument; empty means <code>~</code> (unchanged).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>ctx</code> - the command context holding the argument</dd>
+<dd><code>name</code> - the argument's name</dd>
+<dt>Returns:</dt>
+<dd>the parsed value, or empty for <code>~</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -255,6 +283,10 @@ implements com.mojang.brigadier.arguments.ArgumentType&lt;<a href="https://docs.
 <h3>maybeFloat</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="MaybeFloatArgumentType.html" title="class in com.github.crittscott.somegoogly.command">MaybeFloatArgumentType</a></span>&nbsp;<span class="element-name">maybeFloat</span>()</div>
 <div class="block">A float argument that also accepts <code>~</code> for "leave unchanged".</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new argument type</dd>
+</dl>
 </section>
 </li>
 <li>

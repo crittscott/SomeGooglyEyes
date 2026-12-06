@@ -177,6 +177,10 @@ loadScripts(document, 'script');</script>
  <code>ambientMinTicks = 1</code> and <code>ambientMaxTicks = 1</code> in <code>
  somegoogly-server.toml</code>, open your inventory with a Googly Eye in it and press Esc to pause;
  the icon keeps blinking while mobs behind the menu stand still.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -188,6 +192,10 @@ loadScripts(document, 'script');</script>
  the eye's pupil moves. Set <code>disableGooglyEyes = true</code> in <code>
  somegoogly-client.toml</code>; the icon is drawn plain. Set it back; the pupil moves again,
  starting from rest.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -198,6 +206,10 @@ loadScripts(document, 'script');</script>
  pupil falls toward screen-down. In game: with a stack of Googly Eyes in a slot, right-click
  to pick up half and put it back; the slot's pupil keeps moving smoothly instead of jumping
  back to rest.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -207,6 +219,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A changed appearance gives a slot's eye a new simulation with the new look. In game: put a
  Googly Eye in a slot, then replace it with a dyed or glowing one; the icon shows the new
  color or glow at once.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -217,6 +233,10 @@ loadScripts(document, 'script');</script>
  view expire. No visible in-game form, since a fresh pupil starts at rest where the old one
  settled; guards that closed chests, changed screens, and creative entries scrolled out of
  view leave no state behind.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -226,6 +246,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Each slot and the carried stack animate on their own. In game: fill several slots with Googly
  Eyes and pick up another stack with the cursor; the slots blink at different times, and the
  carried eye keeps its own pupil and expressions as you drag it across the occupied slots.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -237,6 +261,10 @@ loadScripts(document, 'script');</script>
  ["somegoogly:blink", "somegoogly:cross_eye"]</code> in <code>somegoogly-server.toml</code>, put eyed
  skeleton skulls in your inventory and a chest and frame another; the icons show both eyes at
  normal icon size, blink and cross, and do so at different times from the framed skull.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -250,6 +278,10 @@ loadScripts(document, 'script');</script>
  can have no eyes opens no scope of its own. In game: put eyed heads and Googly Eyes in
  inventory slots, the hotbar, and item frames; each animates on its own and a head drawn
  inside another item's slot keeps its eyes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 </ul>

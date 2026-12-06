@@ -90,6 +90,13 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-pickerTarget">pickerTarget</span></code> - whether the draw is for the picker's target mob</dd>
+<dd><code><span id="param-helper">helper</span></code> - the head's eye helper</dd>
+<dd><code><span id="param-tracker">tracker</span></code> - the tracker</dd>
+<dd><code><span id="param-partialTick">partialTick</span></code> - the partial tick</dd>
+</dl>
 <hr>
 <div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">EyeRenderData</span>(boolean&nbsp;pickerTarget, @Nullable <a href="../../eye/HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a>&nbsp;helper, @Nullable <a href="../GooglyTracker.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker</a>&nbsp;tracker, float&nbsp;partialTick)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
@@ -185,7 +192,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../eye/HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#helper()" class="member-name-link">helper</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>helper</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-helper"><code>helper</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="EyeRenderData.html" title="class in com.github.crittscott.somegoogly.client.render">EyeRenderData</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#of(net.minecraft.client.renderer.entity.state.LivingEntityRenderState)" class="member-name-link">of</a><wbr>(net.minecraft.client.renderer.entity.state.LivingEntityRenderState&nbsp;state)</code></div>
@@ -195,12 +202,12 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#partialTick()" class="member-name-link">partialTick</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>partialTick</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-partialTick"><code>partialTick</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pickerTarget()" class="member-name-link">pickerTarget</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>pickerTarget</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-pickerTarget"><code>pickerTarget</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -210,7 +217,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../GooglyTracker.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tracker()" class="member-name-link">tracker</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>tracker</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-tracker"><code>tracker</code></a> record component.</div>
 </div>
 </div>
 </div>
@@ -255,10 +262,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates an instance of a <code>EyeRenderData</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>pickerTarget</code> - the value for the <code>pickerTarget</code> record component</dd>
-<dd><code>helper</code> - the value for the <code>helper</code> record component</dd>
-<dd><code>tracker</code> - the value for the <code>tracker</code> record component</dd>
-<dd><code>partialTick</code> - the value for the <code>partialTick</code> record component</dd>
+<dd><code>pickerTarget</code> - the value for the <a href="#param-pickerTarget"><code>pickerTarget</code></a> record component</dd>
+<dd><code>helper</code> - the value for the <a href="#param-helper"><code>helper</code></a> record component</dd>
+<dd><code>tracker</code> - the value for the <a href="#param-tracker"><code>tracker</code></a> record component</dd>
+<dd><code>partialTick</code> - the value for the <a href="#param-partialTick"><code>partialTick</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -277,6 +284,13 @@ loadScripts(document, 'script');</script>
  float&nbsp;partialTick)</span></div>
 <div class="block">Take this frame's decision for <code>living</code>; marks its tracker rendered when eyes will
  draw.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>living</code> - the mob being rendered</dd>
+<dd><code>partialTick</code> - this frame's partial tick</dd>
+<dt>Returns:</dt>
+<dd>what to draw for the mob this frame, or <a href="#NONE"><code>NONE</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -284,6 +298,12 @@ loadScripts(document, 'script');</script>
 <h3>of</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EyeRenderData.html" title="class in com.github.crittscott.somegoogly.client.render">EyeRenderData</a></span>&nbsp;<span class="element-name">of</span><wbr><span class="parameters">(net.minecraft.client.renderer.entity.state.LivingEntityRenderState&nbsp;state)</span></div>
 <div class="block">The decision stored on <code>state</code> by the last extraction.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>state</code> - the render state to read</dd>
+<dt>Returns:</dt>
+<dd>the state's decision</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -331,10 +351,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="pickerTarget()">
 <h3>pickerTarget</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">pickerTarget</span>()</div>
-<div class="block">Returns the value of the <code>pickerTarget</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-pickerTarget"><code>pickerTarget</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>pickerTarget</code> record component</dd>
+<dd>the value of the <a href="#param-pickerTarget"><code>pickerTarget</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -343,10 +363,10 @@ loadScripts(document, 'script');</script>
 <h3>helper</h3>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../eye/HeadInfo.html" title="class in com.github.crittscott.somegoogly.eye">HeadInfo</a></span>&nbsp;<span class="element-name">helper</span>()</div>
-<div class="block">Returns the value of the <code>helper</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-helper"><code>helper</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>helper</code> record component</dd>
+<dd>the value of the <a href="#param-helper"><code>helper</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -355,10 +375,10 @@ loadScripts(document, 'script');</script>
 <h3>tracker</h3>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../GooglyTracker.html" title="class in com.github.crittscott.somegoogly.client">GooglyTracker</a></span>&nbsp;<span class="element-name">tracker</span>()</div>
-<div class="block">Returns the value of the <code>tracker</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-tracker"><code>tracker</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>tracker</code> record component</dd>
+<dd>the value of the <a href="#param-tracker"><code>tracker</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -366,10 +386,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="partialTick()">
 <h3>partialTick</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">partialTick</span>()</div>
-<div class="block">Returns the value of the <code>partialTick</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-partialTick"><code>partialTick</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>partialTick</code> record component</dd>
+<dd>the value of the <a href="#param-partialTick"><code>partialTick</code></a> record component</dd>
 </dl>
 </section>
 </li>

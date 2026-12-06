@@ -108,7 +108,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig,int)" class="member-name-link">HeadInfo</a><wbr>(<a href="../config/EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config,
  int&nbsp;variantIndex)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">A view of every head in the selected variant.</div>
+</div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(com.github.crittscott.somegoogly.config.EyeConfigModel.RuntimeConfig,int,java.lang.String)" class="member-name-link">HeadInfo</a><wbr>(<a href="../config/EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config,
  int&nbsp;variantIndex,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;attachToken)</code></div>
@@ -197,6 +199,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">HeadInfo</span><wbr><span class="parameters">(@Nullable
  <a href="../config/EyeConfigModel.RuntimeConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.RuntimeConfig</a>&nbsp;config,
  int&nbsp;variantIndex)</span></div>
+<div class="block">A view of every head in the selected variant.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>config</code> - the selected age's runtime config, or <code>null</code></dd>
+<dd><code>variantIndex</code> - the selected variant's index</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -208,6 +216,12 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;attachToken)</span></div>
 <div class="block">Resolve only the selected variant's groups on one attachment, preserving within-group eye
  indexes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>config</code> - the config</dd>
+<dd><code>variantIndex</code> - the variant index</dd>
+<dd><code>attachToken</code> - the attach token</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -224,6 +238,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EyeAppearance.html" title="class in com.github.crittscott.somegoogly.eye">EyeAppearance</a></span>&nbsp;<span class="element-name">appearanceAt</span><wbr><span class="parameters">(int&nbsp;headIndex,
  int&nbsp;eyeIndex)</span></div>
 <div class="block">The selected eye's config appearance.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>headIndex</code> - the head's index in this view</dd>
+<dd><code>eyeIndex</code> - the eye's index on that head</dd>
+<dt>Returns:</dt>
+<dd>the eye's appearance</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -231,6 +252,12 @@ loadScripts(document, 'script');</script>
 <h3>getAttachToken</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getAttachToken</span><wbr><span class="parameters">(int&nbsp;headIndex)</span></div>
 <div class="block">The selected head's model attachment token.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>headIndex</code> - the head's index in this view</dd>
+<dt>Returns:</dt>
+<dd>the head's attachment token</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -238,6 +265,12 @@ loadScripts(document, 'script');</script>
 <h3>getEyeCount</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getEyeCount</span><wbr><span class="parameters">(int&nbsp;headIndex)</span></div>
 <div class="block">How many eyes the selected head carries.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>headIndex</code> - the head's index in this view</dd>
+<dt>Returns:</dt>
+<dd>the head's eye count</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -245,6 +278,10 @@ loadScripts(document, 'script');</script>
 <h3>getHeadCount</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getHeadCount</span>()</div>
 <div class="block">How many heads the selected variant places eyes on; 0 when <a href="#hasConfig()"><code>hasConfig()</code></a> is false.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the number of heads in this view</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -252,6 +289,10 @@ loadScripts(document, 'script');</script>
 <h3>hasConfig</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasConfig</span>()</div>
 <div class="block">Whether this view contains a usable enabled placement variant.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether the config is enabled and this view has heads</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -259,6 +300,10 @@ loadScripts(document, 'script');</script>
 <h3>headsRef</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../config/EyeConfigModel.HeadConfig.html" title="class in com.github.crittscott.somegoogly.config">EyeConfigModel.HeadConfig</a>&gt;</span>&nbsp;<span class="element-name">headsRef</span>()</div>
 <div class="block">The selected variant's head list; its identity invalidates per-mob trackers.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the heads in this view</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -267,6 +312,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EyePlacement.html" title="class in com.github.crittscott.somegoogly.eye">EyePlacement</a></span>&nbsp;<span class="element-name">placementAt</span><wbr><span class="parameters">(int&nbsp;headIndex,
  int&nbsp;eyeIndex)</span></div>
 <div class="block">The selected eye's placement.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>headIndex</code> - the head's index in this view</dd>
+<dd><code>eyeIndex</code> - the eye's index on that head</dd>
+<dt>Returns:</dt>
+<dd>the eye's placement</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -276,6 +328,13 @@ loadScripts(document, 'script');</script>
  int&nbsp;eyeIndex)</span></div>
 <div class="block">The selected eye's <a href="EyePlacement.html#orientation()"><code>EyePlacement.orientation()</code></a>, built once and shared by every draw of
  this view; callers must not modify it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>headIndex</code> - the head's index in this view</dd>
+<dd><code>eyeIndex</code> - the eye's index on that head</dd>
+<dt>Returns:</dt>
+<dd>the eye's shared orientation</dd>
+</dl>
 </section>
 </li>
 </ul>

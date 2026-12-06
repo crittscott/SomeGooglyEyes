@@ -158,6 +158,10 @@ loadScripts(document, 'script');</script>
  Client-side we only guard the obvious (something committed, small enough to send) and
  codec-encode the draft; all real validation — and the authoritative feedback — is the
  server's (<code>PickerExportService</code>).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>feedback saying the export was sent, or why it was not</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -175,6 +179,10 @@ loadScripts(document, 'script');</script>
  namespace (<a href="../../config/EyeConfigModel.ConfigFile.html#exportVersion(java.lang.String)"><code>EyeConfigModel.ConfigFile.exportVersion(java.lang.String)</code></a>), exactly as <code>/sg export</code> declares it; the
  original entry's declared range isn't preserved in the runtime config, so it can't be
  recovered.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>feedback naming the outcome of the dump</dd>
+</dl>
 </section>
 </li>
 </ul>

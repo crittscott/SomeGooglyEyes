@@ -200,6 +200,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Only a Googly Eye in a frame gets a moving pupil; a Slimy Eye, an ordinary item, and an empty
  frame get none. In game: frame a Googly Eye, then replace it with a Slimy Eye, then a
  diamond, then nothing; only the Googly Eye's pupil moves.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -209,6 +213,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A framed eye's pupil falls toward the ground however the frame or the item in it is turned.
  In game: frame a Googly Eye on a wall and right-click it to rotate it through each position;
  its pupil always settles at the bottom.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -220,6 +228,10 @@ loadScripts(document, 'script');</script>
  1</code> and <code>ambientMaxTicks = 1</code> and <code>ambientBehaviorPool = ["somegoogly:blink"]</code> in
  <code>somegoogly-server.toml</code>, then <code>/reload</code>; a framed Googly Eye blinks back to
  back, each blink finishing before the next starts.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -233,6 +245,10 @@ loadScripts(document, 'script');</script>
  Then set each in turn and <code>/reload</code>: <code>ambientBehaviors = false</code>; <code>
  ambientBehaviorPool = []</code>; <code>ambientBehaviorPool = ["somegoogly:cross_eye"]</code>. Each time
  the eye stops blinking and plays nothing.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -243,6 +259,10 @@ loadScripts(document, 'script');</script>
  <code>ambientBehaviorPool = ["somegoogly:cross_eye", "somegoogly:blink"]</code> in <code>
  somegoogly-server.toml</code> and <code>/reload</code>; a framed Googly Eye winks from time to time and
  never tries to cross.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -253,6 +273,10 @@ loadScripts(document, 'script');</script>
  point as everyone else. In game: with two players, have one watch a framed Googly Eye while
  the other approaches from out of render range; when it comes into view, both see the same
  expression at the same moment.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -262,6 +286,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Each expression ends fully, leaving the eye as it was. In game: set <code>
  ambientBehaviorPool = ["somegoogly:blink"]</code> in <code>somegoogly-server.toml</code> and <code>
  /reload</code>; between blinks a framed Googly Eye opens fully to its normal size.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -271,6 +299,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Each frame keeps its own expression schedule, even when frames hold identical eyes. In game:
  fill several neighboring frames with Googly Eyes from one stack; they blink and glance at
  different times.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -282,6 +314,10 @@ loadScripts(document, 'script');</script>
  <code>ambientMinTicks = 1</code> and <code>ambientMaxTicks = 1</code> in <code>somegoogly-server.toml</code>
  and <code>/reload</code>, then frame an eyed skeleton skull beside a Googly Eye; the skull's
  pupils cross and the lone eye stays still.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -293,6 +329,10 @@ loadScripts(document, 'script');</script>
  before it. In game: frame an eyed skeleton skull, then swap in an eyed creeper head, an eyed
  skeleton skull with glowing eyes, a plain skull, and a Googly Eye; each shows only its own
  eyes, if any.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -304,6 +344,10 @@ loadScripts(document, 'script');</script>
  ["somegoogly:blink"]</code> in <code>somegoogly-server.toml</code>, have one watch a framed eyed
  skeleton skull while the other approaches from out of render range; both see each blink
  together.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -313,6 +357,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A framed eyed head shows its mob's eyes where they sit on the placed head, with its stored
  appearance, and its pupils fall toward the ground. In game: frame an eyed skeleton skull; it
  shows its eyes in the same places, colors, and sizes as when placed, and the pupils move.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper for the test structure</dd>
+</dl>
 </section>
 </li>
 </ul>
